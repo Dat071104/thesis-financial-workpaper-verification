@@ -1,0 +1,408 @@
+{
+  "generated": "2026-10-07T19:32:01.741970+00:00",
+  "classification": "HIDDEN-RUBRIC-DERIVED: T3 sample only; evaluator metadata",
+  "T3_sample_seed": 20261008,
+  "T3_pair_checks": [
+    {
+      "review_task_id": "manufacturing_v1_03_cash_review",
+      "template_hashes_match": true,
+      "rubric_hashes_match": true,
+      "template_equal": true,
+      "rubric_equal_mod_task_id": true,
+      "classification": "HIDDEN-RUBRIC-DERIVED",
+      "status": "PASS"
+    },
+    {
+      "review_task_id": "manufacturing_v1_01_cash_review",
+      "template_hashes_match": true,
+      "rubric_hashes_match": true,
+      "template_equal": true,
+      "rubric_equal_mod_task_id": true,
+      "classification": "HIDDEN-RUBRIC-DERIVED",
+      "status": "PASS"
+    },
+    {
+      "review_task_id": "staffing_v1_01_je_completeness_review",
+      "template_hashes_match": true,
+      "rubric_hashes_match": true,
+      "template_equal": true,
+      "rubric_equal_mod_task_id": true,
+      "classification": "HIDDEN-RUBRIC-DERIVED",
+      "status": "PASS"
+    },
+    {
+      "review_task_id": "manufacturing_v1_02_revenue_review",
+      "template_hashes_match": true,
+      "rubric_hashes_match": true,
+      "template_equal": true,
+      "rubric_equal_mod_task_id": true,
+      "classification": "HIDDEN-RUBRIC-DERIVED",
+      "status": "PASS"
+    },
+    {
+      "review_task_id": "manufacturing_v1_02_accounts_receivable_review",
+      "template_hashes_match": true,
+      "rubric_hashes_match": true,
+      "template_equal": true,
+      "rubric_equal_mod_task_id": true,
+      "classification": "HIDDEN-RUBRIC-DERIVED",
+      "status": "PASS"
+    }
+  ],
+  "T4": {
+    "python": "3.14.4",
+    "binders": {
+      "development": [
+        "manufacturing_v1_01"
+      ],
+      "pilot": [
+        "manufacturing_v1_03",
+        "staffing_v1_01"
+      ],
+      "final": [
+        "manufacturing_v1_02",
+        "staffing_v1_02",
+        "staffing_v1_03"
+      ]
+    },
+    "counts": {
+      "development": 8,
+      "pilot": 15,
+      "final": 22
+    },
+    "binders_match": true,
+    "taskids_match": true,
+    "status": "PASS"
+  },
+  "T6_reference_checks": [
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 6,
+      "line_end": 8,
+      "question": "a",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 56,
+      "line_end": 61,
+      "question": "a",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 77,
+      "line_end": 87,
+      "question": "a",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 105,
+      "line_end": 122,
+      "question": "a,d",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/cli.py",
+      "line_start": 52,
+      "line_end": 70,
+      "question": "b,e,h",
+      "source_sha256": "79aacc81cec00190ea5b32ffbb564f4bfc5ba3b39e5e697b57fcae46414f655a",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/cli.py",
+      "line_start": 104,
+      "line_end": 111,
+      "question": "b,c,h",
+      "source_sha256": "79aacc81cec00190ea5b32ffbb564f4bfc5ba3b39e5e697b57fcae46414f655a",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/cli.py",
+      "line_start": 86,
+      "line_end": 119,
+      "question": "h",
+      "source_sha256": "79aacc81cec00190ea5b32ffbb564f4bfc5ba3b39e5e697b57fcae46414f655a",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/cli.py",
+      "line_start": 135,
+      "line_end": 145,
+      "question": "g",
+      "source_sha256": "79aacc81cec00190ea5b32ffbb564f4bfc5ba3b39e5e697b57fcae46414f655a",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 50,
+      "line_end": 55,
+      "question": "f",
+      "source_sha256": "b8289b13184f11ceafce669fbd0dd9ee164046e9fcd5cb9eec2d3cbb2c97b446",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 68,
+      "line_end": 76,
+      "question": "b,c,e",
+      "source_sha256": "b8289b13184f11ceafce669fbd0dd9ee164046e9fcd5cb9eec2d3cbb2c97b446",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 95,
+      "line_end": 108,
+      "question": "e,f",
+      "source_sha256": "b8289b13184f11ceafce669fbd0dd9ee164046e9fcd5cb9eec2d3cbb2c97b446",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 112,
+      "line_end": 131,
+      "question": "b,e",
+      "source_sha256": "b8289b13184f11ceafce669fbd0dd9ee164046e9fcd5cb9eec2d3cbb2c97b446",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 112,
+      "line_end": 116,
+      "question": "c",
+      "source_sha256": "b8289b13184f11ceafce669fbd0dd9ee164046e9fcd5cb9eec2d3cbb2c97b446",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 90,
+      "line_end": 122,
+      "question": "b,c",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 187,
+      "line_end": 188,
+      "question": "b",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/defaults.py",
+      "line_start": 1,
+      "line_end": 2,
+      "question": "e",
+      "source_sha256": "dd01a8723cc3730b8e90a065e8d6d7e40a6531cf8f52c3d7c3bebf0447b10b4d",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/build.py",
+      "line_start": 16,
+      "line_end": 25,
+      "question": "f,h",
+      "source_sha256": "52302757fcd3e2b714afc5a699aca01233f8e45e797c1ea60dbac9bd6ccc6bfd",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/build.py",
+      "line_start": 28,
+      "line_end": 31,
+      "question": "h",
+      "source_sha256": "52302757fcd3e2b714afc5a699aca01233f8e45e797c1ea60dbac9bd6ccc6bfd",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/build.py",
+      "line_start": 34,
+      "line_end": 61,
+      "question": "f,h",
+      "source_sha256": "52302757fcd3e2b714afc5a699aca01233f8e45e797c1ea60dbac9bd6ccc6bfd",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/dataset.py",
+      "line_start": 11,
+      "line_end": 29,
+      "question": "h",
+      "source_sha256": "0f39fb780f180ed10f36a35f58263108abb75443d6bcb2c1876605507ba43b8a",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/tasks.py",
+      "line_start": 10,
+      "line_end": 27,
+      "question": "h",
+      "source_sha256": "d024e056bfb345d6aeeaff76bc0e4e0c4f939e3a07862e87d90e8980414f2e2c",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge.py",
+      "line_start": 37,
+      "line_end": 95,
+      "question": "g",
+      "source_sha256": "a109c20033c82b8e5ca91f5060d553ebaed15e9dd428a5702e3d491e03a6f3e6",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge.py",
+      "line_start": 98,
+      "line_end": 137,
+      "question": "g",
+      "source_sha256": "a109c20033c82b8e5ca91f5060d553ebaed15e9dd428a5702e3d491e03a6f3e6",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge_request.py",
+      "line_start": 12,
+      "line_end": 13,
+      "question": "g",
+      "source_sha256": "42f50cd87b08785f0a3af2d8f14805e189139246df1579adfbe0f45256d9186e",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge_request.py",
+      "line_start": 210,
+      "line_end": 216,
+      "question": "g",
+      "source_sha256": "42f50cd87b08785f0a3af2d8f14805e189139246df1579adfbe0f45256d9186e",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge_request.py",
+      "line_start": 325,
+      "line_end": 355,
+      "question": "g",
+      "source_sha256": "42f50cd87b08785f0a3af2d8f14805e189139246df1579adfbe0f45256d9186e",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/grade.py",
+      "line_start": 321,
+      "line_end": 363,
+      "question": "g",
+      "source_sha256": "a128e89022a32a5b1e121b26e99554c585363ef8093f53558726c8efd6d0a3e7",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 64,
+      "line_end": 87,
+      "question": "g",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/task.toml",
+      "line_start": 1,
+      "line_end": 20,
+      "question": "f,h",
+      "source_sha256": "a0ff606b325719ca25f0ffc7d01ba5b999b3ba1643ceef5c0299757afb4264ce",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/environment/Dockerfile",
+      "line_start": 12,
+      "line_end": 14,
+      "question": "f,h",
+      "source_sha256": "fed58bdbe2452797f4251f39d9d3213efdb23809311e428326ec549b0b71399f",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/environment/docker-compose.yaml",
+      "line_start": 3,
+      "line_end": 7,
+      "question": "f",
+      "source_sha256": "543982d727032c2ee71b8edb2381d0fd7632338d4f14880120b3c4524ac1c4f4",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/review_tasks/manufacturing_v1_01_je_completeness_review/task.toml",
+      "line_start": 1,
+      "line_end": 24,
+      "question": "f,h",
+      "source_sha256": "9e91265b892834fcd07805ef3170606fe50c62ca66b12d5cdc5a33638e35fd2a",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/review_tasks/manufacturing_v1_01_je_completeness_review/environment/Dockerfile",
+      "line_start": 12,
+      "line_end": 14,
+      "question": "f",
+      "source_sha256": "fed58bdbe2452797f4251f39d9d3213efdb23809311e428326ec549b0b71399f",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/review_tasks/manufacturing_v1_01_je_completeness_review/environment/docker-compose.yaml",
+      "line_start": 3,
+      "line_end": 7,
+      "question": "f",
+      "source_sha256": "543982d727032c2ee71b8edb2381d0fd7632338d4f14880120b3c4524ac1c4f4",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 56,
+      "line_end": 61,
+      "question": "g",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 64,
+      "line_end": 74,
+      "question": "g",
+      "source_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge.py",
+      "line_start": 98,
+      "line_end": 116,
+      "question": "g",
+      "source_sha256": "a109c20033c82b8e5ca91f5060d553ebaed15e9dd428a5702e3d491e03a6f3e6",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/instruction.md",
+      "line_start": 1,
+      "line_end": 3,
+      "question": "h",
+      "source_sha256": "b69e015e174325311ac41079a837b39ab67031ea624ad2c25dd579133f6c687c",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/build.py",
+      "line_start": 45,
+      "line_end": 49,
+      "question": "h",
+      "source_sha256": "52302757fcd3e2b714afc5a699aca01233f8e45e797c1ea60dbac9bd6ccc6bfd",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/tasks.py",
+      "line_start": 10,
+      "line_end": 17,
+      "question": "h",
+      "source_sha256": "d024e056bfb345d6aeeaff76bc0e4e0c4f939e3a07862e87d90e8980414f2e2c",
+      "status": "PASS"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/task.toml",
+      "line_start": 2,
+      "line_end": 2,
+      "question": "h",
+      "source_sha256": "a0ff606b325719ca25f0ffc7d01ba5b999b3ba1643ceef5c0299757afb4264ce",
+      "status": "PASS"
+    }
+  ],
+  "T6_acceptance": "Controller read all cited code spans in tool output; request-count, exact batch route and instruction-path corrections rechecked after the one allowed retry."
+}

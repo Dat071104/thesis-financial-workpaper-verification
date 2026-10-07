@@ -1,0 +1,14 @@
+{
+  "PROMPT": {
+    "bytes": 279,
+    "sha256": "8366abef186e5ffa2fa7014adf56b6556f9a397da66700fcb907bda35ac5da27"
+  },
+  "TABLE_PROMPT": {
+    "bytes": 414,
+    "sha256": "fb6a8d94086f1c20965aa0e97d422ede120571a8091a83e45fa1d8b9f44465cf"
+  },
+  "FULL_TABLE_PROMPT": {
+    "bytes": 721,
+    "sha256": "3b07e59fe1ca8dc96f4a9ccdd13244c60ee3626a463647c8c633dac1120ff43d"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "seed": 20261008,
+  "sampling_population": 10,
+  "rows": [
+    {
+      "work": "SpreadsheetBench 2: Evaluating Agents on End-to-End Business Spreadsheet Workflows",
+      "date/venue": "2026; arXiv:2606.29955",
+      "URL": "https://arxiv.org/html/2606.29955",
+      "what it does": "Benchmarks workflow-level spreadsheet generation, debugging, and visualization on complex multi-sheet business workbooks, with cell- and task-level evaluation.",
+      "steps covered": "S1 partial: spreadsheet generation/templates, not financial audit workpapers. S2 partial: debugging locates errors but does not define the proposed discrepancy-block method. S3: no external evidence adjudication. S4 partial: repairs spreadsheet errors.",
+      "evaluation covered": "Measures cell-level correctness and task-level outcomes across debugging and generation; does not report the proposed audit-specific paired correction/corruption contrasts.",
+      "level": "BASELINE-SOURCE",
+      "label": "V",
+      "novelty statement weakened": "Weakens broad novelty claims for multi-step spreadsheet generation/debugging and workbook editing; narrows novelty to evidence-grounded audit workpapers and blinded repair decisions.",
+      "note": "Important spreadsheet-agent baseline, but financial audit and provenance-blind adjudication are outside its stated categories."
+    },
+    {
+      "work": "JSON Whisperer: Efficient JSON Editing with LLMs",
+      "date/venue": "2025; EMNLP 2025 Industry Track",
+      "URL": "https://aclanthology.org/2025.emnlp-industry.88.pdf",
+      "what it does": "Generates RFC 6902 patches for targeted JSON changes instead of rewriting the full object, with a stable-key encoding for list edits.",
+      "steps covered": "S4 partial: local patch versus full regeneration, but no spreadsheet, audit evidence, citation validation, or escalate/preserve rule.",
+      "evaluation covered": "Compares patch quality with full regeneration and tracks structure, semantic quality, and patch-application success; reports efficiency and edit quality.",
+      "level": "BASELINE-SOURCE",
+      "label": "V-pdf",
+      "novelty statement weakened": "Provides a local patch versus full-regeneration comparison baseline for structured editing; it does not establish evidence adjudication or preservation gating.",
+      "note": "Uses synthetic JSON scenes rather than financial audit workpapers; relevant as an edit-format baseline, not the same repair method."
+    },
+    {
+      "work": "Anchoring Bias in LLM-as-a-Judge Systems: Prior Scores Compromise Evaluation Independence",
+      "date/venue": "2026; arXiv:2608.25869",
+      "URL": "https://arxiv.org/html/2608.25869",
+      "what it does": "Tests whether prior scores shown as context metadata anchor rubric-based LLM judgments.",
+      "steps covered": "S1-S4: no spreadsheet audit artifact. Premise relevant to S3: prior score/revision context can bias adjudication, supporting removal of such information from a fresh decision.",
+      "evaluation covered": "Eight models score 20 fixed texts under metadata conditions; reports task-stratified effects and tests limited prompt mitigations.",
+      "level": "PREMISE",
+      "label": "V",
+      "novelty statement weakened": "Supports blinding prior scores and revision metadata; it does not supply the financial evidence, block alignment, or repair mechanism.",
+      "note": "The study concerns prior score metadata; extending it to workbook-cell values is a method rationale, not a direct test."
+    },
+    {
+      "work": "LLM Evaluators Recognize and Favor Their Own Generations",
+      "date/venue": "2024; arXiv:2404.13076",
+      "URL": "https://arxiv.org/html/2404.13076",
+      "what it does": "Measures self-recognition and self-preference in model evaluators; models can identify and favor their own summaries.",
+      "steps covered": "S1-S4: no financial spreadsheet workflow. Premise relevant to S3: hiding author identity is motivated by evaluator self-preference, but source attribution may still be inferable from text.",
+      "evaluation covered": "Pairwise and individual summary evaluation across CNN/DailyMail and XSum; self-recognition and self-preference are measured, not financial cell edits.",
+      "level": "PREMISE",
+      "label": "V",
+      "novelty statement weakened": "Supports the rationale for provenance blinding but also narrows its guarantee: hiding labels alone may not prevent implicit self-recognition.",
+      "note": "Not a direct provenance-blinded repair method."
+    },
+    {
+      "work": "Are Large Language Models Reliable Reviewers? A Benchmark for Error Detection in Financial Documents (FinED-Bench)",
+      "date/venue": "2026; arXiv:2608.12342",
+      "URL": "https://arxiv.org/html/2608.12342",
+      "what it does": "Benchmarks error detection in lengthy financial documents using a taxonomy of general, domain-knowledge, and financial-reasoning errors across document scenes.",
+      "steps covered": "S1 partial: financial document review, but not spreadsheet workpaper completion. S2 partial: detects document-level errors, not cell blocks. S3: no blind A/B adjudication described. S4: detection rather than evidence-gated workpaper editing.",
+      "evaluation covered": "Reports F1 by error category and document length; focuses on detection performance, not correction/corruption transitions.",
+      "level": "BASELINE-SOURCE",
+      "label": "V",
+      "novelty statement weakened": "Weakens novelty of financial-document error review as a task; does not remove workpaper reconstruction or repair-method novelty.",
+      "note": "Different artifact and goal: long-form document error detection."
+    }
+  ]
+}

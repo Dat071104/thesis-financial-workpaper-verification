@@ -1,0 +1,8 @@
+{
+  "projected_runs": 5850,
+  "negative_token_rows": 0,
+  "cached_above_prompt": 0,
+  "missing_cost_rows": 360,
+  "review_long_context_runs": 19,
+  "completion_long_context_runs": 160
+}

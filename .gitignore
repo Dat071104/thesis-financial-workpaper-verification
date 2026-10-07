@@ -1,0 +1,8 @@
+.env
+*.env
+**/.env*
+auth.json
+_handoff/
+__pycache__/
+*.pyc
+*.zip

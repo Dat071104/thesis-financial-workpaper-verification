@@ -1,0 +1,170 @@
+{
+  "generated": "2026-10-07T19:43:45.482386+00:00",
+  "files_checked": 61,
+  "max_file_bytes": 2055213,
+  "problems": [],
+  "exact_draw_bytes_match": true,
+  "manifest_checks": [
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": "00_README_VA_DOI_CHIEU.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": "01_PLAN_LOI_D4.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": "02_REGISTRY_LOI_D4.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": "03_PROMPT_SOL_PREP1_COORDINATOR.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": "README.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".gitignore",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".agents/skills/d4-coordinator-verify/SKILL.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".agents/skills/d4-fab-harness-facts/SKILL.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".agents/skills/d4-lit-collision-audit/SKILL.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".agents/skills/d4-price-snapshot/SKILL.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".agents/skills/d4-price-snapshot/scripts/price_snapshot.py",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".agents/skills/d4-receipts-manifest/SKILL.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".agents/skills/d4-receipts-manifest/scripts/make_manifest.py",
+      "status": "PASS"
+    },
+    {
+      "manifest": "MANIFEST.sha256",
+      "path": ".agents/skills/d4-workspace-rules/SKILL.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\DATA\\MANIFEST.sha256",
+      "path": "DATA_REPORT.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\DATA\\MANIFEST.sha256",
+      "path": "INPUT_HASHES.csv",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\DATA\\MANIFEST.sha256",
+      "path": "binders.csv",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\DATA\\MANIFEST.sha256",
+      "path": "criteria_counts.csv",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\DATA\\MANIFEST.sha256",
+      "path": "pairing.csv",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\DATA\\MANIFEST.sha256",
+      "path": "prepare_t3.py",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\HARNESS\\MANIFEST.sha256",
+      "path": "HARNESS_CAPS.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\HARNESS\\MANIFEST.sha256",
+      "path": "references.json",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\LIT\\MANIFEST.sha256",
+      "path": "COLLISION.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\LIT\\MANIFEST.sha256",
+      "path": "collision_table.csv",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\LIT\\MANIFEST.sha256",
+      "path": "queries.csv",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\LIT\\MANIFEST.sha256",
+      "path": "source_receipts.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\SPLIT\\MANIFEST.sha256",
+      "path": "SPLIT_DRAW.py",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\SPLIT\\MANIFEST.sha256",
+      "path": "SPLIT_MANIFEST_DRAFT.json",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\SPLIT\\MANIFEST.sha256",
+      "path": "SPLIT_REPORT.md",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\SPLIT\\MANIFEST.sha256",
+      "path": "split_manifest_draft.py",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\VERIFY\\MANIFEST.sha256",
+      "path": "INPUT_HASHES.csv",
+      "status": "PASS"
+    },
+    {
+      "manifest": "PREP1\\VERIFY\\MANIFEST.sha256",
+      "path": "VERIFY.md",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

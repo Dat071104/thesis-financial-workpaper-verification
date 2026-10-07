@@ -1,0 +1,252 @@
+{
+  "generated": "2026-10-08",
+  "author": "harness inspector (gpt-6-luna, effort max)",
+  "references": [
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 6,
+      "line_end": 8,
+      "question": "a"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 56,
+      "line_end": 61,
+      "question": "a"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 77,
+      "line_end": 87,
+      "question": "a"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 105,
+      "line_end": 122,
+      "question": "a,d"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/cli.py",
+      "line_start": 52,
+      "line_end": 70,
+      "question": "b,e,h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/cli.py",
+      "line_start": 104,
+      "line_end": 111,
+      "question": "b,c,h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/cli.py",
+      "line_start": 86,
+      "line_end": 119,
+      "question": "h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/cli.py",
+      "line_start": 135,
+      "line_end": 145,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 50,
+      "line_end": 55,
+      "question": "f"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 68,
+      "line_end": 76,
+      "question": "b,c,e"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 95,
+      "line_end": 108,
+      "question": "e,f"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 112,
+      "line_end": 131,
+      "question": "b,e"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/agent.py",
+      "line_start": 112,
+      "line_end": 116,
+      "question": "c"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 90,
+      "line_end": 122,
+      "question": "b,c"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 187,
+      "line_end": 188,
+      "question": "b"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/defaults.py",
+      "line_start": 1,
+      "line_end": 2,
+      "question": "e"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/build.py",
+      "line_start": 16,
+      "line_end": 25,
+      "question": "f,h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/build.py",
+      "line_start": 28,
+      "line_end": 31,
+      "question": "h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/build.py",
+      "line_start": 34,
+      "line_end": 61,
+      "question": "f,h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/dataset.py",
+      "line_start": 11,
+      "line_end": 29,
+      "question": "h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/tasks.py",
+      "line_start": 10,
+      "line_end": 27,
+      "question": "h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge.py",
+      "line_start": 37,
+      "line_end": 95,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge.py",
+      "line_start": 98,
+      "line_end": 137,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge_request.py",
+      "line_start": 12,
+      "line_end": 13,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge_request.py",
+      "line_start": 210,
+      "line_end": 216,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge_request.py",
+      "line_start": 325,
+      "line_end": 355,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/grade.py",
+      "line_start": 321,
+      "line_end": 363,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 64,
+      "line_end": 87,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/task.toml",
+      "line_start": 1,
+      "line_end": 20,
+      "question": "f,h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/environment/Dockerfile",
+      "line_start": 12,
+      "line_end": 14,
+      "question": "f,h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/environment/docker-compose.yaml",
+      "line_start": 3,
+      "line_end": 7,
+      "question": "f"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/review_tasks/manufacturing_v1_01_je_completeness_review/task.toml",
+      "line_start": 1,
+      "line_end": 24,
+      "question": "f,h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/review_tasks/manufacturing_v1_01_je_completeness_review/environment/Dockerfile",
+      "line_start": 12,
+      "line_end": 14,
+      "question": "f"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/review_tasks/manufacturing_v1_01_je_completeness_review/environment/docker-compose.yaml",
+      "line_start": 3,
+      "line_end": 7,
+      "question": "f"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 56,
+      "line_end": 61,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/llms.py",
+      "line_start": 64,
+      "line_end": 74,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/grading/judge.py",
+      "line_start": 98,
+      "line_end": 116,
+      "question": "g"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/instruction.md",
+      "line_start": 1,
+      "line_end": 3,
+      "question": "h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/build.py",
+      "line_start": 45,
+      "line_end": 49,
+      "question": "h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/repo/src/financial_audit_bench/benchmark/tasks.py",
+      "line_start": 10,
+      "line_end": 17,
+      "question": "h"
+    },
+    {
+      "path": "D:/GRADUATION_THESIS/FAB_GATE_M1_2026-10-05/data/fab/tasks/manufacturing_v1_01_cash/task.toml",
+      "line_start": 2,
+      "line_end": 2,
+      "question": "h"
+    }
+  ]
+}

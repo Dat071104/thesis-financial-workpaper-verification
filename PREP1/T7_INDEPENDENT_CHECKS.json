@@ -1,0 +1,88 @@
+{
+  "generated": "2026-10-07T19:17:40.221980+00:00",
+  "source": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\W2\\review_inspection.csv",
+  "source_sha256": "ff84b4b70f0f1a875b7fee78d689cd74a8361e29880a8f67ecfb76b78579826b",
+  "checks": [
+    {
+      "model": "gpt-5.6-terra",
+      "metric": "prompt_tokens",
+      "source_n": 45,
+      "recomputed_median": 607432.0,
+      "reported_median": 607432.0,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "metric": "cached_tokens",
+      "source_n": 45,
+      "recomputed_median": 546297.0,
+      "reported_median": 546297.0,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "metric": "completion_tokens",
+      "source_n": 45,
+      "recomputed_median": 7157.0,
+      "reported_median": 7157.0,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "metric": "model_calls",
+      "source_n": 45,
+      "recomputed_median": 18.0,
+      "reported_median": 18.0,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "metric": "cost_usd",
+      "source_n": 45,
+      "recomputed_median": 0.3403559,
+      "reported_median": 0.3403559,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "metric": "prompt_tokens",
+      "source_n": 45,
+      "recomputed_median": 771071.0,
+      "reported_median": 771071.0,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "metric": "cached_tokens",
+      "source_n": 45,
+      "recomputed_median": 690763.0,
+      "reported_median": 690763.0,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "metric": "completion_tokens",
+      "source_n": 45,
+      "recomputed_median": 11786.0,
+      "reported_median": 11786.0,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "metric": "model_calls",
+      "source_n": 45,
+      "recomputed_median": 19.0,
+      "reported_median": 19.0,
+      "status": "PASS"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "metric": "cost_usd",
+      "source_n": 45,
+      "recomputed_median": 0.8572788,
+      "reported_median": 0.8572788,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

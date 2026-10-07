@@ -1,0 +1,222 @@
+{
+  "generated_at": "2026-10-08T02:31:31+07:00",
+  "python_version": "3.12.14",
+  "seed": 20261007,
+  "split_draw_code_sha256": "006337b7421da4cd26be08b9e9bf94fc6d5c24bcbf3065371bfa13a15dacb766",
+  "manifest_builder_sha256": "a3e3e9f69f353819d6110f60fe4fb03b9820d8c270568fd199140f9b64ee8177",
+  "binders": {
+    "development": [
+      "manufacturing_v1_01"
+    ],
+    "pilot": [
+      "manufacturing_v1_03",
+      "staffing_v1_01"
+    ],
+    "final": [
+      "manufacturing_v1_02",
+      "staffing_v1_02",
+      "staffing_v1_03"
+    ]
+  },
+  "taskids": {
+    "development": {
+      "manufacturing_v1_01": {
+        "completion": [
+          "manufacturing_v1_01_accounts_payable",
+          "manufacturing_v1_01_accounts_receivable",
+          "manufacturing_v1_01_cash",
+          "manufacturing_v1_01_debt",
+          "manufacturing_v1_01_fixed_assets",
+          "manufacturing_v1_01_je_completeness",
+          "manufacturing_v1_01_je_risk_testing",
+          "manufacturing_v1_01_revenue"
+        ],
+        "review": [
+          "manufacturing_v1_01_accounts_payable_review",
+          "manufacturing_v1_01_accounts_receivable_review",
+          "manufacturing_v1_01_cash_review",
+          "manufacturing_v1_01_debt_review",
+          "manufacturing_v1_01_fixed_assets_review",
+          "manufacturing_v1_01_je_completeness_review",
+          "manufacturing_v1_01_je_risk_testing_review",
+          "manufacturing_v1_01_revenue_review"
+        ]
+      }
+    },
+    "pilot": {
+      "manufacturing_v1_03": {
+        "completion": [
+          "manufacturing_v1_03_accounts_payable",
+          "manufacturing_v1_03_accounts_receivable",
+          "manufacturing_v1_03_cash",
+          "manufacturing_v1_03_debt",
+          "manufacturing_v1_03_fixed_assets",
+          "manufacturing_v1_03_je_completeness",
+          "manufacturing_v1_03_je_risk_testing",
+          "manufacturing_v1_03_revenue"
+        ],
+        "review": [
+          "manufacturing_v1_03_accounts_payable_review",
+          "manufacturing_v1_03_accounts_receivable_review",
+          "manufacturing_v1_03_cash_review",
+          "manufacturing_v1_03_debt_review",
+          "manufacturing_v1_03_fixed_assets_review",
+          "manufacturing_v1_03_je_completeness_review",
+          "manufacturing_v1_03_je_risk_testing_review",
+          "manufacturing_v1_03_revenue_review"
+        ]
+      },
+      "staffing_v1_01": {
+        "completion": [
+          "staffing_v1_01_accounts_receivable",
+          "staffing_v1_01_cash",
+          "staffing_v1_01_debt",
+          "staffing_v1_01_fixed_assets",
+          "staffing_v1_01_je_completeness",
+          "staffing_v1_01_je_risk_testing",
+          "staffing_v1_01_revenue"
+        ],
+        "review": [
+          "staffing_v1_01_accounts_receivable_review",
+          "staffing_v1_01_cash_review",
+          "staffing_v1_01_debt_review",
+          "staffing_v1_01_fixed_assets_review",
+          "staffing_v1_01_je_completeness_review",
+          "staffing_v1_01_je_risk_testing_review",
+          "staffing_v1_01_revenue_review"
+        ]
+      }
+    },
+    "final": {
+      "manufacturing_v1_02": {
+        "completion": [
+          "manufacturing_v1_02_accounts_payable",
+          "manufacturing_v1_02_accounts_receivable",
+          "manufacturing_v1_02_cash",
+          "manufacturing_v1_02_debt",
+          "manufacturing_v1_02_fixed_assets",
+          "manufacturing_v1_02_je_completeness",
+          "manufacturing_v1_02_je_risk_testing",
+          "manufacturing_v1_02_revenue"
+        ],
+        "review": [
+          "manufacturing_v1_02_accounts_payable_review",
+          "manufacturing_v1_02_accounts_receivable_review",
+          "manufacturing_v1_02_cash_review",
+          "manufacturing_v1_02_debt_review",
+          "manufacturing_v1_02_fixed_assets_review",
+          "manufacturing_v1_02_je_completeness_review",
+          "manufacturing_v1_02_je_risk_testing_review",
+          "manufacturing_v1_02_revenue_review"
+        ]
+      },
+      "staffing_v1_02": {
+        "completion": [
+          "staffing_v1_02_accounts_receivable",
+          "staffing_v1_02_cash",
+          "staffing_v1_02_debt",
+          "staffing_v1_02_fixed_assets",
+          "staffing_v1_02_je_completeness",
+          "staffing_v1_02_je_risk_testing",
+          "staffing_v1_02_revenue"
+        ],
+        "review": [
+          "staffing_v1_02_accounts_receivable_review",
+          "staffing_v1_02_cash_review",
+          "staffing_v1_02_debt_review",
+          "staffing_v1_02_fixed_assets_review",
+          "staffing_v1_02_je_completeness_review",
+          "staffing_v1_02_je_risk_testing_review",
+          "staffing_v1_02_revenue_review"
+        ]
+      },
+      "staffing_v1_03": {
+        "completion": [
+          "staffing_v1_03_accounts_receivable",
+          "staffing_v1_03_cash",
+          "staffing_v1_03_debt",
+          "staffing_v1_03_fixed_assets",
+          "staffing_v1_03_je_completeness",
+          "staffing_v1_03_je_risk_testing",
+          "staffing_v1_03_revenue"
+        ],
+        "review": [
+          "staffing_v1_03_accounts_receivable_review",
+          "staffing_v1_03_cash_review",
+          "staffing_v1_03_debt_review",
+          "staffing_v1_03_fixed_assets_review",
+          "staffing_v1_03_je_completeness_review",
+          "staffing_v1_03_je_risk_testing_review",
+          "staffing_v1_03_revenue_review"
+        ]
+      }
+    }
+  },
+  "counts": {
+    "development": {
+      "manufacturing_v1_01": {
+        "completion_setting_tasks": 8,
+        "review_setting_tasks": 8,
+        "task_records_across_settings": 16
+      },
+      "phase_total": {
+        "binders": 1,
+        "completion_setting_tasks": 8,
+        "review_setting_tasks": 8,
+        "task_records_across_settings": 16,
+        "review_pairs": 8
+      }
+    },
+    "pilot": {
+      "manufacturing_v1_03": {
+        "completion_setting_tasks": 8,
+        "review_setting_tasks": 8,
+        "task_records_across_settings": 16
+      },
+      "staffing_v1_01": {
+        "completion_setting_tasks": 7,
+        "review_setting_tasks": 7,
+        "task_records_across_settings": 14
+      },
+      "phase_total": {
+        "binders": 2,
+        "completion_setting_tasks": 15,
+        "review_setting_tasks": 15,
+        "task_records_across_settings": 30,
+        "review_pairs": 15
+      }
+    },
+    "final": {
+      "manufacturing_v1_02": {
+        "completion_setting_tasks": 8,
+        "review_setting_tasks": 8,
+        "task_records_across_settings": 16
+      },
+      "staffing_v1_02": {
+        "completion_setting_tasks": 7,
+        "review_setting_tasks": 7,
+        "task_records_across_settings": 14
+      },
+      "staffing_v1_03": {
+        "completion_setting_tasks": 7,
+        "review_setting_tasks": 7,
+        "task_records_across_settings": 14
+      },
+      "phase_total": {
+        "binders": 3,
+        "completion_setting_tasks": 22,
+        "review_setting_tasks": 22,
+        "task_records_across_settings": 44,
+        "review_pairs": 22
+      }
+    }
+  },
+  "population_counts": {
+    "completion_setting_task_records": 45,
+    "review_setting_task_records": 45,
+    "review_pairs": 45,
+    "phase_count_basis": "task records per setting; review_pairs are review-setting task IDs paired by base_task"
+  },
+  "status": "DRAFT — requires Claude + Sol signatures",
+  "scope": "offline draft assignment from binder and task metadata; no outcomes computed or displayed"
+}

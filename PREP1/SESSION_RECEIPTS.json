@@ -1,0 +1,121 @@
+{
+  "generated": "2026-10-07T19:18:02.246928+00:00",
+  "phase": "D4 PREP-1",
+  "owner_authorization": [
+    "Execute all PREP1",
+    "Commit project to supplied repository",
+    "Waive only AGENTS neutral-V2 contract check"
+  ],
+  "memory_context": "No inherited memory_summary visible; persistent-memory setting is not exposed by tools",
+  "hard_rules": {
+    "inference_calls": 0,
+    "docker_runs": 0,
+    "replays": 0,
+    "grading_runs": 0,
+    "credential_reads": 0
+  },
+  "concurrency_cap": 4,
+  "workers_model": "gpt-6-luna",
+  "workers_effort": "max",
+  "writable_phase_paths": [
+    "PREP1",
+    "_handoff zip only"
+  ],
+  "git_metadata_exception": "Owner explicitly authorized repo commits. .git metadata and restored existing upstream LICENSE are necessary repository integration; phase/frozen source files remain unchanged.",
+  "frozen_source_checks": [
+    {
+      "path": "00_README_VA_DOI_CHIEU.md",
+      "original_sha256": "2875ea31c331852c4c5642e83b40a7826719deb8444b6583b32cbb2746aad90a",
+      "current_sha256": "2875ea31c331852c4c5642e83b40a7826719deb8444b6583b32cbb2746aad90a",
+      "status": "PASS"
+    },
+    {
+      "path": "01_PLAN_LOI_D4.md",
+      "original_sha256": "4cd715b5b6276e392cb59c68e80f463b56a5137f118b83497efd7725b5514437",
+      "current_sha256": "4cd715b5b6276e392cb59c68e80f463b56a5137f118b83497efd7725b5514437",
+      "status": "PASS"
+    },
+    {
+      "path": "02_REGISTRY_LOI_D4.md",
+      "original_sha256": "5636858cb1ee08cc5b25a77665523e945bada62772f530a8564a2629718e94bc",
+      "current_sha256": "5636858cb1ee08cc5b25a77665523e945bada62772f530a8564a2629718e94bc",
+      "status": "PASS"
+    },
+    {
+      "path": "03_PROMPT_SOL_PREP1_COORDINATOR.md",
+      "original_sha256": "f396f6c989c2a9e4bacfa7562490c774eca481f289d9347a55f553f8777db241",
+      "current_sha256": "f396f6c989c2a9e4bacfa7562490c774eca481f289d9347a55f553f8777db241",
+      "status": "PASS"
+    },
+    {
+      "path": "README.md",
+      "original_sha256": "b2899e2b7628d00140847bfc0a524c8652166fc1438923dd5cf7c38921e1620e",
+      "current_sha256": "b2899e2b7628d00140847bfc0a524c8652166fc1438923dd5cf7c38921e1620e",
+      "status": "PASS"
+    },
+    {
+      "path": ".gitignore",
+      "original_sha256": "a5e2ecea8f5c25f8af436a84e28b43734ccae0b4559754c358c7626a69c228b5",
+      "current_sha256": "a5e2ecea8f5c25f8af436a84e28b43734ccae0b4559754c358c7626a69c228b5",
+      "status": "PASS"
+    },
+    {
+      "path": ".agents/skills/d4-coordinator-verify/SKILL.md",
+      "original_sha256": "3f3440c5352e559fce9a7ba29a3986114260bd822f2d22933457c307a761dd38",
+      "current_sha256": "3f3440c5352e559fce9a7ba29a3986114260bd822f2d22933457c307a761dd38",
+      "status": "PASS"
+    },
+    {
+      "path": ".agents/skills/d4-fab-harness-facts/SKILL.md",
+      "original_sha256": "46a3f1ac5c9ddc5cf841ef34ad792284ec5db95f8ee59d609b61cea09447d62d",
+      "current_sha256": "46a3f1ac5c9ddc5cf841ef34ad792284ec5db95f8ee59d609b61cea09447d62d",
+      "status": "PASS"
+    },
+    {
+      "path": ".agents/skills/d4-lit-collision-audit/SKILL.md",
+      "original_sha256": "425232d7457fd23bd949014a962433b5e65814934447fc441864d083b94bf315",
+      "current_sha256": "425232d7457fd23bd949014a962433b5e65814934447fc441864d083b94bf315",
+      "status": "PASS"
+    },
+    {
+      "path": ".agents/skills/d4-price-snapshot/SKILL.md",
+      "original_sha256": "510490a746de681e36d056c5811b3a3a57b9790618b2a2a2bc645ca51b2a3269",
+      "current_sha256": "510490a746de681e36d056c5811b3a3a57b9790618b2a2a2bc645ca51b2a3269",
+      "status": "PASS"
+    },
+    {
+      "path": ".agents/skills/d4-price-snapshot/scripts/price_snapshot.py",
+      "original_sha256": "9c7fc140c84c8283b74fbe3772a76013e7199c66d141ddc848449f0c64ead9b0",
+      "current_sha256": "9c7fc140c84c8283b74fbe3772a76013e7199c66d141ddc848449f0c64ead9b0",
+      "status": "PASS"
+    },
+    {
+      "path": ".agents/skills/d4-receipts-manifest/SKILL.md",
+      "original_sha256": "9f00d5f96562e291616bc5362fc996591b63f265051b608f243a12b90f04a816",
+      "current_sha256": "9f00d5f96562e291616bc5362fc996591b63f265051b608f243a12b90f04a816",
+      "status": "PASS"
+    },
+    {
+      "path": ".agents/skills/d4-receipts-manifest/scripts/make_manifest.py",
+      "original_sha256": "a79e45f3b1242f86aa65758c58554dee614e3f78e2b0bacefe2768a94bb234a8",
+      "current_sha256": "a79e45f3b1242f86aa65758c58554dee614e3f78e2b0bacefe2768a94bb234a8",
+      "status": "PASS"
+    },
+    {
+      "path": ".agents/skills/d4-workspace-rules/SKILL.md",
+      "original_sha256": "61a4f943ccf55882533974f83cf5c00572571d27332c3c78bc35a58c25fa51af",
+      "current_sha256": "61a4f943ccf55882533974f83cf5c00572571d27332c3c78bc35a58c25fa51af",
+      "status": "PASS"
+    }
+  ],
+  "completed_preparation_at": "2026-10-08T02:40:47+07:00",
+  "wall_time_cap_hours": 6,
+  "start_reference_utc": "2026-10-07T19:11:17+00:00",
+  "public_T1_queries": 36,
+  "public_T1_page_opens_worker": 35,
+  "public_T1_page_opens_controller": 20,
+  "public_T5_fetches": 10,
+  "authorized_git_operations": "init/fetch parent history; preserve initial LICENSE; commit/push requested repository. Git credential helper abstraction only; no manual secret/header access.",
+  "git_remote_initial_commit": "3d6403c7473b72ac03d3f75bc6b4cc2f6b26fb95",
+  "git_remote": "https://github.com/Dat071104/thesis-financial-workpaper-verification.git"
+}

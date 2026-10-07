@@ -1,0 +1,62 @@
+---
+name: "d4-workspace-rules"
+description: "Invariant rules for every FAB D4 thesis task (coordinator or worker): spending and API limits by phase, credential ban, read-only paths, where outputs go, evidence labels, the hidden-rubric firewall and the one-writer-per-folder rule. Load this first in any D4 task, before reading or writing files."
+---
+
+# D4 workspace rules
+
+Repo root: `D:\GRADUATION_THESIS\FAB_D4_PLAN_CORE_2026-10-08\`. It will become a GitHub repo.
+
+## Spending and calls
+
+- Your phase prompt states the phase budget. If it says **$0**, you may **not**:
+  - call any LLM or provider API (OpenRouter, OpenAI, Anthropic, judge);
+  - run Docker;
+  - replay trajectories;
+  - grade anything;
+  - run any agent.
+- Web search and fetch are allowed only for tasks that the prompt names.
+- Paid phases log every billable call to `COST_LEDGER.csv`. Stop at 80% of the phase cap and report.
+
+## Secrets
+
+- Never read, print, copy, commit or transmit `.env`, `auth.json`, keys or tokens.
+- Never send an auth header to a public endpoint.
+- If a key is needed, it arrives as an environment variable set by the owner. Use it only by name; never echo its value.
+
+## Paths
+
+- **Read-only:**
+  - `D:\GRADUATION_THESIS\FAB_GATE_M1_*`, `FAB_P0_*`, `FAB_D4_PROPOSAL_*`, `FAB_D4_ADVISOR_*`, `FAB_D4_HANDOFF_*`, `FAB_D4_FINAL_ADVISOR_HANDOFF_*`, `FAB_D4_PIPELINE\`, `AUTO_69\`;
+  - any frozen PREREG, manifest or receipt;
+  - the repo-root plan files `00_`–`03_` and `.agents\`.
+- **Writable:** only the phase folder inside the repo named by your prompt (for example `PREP1\`), and `_handoff\` for zips.
+- **Repo hygiene:**
+  - never copy FAB datasets, trajectories or binders into the repo; reference them by path;
+  - keep any single output file under 5 MB;
+  - text formats only (md, csv, json, py).
+
+## Firewall
+
+- The rubric (`tests\`), gold files, grader reports, prior scores, annotations and any rubric-derived map never enter the method (M), the baselines, the demo, or any context used to build them.
+- If you must touch rubric files (only where the prompt allows: counts or hashes), label every derived file `HIDDEN-RUBRIC-DERIVED` and never print rubric content.
+- **FINAL split outcomes are sealed.** Never compute or display them unless the prompt explicitly says FINAL has been unsealed.
+
+## Evidence labels (on every claim)
+
+| Label | Meaning |
+|---|---|
+| `V` | Seen in the primary source |
+| `V-pdf` | Seen in the primary PDF |
+| `U` | Snippet or secondary source only |
+| `NOT VERIFIED` | No source found |
+| `INFERENCE` | An estimate |
+
+A number with no source or recomputation is `NOT VERIFIED`.
+
+## Collaboration
+
+- One writer per folder. Subagents never spawn further subagents.
+- Every report starts with an ISO timestamp and the sha256 of each file produced. Use the skill `d4-receipts-manifest`.
+- Do not propose or change the method, baselines, gates or thresholds. Report concerns as findings.
+- Name models exactly. "Sol" means the advisor/controller, which runs as `gpt-6.1-sol`. The FAB reviewer model `gpt-5.6-sol` is a different thing.

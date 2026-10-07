@@ -1,0 +1,6 @@
+id,found,usd_per_M_in,usd_per_M_out,usd_per_M_cache_read,request,context_length,supports_reasoning,fetched_utc
+openai/gpt-6-luna,YES,0.1000,0.5000,0.0100,,1050000,True,2026-10-07T19:11:17.702375+00:00
+openai/gpt-5.6-luna,YES,0.2000,1.2000,0.0200,,1050000,True,2026-10-07T19:11:17.702375+00:00
+openai/gpt-5.6-luna:batch,YES,0.1000,0.6000,0.0100,,1050000,True,2026-10-07T19:11:17.702375+00:00
+anthropic/claude-sonnet-5.5,YES,2.0000,10.0000,0.2000,,1000000,True,2026-10-07T19:11:17.702375+00:00
+openai/gpt-6.1-sol,YES,2.0000,10.0000,0.1000,,1050000,True,2026-10-07T19:11:17.702375+00:00

@@ -1,0 +1,31 @@
+model,source_url,provider_name,tag,quantization,context_length,prompt_usd_per_M,completion_usd_per_M,cache_read_usd_per_M,cache_write_usd_per_M,request_price,supports_implicit_caching,reasoning_effort_advertised,label
+openai/gpt-6-luna,https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints,OpenAI,openai/flex,unknown,1050000,0.049999999999999996,0.25,0.005,0.0625,NOT VERIFIED,False,True,V
+openai/gpt-6-luna,https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints,OpenAI,openai,unknown,1050000,0.09999999999999999,0.5,0.01,0.125,NOT VERIFIED,False,True,V
+openai/gpt-6-luna,https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints,Azure,azure,unknown,1050000,0.09999999999999999,0.5,0.01,0.125,NOT VERIFIED,False,True,V
+openai/gpt-6-luna,https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints,Azure,azure/us,unknown,1050000,0.11,0.55,0.011,0.1375,NOT VERIFIED,False,True,V
+openai/gpt-6-luna,https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints,Azure,azure/eu,unknown,1050000,0.11,0.55,0.011,0.1375,NOT VERIFIED,False,True,V
+openai/gpt-6-luna,https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints,Amazon Bedrock,amazon-bedrock/us-east-1,unknown,1050000,0.11,0.55,0.011,0.1375,NOT VERIFIED,True,True,V
+openai/gpt-6-luna,https://openrouter.ai/api/v1/models/openai/gpt-6-luna/endpoints,OpenAI,openai/fast,unknown,1050000,0.19999999999999998,1.0,0.02,0.25,NOT VERIFIED,False,True,V
+openai/gpt-5.6-luna,https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints,OpenAI,openai/flex,unknown,1050000,0.09999999999999999,0.6,0.01,0.125,NOT VERIFIED,False,True,V
+openai/gpt-5.6-luna,https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints,Azure,azure,unknown,1050000,0.19999999999999998,1.2,0.02,0.25,NOT VERIFIED,False,True,V
+openai/gpt-5.6-luna,https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints,OpenAI,openai,unknown,1050000,0.19999999999999998,1.2,0.02,0.25,NOT VERIFIED,False,True,V
+openai/gpt-5.6-luna,https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints,Azure,azure/us,unknown,1050000,0.22,1.32,0.022,0.275,NOT VERIFIED,False,True,V
+openai/gpt-5.6-luna,https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints,Amazon Bedrock,amazon-bedrock/us-east-1,unknown,1050000,0.22,1.32,0.022,0.275,NOT VERIFIED,True,True,V
+openai/gpt-5.6-luna,https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints,Azure,azure/eu,unknown,1050000,0.22,1.32,0.022,0.275,NOT VERIFIED,False,True,V
+openai/gpt-5.6-luna,https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna/endpoints,OpenAI,openai/fast,unknown,1050000,0.39999999999999997,2.4,0.04,0.5,NOT VERIFIED,False,True,V
+openai/gpt-5.6-luna:batch,https://openrouter.ai/api/v1/models/openai/gpt-5.6-luna:batch/endpoints,OpenAI,openai,unknown,1050000,0.09999999999999999,0.6,0.01,,NOT VERIFIED,False,True,V
+anthropic/claude-sonnet-5.5,https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints,Google,google-vertex/global,unknown,1000000,2.0,10.0,0.19999999999999998,2.5,NOT VERIFIED,False,True,V
+anthropic/claude-sonnet-5.5,https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints,Amazon Bedrock,amazon-bedrock,unknown,1000000,2.0,10.0,0.19999999999999998,2.5,NOT VERIFIED,False,True,V
+anthropic/claude-sonnet-5.5,https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints,Azure,azure/global,unknown,1000000,2.0,10.0,0.19999999999999998,2.5,NOT VERIFIED,False,True,V
+anthropic/claude-sonnet-5.5,https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints,Claude Platform on AWS,claude-on-aws,unknown,1000000,2.0,10.0,0.19999999999999998,2.5,NOT VERIFIED,False,True,V
+anthropic/claude-sonnet-5.5,https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints,Anthropic,anthropic,unknown,1000000,2.0,10.0,0.09999999999999999,2.5,NOT VERIFIED,False,True,V
+anthropic/claude-sonnet-5.5,https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints,Google,google-vertex/us,unknown,1000000,2.2,11.0,0.22,2.75,NOT VERIFIED,False,True,V
+anthropic/claude-sonnet-5.5,https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints,Azure,azure/us,unknown,1000000,2.2,11.0,0.22,2.75,NOT VERIFIED,False,True,V
+anthropic/claude-sonnet-5.5,https://openrouter.ai/api/v1/models/anthropic/claude-sonnet-5.5/endpoints,Google,google-vertex/europe,unknown,1000000,2.2,11.0,0.22,2.75,NOT VERIFIED,False,True,V
+openai/gpt-6.1-sol,https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints,OpenAI,openai/flex,unknown,1050000,1.0,5.0,0.049999999999999996,1.25,NOT VERIFIED,False,True,V
+openai/gpt-6.1-sol,https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints,Azure,azure,unknown,1050000,2.0,10.0,0.09999999999999999,2.5,NOT VERIFIED,False,True,V
+openai/gpt-6.1-sol,https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints,OpenAI,openai,unknown,1050000,2.0,10.0,0.09999999999999999,2.5,NOT VERIFIED,False,True,V
+openai/gpt-6.1-sol,https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints,Amazon Bedrock,amazon-bedrock/us-east-1,unknown,1050000,2.2,11.0,0.11,2.75,NOT VERIFIED,True,True,V
+openai/gpt-6.1-sol,https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints,Azure,azure/eu,unknown,1050000,2.2,11.0,0.11,2.75,NOT VERIFIED,False,True,V
+openai/gpt-6.1-sol,https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints,Azure,azure/us,unknown,1050000,2.2,11.0,0.11,2.75,NOT VERIFIED,False,True,V
+openai/gpt-6.1-sol,https://openrouter.ai/api/v1/models/openai/gpt-6.1-sol/endpoints,OpenAI,openai/fast,unknown,1050000,4.0,20.0,0.19999999999999998,5.0,NOT VERIFIED,False,True,V
