@@ -1,0 +1,98 @@
+from pathlib import Path
+import copy
+import json
+import pytest
+from openpyxl import Workbook,load_workbook
+from d4.common import load_params,sha256
+from d4.workbook import save,read
+from d4.align import align,blind
+from d4.llm.mock import MockLLM
+from d4.arms import run_eir
+from d4.baselines import run_b3,inject,run_b2
+from d4.extract import EvidenceIndex,Record
+from d4.llm.client import Client,SessionAdapter,HTTPResponse
+from d4.llm.ledger import SpendLedger
+from d4.analysis import sign_flip,inversion_ci
+from d4.analysis.audits import alignment_packet,evidence_packet,scope_error_rates
+
+@pytest.mark.recalc
+def test_supported_repair_agrees_in_both_orders(pair,tmp_path,recalc):
+    template,base,fresh=pair
+    citation={'file':'source.txt','page_or_sheet':'1','cell_or_line':'1','quote':'Cash 15 Total 35'}
+    class Supported(MockLLM):
+        def adjudicate(self,blocks,context):
+            self._record('adjudication',{'blocks':blocks,'context':context})
+            output=[]
+            for block in blocks:
+                choice=next(label for label in ('A','B') if any(str(c['value'])=='15' for c in block[label]))
+                output.append({'block_id':block['block_id'],'forced_choice':choice,'verdict':choice+'_SUPPORTED',
+                    'evidence_level':'STRONG','self_confidence':'HIGH','evidence_type':'VALUE','citations':[citation]})
+            return output
+    index=EvidenceIndex([Record('source.txt','1','1','Cash 15 Total 35',kind='text')])
+    report=run_eir('manufacturing_v1_01_cash',template,base,fresh,index,Supported(),recalc,tmp_path/'supported')
+    assert report['status']=='OK' and report['label']=='REPAIR'
+    assert read(tmp_path/'supported/workbook.xlsx').cell('Work','B2').value==15
+
+@pytest.mark.recalc
+def test_b2_can_propose_a_third_value(pair,tmp_path,recalc):
+    template,base,_=pair
+    class Local(MockLLM):
+        def verify_local(self,units,context):
+            return [{'unit_id':u['block_id'],'verdict':'CONTRADICTED','proposed_value':{location: {'Work!B2':17,'Work!B3':20,'Work!B4':37}[location] for location in u['locations']},
+                     'evidence_level':'STRONG','self_confidence':'HIGH','evidence_type':'VALUE',
+                     'citations':[{'file':'D.txt','page_or_sheet':'1','cell_or_line':'1','quote':'Cash 17 Debt 20 Total 37'}]} for u in units]
+    index=EvidenceIndex([Record('D.txt','1','1','Cash 17 Debt 20 Total 37',kind='text')])
+    report=run_b2('manufacturing_v1_01_cash',template,base,index,Local(),recalc,tmp_path/'local')
+    assert report['status']=='OK' and report['label']=='REPAIR'
+    assert read(tmp_path/'local/workbook.xlsx').cell('Work','B2').value==17
+
+@pytest.mark.recalc
+def test_b3_three_arithmetic_fault_types_and_equivalent_formula(tmp_path,recalc):
+    wb=Workbook();wb.active.title='Detail'
+    for coord,value in {'A1':1,'B1':2,'C1':'=SUM(A1:B1)','A2':3,'B2':4,'C2':'=SUM(A2:B2)',
+                        'A3':'=SUM(A1:A2)','B3':'=A3*2'}.items(): wb['Detail'][coord]=value
+    wb.create_sheet('Lead')['A1']='=Detail!C1+Detail!C2'
+    save(wb,tmp_path/'template.xlsx')
+    recalc.recalc(tmp_path/'template.xlsx',tmp_path/'clean.xlsx')
+    planted=inject(tmp_path/'template.xlsx',tmp_path/'clean.xlsx',tmp_path/'injected.xlsx',recalc)
+    assert {'footing','cross_footing','formula','cross_sheet'}<={r['kind'] for r in planted}
+    run_b3(tmp_path/'template.xlsx',tmp_path/'injected.xlsx',tmp_path/'corrected.xlsx',recalc)
+    corrected=read(tmp_path/'corrected.xlsx')
+    assert corrected.cell('Lead','A1').value==10 and corrected.cell('Detail','B3').value==8
+    wb=load_workbook(tmp_path/'clean.xlsx');wb['Detail']['C1']='=A1+B1'
+    save(wb,tmp_path/'equivalent-raw.xlsx');wb.close()
+    recalc.recalc(tmp_path/'equivalent-raw.xlsx',tmp_path/'equivalent.xlsx')
+    result=run_b3(tmp_path/'template.xlsx',tmp_path/'equivalent.xlsx',tmp_path/'same.xlsx',recalc)
+    assert not result['repairs'] and sha256(tmp_path/'same.xlsx')==sha256(tmp_path/'equivalent.xlsx')
+
+def test_session_adapter_has_one_retry_layer_and_no_history(tmp_path):
+    calls=[]
+    def transport(payload,key,timeout):
+        calls.append(payload)
+        return HTTPResponse(200,json.dumps({'id':str(len(calls)),'provider':'OpenAI','usage':{'cost':.001},
+            'choices':[{'message':{'content':'{"choice":"A"}'},'finish_reason':'stop'}]}).encode())
+    client=Client(SpendLedger(tmp_path/'ledger.sqlite','writer'),transport=transport)
+    adapter=SessionAdapter(client,'.1')
+    assert adapter.text_support('first',['a'],['b'])=='A'
+    assert adapter.text_support('second',['c'],['d'])=='A'
+    assert len(calls)==2 and all(len(c['messages'])==2 for c in calls)
+    assert 'first' not in calls[1]['messages'][1]['content']
+
+@pytest.mark.synthetic
+def test_monte_carlo_branch_uses_required_draws():
+    d=[1,-1]*8+[1];e=[2]*17
+    a=sign_flip(d,e)
+    assert not a['exact'] and a['flips']>=100000
+    assert a==sign_flip(d,e)
+    assert inversion_ci(d,e)==inversion_ci(d,e)
+
+def test_audit_packets_deterministic_and_empty_samples_honest(tmp_path):
+    rows=[{'task_id':'manufacturing_v1_01_cash','block_id':str(i),'condition':'M','changes':[]} for i in range(60)]
+    a=alignment_packet(rows,tmp_path/'alignment1.json')
+    b=alignment_packet(rows,tmp_path/'alignment2.json')
+    assert a==b and len(a)==50
+    assert evidence_packet([],tmp_path/'empty.json')==[]
+    assert json.loads((tmp_path/'empty.json').read_text())['available']==0
+    rates=scope_error_rates([{'scope':'same_page','support_label':'SUPPORTED','gate_passed':False},
+                            {'scope':'same_page','support_label':'UNSUPPORTED','gate_passed':True}])
+    assert rates['same_page']['false_reject']==1 and rates['same_page']['false_support']==1
