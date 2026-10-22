@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "advisor_context_date": "2026-10-07",
+  "package_completion_date": "2026-10-08",
+  "timezone": "Asia/Bangkok",
+  "state": "DESIGN_HANDOFF_EXECUTION_HOLD",
+  "original_attachment": {
+    "path": "C:\\Users\\ADMIN\\.codex\\attachments\\b6650aab-d0a7-4619-b9b5-fea11182fbe8\\Pasted text.txt",
+    "sha256": "5961c01e6ed7e33bd8255c645a278f4e19ccb730c7f02fbf3a21e97f4f519fc7",
+    "package_file": "04_GPT_WEB_ORIGINAL.txt",
+    "copy_sha256": "5961c01e6ed7e33bd8255c645a278f4e19ccb730c7f02fbf3a21e97f4f519fc7",
+    "byte_identical": true
+  },
+  "prior_packages": [
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PROPOSAL_2026-10-06.zip",
+      "sha256": "913c215e43051c6128eca4af3863345eab634e978e94c259964cba593242aaba",
+      "match": true,
+      "included_in_package": false,
+      "note": "Previously read authorized advisor package; receipt only, not a new execution instruction"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_HANDOFF_SOL_2026-10-07.zip",
+      "sha256": "b0eef7c3b1528f7ad761f580ec4a63a353a7598e637da3d0af62a53703afbd72",
+      "match": true,
+      "included_in_package": false,
+      "note": "Previously read authorized advisor package; receipt only, not a new execution instruction"
+    }
+  ],
+  "prior_reviews": {
+    "source": "Assistant final responses in this chat",
+    "exports": "02 and 03 are faithful consolidated position records, not byte-for-byte system-log exports"
+  },
+  "writes_scope": [
+    "D:\\GRADUATION_THESIS\\FAB_D4_FINAL_ADVISOR_HANDOFF_2026-10-07",
+    "D:\\GRADUATION_THESIS\\FAB_D4_FINAL_ADVISOR_HANDOFF_2026-10-07.zip",
+    "D:\\GRADUATION_THESIS\\FAB_D4_FINAL_ADVISOR_HANDOFF_2026-10-07.zip.sha256"
+  ],
+  "existing_project_files_modified": false,
+  "experiment_or_provider_calls": false,
+  "secrets_access": false,
+  "delivery": {
+    "codex_chat_inventory_checked": true,
+    "opus_chat_identified": false,
+    "method": "Owner relay: zip plus 00_TIN_NHAN_GUI_OPUS.md",
+    "direct_message_sent": false
+  }
+}

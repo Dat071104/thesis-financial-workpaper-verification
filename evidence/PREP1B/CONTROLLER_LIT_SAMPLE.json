@@ -1,0 +1,42 @@
+{
+  "seed": 20261009,
+  "sample": [
+    {
+      "work": "Large Language Models Cannot Self-Correct Reasoning Yet (Huang et al.)",
+      "date/venue": "2024, ICLR",
+      "URL": "https://arxiv.org/pdf/2310.01798",
+      "what it does": "Studies intrinsic reasoning self-correction without external feedback and finds performance often fails to improve or can degrade.",
+      "steps covered": "No C1\u2013C6 implementation; premise for requiring external evidence and carefully defined evaluation.",
+      "evaluation covered": "Reasoning self-correction under intrinsic/no-external-feedback conditions; not artifact verification or spreadsheet auditing.",
+      "level": "PREMISE",
+      "label": "V-pdf",
+      "novelty statement weakened": "Weakens any premise that reflection alone is a reliable correction mechanism; does not anticipate EIR's artifact pipeline.",
+      "note": "Primary author PDF, abstract and \u00a7\u00a71, 7\u20138 (PDF pp. 0\u20131, 7\u20138); official ICLR paper page also returned during source discovery."
+    },
+    {
+      "work": "Universal Self-Consistency for Large Language Model Generation (Chen et al.)",
+      "date/venue": "2023, arXiv:2311.17311v1 (29 Nov 2023)",
+      "URL": "https://arxiv.org/pdf/2311.17311",
+      "what it does": "Samples multiple model responses and asks an LLM to select the most consistent candidate, including for free-form outputs.",
+      "steps covered": "C1 only as a broad candidate-selection analogue; it does not compare workbook cells to source evidence or create discrepancy blocks.",
+      "evaluation covered": "Math, code, long-context summarization, and open-ended QA (\u00a74); no spreadsheets or audited workpapers.",
+      "level": "PREMISE",
+      "label": "V-pdf",
+      "novelty statement weakened": "Consensus selection from multiple independent generations is established; source-grounded workbook reconstruction and cell adjudication remain distinct.",
+      "note": "Primary arXiv v1 PDF title/abstract pp. 0\u20131, method \u00a73, evaluation \u00a74 (PDF pp. 1\u20135). A later OpenReview title variant could not be verified because the PDF request was challenge-redirected."
+    },
+    {
+      "work": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing (Gou et al.)",
+      "date/venue": "2024, ICLR",
+      "URL": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf",
+      "what it does": "Uses external tools in an iterative verify-then-correct loop to critique and revise a model output.",
+      "steps covered": "C3 and C5 partial: external check/feedback followed by correction; no blank-template workbook reconstruction or deterministic discrepancy blocks.",
+      "evaluation covered": "Free-form factual QA, mathematical program synthesis, and toxicity reduction (\u00a74). No audited workbook or already-reviewed artifact evaluation.",
+      "level": "PREMISE",
+      "label": "V-pdf",
+      "novelty statement weakened": "Tool-supported checking and iterative correction are not new; the evidence-gated spreadsheet artifact workflow remains distinct.",
+      "note": "Official ICLR proceedings PDF, exact title/abstract p. 0, method \u00a73, evaluation \u00a74 (PDF p. 4). Does not implement blinded cell-level A/B adjudication or typed deterministic citation validation."
+    }
+  ],
+  "same_method_rows": []
+}

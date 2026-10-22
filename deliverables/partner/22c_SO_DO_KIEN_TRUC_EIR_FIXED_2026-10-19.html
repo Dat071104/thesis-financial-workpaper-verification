@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EIR Architecture</title>
+<style>
+  :root { --navy:#0f2a4a; --blue:#0b63c5; --line:#c9d6e6; --soft:#f4f8fc; --green:#2e8b57; --greenbg:#e9f6ee; --orange:#c96f00; --orangebg:#fff3e2; --red:#c0392b; --redbg:#fdecea; --grey:#5a6475; --greybg:#f1f3f6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; font-family:"Segoe UI", Arial, sans-serif; color:#1d2430; width:1500px; }
+  .wrap { padding:22px 26px 20px; }
+  h1 { margin:0; text-align:center; font-size:30px; letter-spacing:.5px; color:var(--navy); }
+  .subt { text-align:center; color:var(--grey); font-size:16px; margin:4px 0 16px; }
+  .row { display:flex; gap:14px; }
+  .box { border:2px solid var(--line); border-radius:10px; background:var(--soft); padding:10px 12px; }
+  .title { font-weight:800; color:var(--navy); font-size:17px; margin-bottom:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .pill { font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:20px; color:#fff; letter-spacing:.3px; }
+  .p-demo { background:#4a78b5; } .p-core { background:var(--green); } .p-not { background:#8a93a3; }
+  .mini { border:1px solid var(--line); background:#fff; border-radius:8px; padding:7px 9px; font-size:13px; }
+  .mini b { color:var(--navy); }
+  .mini ul { margin:3px 0 0; padding-left:15px; } .mini li { margin:1px 0; }
+  .arrow { text-align:center; color:var(--grey); font-size:20px; line-height:1; margin:3px 0; }
+  .harrow { align-self:center; color:var(--grey); font-size:22px; }
+  .step { flex:1; border:1px solid var(--line); background:#fff; border-radius:8px; padding:7px 9px; font-size:12.5px; }
+  .step .n { display:inline-block; width:22px; height:22px; border-radius:50%; background:var(--blue); color:#fff; text-align:center; font-weight:800; font-size:13px; line-height:22px; margin-right:5px; }
+  .step b { color:var(--navy); font-size:13.5px; }
+  .dec { flex:1; border-radius:8px; padding:6px 9px; font-size:12.5px; border:2px solid; }
+  .acc { border-color:var(--green); background:var(--greenbg); } .rep { border-color:var(--orange); background:var(--orangebg); } .unr { border-color:var(--red); background:var(--redbg); }
+  .dec b { font-size:14px; }
+  .lab { font-size:12px; font-weight:800; color:var(--navy); width:92px; flex:none; align-self:center; }
+  .note { font-size:12.3px; border-left:4px solid var(--orange); background:var(--orangebg); padding:5px 9px; border-radius:4px; }
+  .note.g { border-color:var(--green); background:var(--greenbg); }
+  .dash { border:2px dashed #8a93a3; border-radius:10px; background:var(--greybg); padding:8px 12px; }
+  .foot .mini { flex:1; font-size:12.5px; }
+  .t { font-size:13px; }
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>PRIVATE ENTERPRISE FINANCIAL INTELLIGENCE</h1>
+<div class="subt">Product vision: one evidence foundation, two workflows. &nbsp;·&nbsp; <b>The thesis evaluates only the VERIFY core (EIR), on FinancialAuditBench.</b></div>
+
+<!-- top row -->
+<div class="row">
+  <div class="box" style="width:290px">
+    <div class="title">SOURCE DATA</div>
+    <div class="mini t">PDFs · XLSX · audit evidence · procedures<br><span style="color:var(--grey)">Thesis: synthetic FAB company binders. Product: company files.</span></div>
+  </div>
+  <div class="harrow">➜</div>
+  <div class="box" style="flex:1">
+    <div class="title">SHARED EVIDENCE &amp; GOVERNANCE LAYER <span class="pill p-not">PRODUCT / DEMO · NOT EVALUATED</span></div>
+    <div class="row">
+      <div class="mini" style="flex:1"><b>Source vault</b><ul><li>Original files stay the source of truth</li><li>W0 kept read-only; W1 saved as a new version</li></ul></div>
+      <div class="mini" style="flex:1"><b>Extraction + search</b><ul><li>Text, tables, numbers, formulas</li><li>Keyword / vector search for ASK</li></ul></div>
+      <div class="mini" style="flex:1"><b>Provenance, versioning, access control</b><ul><li>Page / sheet / cell references</li><li>Role-based access, audit log</li></ul></div>
+    </div>
+  </div>
+</div>
+<div class="arrow">⬇</div>
+
+<div class="row" style="align-items:stretch">
+
+<!-- ASK -->
+<div class="box" style="width:330px; display:flex; flex-direction:column; gap:6px">
+  <div class="title">ASK MODE <span class="pill p-demo">APPLICATION / DEMO</span></div>
+  <div class="mini">For employees / managers to explore company financial information.</div>
+  <div class="mini"><b>1. Question</b><br>"What is total accounts receivable in Q3?"</div>
+  <div class="mini"><b>2. Permission-aware retrieval</b><br>Search documents the user may see</div>
+  <div class="mini"><b>3. Grounded answer + citations</b><br>Link to document, page, sheet, cell</div>
+  <div class="mini"><b>4. Explore approved review findings</b><br>Why was a cell changed? Trace to evidence</div>
+  <div class="note" style="margin-top:auto">ASK is for information only. It is <b>not audit evidence</b> and is not evaluated in the thesis.</div>
+</div>
+
+<!-- VERIFY -->
+<div class="box" style="flex:1; border-color:#9cc8ad; background:#f6fbf8">
+  <div class="title">VERIFY MODE <span class="pill p-core">THESIS RESEARCH CORE</span> <span style="font-weight:600;color:var(--grey);font-size:14px">Evidence-gated review and selective repair of financial workpapers (EIR)</span></div>
+
+  <div class="row" style="margin-bottom:6px">
+    <div class="mini" style="flex:1.5"><b>W_base: workpaper to check</b><br>Product: human-made, AI-assisted or AI-generated.<br><b>Research: AI-generated workpapers only (FAB W0).</b><br><span style="color:var(--grey)">Arm M uses W0; arm M_R uses the AI-reviewed W0. Gate 2 decides which arm goes on.</span></div>
+    <div class="mini" style="flex:1"><b>D: source evidence</b><br>Ledgers, invoices, contracts, PDFs, Excel</div>
+    <div class="mini" style="flex:1"><b>P: audit procedure</b><br>Review instructions and checklist</div>
+  </div>
+  <div class="arrow">⬇</div>
+  <div style="font-weight:800;color:var(--navy);font-size:15px;margin:2px 0 6px">EIR: EVIDENCE-FIRST INDEPENDENT RE-DERIVATION</div>
+  <div class="row">
+    <div class="step"><span class="n">1</span><b>Independent redo</b><br>An agent rebuilds the workpaper from D + P only. <b>W_base is hidden.</b></div>
+    <div class="harrow">➜</div>
+    <div class="step"><span class="n">2</span><b>Deterministic diff</b><br>Recalculate both files, align rows, group differences into blocks. <b>No LLM.</b></div>
+    <div class="harrow">➜</div>
+    <div class="step"><span class="n">3</span><b>Blind A/B adjudication</b><br>A new agent picks A or B per block <b>without knowing which is the original</b>, and must cite D.</div>
+    <div class="harrow">➜</div>
+    <div class="step"><span class="n">4</span><b>Typed evidence gate + patch check</b><br>Numbers and formulas: checked by code. Text: independent check. A patch that breaks the file is reverted.</div>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+    <div class="lab">Per block</div>
+    <div class="dec acc"><b style="color:var(--green)">ACCEPT</b> · keep the original</div>
+    <div class="dec rep"><b style="color:var(--orange)">REPAIR</b> · apply the fix (only with strong, checked evidence)</div>
+    <div class="dec unr"><b style="color:var(--red)">UNRESOLVED</b> · keep the original, flag it</div>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <div class="lab">Per workbook (a)</div>
+    <div class="dec acc"><b style="color:var(--green)">ACCEPT_SCOPED</b> · no unresolved difference <i>in the compared scope</i> (not "no errors")</div>
+    <div class="dec rep"><b style="color:var(--orange)">REPAIR</b> · some blocks repaired, none unresolved</div>
+    <div class="dec unr"><b style="color:var(--red)">ESCALATE</b> · ≥ 1 unresolved block → a human must look</div>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+    <div class="lab">Outputs</div>
+    <div class="mini" style="flex:1"><b>F: findings + citations</b><br>Each block: location, before / after, decision, evidence</div>
+    <div class="mini" style="flex:1"><b>W1: repaired workpaper + change log</b><br>Cell-level before / after / evidence</div>
+    <div class="mini" style="flex:1"><b>a: decision</b><br>A recommendation for the human signer</div>
+  </div>
+
+  <div class="row" style="margin-top:8px">
+    <div class="note g" style="flex:1"><b>Measured in the thesis (before any human step):</b> CR = share of errors fixed; KR = share of correct criteria broken. Compared with standard LLM review and strong baselines, same model and budget.</div>
+    <div class="note" style="flex:1"><b>Known blind spot:</b> if W_base and the redo make the <i>same</i> mistake, there is no difference to find, so EIR cannot catch it. The thesis measures this separately.</div>
+  </div>
+</div>
+</div>
+
+<div class="arrow">⬇</div>
+<div class="dash">
+  <div class="title" style="margin-bottom:4px">DEPLOYMENT WORKFLOW <span class="pill p-not">PRODUCT · NOT EVALUATED</span></div>
+  <div class="row t" style="align-items:center">
+    <div class="mini" style="flex:1"><b>Human review</b>: auditor / senior reviewer handles ESCALATE and checks repairs</div>
+    <div class="harrow">➜</div>
+    <div class="mini" style="flex:1"><b>Human approval</b>: final sign-off</div>
+    <div class="harrow">➜</div>
+    <div class="mini" style="flex:1"><b>Publish</b> approved, versioned results to ASK (read-only)</div>
+  </div>
+</div>
+
+<div class="row foot" style="margin-top:10px">
+  <div class="mini"><b>Purpose:</b> one system for financial knowledge access (ASK) and high-assurance review of AI-generated workpapers (VERIFY).</div>
+  <div class="mini"><b>ASK:</b> same evidence foundation; information and explanation only; demo.</div>
+  <div class="mini"><b>VERIFY / EIR:</b> research contribution. Selective repair to raise the correction rate (CR) while controlling the corruption rate (KR).</div>
+</div>
+
+</div></body>
+</html>

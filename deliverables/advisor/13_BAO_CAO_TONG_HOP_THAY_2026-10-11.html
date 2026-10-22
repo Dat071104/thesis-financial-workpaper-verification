@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Báo cáo tổng hợp Đề tài D4</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.3pt; line-height: 1.45; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 19pt; margin: 0 0 4px; color: #0b3d6e; }
+  h2 { font-size: 13.5pt; color: #0b3d6e; border-bottom: 2px solid #0b3d6e; padding-bottom: 3px; margin: 20px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11.2pt; color: #164f86; margin: 14px 0 5px; page-break-after: avoid; }
+  p { margin: 5px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.2pt; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #b9c4d0; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #e6eef6; }
+  .sub { color: #555; font-size: 9.5pt; }
+  .box { border: 1px solid #0b3d6e; background: #f2f7fc; padding: 8px 10px; margin: 8px 0; border-radius: 4px; }
+  .warn { border-color: #a35a00; background: #fff6ea; }
+  .ok { color: #11702b; font-weight: 600; }
+  .todo { color: #a35a00; font-weight: 600; }
+  .no { color: #a31515; font-weight: 600; }
+  code, .mono { font-family: Consolas, monospace; font-size: 9pt; }
+  pre { font-family: Consolas, monospace; font-size: 8.6pt; background: #f6f6f6; border: 1px solid #ddd; padding: 6px 8px; white-space: pre-wrap; }
+  .cover { border-bottom: 3px solid #0b3d6e; padding-bottom: 8px; margin-bottom: 10px; }
+  .pb { page-break-before: always; }
+  ul, ol { margin: 4px 0 6px 20px; padding: 0; }
+  li { margin: 2px 0; }
+  ul { list-style-type: disc; }
+  ul ul { list-style-type: circle; }
+  ul > li::marker { content: "\2022\00a0\00a0"; font-family: Arial, sans-serif; }
+  ul ul > li::marker { content: "\2013\00a0\00a0"; font-family: Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Kiểm chứng và sửa an toàn workpaper tài chính do AI agent tạo ra</h1>
+  <div><b>Báo cáo tổng hợp toàn bộ đề tài: đã làm, sẽ làm, và sáu mục yêu cầu của thầy</b></div>
+  <div class="sub">
+    Hướng nghiên cứu số 4: kỹ thuật kiểm chứng và kiểm soát rủi ro đầu ra của LLM trong tài chính.<br>
+    Phiên bản 2026-10-11. Nhóm 2 sinh viên. Kế hoạch do trợ lý AI soạn (Claude là người viết plan, GPT Sol phản biện, Codex Luna thực thi).<br>
+    Nhãn bằng chứng:
+    <b>VERIFIED</b> = đã kiểm trên file hoặc số đo;
+    <b>REPORTED</b> = theo nguồn chưa được nhóm tự kiểm bản gốc;
+    <b>INFERENCE</b> = ước tính.
+  </div>
+</div>
+
+<div class="box">
+<b>Tóm tắt 1 phút.</b>
+<ol>
+  <li><b>Bối cảnh.</b> AI agent đã làm được workpaper kiểm toán từ bộ chứng từ, nhưng vẫn sai. FinancialAuditBench (FAB, 2026) cho thấy: khi cho LLM review và sửa, điểm có tăng, nhưng vẫn còn nhiều lỗi, và có workpaper bị sửa thành <i>tệ hơn</i>.</li>
+  <li><b>Bài toán CS.</b> Cho workpaper W0 do AI tạo, bộ chứng từ D và thủ tục P, sinh ra:
+    <ul>
+      <li>F: các phát hiện kèm bằng chứng;</li>
+      <li>W1: bản đã sửa;</li>
+      <li>a: quyết định ACCEPT / REPAIR / ESCALATE.</li>
+    </ul>
+    Mục tiêu: <b>sửa được nhiều lỗi (CR ↑) mà không phá phần đang đúng (KR không tăng)</b>, với chi phí tương đương.</li>
+  <li><b>Phương pháp đề xuất: EIR (Evidence-First Independent Reperformance).</b>
+    <ul>
+      <li>Tái thực hiện độc lập từ chứng từ, khi chưa thấy bản cũ.</li>
+      <li>So hai bản, phân xử từng chỗ khác nhau mà không biết bản nào là gốc, và phải trích dẫn bằng chứng.</li>
+      <li>Chỉ sửa khi bằng chứng mạnh; chỗ không chắc thì chuyển cho người.</li>
+    </ul></li>
+  <li><b>Khoảng trống nghiên cứu (hẹp, có thể bảo vệ).</b> Từng thành phần đã có tiền lệ: kiểm chứng tài chính, kiểm tra độc lập, sửa dựa trên bằng chứng, đo correction/corruption. Nhưng nhóm <i>chưa tìm thấy</i> công trình nào nghiên cứu có kiểm soát bài toán <b>"sửa an toàn" một workpaper tài chính do AI tạo</b>, tức là:
+    <ul>
+      <li>tách riêng lỗi được sửa và phần đúng bị phá;</li>
+      <li>so sánh tái thực hiện độc lập với review chuẩn và các đối thủ mạnh, cùng model và cùng ngân sách.</li>
+    </ul></li>
+  <li><b>Trạng thái.</b> Đã xong phần chuẩn bị (chi $0.17 cho smoke test). Hạ tầng chạy được; chi phí thật của agent ≈ $0.02–0.05 mỗi run. <b>Chưa có kết quả khoa học.</b> Bước tiếp: thầy duyệt tầng T0 ($25) để chạy hiệu chuẩn judge (E1) và đo headroom (E2).</li>
+</ol>
+</div>
+
+<h2>1. Bài toán Computer Science (mục 1 của thầy)</h2>
+
+<h3>1.1 Input → Output</h3>
+<table>
+<tr><th style="width:18%">Thành phần</th><th>Định nghĩa</th><th style="width:30%">Ví dụ trong FAB</th></tr>
+<tr><td><b>Input W0</b></td><td>Workpaper (workbook Excel) đã được một AI agent điền sẵn, có thể chứa lỗi</td><td>Workpaper kiểm thử doanh thu, nợ phải thu, tiền mặt…</td></tr>
+<tr><td><b>Input D</b></td><td>Bộ chứng từ nguồn (PDF, xlsx, csv, txt, docx)</td><td>1,029 file trên 6 bộ hồ sơ (VERIFIED)</td></tr>
+<tr><td><b>Input P</b></td><td>Thủ tục kiểm toán / chỉ dẫn của task</td><td>"Review and correct… Preserve correct work."</td></tr>
+<tr><td><b>Output F</b></td><td>Danh sách phát hiện: ô/khối nào, giá trị trước/sau, quyết định, trích dẫn bằng chứng</td><td>"Ô F27: 1,234,000 → 1,243,000; trích hoá đơn X, trang 3"</td></tr>
+<tr><td><b>Output W1</b></td><td>Workpaper sau khi kiểm chứng và sửa</td><td>Workbook đã sửa, mở được, không có lỗi công thức mới</td></tr>
+<tr><td><b>Output a</b></td><td>ACCEPT_SCOPED / REPAIR / ESCALATE</td><td>ESCALATE nếu còn khối chưa giải quyết</td></tr>
+</table>
+<p><b>Ràng buộc:</b> rubric và đáp án ẩn chỉ dùng để <i>đánh giá</i>. Chúng không bao giờ được đưa vào method, baseline hay demo (firewall).</p>
+
+<h3>1.2 Vì sao (why)</h3>
+<ul>
+  <li><b>Khoa học.</b>
+    <ul>
+      <li>LLM tự sửa kém khi thiếu tín hiệu bên ngoài (Huang và cs., ICLR 2024; Kamoi và cs., TACL 2024).</li>
+      <li>Một thao tác review vừa tạo correction vừa tạo corruption, nên chỉ đo điểm cuối là không đủ.</li>
+      <li>Câu hỏi chưa được trả lời: thiết kế nào cải thiện được <i>đánh đổi</i> giữa hai thứ đó?</li>
+    </ul></li>
+  <li><b>Thực tiễn.</b>
+    <ul>
+      <li>Kết luận kiểm toán cần bằng chứng đầy đủ và thích hợp.</li>
+      <li>Chuẩn PCAOB AS 1105 định nghĩa <i>reperformance</i> là tự thực hiện lại thủ tục một cách độc lập (REPORTED). EIR đưa nguyên tắc này vào AI.</li>
+      <li>Một verifier "sửa đúng chỗ, không phá chỗ khác, biết khi nào phải hỏi người" là thứ doanh nghiệp cần trước khi dùng AI agent cho hồ sơ tài chính.</li>
+    </ul></li>
+</ul>
+
+<h3>1.3 Domain và người dùng</h3>
+<ul>
+  <li><b>Domain:</b> kiểm toán báo cáo tài chính / tài chính doanh nghiệp. Dữ liệu là 2 ngành tổng hợp (sản xuất, dịch vụ nhân sự) của FAB.</li>
+  <li><b>Người dùng:</b> kiểm toán viên, kế toán, người duyệt hồ sơ, và các nhóm vận hành AI agent tài chính cần một lớp kiểm soát rủi ro trước khi chấp nhận output.</li>
+</ul>
+
+<h2>2. Câu hỏi nghiên cứu, mục tiêu, phạm vi, khoảng trống (mục 2)</h2>
+
+<h3>2.1 Câu hỏi nghiên cứu</h3>
+<table>
+<tr><th style="width:8%">RQ</th><th>Câu hỏi</th><th style="width:22%">Loại</th></tr>
+<tr><td>RQ1</td><td>Reviewer LLM sửa được, bỏ sót, và <b>làm hỏng</b> những tiêu chí nào? Đo bằng CR/KR ở mức tiêu chí</td><td>Đặc trưng hoá (luôn có kết quả)</td></tr>
+<tr><td>RQ2 (chính)</td><td>EIR có tăng CR mà không tăng KR quá ngưỡng, so với review chính thức (H1) và với đối thủ mạnh nhất cùng ngân sách (H2)?</td><td>Xác nhận, đăng ký trước</td></tr>
+<tr><td>RQ3</td><td>Việc nhìn thấy bản gốc có gây hiệu ứng nhân quả lên chất lượng tái thực hiện không (masked vs unmasked)?</td><td>Mở rộng X1, chỉ khi lõi đạt</td></tr>
+<tr><td>RQ4</td><td>Tín hiệu kiểm chứng có dùng được để quyết định ACCEPT / REPAIR / ESCALATE (risk–coverage) không?</td><td>Phụ (E5)</td></tr>
+</table>
+
+<h3>2.2 Mục tiêu và phạm vi</h3>
+<ul>
+  <li><b>Mục tiêu.</b>
+    <ul>
+      <li>(i) Đo đặc trưng correction/corruption của review LLM.</li>
+      <li>(ii) Thiết kế và kiểm định EIR.</li>
+      <li>(iii) Xây một bộ đánh giá đáng tin: judge đã hiệu chuẩn, judge thứ hai, người chấm mù.</li>
+      <li>(iv) Demo Agentic-RAG có chế độ VERIFY.</li>
+    </ul></li>
+  <li><b>Phạm vi lõi.</b>
+    <ul>
+      <li>Một backbone: <code>gpt-6-luna</code>, effort medium; mọi điều kiện dùng cùng model, harness, route.</li>
+      <li>Dữ liệu FAB, 45 task, chia DEV 8 / PILOT 15 / FINAL 22.</li>
+    </ul></li>
+  <li><b>Ngoài phạm vi lõi</b> (chỉ là mở rộng):
+    <ul>
+      <li>chuyển sang model frontier khác;</li>
+      <li>khái quát hoá ra ngoài FAB;</li>
+      <li>claim nhân quả về "anchoring".</li>
+    </ul></li>
+</ul>
+
+<h3>2.3 Khoảng trống nghiên cứu</h3>
+<p><b>Những câu KHÔNG được nói</b>, vì đã có công trình:</p>
+<table>
+<tr><th>Claim sai</th><th>Vì sao sai (công trình đã chiếm)</th></tr>
+<tr><td>"Chưa ai verify output tài chính của LLM"</td><td>FinED-Bench, FinVerBench, AUDITFLOW (2026) (REPORTED)</td></tr>
+<tr><td>"Chưa ai verify artifact tài chính do agent tạo"</td><td><i>From Answers to Audit Opinions</i>, ACM HCOMP 2026 (REPORTED)</td></tr>
+<tr><td>"Chưa ai cho LLM review và sửa workpaper kiểm toán"</td><td>FinancialAuditBench, 2026 (VERIFIED trên dữ liệu và code)</td></tr>
+<tr><td>"Kiểm tra độc lập, không nhìn bản cũ, là mới"</td><td>Chain-of-Verification (Findings ACL 2024); SelfCheckGPT (EMNLP 2023)</td></tr>
+<tr><td>"Sửa dựa trên bằng chứng mà giữ phần đúng là mới"</td><td>RARR (ACL 2023); CRITIC (ICLR 2024)</td></tr>
+<tr><td>"Đo correction và corruption là mới"</td><td><i>Correction and Corruption</i> (2026) (REPORTED)</td></tr>
+</table>
+
+<p><b>Khoảng trống có thể bảo vệ.</b> Bốn mảnh nối với nhau:</p>
+<table>
+<tr><th style="width:6%">Gap</th><th>Nội dung</th><th style="width:26%">Ai đã gần nhất / còn thiếu gì</th></tr>
+<tr><td>A</td><td><b>Phép biến đổi "sửa" chưa được phân tích ở mức tiêu chí:</b> FAIL→PASS vs PASS→FAIL, trên workpaper tài chính</td><td>FAB chỉ báo điểm tổng trước/sau, và ghi nhận có workpaper tệ đi</td></tr>
+<tr><td>B</td><td><b>Phát hiện và kiểm chứng khác "sửa an toàn":</b> sửa artifact mà không phá công thức, tổng hay tiêu chí không liên quan</td><td>FinED (phát hiện), FinVerBench / AUDITFLOW (kiểm chứng), HCOMP (chứng nhận). Không công trình nào biến đổi workpaper có ràng buộc bảo toàn</td></tr>
+<tr><td>C</td><td><b>Việc thấy bản gốc có thể làm lệch verifier,</b> nhưng chưa được kiểm định nhân quả sạch trong tài chính</td><td>Có bằng chứng anchoring chung chung cho LLM-judge. Trong FAB, đây mới là <i>giả thuyết</i> (RQ3/X1)</td></tr>
+<tr><td>D (chính)</td><td><b>Tổ hợp đầy đủ chưa được kiểm định trước các baseline mạnh:</b> tái thực hiện độc lập → căn khối discrepancy → phân xử ẩn nguồn có bằng chứng → sửa chọn lọc → bảo toàn/escalate → đo CR/KR</td><td>Chưa tìm thấy (đã có audit collision bounded: PREP-1 + PREP-1b, 0 hit đủ chuỗi). Phải bảo vệ bằng thực nghiệm (H2 + ablation), không bằng việc "không tìm thấy"</td></tr>
+</table>
+
+<div class="box"><b>Câu research gap đề xuất để trình bày (30 giây):</b><br>
+<i>FinancialAuditBench cho thấy LLM có thể review workpaper tài chính, nhưng vẫn còn nhiều lỗi sau review và đôi khi làm workpaper tệ hơn. Các nghiên cứu khác đã làm phát hiện lỗi tài chính, kiểm chứng có cấu trúc, và sửa dựa trên bằng chứng cho văn bản. Nhóm chưa tìm thấy nghiên cứu nào kiểm soát trực tiếp bài toán sửa an toàn workpaper tài chính do AI tạo: đo riêng lỗi được sửa và nội dung đúng bị phá, và so sánh một verifier tự tái thực hiện từ bằng chứng trước khi đối chiếu với review chuẩn và các đối thủ mạnh, dưới cùng model và ngân sách.</i></div>
+
+<h2>3. Formulate bài toán (mục 3)</h2>
+<pre>V(W0, D, P ; backbone, tools, budget) → (F, W1, a)
+
+Với mỗi tiêu chí (i,k) của rubric ẩn, judge cho z ∈ {0,1}; z0 = trạng thái của W0, zX = sau điều kiện X.
+  CR_X = P(zX = 1 | z0 = 0)     correction rate: tỉ lệ lỗi được sửa
+  KR_X = P(zX = 0 | z0 = 1)     corruption rate: tỉ lệ phần đúng bị phá
+  ΔCR = CR(M*) − CR(đối thủ),   ΔKR = KR(M*) − KR(đối thủ)    (ghép cặp theo task, trên các cặp chung)
+
+Mục tiêu: ΔCR ≥ MME = 5 điểm % (có cận dưới > 0)  và  cận trên ΔKR ≤ NIM_KR = 2 điểm %,
+          với chi phí ≤ 1.2 × chi phí của đối thủ (so sánh cùng ngân sách).</pre>
+<p><b>EIR dạng hình thức</b> (5 bước; chi tiết ở plan §2):</p>
+<ol>
+  <li><b>FRESH:</b> từ template trống T, D và P, sinh W_fresh. Agent <i>không thấy</i> W0.</li>
+  <li><b>Δ (tất định):</b>
+    <ul>
+      <li>recalc cả hai bản;</li>
+      <li>căn sheet/hàng theo khoá suy ra từ template;</li>
+      <li>so ô có chuẩn hoá (%, số âm trong ngoặc, scale);</li>
+      <li>gom các ô khác nhau thành <i>khối</i> (cùng hàng hoặc phụ thuộc công thức).</li>
+    </ul></li>
+  <li><b>Phân xử ẩn nguồn:</b>
+    <ul>
+      <li>phiên mới thấy từng khối dưới dạng A/B, gán ngẫu nhiên;</li>
+      <li>bắt buộc chọn, và trích dẫn bằng chứng có kiểu VALUE / COMPUTED / TEXT.</li>
+    </ul></li>
+  <li><b>Gate bằng chứng (tất định):</b>
+    <ul>
+      <li>trích dẫn phải tồn tại trong D;</li>
+      <li>giá trị và ngữ cảnh (nhãn, kỳ) phải khớp;</li>
+      <li>với COMPUTED: checker tính lại phép tính;</li>
+      <li>với TEXT: một phiên độc lập kiểm.</li>
+    </ul></li>
+  <li><b>Chính sách:</b>
+    <ul>
+      <li>REPAIR khi chọn bản ≠ W0 với bằng chứng STRONG;</li>
+      <li>ACCEPT khi chọn W0;</li>
+      <li>còn lại UNRESOLVED → giữ W0 và ESCALATE.</li>
+    </ul>
+    Patch được kiểm hợp lệ, trượt thì hoàn nguyên.</li>
+</ol>
+<p><b>Hai cánh đăng ký trước:</b> <b>M</b> = EIR trên W0. <b>M_R</b> = EIR trên bản đã review W_B1, như lớp kiểm thứ hai, khai thác tính bổ sung giữa review và tái dựng.</p>
+
+<h2>4. Tài liệu liên quan (mục 4)</h2>
+<p class="sub">Tài liệu ghi REPORTED là do GPT Sol hoặc trợ lý AI nêu, chưa được nhóm mở bản gốc. Các nguồn có nhãn V-pdf đã được kiểm bản gốc trong PREP-1b. <b>Trước khi nộp proposal phải kiểm lại toàn bộ.</b></p>
+<table>
+<tr><th style="width:24%">Công trình</th><th>Đã làm gì</th><th style="width:30%">Khác đề tài ở đâu</th></tr>
+<tr><td><b>FinancialAuditBench</b> (2026)</td><td>45 task completion + 45 task review workpaper kiểm toán. Review tăng strict pass từ 28.89% lên tối đa 62.22%, nhưng có workpaper tệ đi</td><td>Là <b>dữ liệu nền</b> của đề tài. Chỉ báo điểm tổng; không phân tích CR/KR mức tiêu chí; không có EIR</td></tr>
+<tr><td><b>From Answers to Audit Opinions</b> (ACM HCOMP 2026) [REPORTED]</td><td>Kiểm chứng artifact tài chính của agent bằng audit certificate, provenance, chuyên gia, nhãn ý kiến kiểm toán</td><td>Chứng nhận <i>có nên tin không</i>; không biến đổi/sửa workpaper có bảo toàn. <b>Collision quan trọng nhất</b> ngoài FAB</td></tr>
+<tr><td>FinED-Bench (2026) [REPORTED]</td><td>Phát hiện lỗi trên hơn 900 tài liệu tài chính</td><td>Phát hiện, không sửa</td></tr>
+<tr><td>AUDITFLOW (2026) [REPORTED]</td><td>Kiểm chứng đa agent trên đồ thị XBRL, có công cụ tất định</td><td>Dữ liệu có cấu trúc; không sửa workpaper</td></tr>
+<tr><td>FinVerBench (2026) [REPORTED]</td><td>Kiểm tính nhất quán số trên báo cáo tài chính</td><td>Không có workpaper nhiều tài liệu; không sửa</td></tr>
+<tr><td><b>RARR</b> (ACL 2023) [V-pdf]</td><td>Tìm bằng chứng → sửa phần không được hỗ trợ → giữ phần còn lại</td><td>Văn bản, không phải bảng tính + thủ tục + chuyển trạng thái tiêu chí. Đối thủ B2-LV mô phỏng cách làm này</td></tr>
+<tr><td><b>CRITIC</b> (ICLR 2024) [V-pdf]</td><td>Dùng công cụ để critique rồi sửa</td><td>QA/code tổng quát</td></tr>
+<tr><td><b>Chain-of-Verification</b> (Findings ACL 2024) [REPORTED]</td><td>Trả lời câu hỏi kiểm chứng độc lập để tránh bị bản nháp làm lệch</td><td>Chiếm ý "độc lập"; không có artifact và bảo toàn</td></tr>
+<tr><td>SelfCheckGPT (EMNLP 2023) [REPORTED]</td><td>Lấy mẫu lại và so độ nhất quán để phát hiện hallucination</td><td>Chiếm ý "tái sinh rồi so"; mức văn bản, chỉ phát hiện</td></tr>
+<tr><td>Verify-and-Edit (ACL 2023), ALCE (EMNLP 2023), LLM-Blender (ACL 2023), Universal Self-Consistency (2023) [V-pdf]</td><td>Sửa có tri thức ngoài; trích dẫn; ensemble và chọn ứng viên</td><td>Thành phần lẻ; không có tổ hợp và setting của đề tài</td></tr>
+<tr><td>Huang và cs. (ICLR 2024); Kamoi và cs. (TACL 2024) [V-pdf]</td><td>LLM không tự sửa tốt khi thiếu phản hồi ngoài</td><td>Động lực cho thiết kế "bằng chứng trước"</td></tr>
+<tr><td><i>Correction and Corruption</i> (2026); Anchoring Bias in LLM-as-a-Judge (2026) [REPORTED]</td><td>Khung CR/KR; bằng chứng anchoring ở LLM judge</td><td>Metric và động lực; không phải method cho workpaper</td></tr>
+<tr><td>PCAOB AS 1105 [REPORTED]</td><td>Chuẩn kiểm toán: recalculation, reperformance</td><td>Nền tảng chuyên môn, không phải novelty AI</td></tr>
+<tr><td>Cameron & Miller (JHR 2015) [V-pdf]</td><td>Suy luận khi có ít cluster</td><td>Cơ sở cho kiểm định sign-flip theo task</td></tr>
+</table>
+<p><b>Định vị:</b> EIR dựa trên CoVe (độc lập) + RARR (sửa có bằng chứng + bảo toàn) + nguyên tắc reperformance của kiểm toán. Đóng góp không nằm ở từng mảnh, mà ở <b>giao thức sửa artifact</b>, và ở chỗ <b>chứng minh bằng thực nghiệm</b> rằng tổ hợp thắng các đối thủ cùng ngân sách. Nếu không thắng thì báo đúng như vậy.</p>
+
+<h2>5. Dataset, baseline, tiêu chí đánh giá (mục 5)</h2>
+<h3>5.1 Dataset</h3>
+<ul>
+  <li><b>FAB</b>: 6 bộ hồ sơ (3 ngành sản xuất × 8 task, 3 ngành nhân sự × 7 task) = 45 task review, mỗi task có W0 chính thức, D, rubric ẩn (≈ 533 tiêu chí). Paper: W0 có 13/45 strict pass (28.89%), partial 87.34%.</li>
+  <li><b>Chia theo bộ hồ sơ</b> (seed cố định, Claude đã ký):
+    <ul>
+      <li>DEV = manufacturing_v1_01 (8 task) để build;</li>
+      <li>PILOT = mfg_03 + stf_01 (15) để chọn method;</li>
+      <li>FINAL = mfg_02 + stf_02 + stf_03 (22), <b>niêm phong</b> cho tới khi đóng băng.</li>
+    </ul></li>
+  <li><b>Tuỳ chọn AUG:</b> thêm W0 cho mỗi task FINAL, từ 2,640 trajectory completion công bố hoặc từ model rẻ, để tăng power. Quyết ở gate G-POWER.</li>
+</ul>
+<h3>5.2 Điều kiện so sánh (cùng gpt-6-luna, cùng harness)</h3>
+<table>
+<tr><th style="width:15%">ID</th><th>Là gì</th><th style="width:34%">Trả lời câu hỏi gì</th></tr>
+<tr><td><b>M, M_R</b></td><td>EIR trên W0 / trên bản đã review</td><td>Method</td></tr>
+<tr><td>B0</td><td>Không làm gì (W1 = W0)</td><td>Mốc</td></tr>
+<tr><td><b>B1-NEW</b></td><td>Review chính thức của FAB</td><td>Baseline chính (H1)</td></tr>
+<tr><td>FRESH</td><td>Chỉ tái dựng từ đầu</td><td>Làm lại đã đủ chưa?</td></tr>
+<tr><td><b>B2-LV</b></td><td>Kiểm chứng cục bộ từng ô bằng D, kiểu RARR/CRITIC, <b>cùng gate bằng chứng, cùng ngân sách</b></td><td>Đối thủ mạnh nhất. Nếu B2-LV ngang EIR thì tái dựng không có giá trị riêng</td></tr>
+<tr><td>MERGE-AGENT</td><td>Một agent thấy cả hai bản và D, tự gộp</td><td>Pipeline có cấu trúc có cần không?</td></tr>
+<tr><td>B5</td><td>Review 3 vòng, cùng ngân sách</td><td>Chỉ cần chi thêm compute?</td></tr>
+<tr><td>B3</td><td>Luật số học tất định (footing, công thức)</td><td>Lợi ích có phải chỉ là tính lại số?</td></tr>
+<tr><td>B4E + 3 ablation offline</td><td>Phân xử không có D; bỏ gate; bỏ kiểm trích dẫn; gate theo độ tự tin</td><td>Vai trò của bằng chứng, của gate, của checker</td></tr>
+</table>
+<h3>5.3 Tiêu chí đánh giá</h3>
+<ul>
+  <li><b>Chính:</b> CR, KR (ghép cặp theo task). <b>Phụ:</b> strict/partial, residual, coverage, false acceptance, workload người (block cần xử lý), chi phí full và incremental.</li>
+  <li><b>Chẩn đoán:</b> miss funnel F0–F6. F0 = lỗi chung mà mọi phương pháp tái dựng không thấy ("điểm mù").</li>
+  <li><b>Độ tin cậy của evaluator:</b>
+    <ul>
+      <li>judge LLM chính thức (gpt-5.6-luna), vote k = 3;</li>
+      <li>gate G1 hiệu chuẩn theo số paper;</li>
+      <li>judge thứ hai khác họ (Claude Sonnet 5.5);</li>
+      <li>2 sinh viên chấm mù theo codebook (κ, ≥ 24/30 khớp).</li>
+    </ul></li>
+  <li><b>Thống kê:</b>
+    <ul>
+      <li>đơn vị độc lập là task;</li>
+      <li>kiểm định sign-flip, CI bằng nghịch đảo kiểm định;</li>
+      <li>kiểm tuần tự H1 → H2;</li>
+      <li>nhãn kết luận loại trừ nhau: POSITIVE / NEGATIVE-HARM / NEGATIVE-NO-MEANINGFUL-GAIN / INCONCLUSIVE / BLOCKED.</li>
+    </ul></li>
+</ul>
+
+<h2 class="pb">6. Phương pháp và kế hoạch thực nghiệm (mục 6): các phase</h2>
+<p>Nguyên tắc chung:
+<ol>
+  <li><b>Đo headroom trước khi build.</b></li>
+  <li><b>Đóng băng</b> mọi gate, ngưỡng, prompt, seed bằng sha256 <b>trước</b> khi có dữ liệu liên quan.</li>
+  <li><b>FINAL niêm phong</b> cho tới khi đóng băng.</li>
+  <li><b>Kết quả âm vẫn được báo cáo.</b></li>
+</ol>
+Mỗi phase có gate. Trượt gate thì dừng nhánh đó, không cứu method.</p>
+
+<table>
+<tr><th style="width:12%">Phase / subphase</th><th style="width:21%">Input</th><th style="width:24%">Output</th><th>Ý nghĩa / gate</th><th style="width:10%">Trạng thái, chi</th></tr>
+
+<tr><td colspan="5" style="background:#eef3e9"><b>PHASE 0. Chọn hướng và kiểm hạ tầng</b></td></tr>
+<tr><td>0.1 Gate −1 (10/05)</td><td>Paper + dữ liệu FAB, trajectory công bố</td><td>Xác minh dữ kiện FAB; khả thi của hướng #4</td><td>Có đủ chất liệu cho bài toán "sửa an toàn" không? PASS có điều kiện</td><td class="ok">Xong, $0</td></tr>
+<tr><td>0.2 P0 (10/06)</td><td>Harness, 450 run review công bố, chứng từ</td><td>Replay, kiểm toàn vẹn (23 run dò rubric), bản đồ bằng chứng; danh sách lỗi giao thức</td><td>Môi trường đủ dùng. <i>Không</i> chứng minh anchoring hay method</td><td class="ok">Xong, $0</td></tr>
+
+<tr><td colspan="5" style="background:#eef3e9"><b>PHASE 1. Chuẩn bị thí nghiệm đáng tin (PREP)</b></td></tr>
+<tr><td>1.1 Plan lõi (10/08)</td><td>Phản biện của Sol, checklist C01–C16</td><td>Plan + registry điều kiện (DRAFT)</td><td>Hợp nhất thiết kế; Claude là plan owner, Sol phản biện</td><td class="ok">Xong</td></tr>
+<tr><td>1.2 PREP-1 (10/08)</td><td>Dữ liệu, giá, code harness, literature</td><td>Split, số paper, khả năng của judge, $/run ước tính, audit collision</td><td>PASS WITH ISSUES; 13 finding đã có hướng xử lý</td><td class="ok">Xong, $0</td></tr>
+<tr><td>1.3 Amendment A1 (10/09)</td><td>Review Sol 6.1 (S1–S7)</td><td>Plan v3: B2-LV, MERGE-AGENT, M_R, luật E4 loại trừ, sign-flip, G-POWER</td><td>Thêm đối thủ có thể "giết" claim; sửa lỗi logic của luật kết luận</td><td class="ok">Xong</td></tr>
+<tr><td>1.4 PREP-1b (10/09)</td><td>Như 1.2 + trajectory completion</td><td>Collision addendum + bản đồ thành phần; khả thi AUG; khả năng trích xuất D; profile template</td><td>Không có hit đủ chuỗi; AUG theo luật FAB đắt; nhãn/kỳ nằm ở header</td><td class="ok">Xong, $0</td></tr>
+<tr><td>1.5 Amendment A2 (10/10)</td><td>Kết quả PREP-1b</td><td>Phạm vi ngữ cảnh của bằng chứng; route AUG rẻ; minh hoạ power; không claim "tái sinh rồi so" là mới</td><td>Không đổi gate hay ngưỡng nào</td><td class="ok">Xong</td></tr>
+<tr><td>1.6 E0 smoke (10/11)</td><td>2 task DEV; gpt-6-luna qua OpenRouter (pin OpenAI)</td><td><b>$/run thật:</b> review $0.027, tái dựng $0.038, gộp $0.019; firewall OK; 2 sửa harness</td><td>Hạ tầng chạy được; agent rẻ; judge là khoản chi chính</td><td class="ok">Xong, $0.17</td></tr>
+
+<tr><td colspan="5" style="background:#fdf3e4"><b>PHASE 2. Evaluator và headroom: tầng T0, trần $25, chờ thầy duyệt</b></td></tr>
+<tr><td>2.1 PREREG v2-A/B</td><td>Plan v3 + A2, facts E0</td><td>Bản pre-registration đóng băng (sha256), Sol review một vòng</td><td>Khoá luật trước khi có dữ liệu</td><td class="todo">Sau họp</td></tr>
+<tr><td>2.2 E1: hiệu chuẩn judge</td><td>45 W0, judge k = 3; 30 tiêu chí người chấm</td><td>Trạng thái PRE của 45 W0, flip rate, δ_noise, độ khớp người–judge</td><td><b>G1:</b> strict ∈ [9, 17] (theo 2 quy ước), partial lệch ≤ 3 pp, người khớp ≥ 24/30. Trượt → BLOCKED_EVALUATOR</td><td class="todo">≈ $5–10</td></tr>
+<tr><td>2.3 E2: headroom</td><td>B1-NEW + FRESH trên DEV + PILOT (23 task)</td><td>H_CR = FFP − CR_B1; G_R (tính bổ sung); FSRM được người xác nhận</td><td><b>G2</b> hai route: R-M (H_CR ≥ 0.10, LB80 > 0) cho M; R-MR (G_R ≥ 0.10) cho M_R. Cả hai trượt → dừng EIR. <b>Phép đo rẻ quyết định nhất</b></td><td class="todo">≈ $5–9</td></tr>
+
+<tr><td colspan="5" style="background:#fdf3e4"><b>PHASE 3. Build và pilot đầu tư: tầng T1, chỉ khi G2 = GO</b></td></tr>
+<tr><td>3.1 DEV build</td><td>8 task DEV</td><td>Code M/M_R, B2-LV, MERGE, B5, B4E, B3; mỗi điều kiện LLM tối đa 3 lần chỉnh</td><td>Tuning công bằng, chỉ trên DEV</td><td class="todo">≈ $10–23</td></tr>
+<tr><td>3.2 Audit chất lượng</td><td>Output DEV</td><td>Alignment ≥ 95%; precision của gate bằng chứng; BLIND-CHECK (đoán nguồn ≈ 50%); calibration người chấm; test B3 sửa 100% lỗi bơm vào; mô phỏng script thống kê</td><td>Không qua thì sửa trên DEV, không bao giờ sửa sau freeze</td><td class="todo">Giờ người</td></tr>
+<tr><td>3.3 Freeze v2-C</td><td>Mọi tham số †</td><td>PREREG v2-C đóng băng</td><td>Không đổi gì sau mốc này</td><td class="todo">$0</td></tr>
+<tr><td>3.4 E3: pilot</td><td>15 task PILOT, mọi điều kiện</td><td>ΔCR, an toàn, Pareto, luật numeric; chọn M* và S*</td><td><b>G3:</b> ΔCR ≥ 0.10, corruption không tăng, không bị đối thủ nào Pareto-dominate. GREY → chạy lại đúng 1 lần</td><td class="todo">≈ $10–19</td></tr>
+<tr><td>3.5 G-POWER</td><td>Tỉ lệ ở PILOT + tổng lỗi FINAL (niêm phong)</td><td>Power mô phỏng; quyết định AUG-ON/OFF</td><td>Power &lt; 0.80 → owner chọn AUG (REPLAY / CHEAP) <i>trước</i> mọi kết quả FINAL</td><td class="todo">$0 (+AUG)</td></tr>
+
+<tr><td colspan="5" style="background:#fdf3e4"><b>PHASE 4. Xác nhận trên FINAL: tầng T2 (+T3 nếu AUG)</b></td></tr>
+<tr><td>4.1 E4</td><td>22 task FINAL, R = 2 lượt cho M*, B1-NEW, S*</td><td>H1 (M* vs review), H2 (M* vs S*), họ Holm, X5, miss funnel, chi phí</td><td>Nhãn kết luận đăng ký trước; báo cả ba câu: có lợi ích? có an toàn? có hơn đối thủ mạnh?</td><td class="todo">≈ $17–33</td></tr>
+<tr><td>4.2 E5 (phụ)</td><td>Log của M*</td><td>Risk–coverage của ACCEPT / REPAIR / ESCALATE</td><td>RQ4</td><td class="todo">≈ $0</td></tr>
+<tr><td>4.3 Mở rộng X1–X4 (tuỳ chọn)</td><td>Một phần task</td><td>Masked/unmasked (RQ3), model frontier, ...</td><td>Chỉ khi lõi đạt; prereg riêng</td><td class="todo">Riêng</td></tr>
+
+<tr><td colspan="5" style="background:#e9eef6"><b>PHASE 5. Demo và viết</b></td></tr>
+<tr><td>5.1 E6 demo</td><td>Pipeline Agentic-RAG của partner</td><td>Hai chế độ: ASK (hỏi đáp có bằng chứng), VERIFY (W0 → trước/sau, bằng chứng, quyết định)</td><td>Ứng dụng. Không trình bày RAG là novelty</td><td class="todo">Sau E4</td></tr>
+<tr><td>5.2 Viết thesis</td><td>Mọi receipt</td><td>Proposal, kết quả, giới hạn, slide</td><td>Claim đúng phạm vi đã kiểm</td><td class="todo">—</td></tr>
+</table>
+
+<h2>7. Ngân sách, giờ người, rủi ro</h2>
+<table>
+<tr><th></th><th>Tối thiểu</th><th>Chuẩn (đề xuất)</th><th>Mạnh</th></tr>
+<tr><td>Khác biệt</td><td>Bỏ B5; S* cố định là B2-LV</td><td>Đầy đủ</td><td>Chuẩn + thêm 2 W0 mỗi task FINAL (AUG)</td></tr>
+<tr><td>$ (đã gồm 20% dự phòng, theo số đo E0)</td><td>≈ $52–132</td><td>≈ $67–165</td><td>Chuẩn + ≈ $23–53</td></tr>
+<tr><td>Giờ chấm mỗi sinh viên</td><td>≈ 18–24 h</td><td>≈ 25–35 h</td><td>≈ 28–39 h</td></tr>
+<tr><td>Power minh hoạ (ΔCR 10 / 20 pp)</td><td>≈ 0.19 / 0.67</td><td>≈ 0.19 / 0.67</td><td>≈ 0.41 / 0.94</td></tr>
+</table>
+<div class="box warn"><b>Rủi ro chính là power, không phải tiền.</b>
+<ul>
+  <li>FINAL chỉ có ≈ 34 lỗi, nên chỉ hiệu ứng lớn (≈ ≥ 15–20 pp) mới có khả năng được xác nhận. Với hiệu ứng nhỏ hơn, kết luận nhiều khả năng là INCONCLUSIVE.</li>
+  <li>Nhóm không hạ ngưỡng và không đổi luật để "dễ đạt".</li>
+  <li>E2 (≈ $5–9) cho biết sớm headroom lớn hay nhỏ.</li>
+</ul>
+<b>Rủi ro khác:</b>
+<ul>
+  <li>judge LLM nhiễu (E1 đo);</li>
+  <li>giờ người chấm;</li>
+  <li>harness trên Windows (2 sửa đã đăng ký);</li>
+  <li>metadata xlsx làm lộ nguồn (sẽ chuẩn hoá).</li>
+</ul></div>
+
+<h2>8. Nếu kết quả âm, thesis vẫn có gì</h2>
+<ol>
+  <li><b>Đặc trưng hoá có đối chứng</b> (RQ1): review LLM sửa / bỏ sót / phá gì trên workpaper tài chính, cùng model và ngân sách.</li>
+  <li><b>Đo điểm mù:</b> tỉ lệ lỗi chung (F0) mà mọi phương pháp tái dựng không thể thấy.</li>
+  <li><b>Bộ đánh giá đã kiểm:</b> nhiễu của judge, độ khớp người–judge, precision của gate bằng chứng.</li>
+  <li><b>Pipeline pre-register tái lập được,</b> cùng một kết luận âm trung thực. Kết luận này có giá trị cho cộng đồng: "tái thực hiện độc lập không đủ để thắng kiểm chứng cục bộ cùng ngân sách".</li>
+</ol>
+
+<h2>9. Phân công và demo</h2>
+<ul>
+  <li><b>Sinh viên 1:</b> dẫn thực nghiệm và đánh giá (E1–E4, chấm người, thống kê).</li>
+  <li><b>Sinh viên 2:</b> giữ pipeline Agentic-RAG theo mô-đun, tích hợp chế độ VERIFY (E6). Hai người thống nhất định dạng input/output trước khi code.</li>
+  <li><b>Quy tắc phạm vi:</b> pipeline RAG là ứng dụng/demo. Đóng góp khoa học phải đến từ tầng VERIFY.</li>
+</ul>
+
+<h2>10. Xin thầy quyết</h2>
+<ol>
+  <li>Cách đóng khung bài toán (§1–§3) có đạt yêu cầu "bài toán CS rõ ràng, khả thi" không?</li>
+  <li>Câu research gap (§2.3) có đủ sắc không? Thầy có biết công trình nào cần thêm vào bảng §4 không?</li>
+  <li>Duyệt <b>T0 ($25)</b> để chạy E1 + E2.</li>
+  <li>Chọn gói mặc định (đề xuất: <b>Chuẩn</b>) để kích hoạt khi G2 = GO.</li>
+  <li>Chấp nhận rủi ro power: INCONCLUSIVE có được coi là kết quả hợp lệ?</li>
+  <li>Người chấm: 2 sinh viên ("manually adjudicated subset") có đủ không, hay cần thêm một chuyên gia kế toán/kiểm toán (≈ 3–4 giờ)?</li>
+</ol>
+
+<p class="sub" style="margin-top:14px">Tài liệu chi tiết trong repo <code>FAB_D4_PLAN_CORE_2026-10-08</code>:
+plan <code>01</code>; registry <code>02</code>; phán quyết PREP-1/A1 <code>04</code>; phán quyết PREP-1b/A2 <code>07</code>; ngân sách <code>08</code>; brief ngắn <code>09</code>; phán quyết E0 <code>12</code>.
+Mọi số ghi INFERENCE sẽ được thay bằng số đo ở phase tương ứng.</p>
+
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D4 Roadmap</title>
+<style>
+  @page { size: A4; margin: 15mm; }
+  @page wide { size: A4 landscape; margin: 8mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d2430; background: #fff; margin: 0; }
+  h1 { font-size: 18pt; margin: 0 0 2px; color: #0f2a4a; }
+  .sub { color: #5a6475; margin: 0 0 12px; font-size: 9.5pt; }
+  h2 { font-size: 12.5pt; color: #0f2a4a; border-bottom: 2px solid #d6e2f0; padding-bottom: 3px; margin: 16px 0 8px; page-break-after: avoid; }
+  a { color: #0b63c5; font-weight: 700; text-decoration: underline; }
+  ul { margin: 3px 0 4px; padding-left: 18px; list-style: none; }
+  li { margin: 2px 0; position: relative; }
+  li::before { content: "\2022"; position: absolute; left: -13px; color: #0f2a4a; font-family: Arial, sans-serif; }
+  ul ul li::before { content: "\2013"; color: #5a6475; }
+  ul ul ul li::before { content: "\00B7"; font-weight: 700; }
+  .ok { background: #e8f5ec; border-left: 4px solid #2e8b57; padding: 7px 10px; margin: 8px 0; }
+  .warn { background: #fff4e5; border-left: 4px solid #d98200; padding: 7px 10px; margin: 8px 0; }
+  .info { background: #eef4fb; border-left: 4px solid #0b63c5; padding: 7px 10px; margin: 8px 0; }
+  .step { border: 1px solid #d6e2f0; border-radius: 6px; padding: 6px 11px 5px; margin: 6px 0; page-break-inside: avoid; }
+  .step h3 { margin: 0 0 2px; font-size: 11pt; color: #0f2a4a; display: flex; justify-content: space-between; gap: 8px; }
+  .num { display: inline-block; background: #0f2a4a; color: #fff; border-radius: 4px; padding: 0 7px; margin-right: 6px; font-size: 10pt; }
+  .cost { font-weight: 700; color: #0b4f99; white-space: nowrap; }
+  .when { color: #5a6475; font-size: 9.5pt; font-weight: 400; }
+  .out { color: #1f6b40; }
+  .meta { color: #5a6475; font-size: 9.3pt; margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 9.6pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #d6e2f0; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #eef3f9; }
+  .r { text-align: right; white-space: nowrap; }
+  tr.total td { background: #eef3f9; font-weight: 700; }
+  tr.pick td { background: #f3faf5; }
+  code { font-family: Consolas, monospace; font-size: 9.3pt; background: #f3f5f8; padding: 0 3px; }
+  .figpage { page: wide; page-break-before: always; page-break-after: always; }
+  .figpage h2 { margin-top: 0; }
+  .figpage img { width: 100%; max-height: 178mm; object-fit: contain; display: block; border: 1px solid #d6e2f0; }
+  .foot { color: #5a6475; font-size: 8.8pt; margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<h1>Thesis roadmap: from approval to defense</h1>
+<p class="sub"><b>Topic:</b> <i>Evidence-first Selective Repair of AI-generated Financial Audit Workpapers</i> · <b>Method:</b> EIR (Evidence-first Independent Re-derivation) · Updated Oct 19, 2026</p>
+
+<div class="ok">
+<b>The professor approved on Oct 19:</b> "I think your idea is good… Let's implement it and send me your results as soon as possible."
+<ul>
+  <li>We may start the measurement phase now. Budget cap: <b>$33</b>.</li>
+  <li>Still open: is the work novel enough if EIR loses? What thresholds do we use? How much money for the final test? We will ask these with our first results report.</li>
+</ul>
+</div>
+
+<h2>The idea in plain words</h2>
+<ul>
+  <li>An AI writes an audit spreadsheet (a <b>workpaper</b>). Another AI reviews it. The review fixes some errors but also <b>breaks some correct cells</b>.</li>
+  <li><b>EIR</b> does the work again from the source documents, without looking at the original. It then compares the two versions and changes a cell only when the evidence clearly supports the change.</li>
+  <li>Goal: <b>fix more errors</b> (correction rate, CR) while <b>breaking fewer correct cells</b> (corruption rate, KR).</li>
+  <li>The full picture is on page 2 (architecture diagram).</li>
+</ul>
+
+
+
+<h2>Why we use FinancialAuditBench (FAB)</h2>
+<ul>
+  <li><b>It contains exactly our problem.</b> FAB has AI agents both <b>write</b> and <b>review</b> audit workpapers in Excel, using real-looking evidence files. It is the only public benchmark we found that has this.
+    <ul>
+      <li>The AI-written workpapers pass all criteria in only <b>13 of 45</b> tasks (28.89%).</li>
+      <li>The best AI reviewer raises that to 62.22%.</li>
+      <li>But the paper also reports that <b>some workpapers scored lower after review</b>. That is the "fix some, break some" problem we study.</li>
+    </ul></li>
+  <li><b>Same evidence for writing and reviewing.</b> Each review task has a matching "write from scratch" task on the same evidence. That lets us run EIR's step 1 (redo the work independently) and compare it with a normal review, fairly.</li>
+  <li><b>Grading per criterion, not one total score.</b> There are 533 criteria in total: 346 graded by an LLM and 187 checked by code. So we can count exactly which errors were fixed and which correct items were broken.</li>
+  <li><b>Free data for a first result.</b> 450 published run logs (10 models × 45 tasks) let us measure what top models fix and break, without paying to run them again.</li>
+  <li><b>No confidentiality problem.</b> The companies are synthetic, generated from real audit statistics with privacy protection.</li>
+  <li><b>Public and reproducible.</b> MIT license, open grader, Docker setup. The committee can check every number.</li>
+  <li><b>Why not our own (e.g. Vietnamese) data?</b> Real workpapers and supporting documents are confidential, so we would have to build synthetic companies, errors and rubrics ourselves, with audit experts. That takes months and would break comparability with the paper. It could become a small extra test later.</li>
+  <li><b>Risk:</b> because FAB is public, someone else could publish a similar analysis first. That is why the measurement part runs first (Step 2).</li>
+</ul>
+
+<div class="figpage">
+<h2>Architecture: what is research, what is product</h2>
+<img src="22c_SO_DO_KIEN_TRUC_EIR_FIXED_2026-10-19.png" alt="Architecture diagram: ASK and VERIFY modes, with EIR as the research core">
+<p class="meta">Green = research core (measured in the thesis). Grey / blue labels = product or demo (not evaluated).</p>
+</div>
+<h2>The dataset: links and split</h2>
+<ul>
+  <li><b>Links:</b>
+    <ul>
+      <li>Dataset: <a href="https://huggingface.co/datasets/modusaudit/FinancialAuditBench">huggingface.co/datasets/modusaudit/FinancialAuditBench</a></li>
+      <li>Run logs of 10 published models: <a href="https://huggingface.co/datasets/modusaudit/FinancialAuditBench-Trajectories">FinancialAuditBench-Trajectories</a></li>
+      <li>Code (runner and grader): <a href="https://github.com/modus-audit/financial-audit-bench">github.com/modus-audit/financial-audit-bench</a></li>
+      <li>Paper: <a href="https://arxiv.org/abs/2609.32835">arxiv.org/abs/2609.32835</a></li>
+    </ul></li>
+  <li><b>What is inside:</b>
+    <ul>
+      <li>6 synthetic companies: 3 manufacturing, 3 staffing. No banks.</li>
+      <li>45 review tasks. Each task has:
+        <ul>
+          <li>an AI-written Excel workpaper (<b>W0</b>);</li>
+          <li>source documents (<b>D</b>);</li>
+          <li>an audit procedure (<b>P</b>);</li>
+          <li>a grading rubric.</li>
+        </ul></li>
+    </ul></li>
+  <li><b>Split</b> (by company, fixed on Oct 10):
+    <ul>
+      <li><b>DEV</b>, 8 tasks: build and tune.</li>
+      <li><b>PILOT</b>, 15 tasks: trial runs.</li>
+      <li><b>FINAL</b>, 22 tasks: <b>sealed</b>, opened once at the end.</li>
+    </ul></li>
+</ul>
+<div class="warn"><b>Important:</b>
+<ul>
+  <li>Each task's <code>tests\</code> folder holds the <b>rubric (answer key)</b>. Use it for grading only.</li>
+  <li>Never put the rubric into EIR, the baselines or the demo.</li>
+  <li>Anyone who has read the rubric must not write prompts or tune settings for the method.</li>
+</ul></div>
+
+<h2>Which AI model does what</h2>
+<table>
+  <tr><th>Role</th><th>Model</th><th>Notes</th></tr>
+  <tr><td>Agent: reviews, redoes the work, runs EIR</td><td><b>gpt-6-luna</b></td><td>Via OpenRouter. Same model for every method, so the comparison is fair. Cheap: $0.10 / $0.50 per million tokens (in / out)</td></tr>
+  <tr><td>Main grader (judge)</td><td><b>gpt-5.6-luna</b></td><td>FAB's official grader, unchanged. Reasons in the next table</td></tr>
+  <tr><td>Second grader (cross-check)</td><td><b>claude-sonnet-5.5</b></td><td>Different model family. Re-grades only the disputed items</td></tr>
+  <tr><td>Extra cross-check (proposed)</td><td><b>gemini-4-argon</b></td><td>Newest Gemini on OpenRouter; same disputed items. Pending Sol's review</td></tr>
+  <tr><td>10 published models (re-analysed only)</td><td>claude-opus-5-5, deepseek-v4.1-flash, gemini-3.8-flash, glm-5.2, gpt-5.6-sol, gpt-5.6-terra, gpt-6-astra, grok-4.6, kimi-k3, muse-spark-1.3</td><td>Not called again. We replay their logged commands to rebuild their Excel files, then grade those</td></tr>
+  <tr><td>Runs the experiments</td><td><b>Luna</b> (gpt-6-luna in Codex)</td><td>Follows frozen instructions</td></tr>
+  <tr><td>Reviews the design</td><td><b>Sol</b> (GPT 6.1 Sol)</td><td>One review round before each freeze</td></tr>
+  <tr><td>Plan owner, makes decisions</td><td><b>Claude</b> (Opus 5.5)</td><td>Writes the plan, reads the results</td></tr>
+</table>
+<p class="meta">The last three rows are team tools; their cost is not part of the API budget below.</p>
+
+<div class="info"><b>Why the main grader is the older gpt-5.6-luna, not a newer model:</b>
+<ul>
+  <li><b>Comparability.</b> The paper's numbers (13/45 full pass, 87.34% partial) were graded by gpt-5.6-luna. Our first check (Gate 1) asks "do we reproduce the paper?". That question only makes sense with the same grader.</li>
+  <li><b>Fixed rubric prompts.</b> FAB's grading prompts were built and tested with this model. A new grader would make our scores "not FAB scores".</li>
+  <li><b>Consistency beats "newest".</b> What matters is that every method is graded by the same grader, and that humans confirm it (it must agree with us on ≥ 24 of 30 items). A stronger grader does not make the comparison fairer.</li>
+  <li><b>Cost.</b> We need thousands of grading calls (3 votes each). gpt-5.6-luna is about 10× cheaper on input than the newest models.</li>
+  <li><b>Known risk:</b> the grader is from the same family as our agent, so it might favour its outputs. That is why the cross-checks use <b>other families</b> (Claude, and possibly Gemini), plus human checks.</li>
+</ul></div>
+
+<table>
+  <tr><th>Grader option</th><th class="r">Price per 1M tokens (in / out)</th><th>Verdict</th></tr>
+  <tr class="pick"><td><b>gpt-5.6-luna</b> (FAB official)</td><td class="r">$0.20 / $1.20</td><td><b>Main grader.</b> Required for comparability with the paper</td></tr>
+  <tr class="pick"><td><b>claude-sonnet-5.5</b></td><td class="r">$2 / $10</td><td><b>Second grader</b> on disputed items (≤ ~100 items, ≈ $1–3)</td></tr>
+  <tr><td><b>gemini-4-argon</b> (newest)</td><td class="r">$2 / $10</td><td>Proposed <b>extra cross-check</b> on the same items (≈ +$1–3). Too costly as the main grader</td></tr>
+  <tr><td><b>glm-5.3</b></td><td class="r">$0.08 / $1.40</td><td>Very cheap. Possible later as a full re-grade "sensitivity check"; not in T0</td></tr>
+</table>
+<p class="meta">Prices read from OpenRouter on Oct 19, 2026. Graders are fixed before any results are seen; we never switch graders based on results.</p>
+
+<h2>Steps from now to the end</h2>
+
+<div class="step">
+<h3><span><span class="num">Step 0</span>Choose direction, test setup, get approval</span><span><span class="cost">$0.17 spent</span> <span class="when">· DONE</span></span></h3>
+<ul>
+  <li>Checked the data, test-ran the setup (2 tasks), wrote the plan, ran critical reviews, sent the report.</li>
+  <li class="out">Output: professor's approval on Oct 19.</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 1</span>Lock the measurement plan</span><span><span class="cost">$0</span> <span class="when">· Oct 19–20</span></span></h3>
+<ul>
+  <li>Top up OpenRouter with ~<b>$60</b>, then create two capped keys: <b>T0 = $33</b> and <b>BUILD = $20</b>.</li>
+  <li>Sol reviews the plan (24 h), then Claude freezes it. After the freeze, no rule or threshold can change.</li>
+  <li><b>Why:</b> rules fixed before seeing data mean nobody can tune them to get a nicer result.</li>
+  <li class="out">Output: a frozen pre-registration with a fingerprint (sha256).</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 2</span>Measure (T0)</span><span><span class="cost">≤ $33 (expect $19–30)</span> <span class="when">· Oct 21–25</span></span></h3>
+<ul>
+  <li><b>(a) Can we trust the grader?</b> Grade the 45 original workpapers 3 times each. Check that we reproduce the paper (13/45), and how often the grader changes its mind.</li>
+  <li><b>(b) Is EIR worth building?</b> On 23 tasks (DEV + PILOT), run two things:
+    <ul>
+      <li>a normal AI review;</li>
+      <li>an AI that redoes the work from the documents (twice).</li>
+    </ul>
+    Then count the errors the redo catches and the review misses.</li>
+  <li><b>(c) What do the 10 published models fix, miss and break?</b> Replay their logs, rebuild their Excel files, grade them.</li>
+  <li class="out">Output: numbers for Gate 1, Gate 2 and the first results table.</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 3</span>Hand-check the grader</span><span><span class="cost">$0 · ~8–10 h per student</span> <span class="when">· Oct 23–25</span></span></h3>
+<ul>
+  <li>Both students grade a sample <b>blind and independently</b>, then compare answers. About 120 items each:
+    <ul>
+      <li>10 practice items;</li>
+      <li>30 items to test the grader (it must agree with us on ≥ 24/30);</li>
+      <li>up to 80 disputed items from Step 2(b).</li>
+    </ul></li>
+  <li><b>Why:</b> every result depends on the AI grader, so humans must confirm it is not making things up.</li>
+  <li>This is the <b>main bottleneck</b> of the schedule.</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 4</span>Build EIR (in parallel with Steps 2–3)</span><span><span class="cost">≤ $20</span> <span class="when">· Oct 22 – Nov 4</span></span></h3>
+<ul>
+  <li>Build EIR's 4 parts (see the diagram):
+    <ul>
+      <li>redo the work;</li>
+      <li>compare block by block;</li>
+      <li>blind A/B judging;</li>
+      <li>evidence gate.</li>
+    </ul></li>
+  <li>Build the baselines EIR must beat, e.g. a check of each changed cell, an agent that sees both versions, and a 3-round review.</li>
+  <li>Use the 8 DEV tasks only. The builder never sees scores or the rubric.</li>
+  <li class="out">Output: working EIR and baseline code, tested on DEV.</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 5</span>Decide and send Report #1</span><span><span class="cost">$0</span> <span class="when">· Oct 26–28</span></span></h3>
+<ul>
+  <li>Two gates:
+    <ul>
+      <li><b>Gate 1:</b> is the grader reliable?</li>
+      <li><b>Gate 2:</b> is there enough room (≥ 5 points) for EIR to help?</li>
+    </ul></li>
+  <li>Send the results to the professor around <b>Oct 28</b>, together with the open questions.</li>
+  <li><b>If Gate 2 fails:</b> stop building EIR. The thesis keeps the measurement results (10 models, shared errors, a tested grader) and reports the negative result honestly.</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 6</span>Freeze EIR, run the pilot</span><span><span class="cost">≈ $10–32 (+ up to $27 if rerun)</span> <span class="when">· Oct 29 – Nov 8</span></span></h3>
+<ul>
+  <li>Quality checks on DEV, then a second frozen plan (Sol reviews once).</li>
+  <li>Run EIR and the baselines on the 15 PILOT tasks; students hand-check the key items.</li>
+  <li><b>Needs the professor's approval.</b></li>
+  <li class="out">Output: pilot results and Gate 3 (should EIR go to the final test?).</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 7</span>Send Report #2</span><span><span class="cost">$0</span> <span class="when">· ~Nov 10</span></span></h3>
+<ul>
+  <li>Pilot results: EIR vs the main baselines.</li>
+  <li>Ask for the final-test budget, recalculated from real costs.</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 8</span>Final test on the sealed 22 tasks</span><span><span class="cost">rest of the total (see table)</span> <span class="when">· after approval</span></span></h3>
+<ul>
+  <li>Open FINAL <b>once</b>, with 2 runs per method. Report the result as the frozen rules say: positive, negative or inconclusive.</li>
+  <li>Optionally add extra workpapers per task for more statistical power. This is what drives the cost range.</li>
+  <li class="out">Output: the main result of the thesis.</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 9</span>Finance expert check</span><span><span class="cost">$0 API</span> <span class="when">· after Step 8</span></span></h3>
+<ul>
+  <li>Finance experts review a sample of EIR's repairs and escalations: are they right, and are they useful to an auditor?</li>
+  <li>Simulated data only; participation is voluntary and anonymised.</li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 10</span>Finish the demo (ASK + VERIFY)</span><span><span class="cost">$0</span> <span class="when">· now → after Step 8</span></span></h3>
+<ul>
+  <li>The demo shell can be built now. The VERIFY engine is the EIR code from Step 4, plugged in later.</li>
+  <li>The demo shows only real recorded cases:
+    <ul>
+      <li>one where EIR wins;</li>
+      <li>one where a baseline catches up;</li>
+      <li>one where EIR fails;</li>
+      <li>one ESCALATE.</li>
+    </ul></li>
+</ul>
+</div>
+
+<div class="step">
+<h3><span><span class="num">Step 11</span>Write the thesis and defend</span><span><span class="cost">$0</span> <span class="when">· after Steps 8–10</span></span></h3>
+<ul><li>Method, measurements, final result (whatever it is), limitations, demo.</li></ul>
+</div>
+
+<h2>Money summary (OpenRouter API)</h2>
+<table>
+  <tr><th>Step</th><th class="r">Cost</th><th>Approved?</th></tr>
+  <tr><td>0. Setup test</td><td class="r">$0.17</td><td>Spent</td></tr>
+  <tr><td>2. Measure (T0)</td><td class="r">≤ $33 (expect $19–30)</td><td><b>Yes</b> (professor)</td></tr>
+  <tr><td>4. Build EIR on DEV</td><td class="r">≤ $20</td><td>Owner signs</td></tr>
+  <tr><td>6. Pilot</td><td class="r">≈ $10–32 (+ ≤ $27)</td><td>Not yet</td></tr>
+  <tr><td>8. Final test</td><td class="r">the rest of the total</td><td>Not yet</td></tr>
+  <tr><td>1, 3, 5, 7, 9, 10, 11</td><td class="r">$0</td><td>—</td></tr>
+  <tr class="total"><td>Whole project, all steps (estimate incl. 20% buffer)</td><td class="r">≈ $97–345</td><td></td></tr>
+  <tr class="total"><td>Top up today</td><td class="r">≈ $60</td><td>Covers Steps 2 + 4</td></tr>
+</table>
+<ul class="meta">
+  <li>The whole-project total depends on how many extra workpapers we add in the final test:
+    <ul>
+      <li>minimum ≈ $97–245;</li>
+      <li>recommended ≈ $142–345.</li>
+    </ul></li>
+  <li>All future numbers are estimates; we recalculate them after Step 2 with real prices.</li>
+  <li>Rule: at 80% of any cap, we start nothing new.</li>
+</ul>
+<p class="meta"><b>People time:</b> ≈ 28–43 h of grading per student over the whole project.</p>
+
+<h2>What the partner can do now</h2>
+<ul>
+  <li><b>Build the ASK / VERIFY demo shell</b>; it costs nothing.
+    <ul><li>Ready to build now: document vault, W0 kept read-only, W1 saved as a new version, approval log.</li></ul></li>
+  <li>The demo must not use the T0 or BUILD API keys.</li>
+  <li><b>Keep Oct 23–25 free</b> for grading. By default, both students grade.</li>
+  <li><b>Wording on the demo:</b>
+    <ul>
+      <li>"Research evaluation: AI-generated workpapers only (FAB)."</li>
+      <li>Use <b>ACCEPT_SCOPED</b>, never "no errors".</li>
+      <li>Do not say "safe" until we have the numbers.</li>
+    </ul></li>
+</ul>
+
+<p class="foot">Sources: D4 core plan, amendment A5, T0 pre-registration (draft, awaiting Sol), budget inventory, report v3 to the professor. Dates are targets, not commitments.</p>
+
+</body>
+</html>

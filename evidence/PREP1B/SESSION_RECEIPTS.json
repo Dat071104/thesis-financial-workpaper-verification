@@ -1,0 +1,166 @@
+{
+  "generated_at": "2026-10-09T00:51:15.867141+07:00",
+  "phase_start_utc": "2026-10-08T17:46:32+00:00",
+  "phase_deadline_utc": "2026-10-08T20:46:32+00:00",
+  "controller": "gpt-6.1-sol",
+  "worker_model": "gpt-6-luna",
+  "worker_effort": "max",
+  "waiver": "Waive only AGENTS neutral-V2 contract check (owner, PREP-1b)",
+  "memory_summary_present": false,
+  "persistent_memory": "OFF per owner/session instruction; no retrieval or memory tools used; configuration switch not exposed to controller",
+  "ignored_workspace_AGENTS": true,
+  "inputs": [
+    {
+      "path": "D:\\GRADUATION_THESIS\\AUTO_69_R417_CODEX\\ADVISOR_DIRECTIVES_2026-09-23\\06_PROMPT_LUNA_EXECUTOR_CONTRACT.md",
+      "sha256": "97c5438d3c61ca34960a79512730a36f4632127be55a2d55e30c676c2df94b8a"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\01_PLAN_LOI_D4.md",
+      "sha256": "94a8b6e0ccc2c12e9cff319cd6a3bcc0e88cd0e822dbf93895c40d56a85e04c1"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\02_REGISTRY_LOI_D4.md",
+      "sha256": "a978b0d438edd216a0c809d8dd7ee884ddd6db321f9ed18502e9ad759dfd13b6"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\03_PROMPT_SOL_PREP1_COORDINATOR.md",
+      "sha256": "f396f6c989c2a9e4bacfa7562490c774eca481f289d9347a55f553f8777db241"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\04_PHAN_QUYET_PREP1_SOL61_AMENDMENT_A1.md",
+      "sha256": "9a68df93ddac5c38fc7aad1319948608ddf794d47588daf320841885ac9dfbb3"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\05_PROMPT_SOL_PREP1B_ADDENDUM.md",
+      "sha256": "ef5a600e0680fb0454d11922d88237e2bdcc15b395b1ee55f9f1dee383353665"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\SPLIT\\SPLIT_MANIFEST_DRAFT.json",
+      "sha256": "a0357c8c93aab8e19f40b990f984b7d02f977003e100da636e61318e76817f97"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\LIT\\collision_table.csv",
+      "sha256": "5abdbdc1fe4eaa2d14074faec51dec1f3212b15ee1632a80bb3e5208b4121828"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\COST\\build_token_profile.py",
+      "sha256": "83be7c7393ceedd76a08f5b73e739b63e428f525b726d7644b6ad033c65f8223"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\COST\\token_profile.csv",
+      "sha256": "0df4e34a5b35bb1a0b8138bf5b5b9406282b9de49fbc7155515a7c554db06880"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-workspace-rules\\SKILL.md",
+      "sha256": "61a4f943ccf55882533974f83cf5c00572571d27332c3c78bc35a58c25fa51af"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-coordinator-verify\\SKILL.md",
+      "sha256": "3f3440c5352e559fce9a7ba29a3986114260bd822f2d22933457c307a761dd38"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\SKILL.md",
+      "sha256": "9f00d5f96562e291616bc5362fc996591b63f265051b608f243a12b90f04a816"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-lit-collision-audit\\SKILL.md",
+      "sha256": "425232d7457fd23bd949014a962433b5e65814934447fc441864d083b94bf315"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-fab-harness-facts\\SKILL.md",
+      "sha256": "46a3f1ac5c9ddc5cf841ef34ad792284ec5db95f8ee59d609b61cea09447d62d"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\scripts\\make_manifest.py",
+      "sha256": "a79e45f3b1242f86aa65758c58554dee614e3f78e2b0bacefe2768a94bb234a8"
+    }
+  ],
+  "writes_allowed": [
+    "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B",
+    "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\_handoff (zip only)"
+  ],
+  "workers": [
+    {
+      "task": "T1b",
+      "writer_folder": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B\\LIT_ADD"
+    },
+    {
+      "task": "T8",
+      "writer_folder": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B\\AUG"
+    },
+    {
+      "task": "T9",
+      "writer_folder": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B\\EVID"
+    },
+    {
+      "task": "T10",
+      "writer_folder": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B\\TEMPLATE"
+    },
+    {
+      "task": "T11",
+      "writer_folder": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B\\SKILLFIX"
+    }
+  ],
+  "dispatch_correction": "Initial brief said repo-relative skills; three workers resolved them to workspace cwd. Corrected to exact listed repo paths before any task input processing. No task-verification retry used.",
+  "provider_api_calls": 0,
+  "docker_runs": 0,
+  "replays": 0,
+  "gradings": 0,
+  "benchmark_agent_runs": 0,
+  "credential_access": false,
+  "W0_workbook_access": false,
+  "rubric_gold_judge_outcome_access": false,
+  "controller_web_queries": 1,
+  "controller_fetches": 12,
+  "verification_checks": [
+    {
+      "task": "T1b",
+      "result": "PASS",
+      "receipt": "CONTROLLER_LIT_CHECK.json"
+    },
+    {
+      "task": "T8",
+      "result": "PASS",
+      "receipt": "CONTROLLER_AUG_CHECK.json"
+    },
+    {
+      "task": "T9",
+      "result": "PASS",
+      "receipt": "CONTROLLER_PDF_CHECK.json"
+    },
+    {
+      "task": "T10",
+      "result": "PASS",
+      "receipt": "CONTROLLER_TEMPLATE_CHECK.json"
+    },
+    {
+      "task": "T11",
+      "result": "PASS",
+      "receipt": "CONTROLLER_SKILLFIX_CHECK.json"
+    },
+    {
+      "task": "Rules",
+      "result": "PASS",
+      "receipt": "CONTROLLER_RULES_CHECK.json"
+    }
+  ],
+  "phase_web_queries": 20,
+  "phase_web_fetches": 36,
+  "corrections": {
+    "T1b": "one supplemental publication-version correction; accepted",
+    "T8": "none",
+    "T9": "none",
+    "T10": "one formal correction (reproduction text/exact label/proxy non-bound limitation); accepted",
+    "T11": "one formal correction (historical baseline aliases); accepted"
+  },
+  "controller_verifier_repairs": [
+    "T10 verifier CSV reader needed field_size_limit5000000; repaired controller script only.",
+    "Extracted R11 patch initially acquired CRLF from Windows write_text default; normalized controller extraction toLF; gitapplycheck passed. Worker patch content unchanged."
+  ],
+  "receipt_finalized_at": "2026-10-09T01:34:13.588956+07:00",
+  "elapsed_seconds_at_receipt": 2861.588956,
+  "all_required_verification_checks": "PASS",
+  "hard_rule_breach_observed": false,
+  "output_verdict": "PREP-1b PASS WITH ISSUES",
+  "remaining_action": "Write controller reports and package only; then STOP"
+}

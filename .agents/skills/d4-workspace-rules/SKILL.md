@@ -5,7 +5,7 @@ description: "Invariant rules for every FAB D4 thesis task (coordinator or worke
 
 # D4 workspace rules
 
-Repo root: `D:\GRADUATION_THESIS\FAB_D4_PLAN_CORE_2026-10-08\`. It will become a GitHub repo.
+Repo root: `D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\` (private GitHub repo `Dat071104/thesis-financial-workpaper-verification`; renamed from `FAB_D4_PLAN_CORE_2026-10-08` on 2026-10-22, see `PATH_MAP.md`).
 
 ## Spending and calls
 
@@ -27,10 +27,10 @@ Repo root: `D:\GRADUATION_THESIS\FAB_D4_PLAN_CORE_2026-10-08\`. It will become a
 ## Paths
 
 - **Read-only:**
-  - `D:\GRADUATION_THESIS\FAB_GATE_M1_*`, `FAB_P0_*`, `FAB_D4_PROPOSAL_*`, `FAB_D4_ADVISOR_*`, `FAB_D4_HANDOFF_*`, `FAB_D4_FINAL_ADVISOR_HANDOFF_*`, `FAB_D4_PIPELINE\`, `AUTO_69\`;
+  - `runs\FAB_GATE_M1_*`, `runs\FAB_P0_*`, `runs\FAB_D4_E0_*` (also reachable at the old `D:\GRADUATION_THESIS\<name>` paths through junctions), everything under `history\`, and `D:\GRADUATION_THESIS\AUTO_69\`;
   - any frozen PREREG, manifest or receipt;
-  - the repo-root plan files `00_`–`03_` and `.agents\`.
-- **Writable:** only the phase folder inside the repo named by your prompt (for example `PREP1\`), and `_handoff\` for zips.
+  - the plan files `docs\plan\00_`–`02_`, `docs\prompts\03_` and `.agents\`.
+- **Writable:** only the phase folder named by your prompt (for example `evidence\PREP1\` or `runs\FAB_D4_T0_<date>\`), and `_handoff\` for zips. `runs\` and `_handoff\` are git-ignored.
 - **Repo hygiene:**
   - never copy FAB datasets, trajectories or binders into the repo; reference them by path;
   - keep any single output file under 5 MB;

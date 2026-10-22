@@ -1,0 +1,534 @@
+{
+  "schema_version": "1.0",
+  "session_id": "PREP-1b_T1b_LIT_ADD",
+  "generated_at": "2026-10-09T01:24:28+07:00",
+  "author": "GPT-6 Luna worker (effort max)",
+  "status": "COMPLETE",
+  "authority_and_waivers": {
+    "neutral_v2_agents_check": "waived by phase owner",
+    "workspace_root_agents": "ignored per phase owner",
+    "memory_summary": "none present in inherited session context; persistent memory not used"
+  },
+  "dispatcher_path_clarification": {
+    "repository_root": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08",
+    "note": "Initial brief omitted the repository-root component on required skill paths; root supplied exact same files under repo .agents\\skills and stated this was a path clarification, not missing-input recovery."
+  },
+  "reads": [
+    {
+      "path": "D:\\GRADUATION_THESIS\\AUTO_69_R417_CODEX\\ADVISOR_DIRECTIVES_2026-09-23\\06_PROMPT_LUNA_EXECUTOR_CONTRACT.md",
+      "result": "read",
+      "sha256": "97C5438D3C61CA34960A79512730A36F4632127BE55A2D55E30C676C2DF94B8A"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-workspace-rules\\SKILL.md",
+      "result": "read",
+      "sha256": "61A4F943CCF55882533974F83CF5C00572571D27332C3C78BC35A58C25FA51AF"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-lit-collision-audit\\SKILL.md",
+      "result": "read",
+      "sha256": "425232D7457FD23BD949014A962433B5E65814934447FC441864D083B94BF315"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\SKILL.md",
+      "result": "read",
+      "sha256": "9F00D5F96562E291616BC5362FC996591B63F265051B608F243A12B90F04A816"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\LIT\\collision_table.csv",
+      "result": "read header only for schema",
+      "sha256": "5ABDBDC1FE4EAA2D14074FAEC51DEC1F3212B15EE1632A80BB3E5208B4121828"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\02_REGISTRY_LOI_D4.md",
+      "result": "read full file for baseline mapping",
+      "sha256": "A978B0D438EDD216A0C809D8DD7EE884DDD6DB321F9ED18502E9AD759DFD13B6"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\01_PLAN_LOI_D4.md",
+      "result": "section extraction attempted for §2 after all literature search completed; greedy regex emitted plan material beyond §2 through §11 into tool output; no content beyond §2 used in analysis",
+      "sha256": "94A8B6E0CCC2C12E9CFF319CD6A3BCC0E88CD0E822DBF93895C40D56A85E04C1",
+      "handling": "notified root; retained only §2 for component derivation"
+    }
+  ],
+  "initial_wrong_root_skill_attempts": [
+    "D:\\GRADUATION_THESIS\\.agents\\skills\\d4-workspace-rules\\SKILL.md",
+    "D:\\GRADUATION_THESIS\\.agents\\skills\\d4-lit-collision-audit\\SKILL.md",
+    "D:\\GRADUATION_THESIS\\.agents\\skills\\d4-receipts-manifest\\SKILL.md"
+  ],
+  "input_hashes": {
+    "executor_contract": "97C5438D3C61CA34960A79512730A36F4632127BE55A2D55E30C676C2DF94B8A",
+    "d4_workspace_rules": "61A4F943CCF55882533974F83CF5C00572571D27332C3C78BC35A58C25FA51AF",
+    "d4_lit_collision_audit": "425232D7457FD23BD949014A962433B5E65814934447FC441864D083B94BF315",
+    "d4_receipts_manifest": "9F00D5F96562E291616BC5362FC996591B63F265051B608F243A12B90F04A816",
+    "collision_schema": "5ABDBDC1FE4EAA2D14074FAEC51DEC1F3212B15EE1632A80BB3E5208B4121828",
+    "registry": "A978B0D438EDD216A0C809D8DD7EE884DDD6DB321F9ED18502E9AD759DFD13B6",
+    "plan": "94A8B6E0CCC2C12E9CFF319CD6A3BCC0E88CD0E822DBF93895C40D56A85E04C1"
+  },
+  "web_log": {
+    "query_count": 19,
+    "fetch_count": 24,
+    "q9_q10_q11_query_count": 15,
+    "queries_file": "queries.csv",
+    "queries_file_sha256": "8FCD2E1B1F4801C62EF3E87DC99EFB5183EAC021743D6555AA08C490E01BE506",
+    "individual_queries": [
+      {
+        "query_id": "Q01",
+        "family": "q9",
+        "query": "independently regenerate spreadsheet from source then diff cells audit error detection",
+        "engine": "web search; domain filter arxiv.org, aclanthology.org, openreview.net",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "Related spreadsheet error detection/audit literature appeared; no full C1-C6 hit."
+      },
+      {
+        "query_id": "Q02",
+        "family": "q9",
+        "query": "spreadsheet error detection compare independently regenerated values cell-level discrepancy blocks",
+        "engine": "web search; domain filter arxiv.org, aclanthology.org, openreview.net",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "Related table-reference and spreadsheet-audit works appeared; no exact cell-block method found."
+      },
+      {
+        "query_id": "Q03",
+        "family": "q9",
+        "query": "table data auditing independent regeneration cell discrepancies spreadsheet error detection research",
+        "engine": "web search; domain filter arxiv.org, aclanthology.org, openreview.net",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "Related tabular evidence/verification results; no complete object match."
+      },
+      {
+        "query_id": "Q04",
+        "family": "q9",
+        "query": "LLM spreadsheet auditing regenerate workbook independently compare original cell errors",
+        "engine": "web search; domain filter arxiv.org, aclanthology.org, openreview.net",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "ExcelAudit AI and spreadsheet understanding results were related at artifact/evaluation level only."
+      },
+      {
+        "query_id": "Q05",
+        "family": "q10",
+        "query": "RARR Gao ACL 2023 primary full text exact title attribution preserving edit citations",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "ACL Anthology full paper and arXiv author version returned."
+      },
+      {
+        "query_id": "Q06",
+        "family": "q10",
+        "query": "Verify-and-Edit Zhao ACL 2023 full text paper exact title",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "arXiv primary PDF and ACL 2023 accepted-program listing returned."
+      },
+      {
+        "query_id": "Q07",
+        "family": "q10",
+        "query": "CRITIC Gou ICLR 2024 primary full text exact title",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "ICLR proceedings PDF and arXiv primary record returned."
+      },
+      {
+        "query_id": "Q08",
+        "family": "q10",
+        "query": "ALCE Gao EMNLP 2023 primary full text exact title citations",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "arXiv primary PDF and EMNLP/ACL primary publication results returned."
+      },
+      {
+        "query_id": "Q09",
+        "family": "q11",
+        "query": "\"Large Language Models Cannot Self-Correct Reasoning Yet\" Huang ICLR 2024 full text",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "Official ICLR paper page and arXiv author version returned."
+      },
+      {
+        "query_id": "Q10",
+        "family": "q11",
+        "query": "\"When Can LLMs Actually Correct Their Own Mistakes\" Kamoi TACL 2024 full text",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "ACL Anthology final PDF and arXiv preprint returned."
+      },
+      {
+        "query_id": "Q11",
+        "family": "q11",
+        "query": "\"A Practitioner's Guide to Cluster-Robust Inference\" Cameron Miller JHR 2015 few clusters wild cluster bootstrap",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "3",
+        "notes": "Author-hosted full text, author publication listing, and journal record surfaced."
+      },
+      {
+        "query_id": "Q12",
+        "family": "q11",
+        "query": "\"LLM-Blender\" Jiang ACL 2023 \"Universal Self-Consistency\" Chen 2023 full text",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "0",
+        "notes": "No direct matching paper hit attributable to this combined query; separate discovery queries followed."
+      },
+      {
+        "query_id": "Q13",
+        "family": "discovery",
+        "query": "\"LLM-Blender\" ACL 2023 Jiang full paper",
+        "engine": "web search; domain filter aclanthology.org",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "1",
+        "notes": "Official ACL Anthology full paper returned."
+      },
+      {
+        "query_id": "Q14",
+        "family": "discovery",
+        "query": "\"Universal Self-Consistency\" 2023 Chen LLM full paper",
+        "engine": "web search; domain filter arxiv.org, openreview.net",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "arXiv v1 and OpenReview version returned; OpenReview attachment later challenged on fetch."
+      },
+      {
+        "query_id": "Q15",
+        "family": "q9",
+        "query": "independent regeneration diff spreadsheet audit artifact cell-by-cell discrepancy error detection LLM",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "2",
+        "notes": "Older spreadsheet auditing/model audit literature appeared; no directly matching LLM pipeline."
+      },
+      {
+        "query_id": "Q16",
+        "family": "q10",
+        "query": "attribution-preserving evidence-supported editing revise generated claims preserve original text RARR citation sources",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "1",
+        "notes": "RARR primary work returned as a close component analogue."
+      },
+      {
+        "query_id": "Q17",
+        "family": "q11",
+        "query": "review followed by independent verification spreadsheet audit generated workpaper second reviewer evidence source",
+        "engine": "web search; general",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "1",
+        "notes": "Audit-review guidance/manual results were related but not one of the specified primary research works."
+      },
+      {
+        "query_id": "Q18",
+        "family": "cross-platform",
+        "query": "\"RARR\" \"ALCE\" \"CRITIC\" \"Verify-and-Edit\"",
+        "engine": "web search; domain filter semanticscholar.org",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "0",
+        "notes": "No Semantic Scholar result appeared in returned hits."
+      },
+      {
+        "query_id": "Q19",
+        "family": "cross-platform",
+        "query": "\"Verify-and-Edit: A Knowledge-Enhanced Chain-of-Thought Framework\" OR \"Enabling Large Language Models to Generate Text with Citations\"",
+        "engine": "web search; domain filter aclanthology.org",
+        "date_local": "2026-10-09",
+        "number_of_useful_hits": "0",
+        "notes": "No target paper-specific ACL page surfaced in this combined lookup; full-text author versions were verified from arXiv."
+      }
+    ],
+    "fetch_file": "source_fetch_receipts.csv",
+    "fetch_file_sha256": "AB58DEB35537FBA2C1726C51A07863C23C0873A9BC4023AD8BAD30ACE93FA374",
+    "individual_fetches": [
+      {
+        "fetch_id": "F01",
+        "operation": "open",
+        "requested_url": "https://aclanthology.org/2023.acl-long.910.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 32 pages; full-text lines surfaced through p. 4",
+        "verified_content": "RARR title/abstract; §§2-3: attribution, preservation, research/revision stages",
+        "label": "V-pdf",
+        "notes": "Primary ACL Anthology PDF."
+      },
+      {
+        "fetch_id": "F02",
+        "operation": "open",
+        "requested_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 78 pages",
+        "verified_content": "CRITIC title; §3 method and §4 evaluation inspected by subsequent find",
+        "label": "V-pdf",
+        "notes": "Official ICLR proceedings PDF."
+      },
+      {
+        "fetch_id": "F03",
+        "operation": "open",
+        "requested_url": "https://arxiv.org/pdf/2305.03268",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 16 pages",
+        "verified_content": "Verify-and-Edit title/abstract and §5 results/human study inspected by subsequent find",
+        "label": "V-pdf",
+        "notes": "Primary author version; ACL 2023 conference listing found during search."
+      },
+      {
+        "fetch_id": "F04",
+        "operation": "open",
+        "requested_url": "https://arxiv.org/pdf/2310.01798",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 17 pages",
+        "verified_content": "Huang title/abstract; intrinsic self-correction and external-feedback distinction",
+        "label": "V-pdf",
+        "notes": "Primary author version of ICLR 2024 paper."
+      },
+      {
+        "fetch_id": "F05",
+        "operation": "open",
+        "requested_url": "https://aclanthology.org/2024.tacl-1.78.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 24 pages",
+        "verified_content": "Kamoi title/abstract; §8 experiment-design checklist inspected by subsequent find",
+        "label": "V-pdf",
+        "notes": "Final ACL Anthology TACL PDF."
+      },
+      {
+        "fetch_id": "F06",
+        "operation": "open",
+        "requested_url": "https://arxiv.org/pdf/2305.14627",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 24 pages",
+        "verified_content": "ALCE title/abstract and §8 conclusion; benchmark/citation-evaluation method",
+        "label": "V-pdf",
+        "notes": "Primary author version; EMNLP 2023 publication metadata surfaced in primary ACL results."
+      },
+      {
+        "fetch_id": "F07",
+        "operation": "open",
+        "requested_url": "https://aclanthology.org/2023.acl-long.792.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 14 pages",
+        "verified_content": "LLM-Blender title/abstract; PairRanker/GenFuser method and evaluation inspected by subsequent find",
+        "label": "V-pdf",
+        "notes": "Official ACL Anthology PDF."
+      },
+      {
+        "fetch_id": "F08",
+        "operation": "open",
+        "requested_url": "https://openreview.net/attachment?id=LjsjHF7nAN&name=pdf",
+        "status": "FAILED_CHALLENGE_REDIRECT",
+        "source_location_or_result": "Redirected to OpenReview browser challenge; no paper text",
+        "verified_content": "No evidence used from this failed fetch",
+        "label": "NOT VERIFIED",
+        "notes": "Counted in fetch budget. The arXiv primary PDF was then opened for USC."
+      },
+      {
+        "fetch_id": "F09",
+        "operation": "open",
+        "requested_url": "https://faculty.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_Cluster_Robust_October152013.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 60 pages",
+        "verified_content": "Title/author version; §VIC.2 and §VIC.3 inspected for few-cluster guidance",
+        "label": "V-pdf",
+        "notes": "Author-hosted near-final 2013 version; not the final journal PDF."
+      },
+      {
+        "fetch_id": "F10",
+        "operation": "open",
+        "requested_url": "https://arxiv.org/pdf/2311.17311",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF, 16 pages",
+        "verified_content": "USC v1 title/abstract, §3 method, §4 evaluation and §6 limitations inspected",
+        "label": "V-pdf",
+        "notes": "Primary arXiv v1 dated 2023-11-29."
+      },
+      {
+        "fetch_id": "F11",
+        "operation": "find",
+        "requested_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at p. 0, 3",
+        "verified_content": "Exact CRITIC title; abstract states tool verification and correction; §3 begins",
+        "label": "V-pdf",
+        "notes": "Pattern: tool-interactive."
+      },
+      {
+        "fetch_id": "F12",
+        "operation": "find",
+        "requested_url": "https://arxiv.org/pdf/2305.03268",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at p. 0, 6-8",
+        "verified_content": "Verify-and-Edit abstract and results; HotpotQA, 2WikiMultiHopQA, FEVER; human study",
+        "label": "V-pdf",
+        "notes": "Pattern: We propose the Verify-and-Edit framework."
+      },
+      {
+        "fetch_id": "F13",
+        "operation": "find",
+        "requested_url": "https://arxiv.org/pdf/2310.01798",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at p. 0-1, 7-8",
+        "verified_content": "No external-feedback intrinsic self-correction; reasoning focus and conclusions",
+        "label": "V-pdf",
+        "notes": "Pattern: without external feedback."
+      },
+      {
+        "fetch_id": "F14",
+        "operation": "find",
+        "requested_url": "https://aclanthology.org/2024.tacl-1.78.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at p. 0-1",
+        "verified_content": "Exact title/subtitle; checklist, RQs and external feedback categories",
+        "label": "V-pdf",
+        "notes": "Pattern: no prior work demonstrates successful self-correction."
+      },
+      {
+        "fetch_id": "F15",
+        "operation": "find",
+        "requested_url": "https://arxiv.org/pdf/2305.14627",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at p. 0, 4, 8",
+        "verified_content": "ALCE benchmark and citation-generation task; conclusion",
+        "label": "V-pdf",
+        "notes": "Pattern: We propose ALCE."
+      },
+      {
+        "fetch_id": "F16",
+        "operation": "find",
+        "requested_url": "https://aclanthology.org/2023.acl-long.792.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at p. 1, 6-7",
+        "verified_content": "PairRanker ranking and GenFuser fusion; experimental ranking results",
+        "label": "V-pdf",
+        "notes": "Pattern: PairRanker."
+      },
+      {
+        "fetch_id": "F17",
+        "operation": "find",
+        "requested_url": "https://faculty.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_Cluster_Robust_October152013.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at printed pp. 33-34",
+        "verified_content": "§VIC.3 says inspect bootstrap distribution with few clusters; Webb six-point when G<10",
+        "label": "V-pdf",
+        "notes": "Pattern: less than ten clusters."
+      },
+      {
+        "fetch_id": "F18",
+        "operation": "find",
+        "requested_url": "https://arxiv.org/pdf/2311.17311",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at pp. 0-3, 8-9",
+        "verified_content": "Exact v1 title; USC samples multiple responses then selects most consistent; benchmark suite/limitations",
+        "label": "V-pdf",
+        "notes": "Pattern: Universal Self-Consistency (USC)."
+      },
+      {
+        "fetch_id": "F19",
+        "operation": "find",
+        "requested_url": "https://arxiv.org/pdf/2311.17311",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at pp. 0-5",
+        "verified_content": "USC evaluation and comparison to self-consistency/execution-based voting",
+        "label": "V-pdf",
+        "notes": "Pattern: For mathematical reasoning."
+      },
+      {
+        "fetch_id": "F20",
+        "operation": "open-at-line",
+        "requested_url": "https://faculty.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_Cluster_Robust_October152013.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines 0-14, p. 0",
+        "verified_content": "Exact title, authors, and explicit 'almost final' Oct. 15, 2013 version statement",
+        "label": "V-pdf",
+        "notes": "Primary author-hosted version metadata."
+      },
+      {
+        "fetch_id": "F21",
+        "operation": "find",
+        "requested_url": "https://faculty.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_Cluster_Robust_October152013.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at printed pp. 31-34",
+        "verified_content": "§VIC.2 wild bootstrap, G<10 Webb six-point weights; §VIC.3 caution/diagnostics",
+        "label": "V-pdf",
+        "notes": "Pattern: we suggest using the wild cluster bootstrap."
+      },
+      {
+        "fetch_id": "F22",
+        "operation": "find",
+        "requested_url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at p. 4",
+        "verified_content": "§4 evaluates free-form QA, mathematical program synthesis, toxicity reduction",
+        "label": "V-pdf",
+        "notes": "Pattern: 4 EXPERIMENTS."
+      },
+      {
+        "fetch_id": "F23",
+        "operation": "find",
+        "requested_url": "https://arxiv.org/pdf/2305.03268",
+        "status": "NO_MATCHING_TEXT",
+        "source_location_or_result": "Search returned no matching text for exact pattern",
+        "verified_content": "No source claim based on this call",
+        "label": "NOT VERIFIED",
+        "notes": "Pattern: 5 EXPERIMENTS. Counted in fetch budget."
+      },
+      {
+        "fetch_id": "F24",
+        "operation": "find",
+        "requested_url": "https://aclanthology.org/2024.tacl-1.78.pdf",
+        "status": "SUCCESS",
+        "source_location_or_result": "PDF lines at printed p. 1427",
+        "verified_content": "§8 checklist; §§3-6 self-correction research questions and evaluation criteria",
+        "label": "V-pdf",
+        "notes": "Pattern: checklist."
+      }
+    ],
+    "budget": "Worker log: 19 queries and 24 fetch/find/open requests, within the worker allocation (<=22 queries; 24 worker fetches after the original 8-fetch controller reserve). Root separately reports 1 query and 12 fetches, logged by the controller. Current phase aggregate reported by root: 20 queries / 36 fetches under the updated 40-fetch ceiling. No new worker query or fetch was made for this correction.",
+    "failed_calls_counted": "1 OpenReview challenge redirect and 1 no-matching-text find are included in 24 fetches",
+    "controller_activity_reported_by_root": {
+      "query_count": 1,
+      "fetch_count": 12,
+      "individual_logs": "maintained by root separately; not appended to worker query/fetch logs",
+      "phase_aggregate_queries": 20,
+      "phase_aggregate_fetches": 36,
+      "phase_fetch_ceiling": 40
+    }
+  },
+  "result": {
+    "specified_prior_works": 9,
+    "full_chain_hit": "none among the specified nine",
+    "global_absence_claim": "not made",
+    "same_method_label": "not used; phase requirement allowed it only for one work covering all C1-C6 plus evaluation",
+    "title_corrections": "All titles checked against source PDFs; USC v1 title is Universal Self-Consistency for Large Language Model Generation; Kamoi title includes subtitle A Critical Survey of Self-Correction of LLMs; Cameron author PDF states near-final 2013 version while JHR publication is 2015.",
+    "cluster_guidance": "Cameron-Miller author PDF §§VIC.2-VIC.3: for G<10, Webb six-point weights; inspect bootstrap distribution with few clusters; wild-cluster bootstrap advice is conditional and not a blanket recommendation."
+  },
+  "outputs": {
+    "collision_addendum.csv": "64653D5870394B4401674D30EC323BC38E79C02AABECF34B1ADFE792367DC8B1",
+    "queries.csv": "8FCD2E1B1F4801C62EF3E87DC99EFB5183EAC021743D6555AA08C490E01BE506",
+    "source_fetch_receipts.csv": "61D36A8B45594E219561669299C290AD26E3525606040E4E7EA17A1C4BF37FA3"
+  },
+  "rule_compliance": [
+    "No provider/LLM API, Docker, replay, grading, benchmark agent run, credentials, .env, rubric, gold, score, outcome, or W0 accessed.",
+    "Search allowed for this task only; no web calls after reaching 19 queries and 24 fetch requests.",
+    "Only the assigned LIT_ADD folder was written; all outputs are text under 5 MB; no FAB data copied.",
+    "No agent spawned; no tests run.",
+    "Component map uses the six assigned component descriptions, plan §2, and registry baseline mapping; no synthetic union collision.",
+    "One writer, no children."
+  ],
+  "supplemental_version_correction": {
+    "received_at": "2026-10-09T01:24:28+07:00",
+    "source_url": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015.pdf",
+    "source_status": "root independently opened and verified the published primary PDF (56 pages)",
+    "verified_metadata": "First page identifies authors, 2015 copyright, and Journal of Human Resources 50(2).",
+    "verified_location": "Sections VI.C.2–VI.C.3; printed pp. 344–346, PDF pp. 27–29.",
+    "verified_content": "Few-cluster enumeration/discrete p-values, Webb six-point weights preferred for G<10, bootstrap-distribution diagnostics, and conditional rather than blanket wild-cluster-bootstrap recommendation.",
+    "worker_new_queries": 0,
+    "worker_new_fetches": 0,
+    "action": "Replaced near-final 2013 source in the final Cameron-Miller collision row and map. Prior 2013 fetch remains history only. Omitted unverified whole-article end page."
+  }
+}

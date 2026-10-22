@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-10-09T01:15:37.928632+07:00",
+  "task": "T10",
+  "seed": 20261009,
+  "checks": [
+    {
+      "task_id": "staffing_v1_03_je_completeness",
+      "result": "PASS",
+      "all_csv_fields_reprofiled": true,
+      "mismatch_fields": [],
+      "independent_total_formula_cells": 66,
+      "independent_blank_address_validations": 809,
+      "independent_workbook_components": 49,
+      "independent_percent_format_count": 5,
+      "independent_cross_sheet_tokens": 0,
+      "input_sha256": "5237b43a6cc1565a57b801e7b87fda5636088440346ad1753c05d37ec4ae0e55"
+    },
+    {
+      "task_id": "manufacturing_v1_02_fixed_assets",
+      "result": "PASS",
+      "all_csv_fields_reprofiled": true,
+      "mismatch_fields": [],
+      "independent_total_formula_cells": 141,
+      "independent_blank_address_validations": 1025,
+      "independent_workbook_components": 97,
+      "independent_percent_format_count": 20,
+      "independent_cross_sheet_tokens": 0,
+      "input_sha256": "eba760ef706d5f51209a4c29692194cf632ddae2ea0f29365a0a5304cb6ab196"
+    },
+    {
+      "task_id": "staffing_v1_01_je_risk_testing",
+      "result": "PASS",
+      "all_csv_fields_reprofiled": true,
+      "mismatch_fields": [],
+      "independent_total_formula_cells": 11,
+      "independent_blank_address_validations": 1452,
+      "independent_workbook_components": 93,
+      "independent_percent_format_count": 0,
+      "independent_cross_sheet_tokens": 0,
+      "input_sha256": "a99255ae5e4b8bf6d84e935cc6919f4699148b4f89aba6e6ed686f30346a24c9"
+    }
+  ],
+  "status": "PASS",
+  "independence_scope": "Reprofile through import-safe worker implementation; separately reopened raw completion templates, checked every candidate blank, sheet names, total formulas, percent cells and computed same-row/A1 workbook-wide graph with independent union implementation. No W0/rubric contents."
+}

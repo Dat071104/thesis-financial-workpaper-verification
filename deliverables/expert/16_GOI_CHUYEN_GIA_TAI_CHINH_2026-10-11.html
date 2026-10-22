@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phiếu ý kiến chuyên gia</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 18pt; margin: 0 0 4px; color: #0b3d6e; }
+  h2 { font-size: 13pt; color: #0b3d6e; border-bottom: 2px solid #0b3d6e; padding-bottom: 3px; margin: 18px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11pt; color: #164f86; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 5px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.6pt; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #b9c4d0; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #e6eef6; }
+  .sub { color: #555; font-size: 9.6pt; }
+  .box { border: 1px solid #0b3d6e; background: #f2f7fc; padding: 8px 10px; margin: 8px 0; border-radius: 4px; page-break-inside: avoid; }
+  .q { margin: 6px 0; page-break-inside: avoid; }
+  .lk { white-space: nowrap; color: #333; }
+  .line { border-bottom: 1px dotted #888; height: 18px; margin: 2px 0 6px; }
+  .pb { page-break-before: always; }
+  ul { margin: 4px 0 6px 20px; padding: 0; list-style-type: disc; }
+  ul > li::marker { content: "\2022\00a0\00a0"; font-family: Arial, sans-serif; }
+  li { margin: 2px 0; }
+</style>
+</head>
+<body>
+
+<h1>Phiếu ý kiến chuyên gia: AI kiểm tra và đề xuất sửa giấy tờ làm việc kiểm toán</h1>
+<p class="sub">Khoá luận tốt nghiệp ngành Khoa học máy tính. Nhóm 2 sinh viên. Phiên bản 2026-10-11. Thời gian ước tính: <b>40–50 phút</b>.</p>
+
+<div class="box">
+<b>Kính gửi anh/chị,</b>
+<p>Hiện đã có AI agent tự soạn được <b>giấy tờ làm việc (workpaper)</b> kiểm toán từ bộ chứng từ, nhưng vẫn còn sai sót. Một hướng đang hình thành là dùng thêm một AI khác để <b>kiểm tra và đề xuất sửa</b> trước khi người soát xét ký.</p>
+<p>Khó khăn là AI kiểm tra có thể sửa đúng một số lỗi, nhưng đồng thời <b>làm sai những chỗ vốn đang đúng</b>. Nhóm nghiên cứu cách để AI:</p>
+<ul>
+  <li>sửa được nhiều lỗi;</li>
+  <li>không làm hỏng phần đúng;</li>
+  <li>biết khi nào phải chuyển cho người.</li>
+</ul>
+<p>Chúng em rất mong nhận được góc nhìn của người làm nghề: bài toán này có thực tế không, và loại lỗi nào là nghiêm trọng.</p>
+</div>
+
+<h2>1. Thông tin và đồng ý tham gia</h2>
+<ul>
+  <li>Toàn bộ tài liệu là <b>mô phỏng</b> (công ty giả định), không có dữ liệu khách hàng thật.</li>
+  <li>Việc tham gia là <b>tự nguyện</b>. Anh/chị có thể dừng hoặc rút lại câu trả lời bất kỳ lúc nào, không cần nêu lý do.</li>
+  <li>Câu trả lời là ý kiến cá nhân, không đại diện cho đơn vị công tác. Nếu đơn vị có quy định về việc tham gia nghiên cứu bên ngoài, xin anh/chị tự kiểm tra trước.</li>
+  <li>Chúng em <b>không</b> ghi tên hay tên công ty trong kết quả, chỉ dùng mã (ví dụ E03) và nhóm thông tin nền (số năm kinh nghiệm theo khoảng, chứng chỉ). Kết quả chỉ công bố dạng tổng hợp.</li>
+  <li>Xin <b>không</b> chia sẻ tài liệu này ra ngoài, <b>không</b> đưa vào công cụ AI, và <b>không</b> ghi thông tin của khách hàng hay đơn vị thật vào phiếu.</li>
+  <li>Không có thù lao có điều kiện. Nếu anh/chị muốn, chúng em sẽ gửi bản tóm tắt kết quả và ghi lời cảm ơn trong khoá luận.</li>
+</ul>
+<p>☐ Tôi đã đọc và đồng ý tham gia &nbsp;&nbsp;&nbsp; ☐ Tôi không đồng ý &nbsp;&nbsp;&nbsp; ☐ Tôi đồng ý được ghi tên trong phần cảm ơn</p>
+
+<h2>2. Một ví dụ để hình dung (từ dữ liệu mô phỏng)</h2>
+<p>Thủ tục: <b>kiểm tra tính đầy đủ của tổng thể bút toán</b>. Bảng rollforward gồm: số dư đầu kỳ theo TB năm trước + phát sinh theo dữ liệu bút toán = số dư cuối kỳ tính lại, đối chiếu với TB cuối kỳ.</p>
+<p>AI thứ nhất đã soạn workpaper. AI kiểm tra <b>tự làm lại từ chứng từ</b> mà không nhìn bản đã soạn, rồi so hai bản:</p>
+<table>
+<tr><th style="width:28%">Phần của workpaper</th><th style="width:34%">So sánh hai bản</th><th>Cách AI kiểm tra xử lý</th></tr>
+<tr><td>36 tài khoản × 6 cột số (đầu kỳ, phát sinh, cuối kỳ tính lại, TB cuối kỳ, chênh lệch)</td><td>Khớp toàn bộ 216 ô</td><td>Hai lần làm độc lập ra cùng số, nên <b>giữ nguyên</b></td></tr>
+<tr><td>Tổng thể bút toán</td><td>Cả hai: 1,431 bút toán, tổng $20,510,522.17</td><td><b>Giữ nguyên</b></td></tr>
+<tr><td>Cột "FS mapping" (khoản mục trên BCTC)</td><td>Bản đã soạn ghi "Cash", "Accounts receivable"…; bản làm lại ghi "BS", "PL"</td><td>Bất đồng. Theo tiêu đề cột thì bản đã soạn đúng. Nếu AI cứ thay bằng bản làm lại thì sẽ <b>làm hỏng phần đúng</b>. Vì vậy phải phân xử dựa trên bằng chứng, chỗ không chắc thì <b>chuyển người</b></td></tr>
+</table>
+<p>AI chỉ <b>đề xuất</b> sửa, kèm nhật ký thay đổi: ô nào, giá trị trước/sau, chứng từ nào, trang/ô nào. <b>Người soát xét vẫn là người ký.</b></p>
+
+<h2>3. Thông tin nền (ghi theo mã, không ghi tên)</h2>
+<div class="q">0.1 Số năm kinh nghiệm kiểm toán/kế toán: ☐ &lt; 3 &nbsp; ☐ 3–6 &nbsp; ☐ 7–10 &nbsp; ☐ &gt; 10</div>
+<div class="q">0.2 Vai trò hiện tại: ☐ Trợ lý/Senior &nbsp; ☐ Quản lý trở lên &nbsp; ☐ Kế toán/tài chính doanh nghiệp &nbsp; ☐ Khác: ________</div>
+<div class="q">0.3 Loại đơn vị: ☐ Big-4 &nbsp; ☐ Công ty kiểm toán vừa &nbsp; ☐ Công ty kiểm toán trong nước &nbsp; ☐ Doanh nghiệp &nbsp; ☐ Khác</div>
+<div class="q">0.4 Chứng chỉ (chọn tất cả phù hợp): ☐ CPA Việt Nam &nbsp; ☐ ACCA &nbsp; ☐ CFA &nbsp; ☐ Khác &nbsp; ☐ Chưa có</div>
+<div class="q">0.5 Mức độ đã dùng công cụ AI trong công việc: ☐ 1 (chưa dùng) ☐ 2 ☐ 3 ☐ 4 ☐ 5 (dùng hằng ngày)</div>
+
+<h2 class="pb">4. Phần A. Bài toán có thực tế không?</h2>
+<p class="sub">Thang: 1 = Hoàn toàn không đồng ý · 2 = Không đồng ý · 3 = Trung lập · 4 = Đồng ý · 5 = Hoàn toàn đồng ý · N/A = Không đủ thông tin.</p>
+<table>
+<tr><th style="width:6%">#</th><th>Nhận định</th><th style="width:27%">Mức đồng ý</th></tr>
+<tr><td>A1</td><td>Quy trình "AI soạn giấy tờ làm việc → AI kiểm tra và đề xuất sửa → người soát xét xử lý các trường hợp được chuyển lên" là hợp lý trong thực tế.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A2</td><td>Trong 3–5 năm tới, quy trình trên sẽ được dùng thật ở các công ty kiểm toán hoặc doanh nghiệp.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A3</td><td>Các loại lỗi như sai số tiền, sai kỳ, bỏ sót, hay kết luận thiếu chứng từ giống lỗi tôi từng gặp ở giấy tờ làm việc do người soạn.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A4</td><td>Cách "tự tính lại từ chứng từ trước, rồi mới so với bản đã soạn" là cách có ích cho người soát xét.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A5</td><td>Bộ chứng từ mô phỏng như ví dụ ở mục 2 đủ thực tế để thử ý tưởng này.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A6</td><td>Nếu AI kiểm tra tốn thêm thời gian máy tương đương làm lại công việc một lần, chi phí đó vẫn xứng đáng nếu bắt được thêm lỗi.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A7</td><td>Tôi chỉ chấp nhận AI <b>đề xuất</b> sửa; không chấp nhận AI <b>tự động</b> sửa thẳng vào giấy tờ làm việc.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A8</td><td>Kết luận "không phát hiện vấn đề" của AI không thể thay thế chữ ký soát xét của người.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A9</td><td>Người soát xét cần thấy trích dẫn chứng từ (tài liệu, trang/ô, giá trị) cho từng đề xuất sửa.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+<tr><td>A10</td><td>Loại công cụ này chỉ tạo thêm việc cho người soát xét mà ít giá trị thực tế.</td><td class="lk">☐1 ☐2 ☐3 ☐4 ☐5 ☐N/A</td></tr>
+</table>
+<div class="q">A-mở 1. Trong tình huống nào anh/chị sẽ <b>không</b> cho AI chạm vào giấy tờ làm việc?<div class="line"></div><div class="line"></div></div>
+<div class="q">A-mở 2. Bước nào trong quy trình hiện tại sẽ được hỗ trợ nhiều nhất? Bước nào ít nhất?<div class="line"></div><div class="line"></div></div>
+<div class="q">A-mở 3. Còn thiếu điều gì để bài toán này thuyết phục người làm nghề?<div class="line"></div><div class="line"></div></div>
+
+<h2 class="pb">5. Phần B. Lỗi nào nghiêm trọng?</h2>
+<p class="sub">Với mỗi loại lỗi, xin cho biết:
+<ul>
+  <li>(a) hậu quả nếu lỗi <b>không</b> bị phát hiện (1 = rất nhẹ, 5 = rất nặng);</li>
+  <li>(b) hậu quả nếu AI <b>sửa nhầm</b> một ô đang đúng thành sai, đúng loại này (1–5);</li>
+  <li>(c) thời gian người soát xét cần để phát hiện và sửa;</li>
+  <li>(d) xếp mức.</li>
+</ul></p>
+<table>
+<tr><th style="width:5%">Mã</th><th>Loại lỗi</th><th style="width:9%">(a) 1–5</th><th style="width:9%">(b) 1–5</th><th style="width:20%">(c) Thời gian</th><th style="width:22%">(d) Mức</th></tr>
+<tr><td>L1</td><td>Số liệu trên giấy tờ làm việc không khớp chứng từ gốc</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60 phút</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L2</td><td>Ghi nhận nghiệp vụ sai kỳ (cắt kỳ)</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L3</td><td>Lỗi cộng dồn hoặc công thức làm sai tổng</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L4</td><td>Bỏ sót nghiệp vụ hoặc khoản mục trong tổng thể kiểm tra</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L5</td><td>Chọn mẫu hoặc phạm vi kiểm tra không đúng thủ tục</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L6</td><td>Kết luận không có chứng từ hỗ trợ</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L7</td><td>Dùng sai ngưỡng trọng yếu hoặc ngưỡng sai sót có thể bỏ qua</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L8</td><td>Thiếu tham chiếu chứng từ, không truy vết được</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L9</td><td>Sai đơn vị, làm tròn, hoặc tỉ lệ</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+<tr><td>L10</td><td>Lỗi trình bày hoặc định dạng, không ảnh hưởng số liệu</td><td></td><td></td><td>☐&lt;5 ☐5–15 ☐15–60 ☐&gt;60</td><td>☐Trọng yếu ☐Đáng kể ☐Hành chính</td></tr>
+</table>
+<div class="q">B1. Xếp hạng L1–L10 từ nghiêm trọng nhất đến ít nhất: <div class="line"></div></div>
+<div class="q">B2. Để bù cho <b>một</b> lần AI sửa nhầm một số liệu <b>trọng yếu</b> (đúng thành sai), AI cần sửa đúng thêm bao nhiêu lỗi <b>hành chính</b>? ☐1 ☐2 ☐5 ☐10 ☐20 ☐50 ☐Không thể bù</div>
+<div class="q">B3. Trong 100 ô đang đúng, AI sửa sai tối đa bao nhiêu ô thì anh/chị vẫn dùng công cụ? ☐0 ☐1 ☐2 ☐5 ☐10 ☐&gt; 10</div>
+<div class="q">B4. Số điểm AI chuyển lên người soát xét <b>trên mỗi giấy tờ làm việc</b> mà anh/chị chấp nhận được: ☐0–2 ☐3–5 ☐6–10 ☐11–20 ☐&gt; 20</div>
+<div class="q">B5. Trong các cảnh báo AI chuyển lên, tỉ lệ cảnh báo đúng (thật sự có lỗi) tối thiểu là bao nhiêu để anh/chị không bỏ qua cảnh báo? ☐≥ 80% ☐50–79% ☐25–49% ☐&lt; 25%</div>
+<div class="q">B-mở. Có loại lỗi nào bị thiếu trong bảng? Có loại nào nên gộp chung?<div class="line"></div><div class="line"></div></div>
+
+<h2>6. Góp ý thêm (không bắt buộc)</h2>
+<div class="q">Điều anh/chị thấy <b>thiếu thực tế nhất</b> trong cách đặt vấn đề ở trên:<div class="line"></div><div class="line"></div></div>
+<div class="q">Anh/chị có sẵn lòng tham gia một buổi khoảng 60 phút sau này để xem bản demo và nhận xét vài trường hợp cụ thể? ☐ Có &nbsp; ☐ Không</div>
+
+<p style="margin-top:14px"><b>Xin chân thành cảm ơn anh/chị đã dành thời gian.</b></p>
+
+</body>
+</html>

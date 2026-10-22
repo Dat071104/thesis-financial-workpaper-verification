@@ -1,0 +1,198 @@
+{
+  "generated": "2026-10-09T01:03:15+07:00",
+  "author": "bounded evidence worker (gpt-6-luna, max)",
+  "task": "PREP-1b T9 extractability evidence only",
+  "runtime": {
+    "python": "3.12.14",
+    "pypdf": "6.10.0",
+    "openpyxl": "3.1.5"
+  },
+  "runtime_checks": {
+    "persistent_memory": "not used",
+    "memory_summary": "No memory_summary was present in the inherited task context.",
+    "neutral_v2_AGENTS_check": "Owner waiver: only the neutral-V2 check is waived for PREP-1b.",
+    "first_dispatch_path_clarification": "Root clarified repository root as D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08 and provided the exact skill paths after the initial dispatch used the workspace cwd. This corrected path ambiguity; no input substitution was made."
+  },
+  "scope_and_compliance": {
+    "source_root_read_only": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\inputs",
+    "output_dir_only_writable": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B\\EVID",
+    "budget": "$0",
+    "web_network_provider_api_docker_replay_grading_benchmark_agent": "not used",
+    "credentials_or_env": "not read",
+    "prohibited_inputs": "No W0 or review_tasks workbooks, templates, tests, rubric, gold, judge, score, or outcome fields were read. The sampled D evidence XLSX files were read read-only as explicitly assigned.",
+    "data_copies": "No source documents or cell values/text excerpts copied to outputs; only paths, file hashes, counts, sheet names, row indices, and qualitative structure classifications recorded. Bounded PDF excerpts were inspected in memory only.",
+    "all_binder_file_hashes_recorded": true
+  },
+  "governance_inputs_read": [
+    {
+      "path": "D:\\GRADUATION_THESIS\\AUTO_69_R417_CODEX\\ADVISOR_DIRECTIVES_2026-09-23\\06_PROMPT_LUNA_EXECUTOR_CONTRACT.md",
+      "sha256": "97c5438d3c61ca34960a79512730a36f4632127be55a2d55e30c676c2df94b8a",
+      "read_scope": "exact required contract or skill"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-workspace-rules\\SKILL.md",
+      "sha256": "61a4f943ccf55882533974f83cf5c00572571d27332c3c78bc35a58c25fa51af",
+      "read_scope": "exact required contract or skill"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-fab-harness-facts\\SKILL.md",
+      "sha256": "46a3f1ac5c9ddc5cf841ef34ad792284ec5db95f8ee59d609b61cea09447d62d",
+      "read_scope": "exact required contract or skill"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\SKILL.md",
+      "sha256": "9f00d5f96562e291616bc5362fc996591b63f265051b608f243a12b90f04a816",
+      "read_scope": "exact required contract or skill"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\01_PLAN_LOI_D4.md",
+      "sha256": "94a8b6e0ccc2c12e9cff319cd6a3bcc0e88cd0e822dbf93895c40d56a85e04c1",
+      "read_scope": "§2.3 VALUE evidence contract used; initial fixed line-window also displayed adjacent §2.4 opening, which was not used"
+    }
+  ],
+  "source_inventory": {
+    "root": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\inputs",
+    "binder_order": [
+      "manufacturing_v1_01",
+      "manufacturing_v1_02",
+      "manufacturing_v1_03",
+      "staffing_v1_01",
+      "staffing_v1_02",
+      "staffing_v1_03"
+    ],
+    "file_count": 1029,
+    "extension_counts": {
+      ".csv": 3,
+      ".docx": 1,
+      ".pdf": 684,
+      ".txt": 5,
+      ".xlsx": 336
+    },
+    "per_binder_extension_counts": {
+      "manufacturing_v1_01": {
+        ".csv": 1,
+        ".docx": 1,
+        ".pdf": 128,
+        ".xlsx": 60
+      },
+      "manufacturing_v1_02": {
+        ".pdf": 129,
+        ".txt": 1,
+        ".xlsx": 60
+      },
+      "manufacturing_v1_03": {
+        ".csv": 1,
+        ".pdf": 129,
+        ".txt": 1,
+        ".xlsx": 60
+      },
+      "staffing_v1_01": {
+        ".pdf": 99,
+        ".txt": 1,
+        ".xlsx": 52
+      },
+      "staffing_v1_02": {
+        ".csv": 1,
+        ".pdf": 100,
+        ".txt": 1,
+        ".xlsx": 52
+      },
+      "staffing_v1_03": {
+        ".pdf": 99,
+        ".txt": 1,
+        ".xlsx": 52
+      }
+    },
+    "reported_count_check": {
+      "reported": {
+        ".pdf": 684,
+        ".xlsx": 336,
+        ".csv": 3,
+        ".txt": 5,
+        ".docx": 1
+      },
+      "observed": {
+        ".csv": 3,
+        ".docx": 1,
+        ".pdf": 684,
+        ".txt": 5,
+        ".xlsx": 336
+      },
+      "matches": true
+    },
+    "hash_algorithm": "SHA-256 over each regular file's raw bytes",
+    "inventory_csv": "evid_inventory.csv",
+    "inventory_csv_sha256": "680e7caaa584c68d5e8f064dac4555fe8e58f36e427703763331422022b2fbf1"
+  },
+  "sampling": {
+    "seed": 20261009,
+    "pdf_rule": "For each binder in fixed BINDERS order, sort case-insensitive by relative POSIX path; a single random.Random(20261009) stream samples min(5, available) without replacement from each stratum; observed 5 from each of 6 binders.",
+    "xlsx_rule": "Allocate 10 proportionally across binder XLSX counts by Hamilton largest remainder (lexical binder tie-break), then use a separate random.Random(20261009) stream to sample without replacement from each binder's case-insensitively sorted relative POSIX paths.",
+    "pdf_sample": [
+      "manufacturing_v1_01/pbc_package/documents/inventory_purchase_support/PO-3535 Purchase Order.pdf",
+      "manufacturing_v1_01/planning/Financial Audit Planning Inputs.pdf",
+      "manufacturing_v1_01/pbc_package/documents/bank_statements/OCT25 Payroll Stmt.pdf",
+      "manufacturing_v1_01/pbc_package/documents/inventory_purchase_support/RCV-81050 Goods Received Note.pdf",
+      "manufacturing_v1_01/pbc_package/documents/bank_statements/JAN25 Payroll Stmt.pdf",
+      "manufacturing_v1_02/pbc_package/documents/inventory_purchase_support/PO-3502 Purchase Order.pdf",
+      "manufacturing_v1_02/planning/Financial Audit Planning Inputs.pdf",
+      "manufacturing_v1_02/pbc_package/documents/inventory_purchase_support/PO-3533 Purchase Order.pdf",
+      "manufacturing_v1_02/pbc_package/documents/bank_statements/JAN26 Operating Stmt.pdf",
+      "manufacturing_v1_02/pbc_package/documents/inventory_purchase_support/PO-3547 Supplier Invoice 2025-0386.pdf",
+      "manufacturing_v1_03/pbc_package/documents/inventory_purchase_support/PO-3527 Supplier Invoice 2025-0747.pdf",
+      "manufacturing_v1_03/pbc_package/documents/inventory_purchase_support/RCV-81033 Goods Received Note.pdf",
+      "manufacturing_v1_03/pbc_package/documents/inventory_purchase_support/RCV-81009 Goods Received Note.pdf",
+      "manufacturing_v1_03/pbc_package/documents/journal_entries/Journal Volume Summary 2024.pdf",
+      "manufacturing_v1_03/planning/Initial Engagement and Opening Balances Memo.pdf",
+      "staffing_v1_01/planning/Assertion-Level Risk Assessment.pdf",
+      "staffing_v1_01/direct_to_auditor/Loan Confirmation 2025.pdf",
+      "staffing_v1_01/pbc_package/documents/Interim Trial Balance 6.30.2025.pdf",
+      "staffing_v1_01/pbc_package/documents/bank_statements/SEP25 Payroll Stmt.pdf",
+      "staffing_v1_01/pbc_package/documents/bank_statements/MAR25 Payroll Stmt.pdf",
+      "staffing_v1_02/pbc_package/documents/agreements/Quoxmark Personnel - Zemvortex Zimvorne Holdings Inc Staffing Service-5fd2c7.pdf",
+      "staffing_v1_02/pbc_package/documents/bank_statements/OCT25 Operating Stmt.pdf",
+      "staffing_v1_02/pbc_package/documents/bank_statements/NOV25 Operating Stmt.pdf",
+      "staffing_v1_02/pbc_package/documents/agreements/Quoxmark Personnel - Zemvortex Vultane Services LLC Staffing Services-46539b.pdf",
+      "staffing_v1_02/pbc_package/documents/Loan Statement 2025.pdf",
+      "staffing_v1_03/pbc_package/documents/invoices/quaxinov zaxburg holdings inc DUE-2025-8025.pdf",
+      "staffing_v1_03/pbc_package/documents/bank_statements/APR25 Payroll Stmt.pdf",
+      "staffing_v1_03/planning/Audit Selection Plan.pdf",
+      "staffing_v1_03/planning/Sampling Methodology.pdf",
+      "staffing_v1_03/pbc_package/documents/bank_statements/JAN26 Operating Stmt.pdf"
+    ],
+    "xlsx_sample": [
+      "manufacturing_v1_01/pbc_package/inventory/Inventory Detail 12 31 25.xlsx",
+      "manufacturing_v1_01/pbc_package/revenue/Shipment and Delivery Log 2025.xlsx",
+      "manufacturing_v1_02/pbc_package/Package Index.xlsx",
+      "manufacturing_v1_02/pbc_package/debt/Debt Maturity Schedule 12 31 25.xlsx",
+      "manufacturing_v1_03/pbc_package/revenue/Credit Memo Register 2025.xlsx",
+      "manufacturing_v1_03/pbc_package/documents/payroll/Payroll Register IPE Control 2025.xlsx",
+      "staffing_v1_01/pbc_package/cash/Interbank Transfer Activity 2025.xlsx",
+      "staffing_v1_01/pbc_package/documents/Income Statement.xlsx",
+      "staffing_v1_02/pbc_package/ap_and_accruals/Payments - January 2026.xlsx",
+      "staffing_v1_03/pbc_package/debt/Note Payable Rollforward and Amort Schedule 2025.xlsx"
+    ],
+    "sample_csv_sha256": "29eeea25b4fec23a2ef93da0429a58a96192af73dfaf64d59ce4099a0856f542",
+    "parenthesized_numeric_context_review": "13 PDF regex candidates in this sample; manual context review identifies 2 financial-negative amount contexts (one in each planning-input PDF), 10 telephone area codes, and 1 year heading.",
+    "pdf_review_criteria": {
+      "linear_rows": "Extracted record fields stay together in one text line with stable-enough ordering; headers may still rely on spacing.",
+      "mixed_rows": "At least one relevant table header, row, or field wraps/splits across extracted lines or columns are compressed/implied.",
+      "linewise_fields": "Label/value fields are extractable as lines, but the source is not a stable rectangular table.",
+      "garbling": "Marker scan covers all extracted PDF text for replacement/control characters and selected mojibake strings; it does not prove visual or semantic fidelity. No OCR or image rendering was run, so scan-only regions or text-image disagreement may remain undetected."
+    },
+    "xlsx_review_criteria": "Workbook read with openpyxl read_only=True and data_only=False; period/value row flags and header heuristics are structural evidence only. Manual notes identify date/title rows separated from value rows.",
+    "numeric_pattern_definitions": {
+      "comma_decimal_candidates": "comma followed by 1-2 fractional digits with no trailing decimal point/group; 0 means no such extracted token, not that comma-grouped US financial notation is absent.",
+      "comma_grouped_number_candidates": "1-3 leading digits plus one or more comma-three-digit groups, with optional period fraction.",
+      "decimal_point_candidates": "decimal-point number not embedded in a comma-grouped token.",
+      "parenthesized_negative_candidates": "any parenthesized numeric token; manual context review is needed because phone area codes and years also match.",
+      "percent_candidates": "numeric token followed by a percent sign."
+    },
+    "numeric_and_row_limit": "Regex hits and extracted text row layouts show observed text-layer content only; no original-image or independent source comparison was made, so they do not establish lossless extraction or prove that nothing was lost."
+  },
+  "output_hashes_at_receipt_generation": {
+    "EVID_EXTRACT.py": "28c24ecadbb7ffff40dd8ff38716829963ba4378a91fda6b54dbca641b0be152",
+    "evid_inventory.csv": "680e7caaa584c68d5e8f064dac4555fe8e58f36e427703763331422022b2fbf1",
+    "evid_sample.csv": "29eeea25b4fec23a2ef93da0429a58a96192af73dfaf64d59ce4099a0856f542"
+  }
+}

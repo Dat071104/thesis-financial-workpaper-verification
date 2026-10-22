@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-10-09T01:07:23.475947+07:00",
+  "task": "T9",
+  "label": "V-pdf",
+  "seed": 20261009,
+  "sample_count": 5,
+  "implementation": "controller standalone pypdf read; worker measurement regex definitions replicated; worker extractor not imported",
+  "checks": [
+    {
+      "file": "staffing_v1_02/pbc_package/documents/bank_statements/OCT25 Operating Stmt.pdf",
+      "result": "PASS",
+      "metadata": {
+        "pages": 3,
+        "nonempty_pages": 3,
+        "characters": 5898,
+        "comma_decimal_candidates": 0,
+        "comma_grouped_number_candidates": 71,
+        "decimal_point_candidates": 7,
+        "parenthesized_negative_candidates": 1,
+        "percent_candidates": 0,
+        "sha256": "f94fe41d4faeb4711fa9e4f7b3c9af0154a58ea4920b26c38c7644b561524df9"
+      },
+      "mismatches": {},
+      "garble_control_replacement": 0,
+      "mojibake_markers": 0,
+      "worker_table_status": "linear_rows",
+      "text_layout_scope": "Text layer re-extracted; no rendering/OCR; no claim of lossless PDF fidelity"
+    },
+    {
+      "file": "staffing_v1_03/pbc_package/documents/bank_statements/JAN26 Operating Stmt.pdf",
+      "result": "PASS",
+      "metadata": {
+        "pages": 2,
+        "nonempty_pages": 2,
+        "characters": 3009,
+        "comma_decimal_candidates": 0,
+        "comma_grouped_number_candidates": 15,
+        "decimal_point_candidates": 7,
+        "parenthesized_negative_candidates": 1,
+        "percent_candidates": 0,
+        "sha256": "cc1367de533d574cae343a4244d25f20ff53e6f8d739a0b056a44118c3bd028a"
+      },
+      "mismatches": {},
+      "garble_control_replacement": 0,
+      "mojibake_markers": 0,
+      "worker_table_status": "linear_rows",
+      "text_layout_scope": "Text layer re-extracted; no rendering/OCR; no claim of lossless PDF fidelity"
+    },
+    {
+      "file": "staffing_v1_03/pbc_package/documents/invoices/quaxinov zaxburg holdings inc DUE-2025-8025.pdf",
+      "result": "PASS",
+      "metadata": {
+        "pages": 1,
+        "nonempty_pages": 1,
+        "characters": 384,
+        "comma_decimal_candidates": 0,
+        "comma_grouped_number_candidates": 2,
+        "decimal_point_candidates": 0,
+        "parenthesized_negative_candidates": 0,
+        "percent_candidates": 0,
+        "sha256": "656ba6130eed70646ac27690393297a2f0d8f0e580581d480421c0968d7667d4"
+      },
+      "mismatches": {},
+      "garble_control_replacement": 0,
+      "mojibake_markers": 0,
+      "worker_table_status": "linewise_fields",
+      "text_layout_scope": "Text layer re-extracted; no rendering/OCR; no claim of lossless PDF fidelity"
+    },
+    {
+      "file": "manufacturing_v1_02/planning/Financial Audit Planning Inputs.pdf",
+      "result": "PASS",
+      "metadata": {
+        "pages": 9,
+        "nonempty_pages": 9,
+        "characters": 11665,
+        "comma_decimal_candidates": 0,
+        "comma_grouped_number_candidates": 0,
+        "decimal_point_candidates": 12,
+        "parenthesized_negative_candidates": 1,
+        "percent_candidates": 1,
+        "sha256": "1250ca336cd0dd912c90ee6767b536daa3e97b1ac3ee42c1b4fb09260711f664"
+      },
+      "mismatches": {},
+      "garble_control_replacement": 0,
+      "mojibake_markers": 0,
+      "worker_table_status": "linewise_fields",
+      "text_layout_scope": "Text layer re-extracted; no rendering/OCR; no claim of lossless PDF fidelity"
+    },
+    {
+      "file": "staffing_v1_03/pbc_package/documents/bank_statements/APR25 Payroll Stmt.pdf",
+      "result": "PASS",
+      "metadata": {
+        "pages": 2,
+        "nonempty_pages": 2,
+        "characters": 2861,
+        "comma_decimal_candidates": 0,
+        "comma_grouped_number_candidates": 8,
+        "decimal_point_candidates": 12,
+        "parenthesized_negative_candidates": 1,
+        "percent_candidates": 0,
+        "sha256": "7c0f2eed944ee7519f88410a03379a03f1dc9015cfd92a61925f87b7afe44541"
+      },
+      "mismatches": {},
+      "garble_control_replacement": 0,
+      "mojibake_markers": 0,
+      "worker_table_status": "linear_rows",
+      "text_layout_scope": "Text layer re-extracted; no rendering/OCR; no claim of lossless PDF fidelity"
+    }
+  ],
+  "status": "PASS"
+}

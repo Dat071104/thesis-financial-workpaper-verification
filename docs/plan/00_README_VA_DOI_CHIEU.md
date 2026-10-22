@@ -1,5 +1,17 @@
 # FAB D4: plan lõi hợp nhất, đối chiếu checklist đóng vòng
 
+> **Cập nhật 2026-10-10:**
+> - PREP-1b đã được phán quyết: ACCEPTED, PASS WITH ISSUES. Plan lên v3 + **A2** (`07_PHAN_QUYET_PREP1B_2026-10-10.md`).
+> - Thêm kiểm kê ngân sách ba gói (`08`), brief cho thầy (`09`), prompt E0 smoke ≤ $5 (`10`).
+> - Handoff cho phiên sau: `11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md`.
+> - Bước tiếp: owner chạy E0 → họp thầy.
+
+> **Cập nhật 2026-10-09:**
+> - PREP-1 đã được phán quyết: ACCEPTED, PASS WITH ISSUES.
+> - Plan và registry lên **v3 (Amendment A1)** theo review Sol 6.1. Xem `04_PHAN_QUYET_PREP1_SOL61_AMENDMENT_A1.md`.
+> - Bước tiếp: PREP-1b (`05_PROMPT_SOL_PREP1B_ADDENDUM.md`).
+> - Phần dưới đây là bản ghi ngày 10/08, giữ nguyên.
+
 **Ngày:** 2026-10-08. **Người viết:** Claude (plan owner). **Trả lời cho:** `FAB_D4_FINAL_ADVISOR_HANDOFF_2026-10-07` (Sol), zip sha `307cf83c…40bc` (đã kiểm khớp).
 
 **Trạng thái:** DRAFT. **EXECUTION HOLD**, kể cả PREP-1. Chưa ký freeze. Không có run, API, Docker hay grading nào được thực hiện. STATE và các file frozen không bị sửa.

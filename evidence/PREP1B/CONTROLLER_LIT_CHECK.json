@@ -1,0 +1,133 @@
+{
+  "generated_at": "2026-10-09T01:04:01.975153+07:00",
+  "task": "T1b",
+  "status": "PASS",
+  "same_method_rows": 0,
+  "seed": 20261009,
+  "sources_reopened": [
+    {
+      "work": "Large Language Models Cannot Self-Correct Reasoning Yet (Huang et al.)",
+      "URL": "https://arxiv.org/pdf/2310.01798"
+    },
+    {
+      "work": "Universal Self-Consistency for Large Language Model Generation (Chen et al.)",
+      "URL": "https://arxiv.org/pdf/2311.17311"
+    },
+    {
+      "work": "CRITIC: Large Language Models Can Self-Correct with Tool-Interactive Critiquing (Gou et al.)",
+      "URL": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf"
+    }
+  ],
+  "checks": [
+    {
+      "work": "Huang et al.",
+      "label": "V-pdf",
+      "location": "PDF pp.1-4, Sections1-3; primary text explicitly scopes intrinsic self-correction without external feedback",
+      "result": "PASS"
+    },
+    {
+      "work": "Universal Self-Consistency",
+      "label": "V-pdf",
+      "location": "Section3 PDFp.2 and Section4 PDFp.4: multiple sampled responses, LLM consistency selection, free-form tasks",
+      "result": "PASS"
+    },
+    {
+      "work": "CRITIC",
+      "label": "V-pdf",
+      "location": "Figure2 and Algorithm1 PDFpp.3-4: external-tool verification followed by critique-based revision",
+      "result": "PASS"
+    },
+    {
+      "work": "Cameron & Miller (extra scope check)",
+      "label": "V-pdf",
+      "URL": "https://faculty.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_Cluster_Robust_October152013.pdf",
+      "location": "SectionsVIC.2-VIC.3, printedpp.32-34",
+      "result": "PASS, qualified near-final2013version; six-point weighting forG<10 and bootstrap-distribution diagnostics; not blanket approval of plan statistic"
+    }
+  ],
+  "controller_fetch_actions": [
+    {
+      "action": "open",
+      "URL": "https://arxiv.org/pdf/2310.01798"
+    },
+    {
+      "action": "open",
+      "URL": "https://arxiv.org/pdf/2311.17311"
+    },
+    {
+      "action": "open",
+      "URL": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf"
+    },
+    {
+      "action": "open section",
+      "URL": "https://arxiv.org/pdf/2311.17311",
+      "line": 80
+    },
+    {
+      "action": "open section",
+      "URL": "https://proceedings.iclr.cc/paper_files/paper/2024/file/fef126561bbf9d4467dbb8d27334b8fe-Paper-Conference.pdf",
+      "line": 130
+    },
+    {
+      "action": "open",
+      "URL": "https://faculty.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_Cluster_Robust_October152013.pdf",
+      "line": 1070
+    },
+    {
+      "action": "find",
+      "URL": "https://faculty.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_Cluster_Robust_October152013.pdf",
+      "pattern": "Webb"
+    },
+    {
+      "action": "find",
+      "URL": "https://faculty.econ.ucdavis.edu/faculty/cameron/research/Cameron_Miller_Cluster_Robust_October152013.pdf",
+      "pattern": "wild cluster bootstrap"
+    },
+    {
+      "action": "open",
+      "URL": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015.pdf"
+    },
+    {
+      "action": "find",
+      "URL": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015.pdf",
+      "pattern": "Webb (2014)",
+      "result": "no match"
+    },
+    {
+      "action": "find",
+      "URL": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015.pdf",
+      "pattern": "Cautions",
+      "result": "no match"
+    },
+    {
+      "action": "find",
+      "URL": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015.pdf",
+      "pattern": "Webb",
+      "result": "published few-clusters paragraphs verified"
+    }
+  ],
+  "controller_query_count": 1,
+  "controller_fetch_count": 12,
+  "total_queries": 20,
+  "total_fetches": 36,
+  "claim_scope": "No full-chain hit found within bounded search; combination value remains for empirical H2/component contrasts.",
+  "controller_query_log": [
+    {
+      "query": "Cameron Miller Practitioners Guide Cluster Robust Inference 2015 final PDF site:cameron.econ.ucdavis.edu OR site:faculty.econ.ucdavis.edu OR site:jhr.uwpress.org",
+      "engine": "web search",
+      "date_local": "2026-10-09",
+      "purpose": "Verify requested published2015edition instead of2013near-final author draft"
+    }
+  ],
+  "published_version_check": {
+    "label": "V-pdf",
+    "URL": "https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015.pdf",
+    "publication_identity": "Firstpage copyright2015, Journal of Human Resources50(2), Cameron andMiller",
+    "locations": "VI.C.2–VI.C.3, printedpp344–346; PDFpp27–29",
+    "status": "PASS",
+    "correction_count": 1,
+    "reason": "Replace2013near-final source with requested publishedprimary; retain priorfetchhistory",
+    "worker_supplemental_fetches": 0,
+    "empirical_limit": "This source does not establish coverage/validity of the specific D4 statistic or value of method combination."
+  }
+}

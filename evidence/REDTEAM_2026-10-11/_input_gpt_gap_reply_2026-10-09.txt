@@ -1,0 +1,827 @@
+tổng hợp cho tôi toàn bộ 1 cách chi tiết , về toàn bộ project, những gì đã, và sẽ làm ý nghĩa từng phần ( dùng rõ, step 1 2 3 , phase ( có subphases meaning), output là PDF file + report tại chat 1 cách chuyên nghiệp trình bày thầy, input là gì output là gì, clear research gap là gì, fill thêm cả 6 mục này, cũng như là "D:\GRADUATION_THESIS\DIRECTION_4_PARTNER_ROADMAP_SIMPLE_2026-10-07.docx", đây là bản tóm gọn vừa đủ, reply gần nhất của gpt ( ngày 9/11) về gap các thứ 
+
+<pasted_content id="ef15">
+Đúng: sau khi kiểm lại các nguồn thật, **không nên nói “chưa ai làm verification cho AI trong finance”**. Câu đó hiện sai và rất dễ bị hội đồng bắt.
+
+Research gap của mình phải hẹp hơn nhưng cũng **mạnh hơn về mặt CS**:
+
+> **Đã có financial-agent benchmark, financial error detection, structured financial verification, evidence-grounded revision, independent verification và correction/corruption analysis. Nhưng tôi chưa tìm thấy công trình nào nghiên cứu đầy đủ bài toán: một LLM đã tạo ra multi-document financial workpaper → một verifier phải sửa artifact đó → đo riêng lỗi được sửa và nội dung đúng bị phá → so sánh evidence-first independent reconstruction với standard review dưới cùng model/compute → và chỉ sửa khi discrepancy được source evidence hỗ trợ.**
+
+Đó mới là gap nên mang đi nói với partner và sau đó với thầy.
+
+Dưới đây là report tôi sẽ dùng.
+
+---
+
+# Báo cáo Direction 4 — Research Gap, Closest Work và hướng contribution
+
+## 0. Đề tài thực sự đang nghiên cứu cái gì?
+
+Tên umbrella vẫn là hướng 4 của thầy:
+
+### **Nghiên cứu kỹ thuật kiểm chứng và kiểm soát rủi ro đầu ra của LLM trong tài chính**
+
+Nhưng research problem cụ thể không phải “fact-check financial answer” chung chung.
+
+Nó là:
+
+> **Khi một LLM/AI agent đã tạo ra một financial workpaper, làm thế nào để một AI verifier phát hiện và sửa lỗi mà không làm hỏng những phần vốn đã đúng?**
+
+Input:
+
+\[
+(W_0,D,P)
+\]
+
+- \(W_0\): workpaper do AI tạo;
+- \(D\): chứng từ nguồn;
+- \(P\): procedure / task instruction.
+
+Output:
+
+\[
+(F,W_1,a)
+\]
+
+- \(F\): findings — lỗi gì, ở đâu, evidence nào chứng minh;
+- \(W_1\): artifact sau verification/repair;
+- \(a\): `ACCEPT / REPAIR / ESCALATE`.
+
+Đây mới là **Computer Science problem**: verification + evidence-grounded reasoning + controlled artifact editing + safe decision making.
+
+---
+
+# 1. Trước tiên: có ai làm gần giống chưa?
+
+## Có. Và một số paper rất gần.
+
+Điều quan trọng là phải biết **họ đã chiếm phần nào**, để mình không claim novelty sai.
+
+### Closest-work matrix
+
+| Work | Đã làm gì | Gần đề tài mình ở đâu? | Phần chưa giải quyết mà mình nhắm tới |
+|---|---|---|---|
+| **FinancialAuditBench (2026)** | 45 completion + 45 review tasks trên financial audit workpapers; reviewer nhận completed workpaper + supporting files và được yêu cầu sửa lỗi trong khi giữ phần đúng. Best reviewer tăng strict pass từ 28.89% lên 62.22%, nhưng vẫn không sửa hết và một số workpaper còn tệ hơn sau review. [arXiv](https://arxiv.org/abs/2609.32835) | **Closest domain/task substrate.** Họ đã có đúng setting “review and correct workpaper”. | Chủ yếu báo aggregate scores; chưa tách đầy đủ criterion-level `wrong→right`, `right→wrong`, chưa nghiên cứu EIR/independent reconstruction như intervention chính. |
+| **From Answers to Audit Opinions: Cost-Aware Expert Verification of Financial Artifacts from Tool-Using LLM Agents — HCOMP 2026** | Peer-reviewed ACM HCOMP paper; verify financial artifacts từ tool-using agents bằng audit certificates, provenance, formulas, scope limits và 4 audit-opinion labels; có expert adjudication và blind re-audit. [SIGWEB](https://www.sigweb.org/toc/hcomp26.html?utm_source=chatgpt.com) | **Collision mạnh nhất với “financial artifact verification”.** | Nó tập trung vào **verification/certification/opinion**, không phải transformation của một filled workpaper qua **repair + preservation**, và abstract không mô tả independent masked reconstruction + correction/corruption experiment. |
+| **FinED-Bench (2026)** | Benchmark hơn 900 financial documents, 9 scenarios, đo khả năng LLM phát hiện financial errors. [arXiv](https://arxiv.org/abs/2608.12342?utm_source=chatgpt.com) | Chứng minh LLM financial reviewer/error detector là một problem thật. | **Detection**, không phải workpaper repair, không đo collateral corruption của phần đúng. |
+| **AUDITFLOW (2026)** | Xây symbolic XBRL/US-GAAP environment, graph-grounded multi-agent verification + deterministic checking; output audit verdict, expected value, evidence trail và trustworthiness score. [arXiv](https://arxiv.org/abs/2606.03031?utm_source=chatgpt.com) | Collision mạnh với “evidence-grounded financial verification + deterministic tools”. | Structured XBRL verification, không phải sửa pre-populated agent workpaper; không nghiên cứu correction/preservation transformation như mình. |
+| **FinVerBench (2026)** | Financial statement numerical-consistency verification; arithmetic, cross-statement, YoY, magnitude errors; đặc biệt nhấn mạnh calibration và false-positive problem. [arXiv](https://arxiv.org/abs/2605.29586?utm_source=chatgpt.com) | Rất quan trọng cho numeric/deterministic baseline và evaluator validity. | Không làm multi-document audit workpaper repair. |
+| **RARR — ACL 2023** | Tìm external evidence, sửa unsupported LM output, đồng thời cố preserve original content. [ACL Anthology](https://aclanthology.org/2023.acl-long.910/?utm_source=chatgpt.com) | **Rất gần generic concept “evidence-grounded repair + preservation”.** | Là text-generation revision, không phải spreadsheet/workpaper artifact + audit procedure + criterion transitions. |
+| **Chain-of-Verification — Findings ACL 2024** | Draft → tạo verification questions → trả lời verification questions **độc lập để tránh bias bởi draft** → final answer. [ACL Anthology](https://aclanthology.org/2024.findings-acl.212/?utm_source=chatgpt.com) | Collision trực tiếp với ý “đừng nhìn answer cũ trước khi verify”. | Không phải financial artifact repair; không có workpaper preservation/corruption analysis. |
+| **CRITIC — ICLR 2024** | LLM dùng external tools để critique rồi sửa output của chính nó. [ICLR Proceedings](https://proceedings.iclr.cc/paper_files/paper/2024/hash/fef126561bbf9d4467dbb8d27334b8fe-Abstract-Conference.html?utm_source=chatgpt.com) | Chứng minh “tool-assisted critique + revise” đã có từ trước. | Generic QA/code/toxicity; không phải financial workpapers, không nghiên cứu safe artifact preservation. |
+| **Correction and Corruption (2026)** | Formalize riêng correction rate và corruption rate cho một protocol step. [arXiv](https://arxiv.org/abs/2604.18245?utm_source=chatgpt.com) | Gần như trực tiếp với CR/KR của mình. | Metric/framework generic; không đưa ra EIR cho finance/workpaper. |
+| **Anchoring Bias in LLM-as-a-Judge (2026)** | Prior-score metadata làm LLM judge bị anchor; trong categorical data, anchors block 48% corrections và flip 10.18% correct judgments sang wrong label. [arXiv](https://arxiv.org/abs/2608.25869?utm_source=chatgpt.com) | Cho lý do để nghi ngờ existing answer có thể bias reviewer. | Không phải financial workpaper; không chứng minh anchoring là nguyên nhân trong FAB. |
+| **PCAOB AS 1105** | Chuẩn audit chính thức: recalculation = kiểm mathematical accuracy; reperformance = **independent execution** của procedure/control. [Default](https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105?trk=article-ssr-frontend-pulse_little-text-block\&utm_source=chatgpt.com) | Cho grounding chuyên môn rất đẹp cho EIR. | Đây là auditing principle, **không phải AI novelty**. |
+
+---
+
+# 2. Paper nào gần đề tài mình nhất?
+
+Nếu xếp theo mức độ đe dọa novelty hiện tại, tôi sẽ đặt:
+
+### **#1 — FinancialAuditBench**
+
+Vì đây là **đúng domain + đúng workpaper + đúng review-and-correct setting**.
+
+FAB không chỉ nói AI làm audit. Nó có hẳn 45 review tasks; mỗi reviewer nhận cùng completed workpaper + supporting documents và được yêu cầu sửa potential errors while preserving correct work. Tất cả model đều cải thiện trung bình, nhưng một số individual workpaper bị giảm điểm sau correction; best model vẫn chỉ đạt 62.22% strict post-review. [arXiv](https://arxiv.org/abs/2609.32835)
+
+Do đó mình **không thể claim**:
+
+> “Chưa ai dùng LLM để review và sửa audit workpaper.”
+
+Họ đã làm.
+
+---
+
+## #2 — From Answers to Audit Opinions, ACM HCOMP 2026
+
+Paper này rất quan trọng vì trước đây plan chưa nhấn mạnh nó đủ.
+
+Nó làm **verification of financial artifacts from tool-using LLM agents**, không chỉ QA. Nó xây audit certificate linking claims to provenance, formulas, verification outcomes, scope limitations và Critical Artifact Matters; sau đó dùng cost-aware expert verification, injected failures và blind re-audit. Đây là paper peer-reviewed trong proceedings ACM HCOMP 2026. [SIGWEB](https://www.sigweb.org/toc/hcomp26.html?utm_source=chatgpt.com)
+
+Vậy mình cũng **không thể claim**:
+
+> “Chưa ai nghiên cứu verification của agent-generated financial artifacts.”
+
+Đã có.
+
+Nhưng nó cũng giúp research gap của mình sắc hơn:
+
+> Họ **verify/certify artifact**; mình nghiên cứu **safe repair transformation** của một pre-existing financial workpaper.
+
+---
+
+## #3 — RARR
+
+RARR là một collision về method mà không được bỏ qua.
+
+RARR đã:
+
+> tìm external attribution → post-edit unsupported content → cố preserve original output.
+
+Đây khá giống:
+
+> evidence → repair → preservation.
+
+Và nó là ACL 2023 Long Paper, không phải obscure preprint. [ACL Anthology](https://aclanthology.org/2023.acl-long.910/?utm_source=chatgpt.com)
+
+Vậy novelty cũng **không thể là**:
+
+> “Dùng evidence để sửa output mà giữ phần đúng.”
+
+Đã có.
+
+---
+
+## #4 — CoVe
+
+CoVe còn giết một claim khác:
+
+> “Chúng ta mới vì bắt model giải độc lập trước khi xem answer cũ.”
+
+Không.
+
+CoVe explicitly trả lời verification questions independently để không bị bias bởi other responses. [ACL Anthology](https://aclanthology.org/2024.findings-acl.212/?utm_source=chatgpt.com)
+
+Do đó **independence/masking đơn lẻ không phải novelty**.
+
+---
+
+# 3. Vậy research gap thật sự còn lại là gì?
+
+Đây là phần quan trọng nhất.
+
+## Gap KHÔNG phải
+
+Không được viết:
+
+> No prior work verifies LLM financial outputs.
+
+Sai.
+
+Không được viết:
+
+> No prior work independently re-checks an answer.
+
+Sai.
+
+Không được viết:
+
+> No prior work uses evidence to repair LLM outputs.
+
+Sai.
+
+Không được viết:
+
+> No prior work measures correction and corruption.
+
+Sai.
+
+Không được viết:
+
+> No prior work verifies financial artifacts.
+
+Sau HCOMP 2026, câu này cũng sai.
+
+---
+
+# 4. Research gap defendable hiện tại
+
+Tôi sẽ chia thành **4 khoảng trống nối với nhau**.
+
+## Gap A — Workpaper **repair transformation** chưa được phân tích đủ sâu
+
+FAB đã có before/after review, nhưng paper chủ yếu report:
+
+- strict pass;
+- partial credit;
+- aggregate before/after.
+
+Họ cũng nói một số workpaper **worsen after correction**, nhưng không biến quá trình review thành một criterion-level repair study hoàn chỉnh. [arXiv](https://arxiv.org/abs/2609.32835)
+
+Scientific object của mình là:
+
+\[
+FAIL \rightarrow PASS
+\]
+
+versus
+
+\[
+PASS \rightarrow FAIL.
+\]
+
+Tức:
+
+> một reviewer sửa được lỗi nào **và đồng thời làm hỏng cái gì**?
+
+Đây là gap evaluation rõ.
+
+---
+
+# 5. Gap B — Detection/verification và **repair safety** là hai bài toán khác nhau
+
+FinED detects errors. [arXiv](https://arxiv.org/abs/2608.12342?utm_source=chatgpt.com)
+
+FinVerBench verifies numerical consistency. [arXiv](https://arxiv.org/abs/2605.29586?utm_source=chatgpt.com)
+
+AUDITFLOW generates verdict/evidence/expected values. [arXiv](https://arxiv.org/abs/2606.03031?utm_source=chatgpt.com)
+
+HCOMP Audit Opinions certifies/articulates financial-artifact trust. [SIGWEB](https://www.sigweb.org/toc/hcomp26.html?utm_source=chatgpt.com)
+
+Nhưng operational system của mình phải làm thêm:
+
+> **sửa artifact hiện tại mà không phá những vùng đang đúng.**
+
+Đây là khác biệt rất quan trọng.
+
+### Detection:
+
+> “Cell F27 is wrong.”
+
+### Verification:
+
+> “The evidence contradicts F27.”
+
+### Repair:
+
+> “Change F27 from X to Y.”
+
+### Safe repair:
+
+> “Change F27, nhưng không làm hỏng formulas / totals / documentation / unrelated criteria.”
+
+Đề tài mình nằm ở đoạn cuối.
+
+---
+
+# 6. Gap C — Existing-output exposure có thể ảnh hưởng verification, nhưng trong finance chưa được causal-test sạch
+
+Generic evidence cho anchoring là có thật. Prior context có thể influence LLM judges, và một 2026 study quan sát meaningful correction blocking. [arXiv](https://arxiv.org/abs/2608.25869?utm_source=chatgpt.com)
+
+Self-preference cũng là một known issue: model evaluators có thể nhận ra và ưu ái own generations. [arXiv](https://arxiv.org/abs/2404.13076?utm_source=chatgpt.com)
+
+Nhưng:
+
+> **chưa được phép kết luận FAB reviewers fail vì anchoring.**
+
+Đây là hypothesis.
+
+Experiment của mình:
+
+\[
+EIR_{masked}
+\quad\text{vs}\quad
+EIR_{unmasked}
+\]
+
+same:
+
+- model;
+- task;
+- evidence;
+- tools;
+- prompt;
+- compute.
+
+Chỉ khác:
+
+> original result có visible trong independent reconstruction hay không.
+
+Nếu difference tồn tại:
+
+> mới có evidence trong financial workpaper setting.
+
+Đây là **mechanism gap**.
+
+---
+
+# 7. Gap D — chưa thấy exact combination này được kiểm soát bằng strong baselines
+
+Đây có lẽ là **research gap chính mạnh nhất**.
+
+Qua các primary sources tôi vừa kiểm, tôi chưa thấy paper nào đồng thời làm:
+
+> **pre-filled agent financial workpaper**  
+> → independent evidence-first reconstruction  
+> → discrepancy extraction  
+> → evidence-grounded adjudication  
+> → selective repair  
+> → preservation checking / escalation  
+> → criterion-level correction vs corruption  
+> → standard review + strong prompt + deterministic + no-evidence + compute-matched baselines.
+
+Tôi cố tình nói:
+
+> **“I have not located...”**
+
+chứ không nói:
+
+> **“No paper exists.”**
+
+Đó là cách academic-safe.
+
+Trước thesis proposal final vẫn nên làm systematic collision audit lần cuối.
+
+---
+
+# 8. Câu Research Gap nên nói với thầy
+
+Nếu chỉ có khoảng 30 giây:
+
+> **FinancialAuditBench đã cho thấy frontier LLMs có thể review financial workpapers nhưng vẫn còn nhiều lỗi sau review và đôi khi làm workpaper tệ hơn. Các nghiên cứu khác đã làm financial error detection, symbolic verification và generic evidence-based revision. Tuy nhiên, nhóm chưa tìm thấy nghiên cứu nào kiểm soát trực tiếp bài toán “safe repair” của agent-generated financial workpapers: đo riêng lỗi được sửa và nội dung đúng bị phá, rồi so sánh một verifier tự tái thực hiện từ evidence trước khi đối chiếu với standard review dưới cùng model và ngân sách. Đây là khoảng trống nhóm muốn nghiên cứu.**
+
+Đây là câu tôi recommend.
+
+---
+
+# 9. Vậy EIR enhance prior work ở đâu?
+
+EIR không nên được trình bày là một ý tưởng hoàn toàn từ số 0.
+
+Nó **build on** prior ideas nhưng thay đổi scientific object.
+
+## Prior work
+
+CoVe:
+
+```text
+draft
+→ verification questions
+→ independent answers
+→ final answer
+```
+
+RARR:
+
+```text
+text output
+→ find evidence
+→ revise unsupported text
+→ preserve rest
+```
+
+AUDITFLOW:
+
+```text
+structured financial facts
+→ symbolic evidence/tools
+→ verify
+→ verdict
+```
+
+HCOMP Audit Opinions:
+
+```text
+agent financial artifact
+→ provenance/certificate
+→ expert verification
+→ audit opinion
+```
+
+---
+
+## EIR của mình
+
+```text
+PRE-POPULATED FINANCIAL WORKPAPER
+                │
+                ▼
+       hide existing targets
+                │
+                ▼
+   independently re-perform procedure
+        from source evidence
+                │
+                ▼
+      independent candidate W*
+                │
+                ▼
+          reveal W0
+                │
+                ▼
+       detect discrepancies
+                │
+                ▼
+  provenance-blinded adjudication
+          using evidence
+                │
+       ┌────────┴─────────┐
+       ▼                  ▼
+    supported          unresolved
+       │                  │
+     REPAIR            ESCALATE
+       │
+       ▼
+ preservation / regression check
+       │
+       ▼
+              W1
+```
+
+Enhancement không phải một module.
+
+Nó là **repair protocol**.
+
+---
+
+# 10. AI novelty cuối cùng có thể claim gì?
+
+Nếu experiments pass, contribution wording tốt sẽ là:
+
+> **We introduce an evidence-first verification and repair protocol for agent-generated financial workpapers that decouples independent reconstruction from the original artifact, explicitly adjudicates discrepancies against source evidence, constrains repairs to supported changes, and escalates unresolved cases.**
+
+Nhưng đoạn tiếp theo còn quan trọng hơn:
+
+> **We evaluate whether this design improves the correction–corruption trade-off against standard review, prompt-only verification, deterministic checks, evidence-free adjudication, fresh recomputation, and compute-matched review.**
+
+Thứ làm novelty **đứng được** là câu thứ hai.
+
+Không phải chỉ architecture.
+
+---
+
+# 11. Contribution vào CS problem cụ thể là gì?
+
+Nếu thesis thành công, tôi sẽ claim 4 contribution chính.
+
+### Contribution 1 — Problem formulation
+
+Định nghĩa financial artifact review như bài toán:
+
+\[
+Correction + Preservation + Selective Escalation
+\]
+
+thay vì chỉ final accuracy.
+
+---
+
+### Contribution 2 — Empirical characterization
+
+Cho biết frontier LLM reviewers:
+
+- sửa loại lỗi nào;
+- miss loại lỗi nào;
+- phá loại content nào;
+- mức CR/KR ra sao.
+
+FAB hiện chứng minh review imperfect, nhưng chưa trả lời đầy đủ câu đó. [arXiv](https://arxiv.org/abs/2609.32835)
+
+---
+
+### Contribution 3 — AI Method
+
+EIR nếu thắng baselines.
+
+Không phải:
+
+> “we use multiple agents.”
+
+Mà:
+
+> independent evidence-first reconstruction + discrepancy adjudication + preservation-constrained repair + escalation.
+
+---
+
+### Contribution 4 — Evaluation protocol
+
+Strong comparison:
+
+- normal review;
+- strong prompt;
+- fresh redo;
+- deterministic;
+- evidence-free;
+- compute-matched;
+- masked/unmasked.
+
+Đây là contribution methodology khá mạnh cho undergraduate thesis.
+
+---
+
+# 12. Sáu mục của thầy — phiên bản có research gap rõ hơn
+
+## **1. Computer Science problem**
+
+**Input**
+
+- AI-generated workpaper;
+- source documents;
+- audit procedure.
+
+**Output**
+
+- error findings;
+- evidence citation;
+- corrected artifact;
+- `ACCEPT / REPAIR / ESCALATE`.
+
+**Scientific why**
+
+Review operation có thể tạo cả correction và corruption.
+
+**Practical why**
+
+Audit conclusions cần sufficient and appropriate evidence; PCAOB AS 1105 nhấn mạnh relevance/reliability của evidence và định nghĩa recalculation/reperformance như audit procedures. [Default](https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105?trk=article-ssr-frontend-pulse_little-text-block\&utm_source=chatgpt.com)
+
+**Domain**
+
+Financial audit / corporate finance.
+
+---
+
+# **2. Research questions + gap**
+
+### RQ1
+
+LLM reviewers sửa, miss và phá những criterion nào?
+
+### RQ2
+
+EIR có tăng CR mà không tăng KR so với strong baselines không?
+
+### RQ3
+
+Original-workpaper exposure có causal effect không?
+
+### RQ4
+
+Có thể dùng verification signals để ACCEPT/REPAIR/ESCALATE không?
+
+### Gap
+
+Không phải thiếu verification nói chung.
+
+Gap là:
+
+> **criterion-level safe repair of pre-populated agent financial workpapers under evidence and preservation constraints.**
+
+---
+
+# **3. Formulation**
+
+\[
+V(W_0,D,P)\rightarrow(F,W_1,a)
+\]
+
+\[
+CR=
+\frac{\#FAIL\to PASS}{\#FAIL_{pre}}
+\]
+
+\[
+KR=
+\frac{\#PASS\to FAIL}{\#PASS_{pre}}
+\]
+
+Mục tiêu:
+
+\[
+CR\uparrow,\quad KR\not\uparrow
+\]
+
+under comparable cost.
+
+---
+
+# **4. Literature**
+
+Các cluster bắt buộc:
+
+| Cluster | Core sources |
+|---|---|
+| Direct audit/workpaper | FinancialAuditBench |
+| Agent financial-artifact verification | HCOMP 2026 Audit Opinions |
+| Financial error detection | FinED-Bench |
+| Structured financial verification | AUDITFLOW, FinVerBench |
+| Evidence-grounded revision | RARR |
+| Independent verification | CoVe |
+| Tool-assisted correction | CRITIC |
+| Correction/corruption | Correction and Corruption |
+| Anchoring/self-preference | Anchoring Bias; Self-Preference |
+| Audit theory | PCAOB AS 1105 |
+
+Đây là literature structure rất defendable.
+
+---
+
+# **5. Dataset/baselines/evaluation**
+
+Main dataset:
+
+> FinancialAuditBench.
+
+FAB có 45 completion + 45 corresponding review tasks; completion requires finding evidence, calculations/reconciliations và supported conclusions. [arXiv](https://arxiv.org/abs/2609.32835)
+
+Baselines:
+
+- B0 no review;
+- B1 normal review;
+- FRESH;
+- B2 strong verify/revise;
+- B3 deterministic;
+- B4 naive merge;
+- B4E matched no-evidence;
+- B5 compute-matched;
+- EIR.
+
+Metrics:
+
+- CR;
+- KR;
+- residual;
+- strict;
+- partial;
+- detection;
+- risk–coverage;
+- cost.
+
+---
+
+# **6. Method + experiment**
+
+### PREP/E1
+
+Validate evaluator.
+
+### E2
+
+Prove headroom **before building EIR**.
+
+### DEV
+
+Build/freeze EIR.
+
+### E3
+
+Pilot against embarrassing baselines.
+
+### E4
+
+Sealed FINAL confirmatory experiment.
+
+### E5
+
+Escalation/risk.
+
+### E6
+
+Agentic-RAG demo.
+
+---
+
+# 13. Một nuance rất quan trọng: HCOMP 2026 làm gap hẹp hơn nhưng lại giúp mình mạnh hơn
+
+Khi nói với partner, đừng lo kiểu:
+
+> “Có paper verify financial artifacts rồi thì đề tài chết?”
+
+Không.
+
+Nó giết **generic framing**:
+
+> “We verify financial AI artifacts.”
+
+Nhưng nó làm cho framing mới phải cụ thể:
+
+### HCOMP paper
+
+> **Should this financial artifact be trusted / what is its audit opinion?**
+
+### Thesis mình
+
+> **Given a partially wrong workpaper, how can an AI verifier transform it into a safer workpaper while correcting errors and preserving correct content?**
+
+Đó là scientific object khác.
+
+---
+
+# 14. Paper nào thật sự nguy hiểm nhất cho Method M?
+
+Tôi đánh giá:
+
+**RARR + CoVe + HCOMP Financial Artifact Verification** là bộ ba phải position rất kỹ.
+
+Vì reviewer có thể nói:
+
+> “EIR = CoVe independence + RARR evidence revision + financial domain.”
+
+Nếu không có experiment, câu đó **đúng một phần** và sẽ làm novelty yếu.
+
+Cách chống không phải chơi chữ.
+
+Cách chống là chứng minh:
+
+> **full pipeline tạo effect không đạt được bởi CoVe-style prompt, RARR-like revise, naive merge, deterministic checking hay simply spending more compute.**
+
+Đó chính là lý do baselines/ablation của mình quan trọng.
+
+---
+
+# 15. Khi nào contribution bị coi là “A+B glue”?
+
+Nếu final result chỉ nói:
+
+> “Chúng tôi kết hợp independent generation với evidence checker.”
+
+Tôi cũng sẽ đánh novelty trung bình.
+
+Muốn lên cao phải có:
+
+\[
+M > B2
+\]
+
+\[
+M > B3
+\]
+
+\[
+M > B4E
+\]
+
+và ideally:
+
+\[
+M > B5
+\]
+
+trên correction/preservation frontier.
+
+Sau đó ablation:
+
+\[
+M_{masked} > M_{unmasked}
+\]
+
+nếu claim masking,
+
+và:
+
+\[
+M > M_{no-evidence}
+\]
+
+nếu claim evidence,
+
+v.v.
+
+Khi đó combination trở thành **empirically justified design**, không phải arbitrary glue.
+
+---
+
+# 16. Strongest research-gap statement tôi recommend
+
+Partner có thể dùng nguyên văn ý này:
+
+> **Our thesis does not claim that financial verification, independent checking, or evidence-grounded revision are new by themselves. Recent work already covers each of these components. The gap we target is narrower: current work does not yet clearly establish how to safely transform an already-populated financial workpaper produced by an AI agent—separating which existing errors are corrected from which correct elements are corrupted—and whether independently reconstructing results from source evidence before comparing against the original artifact yields a better correction–corruption trade-off than strong standard-review, prompting, deterministic, and compute-matched baselines.**
+
+Đây là version academic nhất.
+
+---
+
+# 17. Research status hiện tại
+
+Tôi sẽ đánh giá:
+
+| Component | Status |
+|---|---|
+| Problem existence | **Strongly supported** |
+| Finance relevance | **Strong** |
+| Generic verification novelty | **NO — already occupied** |
+| Independent verification novelty | **NO — CoVe etc.** |
+| Evidence-based revision novelty | **NO — RARR etc.** |
+| Financial artifact verification novelty | **NO — HCOMP 2026** |
+| Workpaper review setting | **NO — FAB already has it** |
+| Criterion-level safe repair gap | **PROMISING** |
+| EIR exact protocol novelty | **PLAUSIBLE, not yet proven** |
+| Anchoring mechanism | **HYPOTHESIS** |
+| Method contribution | **Conditional on E2/E3/E4** |
+
+Đây là cách nói tôi tin tưởng hơn hẳn câu “chưa ai làm”.
+
+---
+
+## Kết luận gửi partner
+
+**Đề tài không còn là “build a verifier for finance”.** Phần đó đã có prior work.
+
+Đề tài mạnh hơn nên là:
+
+> **Safe repair of AI-generated financial workpapers.**
+
+Question:
+
+> **Can evidence-first independent reperformance correct more existing errors without corrupting already-correct work than standard LLM review and strong alternative methods?**
+
+Closest work **không giết đề tài**, nhưng buộc novelty phải nằm ở:
+
+> **artifact repair transformation + correction/corruption + evidence-grounded selective repair + controlled causal/baseline evaluation.**
+
+Và tôi sẽ xem **HCOMP 2026 “From Answers to Audit Opinions”** là paper phải thêm ngay vào `Closest Work`/`Threat to Novelty` ledger, vì đây hiện là direct collision quan trọng nhất ngoài chính FinancialAuditBench. [SIGWEB](https://www.sigweb.org/toc/hcomp26.html?utm_source=chatgpt.com)
+
+Nếu PREP-1 search sâu hơn tìm được paper đã làm **pre-filled financial workpaper → independent reconstruction → evidence adjudication → preservation-safe repair → correction/corruption**, lúc đó phải reassess EIR. Nhưng với các primary sources hiện tôi xác minh được, **exact research object đó chưa bị absorb**.
+</pasted_content id="ef15">
+
+. tổng hợp và update toàn bộ

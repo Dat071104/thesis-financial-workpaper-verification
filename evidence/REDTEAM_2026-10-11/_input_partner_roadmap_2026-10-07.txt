@@ -1,0 +1,55 @@
+Direction 4 — Partner Roadmap
+What is finished, what comes next, and how our two parts fit together
+DIRECTIONSELECTED
+STEP 0 / P0COMPLETED
+NEW METHODNOT YET PROVEN
+1  What are we trying to do?
+Direction 4: verify and safely repair financial documents or spreadsheets produced by an AI agent. We want to fix wrong information without accidentally changing information that was already correct.
+Simple example (illustrative): an AI fills a workpaper with an incorrect revenue number. Our verifier checks the source documents, fixes the number if supported, or asks for human review if unsure.
+2  How your Agentic-RAG pipeline fits
+ASK mode / demo
+User question → access check → retrieve financial files → calculate/reason → answer with evidence.
+VERIFY mode / thesis
+Generated workpaper + source files + task instructions → research verifier → ACCEPT, REPAIR, or ESCALATE.
+Scope rule
+Your pipeline is the application/demo. The scientific contribution must come from improving the VERIFY stage, not just connecting standard RAG components.
+3  Pre-step and Step 0 — already completed
+PRE-STEP  |  DONE  We selected Direction 4 as the primary thesis direction. FinchAudit stays as a separate, preserved backup; we are not combining both theses.
+STEP 0 (P0)  |  DONE  Checked the FinancialAuditBench materials and basic experiment infrastructure: replay, evaluation, integrity, and evidence access. Identified issues to fix in the experiment protocol.
+P0 RESULT  The environment is suitable for further testing. P0 did NOT show why reviewers fail, prove “anchoring,” or prove that our proposed method works.
+4  Phase 1 — prepare a reliable experiment  [NEXT]
+FIRST  Update the experiment plan (PREREG v2): fix 23 documented protocol issues and lock the tasks, scoring rules, model settings, budgets, and exclusion rules BEFORE running tests.
+E1  |  Evaluator check  Test whether the grading system gives consistent results. It is important because many criteria are graded by an LLM, not exact code.
+E2  |  Failure check  Run 3–4 reviewer models and examine which workpaper items they fix, leave wrong, or accidentally damage. Also identify which item types can be reconstructed from evidence.
+PHASE 1 OUTPUT  A trustworthy scoring setup + a clear picture of review failures. Then we can test a targeted method instead of guessing.
+Proposed split: one person leads experiments and evaluation; the other keeps the Agentic-RAG shell modular and prepares VERIFY integration. Both agree on the input/output format before coding.
+Next phases and shared responsibilities
+Only Phase 1 is the immediate work. Later phases depend on measured results.
+5  Phase 2 — test the new idea  [PLANNED]
+Candidate method: Evidence-First Independent Reperformance (EIR). The verifier first builds an expected answer from source documents while the old workpaper answer is hidden. It then reveals the original answer, compares the two, and repairs only evidence-supported differences.
+E3 / small pilot
+About 10 tasks. Compare standard review, strong “verify-then-revise” prompting, and EIR using the same AI model and comparable tools/cost.
+How we decide
+GO only if EIR corrects more errors without meaningfully damaging correct content (or achieves similar correction with less damage). A small gain caused only by extra compute is not enough.
+If EIR fails
+Do not claim it works. Keep the diagnostic findings, discuss a narrower contribution with the supervisor, and avoid building a large EIR system prematurely.
+6  Phase 3 — full evaluation  [ONLY IF E3 PASSES]
+E4  Scale up to the 45 review tasks. Include controlled component-removal tests (ablations) and simple deterministic checks.
+E4b  Repeat a smaller 10–15-task sample with a stronger AI model to check whether the improvement survives stronger reviewers.
+E5  If useful, test when the system should ACCEPT, REPAIR, or ESCALATE uncertain cases. This is an optional secondary research question.
+7  Phase 4 — partner demo and final proposal  [LATER]
+E6  Finish the Agentic-RAG interface with two buttons/modes: ASK (questions) and VERIFY (review a workpaper). For VERIFY, show evidence, before/after changes, and the final decision.
+WRITE-UP  Prepare the proposal, results, limitations, and presentation. Do not present the full RAG system as the novel AI research method.
+8  The professor’s six required items — plain English
+1. CS problem
+How can an AI check and repair AI-created financial workpapers without introducing new errors?
+2. Research gap / questions
+We know AI reviewers make mistakes. We still need to measure exactly what they fix/break and test whether independent evidence-first checking is better.
+3. Input → output
+Input: workpaper + financial evidence + task instructions. Output: findings + corrected workpaper + ACCEPT / REPAIR / ESCALATE.
+4. Related papers
+Review FinancialAuditBench and the closest financial-verification, self-correction, and independent-review research. Check for overlap before claiming novelty.
+5. Data / evaluation
+FinancialAuditBench. Track corrected mistakes, newly introduced mistakes, final quality, and cost. Compare against strong prompts and simple checks.
+6. Method / experiments
+Propose EIR; validate grading (E1), measure failures (E2), run a fair pilot (E3), then expand only if it works (E4–E6).

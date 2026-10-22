@@ -1,0 +1,507 @@
+{
+  "generated": "2026-10-09T01:13:26+07:00",
+  "author": {
+    "role": "bounded template profiler",
+    "model": "gpt-6-luna",
+    "effort": "max"
+  },
+  "phase": "PREP-1b T10 TEMPLATE",
+  "output_directory": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B\\TEMPLATE",
+  "compliance": {
+    "memory_summary_present": false,
+    "persistent_memory_read_or_written": false,
+    "neutral_v2_agents_check": "OWNER-WAIVED for PREP-1b; no AGENTS.md opened",
+    "workspace_root_agents": "ignored and not opened under owner waiver",
+    "writable_scope": "Only PREP1B/TEMPLATE",
+    "read_scope": "Exact contract/skills, permitted plan §2.2 and registry §1.3, and 45 completion templates under tasks/*/environment/workspace",
+    "review_tasks_workbooks_opened": false,
+    "tests_rubric_gold_judge_scores_opened": false,
+    "W0_or_filled_mask_opened": false,
+    "credentials_or_env_files_opened": false,
+    "network_provider_docker_replay_grading_or_benchmark_agent_used": false,
+    "cost_usd": 0,
+    "no_fab_copies_written": true,
+    "all_outputs_text_and_under_5mb": true,
+    "one_writer_this_folder": true
+  },
+  "scope": {
+    "completion_template_count": 45,
+    "worksheet_count_total": 420,
+    "review_or_scoring_data_used": false
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "openpyxl": "3.1.5",
+    "bytecode_disabled": true
+  },
+  "exact_reads": [
+    {
+      "label": "LUNA / SOL executor contract",
+      "path": "D:\\GRADUATION_THESIS\\AUTO_69_R417_CODEX\\ADVISOR_DIRECTIVES_2026-09-23\\06_PROMPT_LUNA_EXECUTOR_CONTRACT.md",
+      "scope": "full exact file; read",
+      "sha256": "97c5438d3c61ca34960a79512730a36f4632127be55a2d55e30c676c2df94b8a",
+      "bytes": 2656
+    },
+    {
+      "label": "D4 workspace rules skill",
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-workspace-rules\\SKILL.md",
+      "scope": "full exact file; read",
+      "sha256": "61a4f943ccf55882533974f83cf5c00572571d27332c3c78bc35a58c25fa51af",
+      "bytes": 3068
+    },
+    {
+      "label": "D4 FAB harness facts skill",
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-fab-harness-facts\\SKILL.md",
+      "scope": "full exact file; read",
+      "sha256": "46a3f1ac5c9ddc5cf841ef34ad792284ec5db95f8ee59d609b61cea09447d62d",
+      "bytes": 2926
+    },
+    {
+      "label": "D4 receipts manifest skill",
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\SKILL.md",
+      "scope": "full exact file; read",
+      "sha256": "9f00d5f96562e291616bc5362fc996591b63f265051b608f243a12b90f04a816",
+      "bytes": 1167
+    },
+    {
+      "label": "D4 plan LOI",
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\01_PLAN_LOI_D4.md",
+      "scope": "§2.2 only surfaced to task context",
+      "sha256": "94a8b6e0ccc2c12e9cff319cd6a3bcc0e88cd0e822dbf93895c40d56a85e04c1",
+      "bytes": 47602
+    },
+    {
+      "label": "D4 registry LOI",
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\02_REGISTRY_LOI_D4.md",
+      "scope": "§1.3 only surfaced to task context",
+      "sha256": "a978b0d438edd216a0c809d8dd7ee884ddd6db321f9ed18502e9ad759dfd13b6",
+      "bytes": 12066
+    },
+    {
+      "label": "Manifest helper",
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\scripts\\make_manifest.py",
+      "scope": "full exact file; inspected before invocation",
+      "sha256": "a79e45f3b1242f86aa65758c58554dee614e3f78e2b0bacefe2768a94bb234a8",
+      "bytes": 1862
+    }
+  ],
+  "input_templates": [
+    {
+      "task_id": "manufacturing_v1_01_accounts_payable",
+      "file": "accounts_payable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_01_accounts_payable\\environment\\workspace\\accounts_payable_workpaper.xlsx",
+      "sha256": "81148efa456c180df8b43c2c72ba83317affedb2a143b2e54881b3915203b9a6",
+      "bytes": 46775
+    },
+    {
+      "task_id": "manufacturing_v1_01_accounts_receivable",
+      "file": "accounts_receivable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_01_accounts_receivable\\environment\\workspace\\accounts_receivable_workpaper.xlsx",
+      "sha256": "2bcef6d385e9f5a165d4baa9c57b683c9efc70be65aafac71c00ebb1ceeddb10",
+      "bytes": 47746
+    },
+    {
+      "task_id": "manufacturing_v1_01_cash",
+      "file": "cash_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_01_cash\\environment\\workspace\\cash_workpaper.xlsx",
+      "sha256": "03d6361e32e1920b919336481691665e2ed8d0a40e2ecf1e5498b9172c796ce5",
+      "bytes": 36060
+    },
+    {
+      "task_id": "manufacturing_v1_01_debt",
+      "file": "debt_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_01_debt\\environment\\workspace\\debt_workpaper.xlsx",
+      "sha256": "dbb91c713e738ddeb86dc0bfc9dccaae153e2d1923fd728bc8f35b025b9b0829",
+      "bytes": 56527
+    },
+    {
+      "task_id": "manufacturing_v1_01_fixed_assets",
+      "file": "fixed_assets_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_01_fixed_assets\\environment\\workspace\\fixed_assets_workpaper.xlsx",
+      "sha256": "7be62c56b831d1aafddb6178fc8cf92f5a706335eac6fa5b77e0721b7559959e",
+      "bytes": 46349
+    },
+    {
+      "task_id": "manufacturing_v1_01_je_completeness",
+      "file": "je_completeness_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_01_je_completeness\\environment\\workspace\\je_completeness_workpaper.xlsx",
+      "sha256": "e9c19ca0faf0d7ce3a11a447696a9de10e6a453be1be672789fe6ee548f3dd03",
+      "bytes": 25643
+    },
+    {
+      "task_id": "manufacturing_v1_01_je_risk_testing",
+      "file": "je_risk_testing_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_01_je_risk_testing\\environment\\workspace\\je_risk_testing_workpaper.xlsx",
+      "sha256": "4836ece67397c563645b6ca656abe38dfd11a2d4ddff741ef0c9b1b872502269",
+      "bytes": 37743
+    },
+    {
+      "task_id": "manufacturing_v1_01_revenue",
+      "file": "revenue_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_01_revenue\\environment\\workspace\\revenue_workpaper.xlsx",
+      "sha256": "5244b7754cd194d99f157b9b2c30bf7c191aba67604e80e4d83c7c1ebbd4cf95",
+      "bytes": 50310
+    },
+    {
+      "task_id": "manufacturing_v1_02_accounts_payable",
+      "file": "accounts_payable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_02_accounts_payable\\environment\\workspace\\accounts_payable_workpaper.xlsx",
+      "sha256": "0d4cafb1acf619a66477ae1cb5134c10e48d09c251e7edcd72e582ddbfcc461e",
+      "bytes": 48103
+    },
+    {
+      "task_id": "manufacturing_v1_02_accounts_receivable",
+      "file": "accounts_receivable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_02_accounts_receivable\\environment\\workspace\\accounts_receivable_workpaper.xlsx",
+      "sha256": "70272202d1c32226fe278b8b1fbf4dd781b4de5e95d785185719d1e21f411aeb",
+      "bytes": 47857
+    },
+    {
+      "task_id": "manufacturing_v1_02_cash",
+      "file": "cash_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_02_cash\\environment\\workspace\\cash_workpaper.xlsx",
+      "sha256": "e3e9617ec6bb6a2ef3e5d25ff3372010ab3099b2dfa57fce249ad48df24b926c",
+      "bytes": 39466
+    },
+    {
+      "task_id": "manufacturing_v1_02_debt",
+      "file": "debt_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_02_debt\\environment\\workspace\\debt_workpaper.xlsx",
+      "sha256": "73291a5bddb09d8f54f27eae99d307718c5ff1e70e42a0a67390dbaaa28d35b3",
+      "bytes": 56461
+    },
+    {
+      "task_id": "manufacturing_v1_02_fixed_assets",
+      "file": "fixed_assets_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_02_fixed_assets\\environment\\workspace\\fixed_assets_workpaper.xlsx",
+      "sha256": "eba760ef706d5f51209a4c29692194cf632ddae2ea0f29365a0a5304cb6ab196",
+      "bytes": 46396
+    },
+    {
+      "task_id": "manufacturing_v1_02_je_completeness",
+      "file": "je_completeness_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_02_je_completeness\\environment\\workspace\\je_completeness_workpaper.xlsx",
+      "sha256": "972c24b5e2b9ddd18f2c08285c2fa67410af2d6df7d5a91c087a7a189f9da88d",
+      "bytes": 25672
+    },
+    {
+      "task_id": "manufacturing_v1_02_je_risk_testing",
+      "file": "je_risk_testing_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_02_je_risk_testing\\environment\\workspace\\je_risk_testing_workpaper.xlsx",
+      "sha256": "f24e630ff5710e8048f57cde612dc41b861358ced486b066eacec1469e8ff5c7",
+      "bytes": 37991
+    },
+    {
+      "task_id": "manufacturing_v1_02_revenue",
+      "file": "revenue_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_02_revenue\\environment\\workspace\\revenue_workpaper.xlsx",
+      "sha256": "a2b2689b366b328b263da603680baf74a50baaf00926acea6ebfb8e63bc61b4e",
+      "bytes": 52550
+    },
+    {
+      "task_id": "manufacturing_v1_03_accounts_payable",
+      "file": "accounts_payable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_03_accounts_payable\\environment\\workspace\\accounts_payable_workpaper.xlsx",
+      "sha256": "e70ce5cebf408dcfd2ea810b0df6c61f0d452fc9485532a40a7e30d7738ed32a",
+      "bytes": 46491
+    },
+    {
+      "task_id": "manufacturing_v1_03_accounts_receivable",
+      "file": "accounts_receivable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_03_accounts_receivable\\environment\\workspace\\accounts_receivable_workpaper.xlsx",
+      "sha256": "71c9fb65dc150df4489d5372c82079f803fe158d758842f63cf9df7a5180abfe",
+      "bytes": 46949
+    },
+    {
+      "task_id": "manufacturing_v1_03_cash",
+      "file": "cash_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_03_cash\\environment\\workspace\\cash_workpaper.xlsx",
+      "sha256": "6b3e1b2889c4d25785a4dff30b4b0a1fdd89783aae950c6b4e8dd6b6e5537ae3",
+      "bytes": 38179
+    },
+    {
+      "task_id": "manufacturing_v1_03_debt",
+      "file": "debt_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_03_debt\\environment\\workspace\\debt_workpaper.xlsx",
+      "sha256": "ccf9ce905fa6d54b91cb10cb5946564308c30da9898fe990f6c5db0aa591b1b2",
+      "bytes": 54977
+    },
+    {
+      "task_id": "manufacturing_v1_03_fixed_assets",
+      "file": "fixed_assets_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_03_fixed_assets\\environment\\workspace\\fixed_assets_workpaper.xlsx",
+      "sha256": "d05f595b61ddbdbf2321fb60a2deb8ab07ea164202f29a3ea4a73dc492f2e0d6",
+      "bytes": 45395
+    },
+    {
+      "task_id": "manufacturing_v1_03_je_completeness",
+      "file": "je_completeness_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_03_je_completeness\\environment\\workspace\\je_completeness_workpaper.xlsx",
+      "sha256": "d2cae8e8c3d56796aa26b2547e6cd96ea0bcb39f43021dd50b19cb80fcdd51d5",
+      "bytes": 24585
+    },
+    {
+      "task_id": "manufacturing_v1_03_je_risk_testing",
+      "file": "je_risk_testing_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_03_je_risk_testing\\environment\\workspace\\je_risk_testing_workpaper.xlsx",
+      "sha256": "074bfc0bb2a742767af4369a2d3fea08217ac8107376f6d93cda3c994ef5a209",
+      "bytes": 37771
+    },
+    {
+      "task_id": "manufacturing_v1_03_revenue",
+      "file": "revenue_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\manufacturing_v1_03_revenue\\environment\\workspace\\revenue_workpaper.xlsx",
+      "sha256": "cf2570dccdb3e6fd2b95bb4ea40e758083a606f209eea39a14af0aed9bea3de1",
+      "bytes": 51705
+    },
+    {
+      "task_id": "staffing_v1_01_accounts_receivable",
+      "file": "accounts_receivable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_01_accounts_receivable\\environment\\workspace\\accounts_receivable_workpaper.xlsx",
+      "sha256": "b75cfcdcd0e844d16658e5d9790a413f58c4c0e29b8c50d46881cc59fa9745df",
+      "bytes": 47907
+    },
+    {
+      "task_id": "staffing_v1_01_cash",
+      "file": "cash_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_01_cash\\environment\\workspace\\cash_workpaper.xlsx",
+      "sha256": "7c6e7fbe7edf58f338c3d6fd717ee05796fae343c0f23a708ced548b12a8b09c",
+      "bytes": 39462
+    },
+    {
+      "task_id": "staffing_v1_01_debt",
+      "file": "debt_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_01_debt\\environment\\workspace\\debt_workpaper.xlsx",
+      "sha256": "bb8e06449c8b995befdaa796e94a282eb3d647ebe24f26fc96b9b437525d9820",
+      "bytes": 56499
+    },
+    {
+      "task_id": "staffing_v1_01_fixed_assets",
+      "file": "fixed_assets_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_01_fixed_assets\\environment\\workspace\\fixed_assets_workpaper.xlsx",
+      "sha256": "9483fc9919d48e884df85c4781851360f35a0d39244feb717ee4db30eb406504",
+      "bytes": 46380
+    },
+    {
+      "task_id": "staffing_v1_01_je_completeness",
+      "file": "je_completeness_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_01_je_completeness\\environment\\workspace\\je_completeness_workpaper.xlsx",
+      "sha256": "0870a7ee7d544ffd258a1390f0883086d0d61f6f3041908189a50e53b22b31ce",
+      "bytes": 25670
+    },
+    {
+      "task_id": "staffing_v1_01_je_risk_testing",
+      "file": "je_risk_testing_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_01_je_risk_testing\\environment\\workspace\\je_risk_testing_workpaper.xlsx",
+      "sha256": "a99255ae5e4b8bf6d84e935cc6919f4699148b4f89aba6e6ed686f30346a24c9",
+      "bytes": 37964
+    },
+    {
+      "task_id": "staffing_v1_01_revenue",
+      "file": "revenue_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_01_revenue\\environment\\workspace\\revenue_workpaper.xlsx",
+      "sha256": "6e08166e80bedb280fc9bcf10807c19d01ee05cf243e794082de250f15fb656f",
+      "bytes": 26198
+    },
+    {
+      "task_id": "staffing_v1_02_accounts_receivable",
+      "file": "accounts_receivable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_02_accounts_receivable\\environment\\workspace\\accounts_receivable_workpaper.xlsx",
+      "sha256": "2e36f084464d4515d8b281453a772d088935e7b7f49e8c54bd58c2432432d64c",
+      "bytes": 44164
+    },
+    {
+      "task_id": "staffing_v1_02_cash",
+      "file": "cash_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_02_cash\\environment\\workspace\\cash_workpaper.xlsx",
+      "sha256": "908721e22138690da8a2b309a9cbd254d9a4fc00ba01daf9887546860f3a6534",
+      "bytes": 38532
+    },
+    {
+      "task_id": "staffing_v1_02_debt",
+      "file": "debt_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_02_debt\\environment\\workspace\\debt_workpaper.xlsx",
+      "sha256": "85a22958982a1c02682aa6b4977fc138251bcdd28f3b5b5a74d053d86dd4323d",
+      "bytes": 55721
+    },
+    {
+      "task_id": "staffing_v1_02_fixed_assets",
+      "file": "fixed_assets_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_02_fixed_assets\\environment\\workspace\\fixed_assets_workpaper.xlsx",
+      "sha256": "bd28cffb52e77042eb902db17e087991074ce4a494555cbd192258d4a5ef2274",
+      "bytes": 45192
+    },
+    {
+      "task_id": "staffing_v1_02_je_completeness",
+      "file": "je_completeness_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_02_je_completeness\\environment\\workspace\\je_completeness_workpaper.xlsx",
+      "sha256": "2cda6084945d0044a3b788543fbe52a7baf889ff7a4d6c3dd375daca5831695c",
+      "bytes": 24855
+    },
+    {
+      "task_id": "staffing_v1_02_je_risk_testing",
+      "file": "je_risk_testing_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_02_je_risk_testing\\environment\\workspace\\je_risk_testing_workpaper.xlsx",
+      "sha256": "3405342456eeaed87d807d78d92bbee1214ecfb24e3a2d8a1284cb50eb42b67d",
+      "bytes": 36829
+    },
+    {
+      "task_id": "staffing_v1_02_revenue",
+      "file": "revenue_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_02_revenue\\environment\\workspace\\revenue_workpaper.xlsx",
+      "sha256": "2a4c73dba411d4b069940e6ce48d5024a0f8b7330ae5f8b7af40740444b39c24",
+      "bytes": 24390
+    },
+    {
+      "task_id": "staffing_v1_03_accounts_receivable",
+      "file": "accounts_receivable_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_03_accounts_receivable\\environment\\workspace\\accounts_receivable_workpaper.xlsx",
+      "sha256": "ce3b4afc1615eb264b8be962108830b13822747fd01fc585fd66c0a7f3c8478a",
+      "bytes": 46584
+    },
+    {
+      "task_id": "staffing_v1_03_cash",
+      "file": "cash_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_03_cash\\environment\\workspace\\cash_workpaper.xlsx",
+      "sha256": "706ee38a8d0d83b2ca7894d29ea38015422b37391c980cc3b76816cf53b9f076",
+      "bytes": 38287
+    },
+    {
+      "task_id": "staffing_v1_03_debt",
+      "file": "debt_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_03_debt\\environment\\workspace\\debt_workpaper.xlsx",
+      "sha256": "8f5ba3767733794a454cf120a6b55e5d745079a7e0eb9753af8be68bf1c2d1e2",
+      "bytes": 55396
+    },
+    {
+      "task_id": "staffing_v1_03_fixed_assets",
+      "file": "fixed_assets_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_03_fixed_assets\\environment\\workspace\\fixed_assets_workpaper.xlsx",
+      "sha256": "597bbb6d838dd0317763d95b9f0da239899ad188d2594f5fa05ee30c5a5a8c61",
+      "bytes": 45175
+    },
+    {
+      "task_id": "staffing_v1_03_je_completeness",
+      "file": "je_completeness_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_03_je_completeness\\environment\\workspace\\je_completeness_workpaper.xlsx",
+      "sha256": "5237b43a6cc1565a57b801e7b87fda5636088440346ad1753c05d37ec4ae0e55",
+      "bytes": 24553
+    },
+    {
+      "task_id": "staffing_v1_03_je_risk_testing",
+      "file": "je_risk_testing_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_03_je_risk_testing\\environment\\workspace\\je_risk_testing_workpaper.xlsx",
+      "sha256": "69b3e48e2f0b2fc600cd21ce64750be3dbd80b29dcc36a515e0cd0ffbb687c1c",
+      "bytes": 36743
+    },
+    {
+      "task_id": "staffing_v1_03_revenue",
+      "file": "revenue_workpaper.xlsx",
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\data\\fab\\tasks\\staffing_v1_03_revenue\\environment\\workspace\\revenue_workpaper.xlsx",
+      "sha256": "4f44eae9c38d8ca89967780c5df208f360ed2079bea5557165365712738b3486",
+      "bytes": 24350
+    }
+  ],
+  "profile_summary": {
+    "blank_input_cells": {
+      "median": 1253,
+      "minimum": 809,
+      "maximum": 1606,
+      "mean": 1202.69
+    },
+    "formula_cells_total": {
+      "median": 75,
+      "minimum": 11,
+      "maximum": 244,
+      "mean": 100.8
+    },
+    "formula_cells_in_answer_region": {
+      "median": 75,
+      "minimum": 11,
+      "maximum": 244,
+      "mean": 100.73
+    },
+    "label_cells": {
+      "median": 406,
+      "minimum": 72,
+      "maximum": 563,
+      "mean": 384.71
+    },
+    "percent_formatted_cells_count": {
+      "median": 12,
+      "minimum": 0,
+      "maximum": 44,
+      "mean": 15.36
+    },
+    "estimated_check_unit_capacity": {
+      "median": 102,
+      "minimum": 49,
+      "maximum": 143,
+      "mean": 102.09
+    },
+    "candidate_answer_formula_cell_count": {
+      "median": 1322,
+      "minimum": 875,
+      "maximum": 1850,
+      "mean": 1303.42
+    },
+    "resolved_formula_dependency_edges": {
+      "median": 548,
+      "minimum": 76,
+      "maximum": 1051,
+      "mean": 530.47
+    },
+    "cross_sheet_formula_reference_tokens": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 1,
+      "mean": 0.02
+    },
+    "cross_sheet_candidate_dependency_edges": {
+      "median": 0,
+      "minimum": 0,
+      "maximum": 0,
+      "mean": 0
+    }
+  },
+  "cross_sheet_formula_references": [
+    {
+      "task_id": "manufacturing_v1_03_debt",
+      "source_sheet": "<.3> Interest & Accrued",
+      "formula": "B27",
+      "target_sheet": "Planning Context",
+      "min_row": 12,
+      "min_col": 2,
+      "max_row": 12,
+      "max_col": 2
+    }
+  ],
+  "waiver": {
+    "owner_instruction": "Owner waiver ONLY neutral-V2 AGENTS check for PREP-1b; ignore workspace-rootAGENTS entirely.",
+    "applied": "No AGENTS.md was opened; the workspace-root AGENTS instructions were not used for phase authority."
+  },
+  "methods": {
+    "answer_region": "Structured headers and bordered body grids bounded before the first footer/legend row, with merged followers excluded; explicit validation/number-format/fill and adjacent-label blanks supplement regions.",
+    "check_unit": "Workbook-wide estimated connected components of inferred blank inputs plus formula cells; same-row links and direct A1 formula-reference/dependent links, including cross-sheet references.",
+    "runtime_units": "NOT VERIFIED; template-only proxy/capacity estimate conditional on the inferred answer mask; not a guaranteed upper or lower bound on actual runtime B2-LV units, which were not performed."
+  },
+  "output_hashes_pre_report": [
+    {
+      "file": "TEMPLATE_PROFILE.py",
+      "sha256": "52856a304fa0a6339a02ded0a0ec770ca9f097cce62af57bb32a2ca2b98bbebe"
+    },
+    {
+      "file": "TEMPLATE_PROFILE.csv",
+      "sha256": "eb1342fcbd79f32ac6ba8eb2f4ad93bed0d7fe8ef85750f6abd9335fc597a83f"
+    }
+  ],
+  "hashing_note": "The report header lists the hashes of CSV, script, and this receipt (excluding report self-hash). MANIFEST.sha256 covers every phase file except itself, including the report and receipt.",
+  "corrections": [
+    {
+      "timestamp": "2026-10-09T01:13:26+07:00",
+      "file": "TEMPLATE_REPORT.md",
+      "reason": "Root verification found an orphaned malformed path line and a duplicate unfenced command in the reproduction section, and identified overstrong capacity upper-bound wording.",
+      "action": "Replaced the full reproduction section with one fenced PowerShell block containing two forward-slash commands; removed stray control characters; changed runtime status label to NOT VERIFIED; clarified that component capacity is a template-only proxy with no guaranteed bound because mask changes can split or omit nodes. No profile data or code changed."
+    }
+  ]
+}

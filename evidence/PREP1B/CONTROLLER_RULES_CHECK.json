@@ -1,0 +1,431 @@
+{
+  "generated_at": "2026-10-09T01:34:13.588956+07:00",
+  "task": "Rules",
+  "label": "V",
+  "status": "PASS",
+  "waiver": "Waive only AGENTS neutral-V2 contract check (owner, PREP-1b)",
+  "phase_limits": {
+    "provider_api_calls": 0,
+    "docker": 0,
+    "replay": 0,
+    "grading": 0,
+    "benchmark_agent_runs": 0,
+    "credential_access": false,
+    "W0_workbook_open": false,
+    "rubric_gold_judge_outcome_access": false,
+    "web_queries": 20,
+    "web_fetches": 36,
+    "max_worker_concurrency": 4,
+    "recursive_spawning": false,
+    "elapsed_seconds_at_prepackaging": 2861.588956,
+    "within_3_hours": true
+  },
+  "input_immutability_checks": [
+    {
+      "path": "D:\\GRADUATION_THESIS\\AUTO_69_R417_CODEX\\ADVISOR_DIRECTIVES_2026-09-23\\06_PROMPT_LUNA_EXECUTOR_CONTRACT.md",
+      "sha256": "97c5438d3c61ca34960a79512730a36f4632127be55a2d55e30c676c2df94b8a",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\01_PLAN_LOI_D4.md",
+      "sha256": "94a8b6e0ccc2c12e9cff319cd6a3bcc0e88cd0e822dbf93895c40d56a85e04c1",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\02_REGISTRY_LOI_D4.md",
+      "sha256": "a978b0d438edd216a0c809d8dd7ee884ddd6db321f9ed18502e9ad759dfd13b6",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\03_PROMPT_SOL_PREP1_COORDINATOR.md",
+      "sha256": "f396f6c989c2a9e4bacfa7562490c774eca481f289d9347a55f553f8777db241",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\04_PHAN_QUYET_PREP1_SOL61_AMENDMENT_A1.md",
+      "sha256": "9a68df93ddac5c38fc7aad1319948608ddf794d47588daf320841885ac9dfbb3",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\05_PROMPT_SOL_PREP1B_ADDENDUM.md",
+      "sha256": "ef5a600e0680fb0454d11922d88237e2bdcc15b395b1ee55f9f1dee383353665",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\SPLIT\\SPLIT_MANIFEST_DRAFT.json",
+      "sha256": "a0357c8c93aab8e19f40b990f984b7d02f977003e100da636e61318e76817f97",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\LIT\\collision_table.csv",
+      "sha256": "5abdbdc1fe4eaa2d14074faec51dec1f3212b15ee1632a80bb3e5208b4121828",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\COST\\build_token_profile.py",
+      "sha256": "83be7c7393ceedd76a08f5b73e739b63e428f525b726d7644b6ad033c65f8223",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1\\COST\\token_profile.csv",
+      "sha256": "0df4e34a5b35bb1a0b8138bf5b5b9406282b9de49fbc7155515a7c554db06880",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-workspace-rules\\SKILL.md",
+      "sha256": "61a4f943ccf55882533974f83cf5c00572571d27332c3c78bc35a58c25fa51af",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-coordinator-verify\\SKILL.md",
+      "sha256": "3f3440c5352e559fce9a7ba29a3986114260bd822f2d22933457c307a761dd38",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\SKILL.md",
+      "sha256": "9f00d5f96562e291616bc5362fc996591b63f265051b608f243a12b90f04a816",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-lit-collision-audit\\SKILL.md",
+      "sha256": "425232d7457fd23bd949014a962433b5e65814934447fc441864d083b94bf315",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-fab-harness-facts\\SKILL.md",
+      "sha256": "46a3f1ac5c9ddc5cf841ef34ad792284ec5db95f8ee59d609b61cea09447d62d",
+      "unchanged": true
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\scripts\\make_manifest.py",
+      "sha256": "a79e45f3b1242f86aa65758c58554dee614e3f78e2b0bacefe2768a94bb234a8",
+      "unchanged": true
+    }
+  ],
+  "phase_file_checks": [
+    {
+      "relative": "AUG/aug_counts.csv",
+      "bytes": 11364,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d335acbab88513b15088e7516f63ffa49857ecd51b19d350e6a59abbc6b3e27f"
+    },
+    {
+      "relative": "AUG/AUG_DRAW.py",
+      "bytes": 55894,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "1fe853ca9ec5fc11caaca0315d0689f440daba06f52feff1a284bfaf044c2c0d"
+    },
+    {
+      "relative": "AUG/aug_draw_K123.json",
+      "bytes": 16994,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "e95dcb7378f8f77745de80af2a8b36d48cbc17a6062544543fada631280588ce"
+    },
+    {
+      "relative": "AUG/AUG_FEASIBILITY.md",
+      "bytes": 7170,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "cede632d1090036e1ffc93dd485931ee5430da19ec2042fc3eb003d17f1777d3"
+    },
+    {
+      "relative": "AUG/MANIFEST.sha256",
+      "bytes": 417,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d167b44bddf94ddbe84397c71aa8eb03330fbdfe89991833ab1518cc25a774e7"
+    },
+    {
+      "relative": "AUG/session_receipts.json",
+      "bytes": 14328,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "43d248d430ec828f9a4c16cdd2c9c0cdf0a9982a120d2452d860a6838f919eba"
+    },
+    {
+      "relative": "BUILD_CONTROLLER_REPORTS.py",
+      "bytes": 20774,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "fa75c33e4e964c0d6eee9178bc224b932e7be0bcb9cf5514c0c2d7197e517ecb"
+    },
+    {
+      "relative": "CONTROLLER_AUG_CHECK.json",
+      "bytes": 1677,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d6e86a4796cae8f851d54515fb9d1a01a34cce57561a0d2c128ec12cb55985bc"
+    },
+    {
+      "relative": "CONTROLLER_COUNTS_CHECK.json",
+      "bytes": 62527,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "4490e1253950e84b1e1b3e3b35f76267c28ff54a6460293da615702c20b3dacf"
+    },
+    {
+      "relative": "CONTROLLER_LIT_CHECK.json",
+      "bytes": 5150,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d6e72cb9e33a4ef4256d4536f9b59ab61702cebaddb7c4bba29b7801c090c817"
+    },
+    {
+      "relative": "CONTROLLER_LIT_SAMPLE.json",
+      "bytes": 3445,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d9cd67348c94598cc2a7f9b46d22946a223449d36c4a17b70926212ac7f8b321"
+    },
+    {
+      "relative": "CONTROLLER_P0_FIDELITY_CHECK.json",
+      "bytes": 857,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "950f047ea709ee96997227a2ecda09af9c50ccb4b1cef797b14c62bc59e491fe"
+    },
+    {
+      "relative": "CONTROLLER_PDF_CHECK.json",
+      "bytes": 4282,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "4f95ff365096bc6aa1fd4347c929d58e53e046767c690a62156fa039c68ed9ac"
+    },
+    {
+      "relative": "CONTROLLER_PDF_CHECK.py",
+      "bytes": 3001,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "e32e5628dd2ba5c8e7126ea75db9113ea98650193fe97653f3ebca602b1f8b57"
+    },
+    {
+      "relative": "CONTROLLER_R11_PATCH.txt",
+      "bytes": 1173,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "80a0e785e7d8bd1faec7a1aca2b3f1814c502067e0b3549647ac2ea22324ad25"
+    },
+    {
+      "relative": "CONTROLLER_SKILLFIX_CHECK.json",
+      "bytes": 4413,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "fda08bcee087d66f6c0270fcdc7a733cf88392daef2e84fd8d49ea8f3bc3ebcb"
+    },
+    {
+      "relative": "CONTROLLER_TEMPLATE_CHECK.json",
+      "bytes": 1921,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "c26a9b75c2b1dbcbb9069fae278c94da47a67cb52f6449666341e236e2399799"
+    },
+    {
+      "relative": "CONTROLLER_TEMPLATE_CHECK.py",
+      "bytes": 5299,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "406b83353db2dfbccddaecf1408d1db93e075774a24a61f660f3ac6ff19ef6d1"
+    },
+    {
+      "relative": "CONTROLLER_TEMPLATE_SUMMARY.json",
+      "bytes": 371,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "471b8460e35d8c0c4081019833cc3c3d46c98f9d46bc03524bb7733c0929afd8"
+    },
+    {
+      "relative": "EVID/EVID_EXTRACT.py",
+      "bytes": 36093,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "28c24ecadbb7ffff40dd8ff38716829963ba4378a91fda6b54dbca641b0be152"
+    },
+    {
+      "relative": "EVID/evid_inventory.csv",
+      "bytes": 181991,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "680e7caaa584c68d5e8f064dac4555fe8e58f36e427703763331422022b2fbf1"
+    },
+    {
+      "relative": "EVID/EVID_REPORT.md",
+      "bytes": 8507,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "23d62f7129100c5a1c18ee77d81925c560b05adfd211c75013f2de7cf4cc9024"
+    },
+    {
+      "relative": "EVID/evid_sample.csv",
+      "bytes": 30822,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "29eeea25b4fec23a2ef93da0429a58a96192af73dfaf64d59ce4099a0856f542"
+    },
+    {
+      "relative": "EVID/MANIFEST.sha256",
+      "bytes": 418,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d4b59d78f4f42f1c8bfcb318dcf063ee1212bfcd1c9056afbd06a793cff0593a"
+    },
+    {
+      "relative": "EVID/session_receipts.json",
+      "bytes": 11745,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "a43907a9aff778072d5e6882fda89d3c5e678680d7b8c36cbf078478778915a8"
+    },
+    {
+      "relative": "LIT_ADD/collision_addendum.csv",
+      "bytes": 8394,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "64653d5870394b4401674d30ec323bc38e79c02aabecf34b1adfe792367dc8b1"
+    },
+    {
+      "relative": "LIT_ADD/COMPONENT_MAP.md",
+      "bytes": 8739,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "a083ac226cea02f3d3428c6f99bcc38281299bc37ccd18aa2999583ae74514ec"
+    },
+    {
+      "relative": "LIT_ADD/MANIFEST.sha256",
+      "bytes": 430,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "9fddc493093a79b626835413835508d6e2f90ffce56423386dbafbdd8cb0aed9"
+    },
+    {
+      "relative": "LIT_ADD/queries.csv",
+      "bytes": 4560,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "8fcd2e1b1f4801c62ef3e87dc99efb5183eac021743d6555aa08c490e01be506"
+    },
+    {
+      "relative": "LIT_ADD/session_receipts.json",
+      "bytes": 26567,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "fdb0252b6b1775a31d61a0d83bfb11397a23d34be2ba4dff324c16101064e12b"
+    },
+    {
+      "relative": "LIT_ADD/source_fetch_receipts.csv",
+      "bytes": 6655,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "61d36a8b45594e219561669299c290ad26e3525606040e4e7ea17a1c4bf37fa3"
+    },
+    {
+      "relative": "PARQUET_SCHEMA_ONLY.py",
+      "bytes": 2938,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "0f2700f37c4fbc6fad00543c9f4ccc76635af3cfb988f8c9bc37838ffac742f0"
+    },
+    {
+      "relative": "SESSION_RECEIPTS.json",
+      "bytes": 6817,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "8249e5767cfe548984f42058100fd450700664e3a202d5491de7a36846fb160c"
+    },
+    {
+      "relative": "SKILLFIX/MANIFEST.sha256",
+      "bytes": 262,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d59b4d090509e871a349468f96356e097fe2a9024b147ed346f887cae681ac4e"
+    },
+    {
+      "relative": "SKILLFIX/session_receipts.json",
+      "bytes": 8653,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "6cfa7583a0e1aeb4d536c35a12c54a9631428bcdfcd4b8e4aaac61f08c4dab93"
+    },
+    {
+      "relative": "SKILLFIX/SKILL_PATCH_R11.md",
+      "bytes": 1483,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d060c77648a7af8cb3206ebb62f6bf986962a42f8f6a2c427fa77469ceb9c34a"
+    },
+    {
+      "relative": "SKILLFIX/STALE_REFERENCES.md",
+      "bytes": 4501,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "d4460897551a15ac5ae31cf5c33f0ab736700bb515a93ce786c7351a236a2a23"
+    },
+    {
+      "relative": "TEMPLATE/MANIFEST.sha256",
+      "bytes": 346,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "b0b7af90494971648fa2a8907ca6087adebf5850bc251f07991b58629bf17829"
+    },
+    {
+      "relative": "TEMPLATE/session_receipts.json",
+      "bytes": 24280,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "8d0fee6b33323c13ff05f7a6d719adc4b9c5a74a22d0874776c759a27400b5d3"
+    },
+    {
+      "relative": "TEMPLATE/TEMPLATE_PROFILE.csv",
+      "bytes": 3841795,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "eb1342fcbd79f32ac6ba8eb2f4ad93bed0d7fe8ef85750f6abd9335fc597a83f"
+    },
+    {
+      "relative": "TEMPLATE/TEMPLATE_PROFILE.py",
+      "bytes": 43701,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "52856a304fa0a6339a02ded0a0ec770ca9f097cce62af57bb32a2ca2b98bbebe"
+    },
+    {
+      "relative": "TEMPLATE/TEMPLATE_REPORT.md",
+      "bytes": 11040,
+      "within_5MB": true,
+      "text_only": true,
+      "sha256": "0a3682883515a2af747968d9003166ec0fc8fbbb1f361f786a232d5464317a5d"
+    }
+  ],
+  "nested_worker_manifest_checks": [
+    {
+      "folder": "AUG",
+      "entries": 5,
+      "match": true
+    },
+    {
+      "folder": "EVID",
+      "entries": 5,
+      "match": true
+    },
+    {
+      "folder": "LIT_ADD",
+      "entries": 5,
+      "match": true
+    },
+    {
+      "folder": "SKILLFIX",
+      "entries": 3,
+      "match": true
+    },
+    {
+      "folder": "TEMPLATE",
+      "entries": 4,
+      "match": true
+    }
+  ],
+  "T10_corrected_document_check": "PASS: one clean fenced block, two forward-slash commands, no control/orphan text, NOT VERIFIED runtime status, explicit non-bound proxy limitation",
+  "audit_scope": "Observed tool operations, independent selected-input immutability hashes and worker read/access/write receipts; no filesystem-wide change capture was configured. All commanded writes stayed PREP1B; zip will be_handoff only. No outcome values entered controller/worker outputs.",
+  "file_snapshot_scope": "Final worker/controller-support files before controller report assembly; excludes this audit receipt and controller reports to avoid recursive hashes. Package manifest supplies all final hashes."
+}

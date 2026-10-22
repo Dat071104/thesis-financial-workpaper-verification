@@ -1,0 +1,14 @@
+{
+  "templates": 45,
+  "sheets": 420,
+  "median_blank_inputs": 1253,
+  "median_formula_cells": 75,
+  "median_label_cells": 406,
+  "median_percent_cells": 12,
+  "median_unit_proxy": 102,
+  "cross_sheet_tokens": 1,
+  "cross_sheet_edges": 0,
+  "unresolved_formula_tokens": 0,
+  "templates_with_duplicate_key_labels": 43,
+  "templates_with_units_declared": 0
+}

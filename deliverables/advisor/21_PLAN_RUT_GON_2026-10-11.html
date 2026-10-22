@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Kế hoạch đề tài D4</title>
+<style>
+  @page { size: A4; margin: 15mm 15mm 14mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.3pt; line-height: 1.42; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 17pt; margin: 0 0 2px; color: #0b3d6e; }
+  h2 { font-size: 12.5pt; color: #0b3d6e; border-bottom: 2px solid #0b3d6e; padding-bottom: 2px; margin: 14px 0 6px; page-break-after: avoid; }
+  p { margin: 4px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 5px 0 8px; font-size: 9.4pt; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 1px solid #b9c4d0; padding: 3px 6px; vertical-align: top; text-align: left; }
+  th { background: #e6eef6; }
+  .sub { color: #555; font-size: 9.3pt; }
+  .box { border: 1px solid #0b3d6e; background: #f2f7fc; padding: 6px 10px; margin: 6px 0; border-radius: 4px; page-break-inside: avoid; }
+  .ok { color: #11702b; font-weight: 600; }
+  .todo { color: #a35a00; font-weight: 600; }
+  pre { font-family: Consolas, monospace; font-size: 8.8pt; background: #f6f6f6; border: 1px solid #ddd; padding: 5px 8px; white-space: pre-wrap; margin: 4px 0; }
+  ul, ol { margin: 3px 0 5px 20px; padding: 0; }
+  li { margin: 1px 0; }
+  ul > li::marker { content: "\2022\00a0\00a0"; font-family: Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<h1>Kế hoạch đề tài: Sửa an toàn workpaper tài chính do AI agent tạo ra</h1>
+<p class="sub">Hướng 4 (kiểm chứng và kiểm soát rủi ro đầu ra của LLM trong tài chính). Nhóm 2 sinh viên. Bản rút gọn, ngày 11/10/2026. Bản đầy đủ: file 19.</p>
+
+<div class="box"><b>Tóm tắt.</b>
+<ul>
+  <li><b>Vấn đề.</b> AI agent đã tự soạn được giấy tờ làm việc kiểm toán (workpaper), nhưng vẫn sai. Khi cho LLM soát xét và sửa lại, nó sửa được một phần lỗi, nhưng cũng làm hỏng một số chỗ đang đúng.</li>
+  <li><b>Đề tài làm gì.</b>
+    <ul>
+      <li>Đo riêng hai phần: lỗi được sửa và phần đúng bị phá.</li>
+      <li>Đề xuất <b>EIR</b>: làm lại từ chứng từ khi chưa nhìn bản cũ → so từng khối → chỉ sửa khi có bằng chứng → chỗ không chắc thì chuyển cho người.</li>
+    </ul></li>
+</ul></div>
+
+<h2>1. Bài toán Computer Science</h2>
+<table>
+<tr><th style="width:18%">Input</th><td>W0: workpaper Excel do AI soạn, có thể sai · D: bộ chứng từ nguồn (PDF, Excel) · P: thủ tục kiểm toán</td></tr>
+<tr><th>Output</th><td>F: danh sách phát hiện kèm trích dẫn chứng từ · W1: workpaper đã sửa, kèm nhật ký thay đổi · a: ACCEPT / REPAIR / ESCALATE (đề xuất; người soát xét vẫn ký)</td></tr>
+<tr><th>Why: khoa học</th><td>
+  <ul>
+    <li>LLM tự sửa kém khi thiếu phản hồi bên ngoài.</li>
+    <li>Một bước "sửa" vừa sửa lỗi vừa phá phần đúng, nên chỉ đo điểm cuối là không đủ.</li>
+    <li>Chưa rõ cách soát xét nào cho đánh đổi tốt hơn.</li>
+  </ul></td></tr>
+<tr><th>Why: thực tiễn</th><td>Các hãng kiểm toán đã bắt đầu dùng AI agent để soạn và soát hồ sơ (PCAOB 2024, EY 2026). Doanh nghiệp cần một lớp kiểm soát: sửa đúng chỗ, không phá chỗ khác, và biết khi nào phải hỏi người.</td></tr>
+<tr><th>Domain, người dùng</th><td>Kiểm toán / kế toán doanh nghiệp. Người dùng: người soát xét hồ sơ, kế toán, nhóm vận hành AI agent tài chính</td></tr>
+</table>
+
+<h2>2. Câu hỏi nghiên cứu, mục tiêu, phạm vi, khoảng trống</h2>
+<ul>
+  <li><b>RQ1</b> (đặc trưng hoá): khi LLM soát xét workpaper, nó sửa được, bỏ sót, và làm hỏng gì? Agent soạn và agent làm lại có hay sai giống nhau không?</li>
+  <li><b>RQ2</b> (chính): EIR có sửa được nhiều lỗi hơn mà không phá thêm phần đúng, so với:
+    <ul>
+      <li>(H1) soát xét chuẩn;</li>
+      <li>(H2) kiểm chứng cục bộ, cùng chi phí?</li>
+    </ul></li>
+  <li><b>Phạm vi:</b>
+    <ul>
+      <li>một model (gpt-6-luna);</li>
+      <li>dữ liệu FinancialAuditBench, 45 task review;</li>
+      <li>không thay chữ ký của người soát xét.</li>
+    </ul></li>
+  <li><b>Khoảng trống:</b>
+    <ul>
+      <li>Đã có công trình phát hiện lỗi tài chính, kiểm chứng artifact tài chính, và sửa dựa trên bằng chứng.</li>
+      <li>Trong các nguồn đã kiểm, nhóm <b>chưa thấy phép so sánh có kiểm soát</b> trên workpaper nhiều tài liệu do agent soạn, giữa "kiểm khi đang thấy bản AI" và "làm lại mù từ chứng từ".</li>
+      <li>Phép so sánh xét đồng thời hai trục: lỗi được sửa và phần đúng bị phá.</li>
+    </ul></li>
+</ul>
+
+<h2>3. Formulate bài toán</h2>
+<pre>Với mỗi khối b của W0: chọn hành động ∈ {GIỮ, SỬA thành v, CHUYỂN NGƯỜI}  →  W1
+
+Với mỗi tiêu chí chấm k:
+  CR = P(sau đạt | trước trượt)     tỉ lệ lỗi được sửa
+  KR = P(sau trượt | trước đạt)     tỉ lệ phần đúng bị phá
+
+Bài toán:  tối đa CR,  với ràng buộc  KR ≤ ε,  số khối chuyển người ≤ h,  chi phí ≤ C
+Kiểm định: ΔCR ≥ 5 điểm %  và  ΔKR ≤ 2 điểm %  so với đối thủ (so cặp theo task)</pre>
+<p>EIR là <b>một chính sách</b> cho bài toán này. Các baseline là các chính sách khác. Bài toán thuộc họ <i>selective prediction</i>: đánh đổi giữa rủi ro và độ phủ.</p>
+
+<h2>4. Tài liệu liên quan (đã kiểm nguồn)</h2>
+<table>
+<tr><th style="width:36%">Nhóm</th><th>Công trình chính</th><th style="width:30%">Khác đề tài</th></tr>
+<tr><td>Dữ liệu nền</td><td>FinancialAuditBench (arXiv 2026)</td><td>Chỉ báo điểm tổng, không tách sửa/phá</td></tr>
+<tr><td>Kiểm chứng tài chính</td><td>HCOMP 2026 Audit Opinions; FinED-Bench (Findings ACL 2026); AUDITFLOW; FinVerBench; VeriFin</td><td>Chứng nhận hoặc phát hiện; không so sánh chế độ soát xét</td></tr>
+<tr><td>Sửa dựa trên bằng chứng</td><td>RARR (ACL 2023); CRITIC (ICLR 2024); Self-Refine (NeurIPS 2023)</td><td>Văn bản, không phải bảng tính kèm chứng từ</td></tr>
+<tr><td>Kiểm chứng độc lập</td><td>Chain-of-Verification (Findings ACL 2024); SelfCheckGPT (EMNLP 2023)</td><td>Không có artifact, không đo phần bị phá</td></tr>
+<tr><td>Bảng tính và đo sửa/phá</td><td>SpreadsheetBench 2 (2026); Correction &amp; Corruption (2026); HoloClean (VLDB 2017)</td><td>Không có chứng từ nguồn và thủ tục kiểm toán</td></tr>
+</table>
+
+<h2>5. Dataset, baseline, tiêu chí đánh giá</h2>
+<ul>
+  <li><b>Dataset:</b> FinancialAuditBench, gồm 45 task review và 6 bộ hồ sơ. Chia theo bộ hồ sơ:
+    <ul>
+      <li>DEV 8 task, để xây dựng;</li>
+      <li>PILOT 15 task, để chạy thử;</li>
+      <li><b>FINAL 22 task</b>, niêm phong, chỉ dùng để kết luận.</li>
+    </ul></li>
+  <li><b>Baseline:</b>
+    <ul>
+      <li>soát xét chuẩn của FAB;</li>
+      <li>kiểm chứng cục bộ từng ô;</li>
+      <li>chỉ làm lại từ đầu;</li>
+      <li>agent tự gộp;</li>
+      <li>bỏ phiếu giữa nhiều lần chạy;</li>
+      <li>luật số học tất định.</li>
+    </ul></li>
+  <li><b>Tiêu chí:</b> chính là CR và KR. Phụ là mức độ nghiêm trọng, số điểm chuyển người, và chi phí.</li>
+  <li><b>Bộ chấm:</b>
+    <ul>
+      <li>judge LLM đã hiệu chuẩn;</li>
+      <li>judge thứ hai khác họ;</li>
+      <li>sinh viên chấm mẫu;</li>
+      <li>chuyên gia tài chính kiểm mẫu.</li>
+    </ul></li>
+  <li><b>Thống kê:</b> so cặp theo task, kiểm định sign-flip. Luật kết luận được đăng ký trước.</li>
+</ul>
+
+<h2>6. Phương pháp và kế hoạch thực nghiệm</h2>
+<table>
+<tr><th style="width:15%">Phase</th><th>Việc (input → output)</th><th style="width:22%">Điều kiện đi tiếp</th><th style="width:15%">Trạng thái</th></tr>
+<tr><td>0. Chọn hướng</td><td>Kiểm dữ liệu FAB và hạ tầng chạy thử</td><td>Dữ liệu dùng được</td><td class="ok">Xong ($0)</td></tr>
+<tr><td>1. Chuẩn bị</td><td>Plan, rà soát tài liệu trùng lặp, chia dữ liệu, chạy thử hạ tầng (E0); phản biện và sửa thiết kế</td><td>Hạ tầng chạy, chi phí đo được</td><td class="ok">Xong ($0.17)</td></tr>
+<tr><td>2. Bộ chấm + dư địa</td><td><b>E1:</b> kiểm judge có tin được không → <b>E2:</b> đo xem soát xét chuẩn còn bỏ sót bao nhiêu lỗi mà cách làm lại có thể bắt</td><td>Judge đạt; dư địa ≥ 5 điểm %. Không đạt thì dừng xây EIR; thesis còn RQ1</td><td class="todo">Chờ thầy duyệt (≤ $33)</td></tr>
+<tr><td>3. Xây + chạy thử</td><td>Xây EIR và baseline trên DEV → đóng băng → <b>E3</b> chạy trên PILOT</td><td>Không có hại, có lợi</td><td class="todo">Sau phase 2</td></tr>
+<tr><td>4. Xác nhận</td><td><b>E4</b> trên FINAL: kiểm H1, H2; chuyên gia kiểm mẫu</td><td>Báo đúng kết quả: dương, âm, hoặc chưa kết luận</td><td class="todo">Sau phase 3</td></tr>
+<tr><td>5. Demo + viết</td><td>Demo Agentic-RAG với hai chế độ ASK / VERIFY; viết khoá luận</td><td>—</td><td class="todo">Cuối kỳ</td></tr>
+</table>
+
+<h2>Rủi ro chính và cách xử lý</h2>
+<ul>
+  <li><b>Mẫu nhỏ:</b> FINAL có khoảng 34 lỗi. Cách xử lý:
+    <ul>
+      <li>chạy 3 lần;</li>
+      <li>thêm workpaper đầu vào cho mỗi task;</li>
+      <li>thêm một bộ lỗi bơm có kiểm soát.</li>
+    </ul>
+    Nếu hiệu ứng nhỏ, kết quả có thể là "chưa kết luận". Nhóm báo đúng như vậy.</li>
+  <li><b>Judge LLM có nhiễu:</b> chấm lại mọi tiêu chí ở mọi cách làm, có judge thứ hai, có người kiểm.</li>
+  <li><b>Nếu EIR không thắng,</b> khoá luận vẫn có:
+    <ul>
+      <li>đặc trưng hoá sửa/phá;</li>
+      <li>phép đo lỗi trùng giữa các agent;</li>
+      <li>bộ đánh giá đã kiểm.</li>
+    </ul></li>
+</ul>
+
+<h2>Phân công và ngân sách</h2>
+<ul>
+  <li><b>Sinh viên 1:</b> thực nghiệm, chấm, thống kê. <b>Sinh viên 2:</b> pipeline Agentic-RAG và chế độ VERIFY (demo).</li>
+  <li><b>Ngân sách:</b>
+    <ul>
+      <li>bước tiếp theo (phase 2): ≤ $33;</li>
+      <li>toàn bộ: khoảng $120–345, tuỳ số workpaper thêm vào;</li>
+      <li>tính lại sau phase 2.</li>
+    </ul></li>
+</ul>
+
+<div class="box"><b>Xin thầy duyệt:</b>
+<ol>
+  <li>Bài toán và formulation (mục 1–3) đã đạt chưa?</li>
+  <li>Cho chạy phase 2 (≤ $33).</li>
+  <li>Chấp nhận "chưa kết luận" là kết quả hợp lệ nếu hiệu ứng nhỏ.</li>
+</ol></div>
+
+</body>
+</html>

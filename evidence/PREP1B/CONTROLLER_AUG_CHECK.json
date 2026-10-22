@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-10-09T01:12:22.817578+07:00",
+  "task": "T8",
+  "counts_status": "PASS",
+  "random_seed": 20261009,
+  "counts_checks": [
+    {
+      "task_id": "manufacturing_v1_02_je_risk_testing",
+      "primary_runs": 120,
+      "model_effort_attempt_groups": 120,
+      "result": "PASS"
+    },
+    {
+      "task_id": "staffing_v1_02_revenue",
+      "primary_runs": 120,
+      "model_effort_attempt_groups": 120,
+      "result": "PASS"
+    },
+    {
+      "task_id": "staffing_v1_03_revenue",
+      "primary_runs": 120,
+      "model_effort_attempt_groups": 120,
+      "result": "PASS"
+    }
+  ],
+  "draw_rerun": {
+    "command": "bundled python -B PREP1B/AUG/AUG_DRAW.py --verify",
+    "exit_code": 0,
+    "read_only": true,
+    "status": "PASS",
+    "draw_sha256": "e95dcb7378f8f77745de80af2a8b36d48cbc17a6062544543fada631280588ce",
+    "byte_identical_to_worker_output": true,
+    "rerun_reports_counts_draw_receipts_verified": true
+  },
+  "draw_integrity_checks": "66 unique task-run assignments; all paths exist; 22/44/66 nested prefixes; no outcome/content access",
+  "independent_cost_check": {
+    "1": {
+      "runs": 22,
+      "known_median_subtotal_usd": 32.119302147,
+      "missing_cost_draws": 0
+    },
+    "2": {
+      "runs": 44,
+      "known_median_subtotal_usd": 85.0692843545,
+      "missing_cost_draws": 1
+    },
+    "3": {
+      "runs": 66,
+      "known_median_subtotal_usd": 123.8617899035,
+      "missing_cost_draws": 3
+    }
+  },
+  "fidelity_crosscheck": "CONTROLLER_P0_FIDELITY_CHECK.json agrees with 28 review-only rows; completion fidelity remains NOT VERIFIED",
+  "status": "PASS"
+}

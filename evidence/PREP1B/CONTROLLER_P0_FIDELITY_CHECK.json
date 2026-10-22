@@ -1,0 +1,40 @@
+{
+  "source": "D:\\GRADUATION_THESIS\\FAB_P0_2026-10-06\\A1_REPLAY\\trust_cohort_partial.csv",
+  "projected_fields": [
+    "model",
+    "task_id",
+    "tier",
+    "reasons",
+    "exit_agree_rate",
+    "readback_match_rate",
+    "n_timeouts",
+    "n_write_failed_identically",
+    "n_write_dyn_only",
+    "n_write_static_only",
+    "wall_s"
+  ],
+  "rows": 28,
+  "models": {
+    "claude-opus-5-5": 28
+  },
+  "tier_counts": {
+    "TRUSTED_A": 9,
+    "UNTRUSTED": 5,
+    "TRUSTED_B": 14
+  },
+  "reasons_counts": {
+    "": 23,
+    "T2:1_write_cmds_not_(0,0):{'rec1_rep1': 1}": 5
+  },
+  "run_types": {
+    "review": 28
+  },
+  "wall_s_median": 37.5,
+  "wall_s_sum": 1472.4,
+  "failure_totals": {
+    "n_timeouts": 0.0,
+    "n_write_failed_identically": 5.0,
+    "n_write_dyn_only": 0.0,
+    "n_write_static_only": 5.0
+  }
+}

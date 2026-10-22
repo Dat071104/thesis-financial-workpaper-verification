@@ -6,3 +6,8 @@ _handoff/
 __pycache__/
 *.pyc
 *.zip
+
+# Local-only run data (FAB data, trajectories, workbooks, env copies): never commit
+runs/
+**/env_copy*
+*.sha256.tmp

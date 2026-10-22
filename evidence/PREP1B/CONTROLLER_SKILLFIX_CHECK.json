@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-10-09T01:16:44.994613+07:00",
+  "task": "T11",
+  "correction_count": 1,
+  "initial_check": "FAIL: missed space-separated historical aliases at03:116",
+  "recheck": "PASS: revised alias scan includes03:116 and correct historical/current dispositions",
+  "code_citations": [
+    {
+      "file": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\repo\\src\\financial_audit_bench\\llms.py",
+      "start": 56,
+      "end": 61,
+      "opened_by_controller": true,
+      "result": "PASS"
+    },
+    {
+      "file": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\repo\\src\\financial_audit_bench\\llms.py",
+      "start": 69,
+      "end": 74,
+      "opened_by_controller": true,
+      "result": "PASS"
+    },
+    {
+      "file": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\repo\\src\\financial_audit_bench\\llms.py",
+      "start": 77,
+      "end": 87,
+      "opened_by_controller": true,
+      "result": "PASS"
+    },
+    {
+      "file": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\repo\\src\\financial_audit_bench\\llms.py",
+      "start": 105,
+      "end": 107,
+      "opened_by_controller": true,
+      "result": "PASS"
+    },
+    {
+      "file": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\repo\\src\\financial_audit_bench\\llms.py",
+      "start": 118,
+      "end": 119,
+      "opened_by_controller": true,
+      "result": "PASS"
+    }
+  ],
+  "llms_sha256": "7d86f87f811136592ddb092d3c4fb985a302234fdb4a54ad5dcc1279576217f9",
+  "proposed_patch_check": {
+    "mode": "git apply --check only; no source mutation; proposed Markdown diff extracted to LF text",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "result": "PASS",
+    "controller_diagnostic": "First extracted patch used Windows-default CRLF while source was LF; textual old-context matched exactly at line28. Normalizing controller extraction to LF resolves gitcheck failure. Worker diff content was unchanged."
+  },
+  "independent_reference_scan": {
+    "files": 11,
+    "hits": [
+      {
+        "file": "01_PLAN_LOI_D4.md",
+        "line": 190,
+        "terms": [
+          "B2"
+        ]
+      },
+      {
+        "file": "01_PLAN_LOI_D4.md",
+        "line": 198,
+        "terms": [
+          "NAIVE-MERGE"
+        ]
+      },
+      {
+        "file": "01_PLAN_LOI_D4.md",
+        "line": 432,
+        "terms": [
+          "percentile"
+        ]
+      },
+      {
+        "file": "01_PLAN_LOI_D4.md",
+        "line": 593,
+        "terms": [
+          "NAIVE-MERGE"
+        ]
+      },
+      {
+        "file": "01_PLAN_LOI_D4.md",
+        "line": 604,
+        "terms": [
+          "percentile"
+        ]
+      },
+      {
+        "file": "01_PLAN_LOI_D4.md",
+        "line": 669,
+        "terms": [
+          "percentile"
+        ]
+      },
+      {
+        "file": "02_REGISTRY_LOI_D4.md",
+        "line": 81,
+        "terms": [
+          "NAIVE-MERGE"
+        ]
+      },
+      {
+        "file": "02_REGISTRY_LOI_D4.md",
+        "line": 85,
+        "terms": [
+          "ABL-PRES",
+          "ABL-ESC"
+        ]
+      },
+      {
+        "file": "02_REGISTRY_LOI_D4.md",
+        "line": 101,
+        "terms": [
+          "NAIVE-MERGE"
+        ]
+      },
+      {
+        "file": "02_REGISTRY_LOI_D4.md",
+        "line": 154,
+        "terms": [
+          "NAIVE-MERGE"
+        ]
+      },
+      {
+        "file": "02_REGISTRY_LOI_D4.md",
+        "line": 157,
+        "terms": [
+          "B2",
+          "verify-then-revise"
+        ]
+      },
+      {
+        "file": "02_REGISTRY_LOI_D4.md",
+        "line": 163,
+        "terms": [
+          "ABL-PRES",
+          "ABL-ESC"
+        ]
+      },
+      {
+        "file": "03_PROMPT_SOL_PREP1_COORDINATOR.md",
+        "line": 116,
+        "terms": [
+          "verify-then-revise",
+          "naive merge"
+        ]
+      }
+    ],
+    "scope": "semantic alias + standalone names + sensitivity terms; intentional historical terms preserved"
+  },
+  "notes": [
+    "R11 line references are retained in SKILLFIX/session_receipts.json; controller report repeats them for review.",
+    "STALE_REFERENCES.md owner-directed wording refers to controller-directed classification; owner did not make a separate baseline disposition. Treat as a wording issue, not an actual authority change."
+  ],
+  "status": "PASS"
+}

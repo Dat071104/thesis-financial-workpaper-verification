@@ -1,0 +1,656 @@
+Nếu tôi chấm **rất khắt khe như một hội đồng CS**, thesis này có ceiling **9–10/10**, nhưng chỉ khi nó trở thành một **research thesis về verification**, không phải một hệ thống Agentic-RAG có nhiều module.
+
+Điểm mấu chốt là:
+
+> **App/demo có thể rộng; scientific claim phải hẹp, falsifiable và được chứng minh cực sạch.**
+
+FinancialAuditBench đã cho ta đúng substrate: professional audit workpapers, completion + review, nhiều frontier models và multi-document evidence. [arXiv](https://arxiv.org/abs/2609.32835?utm_source=chatgpt.com) Nhưng independent verification tự nó không mới: CoVe đã explicitly tách verification khỏi draft để giảm bias. [ACL Anthology](https://aclanthology.org/2024.findings-acl.212/?utm_source=chatgpt.com) PCAOB cũng đã định nghĩa `recalculation` và `reperformance` như hai thủ tục riêng. [Default](https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105?trk=article-ssr-frontend-pulse_little-text-block\&utm_source=chatgpt.com) Vì vậy novelty phải nằm **cao hơn** việc “cho model làm lại từ đầu”.
+
+## 1. Một thesis 10/10 phải kể được câu chuyện này
+
+```text
+REAL FAILURE
+    ↓
+Frontier financial reviewer vẫn bỏ sót / làm hỏng output
+    ↓
+CLEAR CS PROBLEM
+    ↓
+Tại sao standard review chưa an toàn?
+    ↓
+MECHANISTIC HYPOTHESIS
+    ↓
+Original artifact exposure / evidence use / repair policy
+    ↓
+METHOD M
+    ↓
+Strong matched baselines
+    ↓
+Causal ablations
+    ↓
+Confirmatory unseen evaluation
+    ↓
+Strong practical demo
+```
+
+Nếu thiếu đoạn **Method M → matched experiment → causal evidence**, bài vẫn có thể tốt nhưng ceiling thấp hơn.
+
+---
+
+# 2. CS problem phải được đóng rất rõ
+
+Tôi sẽ giữ formulation:
+
+\[
+V_\theta(W_0,D,P)\rightarrow(F,W_1,a)
+\]
+
+Trong đó:
+
+- \(W_0\): financial work product do LLM tạo;
+- \(D\): evidence/source documents;
+- \(P\): procedure/instruction;
+- \(F\): structured findings;
+- \(W_1\): verified/repaired artifact;
+- \(a\in\{ACCEPT,REPAIR,ESCALATE\}\).
+
+**Bài toán CS không phải “tìm thông tin tài chính”.**
+
+Bài toán là:
+
+> **Thiết kế một AI verifier có khả năng sửa lỗi trong artifact do LLM tạo ra mà không phá nội dung đúng, với evidence và compute hữu hạn.**
+
+Đây là một transformation problem có hai failure modes đối nghịch:
+
+\[
+FAIL\rightarrow PASS
+\]
+
+= correction,
+
+và
+
+\[
+PASS\rightarrow FAIL
+\]
+
+= corruption.
+
+Đo hai thứ riêng là rất quan trọng; literature gần đây cũng lập luận rằng end-to-end accuracy đơn thuần che giấu correction và corruption như hai dòng lỗi khác nhau. [arXiv](https://arxiv.org/abs/2604.18245?utm_source=chatgpt.com)
+
+Nếu thầy hỏi:
+
+> “Computer Science ở đâu?”
+
+Câu trả lời phải là:
+
+> **Verification, evidence-grounded reasoning, controlled artifact transformation, selective decision-making, and safe repair under incomplete/heterogeneous information.**
+
+Không phải “finance app”.
+
+---
+
+# 3. Research gap phải hẹp và defend được
+
+Đừng claim:
+
+> “Chưa ai kiểm chứng financial LLM.”
+
+Sai.
+
+Đừng claim:
+
+> “Independent verification là mới.”
+
+Sai; CoVe đã làm independent verification. [ACL Anthology](https://aclanthology.org/2024.findings-acl.212/?utm_source=chatgpt.com)
+
+Gap tốt hơn:
+
+> **Existing work studies financial-agent performance, financial error detection, self-verification and generic LLM correction, but we still lack a controlled understanding of how review transforms already-populated multi-document financial artifacts at criterion level—what is corrected, what remains wrong, what correct content is corrupted—and whether evidence-first independent reconstruction followed by evidence-grounded selective repair improves that correction–corruption trade-off under matched model and compute conditions.**
+
+Đây có đủ ba lớp:
+
+**Evaluation gap:** aggregate score chưa cho biết `FAIL→PASS`, `FAIL→FAIL`, `PASS→FAIL`.
+
+**Mechanism gap:** pre-filled artifact có thể influence subsequent verification; anchoring trong LLM judges đã được documented ở generic settings, nhưng **chưa được assume là nguyên nhân ở FAB**. [arXiv](https://arxiv.org/abs/2608.25869?utm_source=chatgpt.com)
+
+**Method gap:** chưa chứng minh EIR-style pipeline outperform standard review + prompt verification + deterministic checks + compute-matched review trong setting này.
+
+---
+
+# 4. AI novelty phải nằm ở đâu?
+
+Nếu method chỉ là:
+
+> hide old answer → solve again
+
+tôi chấm novelty thấp.
+
+Nếu chỉ:
+
+> RAG + verifier + confidence
+
+còn thấp hơn.
+
+**Candidate contribution mạnh hơn là một complete verification policy:**
+
+> **Evidence-First Independent Reperformance (EIR): independent reconstruction before exposure to original targets → structured discrepancy extraction → evidence-grounded adjudication → preservation-aware repair → escalation when unresolved.**
+
+Novelty không phải từng block riêng lẻ.
+
+Novelty phải được chứng minh là:
+
+> **interaction của các block này tạo ra một measurable safety/quality improvement trong agent-generated financial artifacts mà simpler baselines không đạt được.**
+
+Muốn claim đó đứng vững, ablation phải chứng minh:
+
+```text
+Masking matters.
+Evidence matters.
+Preservation matters.
+Escalation matters.
+```
+
+Nếu bỏ từng component mà performance không đổi, thì component đó không phải contribution.
+
+---
+
+# 5. Contribution package tôi kỳ vọng ở mức 10/10
+
+| Thành phần | Mức 10/10 cần đạt |
+|---|---|
+| **C1 — CS formulation** | Formal input/output/constraints; không còn là “xây chatbot finance” |
+| **C2 — Empirical finding** | Criterion-level map: correction / residual / corruption trên frontier reviewers |
+| **C3 — Method** | EIR hoặc M khác được data chọn, không invent trước result |
+| **C4 — Evaluation methodology** | Đo CR/KR/residual/risk-coverage/cost, không chỉ accuracy |
+| **C5 — Causal evidence** | Masked vs unmasked paired experiment nếu claim anchoring |
+| **C6 — Baseline rigor** | Prompt, deterministic, naive adjudication, fresh redo, compute-matched |
+| **C7 — Generalization** | Stronger-model transfer và/hoặc small external validation |
+| **C8 — Artifact/demo** | User nhìn thấy actual error → evidence → decision → repair/escalate |
+
+Nếu đạt 7–8 cái trên sạch, bài rất mạnh.
+
+---
+
+# 6. Experiment design — đây là nơi hội đồng sẽ soi mạnh nhất
+
+Tôi sẽ tổ chức thành **4 scientific phases**, không phải một đống runs.
+
+## E1 — Evaluator validity
+
+Trước khi nghiên cứu method:
+
+> **grader có đủ đáng tin không?**
+
+Vì nếu evaluator tự flip, mọi `FAIL→PASS` đều đáng nghi.
+
+Phải measure:
+
+- repeated-judge disagreement;
+- pseudo transitions;
+- grading coverage;
+- aggregate reproduction;
+- human spot validation.
+
+Nếu judge unreliable:
+
+> `BLOCKED_EVALUATOR`
+
+chứ không được kết luận method fail.
+
+Một nguyên tắc quan trọng từ bản review mới: **measurement noise không phải safety margin**. Reviewer bị judge nhiễu hơn không có nghĩa ta cho phép Method M phá thêm correct content. Pasted text
+
+---
+
+## E2 — Headroom trước khi build method
+
+Đây là experiment tiết kiệm nhiều thời gian nhất.
+
+Question:
+
+> Khi normal review miss một criterion, một fresh independent attempt có đôi khi làm đúng criterion đó không?
+
+Nếu gần như **không**, EIR correction thesis không có lý do mạnh để tồn tại.
+
+Dùng fixed:
+
+> `fresh attempt-01`
+
+Không best-of-two, không skip attempt vì nó trùng W0. Pasted text
+
+Measure:
+
+\[
+H_{CR}=FFP-CR_{B1}
+\]
+
+với:
+
+> FFP = fresh-success among review misses.
+
+Không gọi “knows-but-misses”.
+
+Một GO đáng tin phải:
+
+- có meaningful correction headroom;
+- không đến từ 1 task;
+- trải trên nhiều task/binder;
+- manually validate đủ samples.
+
+---
+
+# 7. Split data phải sạch
+
+Đây là một trong các điều kiện tôi coi gần mandatory nếu aiming 10/10.
+
+Freeze trước E2:
+
+```text
+1 binder  → DEV
+2 binders → PILOT
+3 binders → FINAL
+```
+
+### DEV
+
+Code, schema, prompts, debug.
+
+### PILOT
+
+E2 + E3 + gate decisions.
+
+### FINAL
+
+Không design/tune gì dựa trên EIR outcomes ở đây.
+
+Nếu chỉnh M sau PILOT:
+
+> PILOT không được nhập vào headline confirmatory result.
+
+Điều này tránh kiểu:
+
+> “em xem test rồi chỉnh method rồi vẫn gọi nó test.”
+
+Bản independent review bắt đúng risk này. Pasted text
+
+---
+
+# 8. E3 phải là experiment thực sự causal
+
+Đây là phần quan trọng nhất cho AI-method novelty.
+
+Tối thiểu chạy contemporaneously:
+
+| Condition | Test cái gì |
+|---|---|
+| **B1-NEW** | standard reviewer |
+| **B2** | strong verify-then-revise |
+| **FRESH** | redo từ blank/template |
+| **B3** | deterministic checker |
+| **B4** | naive adjudication |
+| **B4E** | same pipeline as M but no evidence |
+| **M-MASKED** | full EIR |
+| **M-UNMASKED** | EIR nhưng thấy original values |
+
+Điểm cực quan trọng:
+
+> Nếu muốn nói **anchoring/original-answer exposure causes failures**, evidence hợp lệ phải đến từ:
+
+\[
+M_{MASKED}\quad vs\quad M_{UNMASKED}
+\]
+
+same model, same task, same tools, same budget, same time/runtime.
+
+Không được dùng:
+
+> old published fresh run vs new unmasked run
+
+để claim causality. Pasted text
+
+---
+
+# 9. B3 deterministic là baseline phải có
+
+Đặc biệt với numeric/recomputable criteria.
+
+PCAOB định nghĩa recalculation đơn giản là checking mathematical accuracy, trong khi reperformance là independent execution. [Default](https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105?trk=article-ssr-frontend-pulse_little-text-block\&utm_source=chatgpt.com)
+
+Nếu EIR thắng chỉ vì:
+
+> nó dùng Python tính lại một con số,
+
+thì contribution không còn là AI-method đáng kể.
+
+Do đó với numeric subset:
+
+```text
+simple formula/recalc checker
+vs
+EIR
+```
+
+là bắt buộc.
+
+Một method 10/10 phải **tự mời baseline có khả năng giết mình**.
+
+---
+
+# 10. Compute-matched baseline cũng phải có
+
+Một reviewer thông thường:
+
+```text
+1 pass
+```
+
+trong khi EIR có thể:
+
+```text
+fresh reconstruction
++ compare
++ evidence adjudication
++ repair
+```
+
+Nếu EIR dùng 2–3× compute thì câu:
+
+> “EIR thắng baseline”
+
+chưa đủ.
+
+Phải có:
+
+### B5 — Compute-matched standard review
+
+Cho standard reviewer:
+
+- cùng model;
+- comparable tokens/calls/$;
+- thêm deliberation/review round.
+
+Nếu B5 bắt kịp EIR:
+
+> improvement chủ yếu do compute, không phải mechanism.
+
+Đây là một trong các baselines quan trọng nhất cho AI novelty.
+
+---
+
+# 11. E3 gate không nên dựa trên một scalar “Net”
+
+Không:
+
+\[
+CR-\lambda KR
+\]
+
+Không:
+
+> `Net = corrected - corrupted`
+
+làm headline gate.
+
+Tôi muốn **Pareto reasoning**.
+
+M sống nếu:
+
+\[
+CR_M > CR_{baseline}
+\]
+
+trong khi:
+
+\[
+KR_M \le KR_{baseline}
+\]
+
+và cost hợp lý.
+
+Pilot practical gate có thể là:
+
+> correction tăng meaningful, ≥2 extra human-confirmed corrections trên ≥2 tasks, **không tăng human-confirmed corruption**, và không bị simpler baseline Pareto-dominate.
+
+Strict pass report nhưng **không dùng hard gate ở pilot nhỏ**, vì một task có thể nhảy 7–10 percentage points.
+
+---
+
+# 12. E4 mới là “thesis result”
+
+E3 pass không đủ.
+
+E4 phải dùng **FINAL untouched binders**.
+
+Tôi muốn minimum:
+
+```text
+B1 standard review
+B2 strong prompt
+B3 deterministic
+B4/B4E
+B5 compute-matched
+M
+```
+
+và:
+
+> stronger frontier reviewer transfer trên ít nhất một subset.
+
+Không chỉ Terra.
+
+Nếu method chỉ giúp một reviewer yếu nhưng biến mất trên stronger model:
+
+> scientific contribution phải được narrow lại.
+
+Nếu vẫn còn effect:
+
+> thesis mạnh lên đáng kể.
+
+---
+
+# 13. Metrics một bài 10/10 cần báo
+
+Không chỉ strict accuracy.
+
+Primary:
+
+\[
+CR
+\]
+
+correction rate.
+
+\[
+KR
+\]
+
+corruption rate.
+
+Thêm:
+
+- residual error rate;
+- strict pass;
+- partial score;
+- detection precision / recall;
+- risk–coverage nếu có escalation;
+- AURC nếu appropriate;
+- tokens;
+- model calls;
+- dollar cost;
+- latency nếu demo/runtime relevant.
+
+Headline figures:
+
+```text
+Correction vs Corruption
+Risk vs Coverage
+Performance vs Cost
+Effect by criterion type
+```
+
+Rất dễ defend hơn một bar chart accuracy.
+
+---
+
+# 14. Statistics phải sạch
+
+Criterion không phải independent samples.
+
+Nếu:
+
+```text
+45 tasks × 12 criteria
+```
+
+không được nói:
+
+> N = 540 independent.
+
+Need:
+
+- paired comparisons;
+- cluster by task;
+- task-cluster bootstrap;
+- raw transition matrices;
+- confidence intervals;
+- separate exploratory vs confirmatory.
+
+Và không được chọn threshold/prompt sau khi nhìn FINAL.
+
+---
+
+# 15. Human validation
+
+Đây là điểm làm thesis trông “research-grade” hơn rất nhiều.
+
+Một subset cần:
+
+- two independent annotators;
+- reconciliation/adjudication;
+- sample sizes reported;
+- precision/recall của mapping;
+- agreement reported.
+
+Đừng tạo manual annotation rồi gọi:
+
+> expert gold
+
+nếu không có expert.
+
+Gọi đúng:
+
+> manually adjudicated validation subset.
+
+---
+
+# 16. Strong demo phải phục vụ scientific claim
+
+Sơ đồ partner rất hữu ích, nhưng demo cuối không nên chỉ:
+
+> “hỏi câu tài chính → RAG trả lời”.
+
+Hội đồng đã thấy hàng trăm demo như vậy.
+
+Demo 10/10:
+
+```text
+A financial workpaper contains a plausible wrong value.
+
+Standard reviewer:
+ACCEPT
+
+EIR:
+1. original value hidden
+2. reconstructs from source
+3. obtains different value
+4. original revealed
+5. shows exact supporting evidence
+6. flags discrepancy
+7. repairs or escalates
+8. preservation check confirms unrelated correct content unchanged
+```
+
+UI nên hiện song song:
+
+```text
+Standard Review              EIR
+---------------              ---
+ACCEPT                       CONTRADICTED
+                             Evidence: ...
+                             Expected: ...
+                             Existing: ...
+                             Action: REPAIR
+```
+
+Đây là demo của **method**, không phải demo của framework.
+
+---
+
+# 17. Những thứ làm mất điểm nặng
+
+Một strict judge sẽ trừ mạnh nếu thesis rơi vào một trong các pattern sau:
+
+1. **Integration novelty** — “RAG + multi-agent + three verifiers + confidence”.
+2. **Domain novelty** — “làm finance nên mới”.
+3. **Method được chọn trước evidence** — cố cứu EIR nếu E2/G3 fail.
+4. **Anchoring overclaim** — lấy correlation hoặc old-vs-new run làm causal proof.
+5. **Weak baselines** — không có deterministic và compute-matched.
+6. **Only weak backbone** — method chỉ thắng Terra.
+7. **Evaluator circularity/noise** — judge không calibrated.
+8. **Test contamination** — chỉnh M sau khi xem FINAL.
+9. **Best-of-N cherry-picking** — chọn fresh attempt tốt nhất.
+10. **Pseudo-replication** — coi criteria trong cùng task là independent.
+11. **One-number reporting** — chỉ strict/partial accuracy.
+12. **No negative result policy** — thay mục tiêu mỗi lần gate fail.
+
+Những lỗi trên có thể biến một idea tốt từ 9 xuống 6–7.
+
+---
+
+# 18. Ngược lại, điều gì làm hội đồng thực sự impressed?
+
+Không phải số agents.
+
+Mà là discipline:
+
+> “Chúng tôi nghĩ anchoring là nguyên nhân, nhưng không assume. Chúng tôi tạo masked/unmasked paired experiment.”
+
+> “Chúng tôi nghĩ AI method cần thiết, nhưng vẫn đưa deterministic baseline có thể giết method.”
+
+> “Method dùng thêm compute, nên chúng tôi compare với compute-matched reviewer.”
+
+> “Evaluator dùng LLM judge, nên chúng tôi đo noise trước.”
+
+> “Pilot dùng hai binders; final giữ ba binders untouched.”
+
+> “Method không giúp judgment-heavy criteria, và chúng tôi report điều đó thay vì giấu.”
+
+Đó là thứ phân biệt **student project** với **research thesis**.
+
+---
+
+## Strict scoring view của tôi
+
+Nếu defense cuối cùng đạt trạng thái này:
+
+| Dimension | Target |
+|---|---:|
+| CS problem clarity | **10/10** |
+| Gap defensibility | **9–10/10** |
+| AI-method contribution | **9–10/10** nếu EIR sống qua baselines |
+| Experimental rigor | **10/10** nếu DEV/PILOT/FINAL + matched causal experiment giữ sạch |
+| Evaluation validity | **9–10/10** nếu E1 + human validation ổn |
+| Demo | **10/10** với side-by-side review vs EIR |
+| Practical significance | **9–10/10** |
+| Reproducibility | **10/10** nếu prereg + hashes + code/artifacts giữ như hiện tại |
+
+Thì tôi sẵn sàng gọi đây là một **10/10-target thesis**.
+
+Nhưng điểm quyết định không phải UI đẹp hay bao nhiêu model.
+
+Nó sẽ là:
+
+> **EIR có tạo ra một correction–corruption advantage thực sự, trên evaluator đáng tin, so với strong prompt + deterministic + naive + compute-matched baselines, và effect đó còn tồn tại trên untouched data / stronger reviewer hay không?**
+
+Nếu câu trả lời cuối cùng là **yes**, bài có clear CS contribution và AI method contribution rất rõ.
+
+Nếu **no**, đừng cứu method. Một negative result sạch + criterion-level characterization vẫn là nghiên cứu có giá trị, nhưng **không nên giả vờ nó đạt cùng mức AI novelty như target thesis ban đầu**.

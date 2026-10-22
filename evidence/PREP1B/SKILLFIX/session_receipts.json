@@ -1,0 +1,151 @@
+{
+  "generated": "2026-10-09T01:12:05+07:00",
+  "author": "PREP-1b T11 worker (gpt-6-luna, effort max)",
+  "task": "PREP-1b R11 routing fact verification and R12 stale-reference audit",
+  "write_scope": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\PREP1B\\SKILLFIX only",
+  "waiver": {
+    "neutral_v2_agents_check": "Owner waiver applied for PREP-1b only; the neutral-V2 AGENTS check was not performed.",
+    "workspace_root_agents": "Ignored per owner instruction; not read.",
+    "memory": "No memory_summary or persistent-memory source was consulted or used."
+  },
+  "exact_reads": [
+    {
+      "path": "D:\\GRADUATION_THESIS\\AUTO_69_R417_CODEX\\ADVISOR_DIRECTIVES_2026-09-23\\06_PROMPT_LUNA_EXECUTOR_CONTRACT.md",
+      "sha256": "97C5438D3C61CA34960A79512730A36F4632127BE55A2D55E30C676C2DF94B8A",
+      "access": "full read"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-workspace-rules\\SKILL.md",
+      "sha256": "61A4F943CCF55882533974F83CF5C00572571D27332C3C78BC35A58C25FA51AF",
+      "access": "full read"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-fab-harness-facts\\SKILL.md",
+      "sha256": "46A3F1AC5C9DDC5CF841EF34AD792284EC5DB95F8EE59D609B61CEA09447D62D",
+      "access": "full read"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\SKILL.md",
+      "sha256": "9F00D5F96562E291616BC5362FC996591B63F265051B608F243A12B90F04A816",
+      "access": "full read"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\repo\\src\\financial_audit_bench\\llms.py",
+      "sha256": "7D86F87F811136592DDB092D3C4FB985A302234FDB4A54AD5DCC1279576217F9",
+      "access": "read-only inspection of lines 56-124 and helper-reference search"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\01_PLAN_LOI_D4.md",
+      "sha256": "94A8B6E0CCC2C12E9CFF319CD6A3BCC0E88CD0E822DBF93895C40D56A85E04C1",
+      "access": "raw text scan and matched-line context only"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\02_REGISTRY_LOI_D4.md",
+      "sha256": "A978B0D438EDD216A0C809D8DD7EE884DDD6DB321F9ED18502E9AD759DFD13B6",
+      "access": "raw text scan and matched-line context only"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\03_PROMPT_SOL_PREP1_COORDINATOR.md",
+      "sha256": "F396F6C989C2A9E4BACFA7562490C774ECA481F289D9347A55F553F8777DB241",
+      "access": "base raw token scan; expanded alias scan; matched context lines 110-122"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\04_PHAN_QUYET_PREP1_SOL61_AMENDMENT_A1.md",
+      "sha256": "9A68DF93DDAC5C38FC7AAD1319948608DDF794D47588DAF320841885AC9DFBB3",
+      "access": "targeted rg contexts for replacement names at 22-31, 73-80, 89-95, 118-131; command also emitted incidental context at 196-198, not used for history recovery"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-price-snapshot\\SKILL.md",
+      "sha256": "510490A746DE681E36D056C5811B3A3A57B9790618B2A2A2BC645CA51B2A3269",
+      "access": "scanned as allowed skill file"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-lit-collision-audit\\SKILL.md",
+      "sha256": "425232D7457FD23BD949014A962433B5E65814934447FC441864D083B94BF315",
+      "access": "scanned as allowed skill file"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-coordinator-verify\\SKILL.md",
+      "sha256": "3F3440C5352E559FCE9A7BA29A3986114260BD822F2D22933457C307A761DD38",
+      "access": "scanned as allowed skill file"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-receipts-manifest\\scripts\\make_manifest.py",
+      "sha256": "A79E45F3B1242F86AA65758C58554DEE614E3F78E2B0BACEFE2768A94BB234A8",
+      "access": "scanned as allowed script; not executed"
+    },
+    {
+      "path": "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\.agents\\skills\\d4-price-snapshot\\scripts\\price_snapshot.py",
+      "sha256": "9C7FC140C84C8283B74FBE3772A76013E7199C66D141DDC848449F0C64EAD9B0",
+      "access": "scanned as allowed script; not executed"
+    }
+  ],
+  "r11_verification": {
+    "source": "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\repo\\src\\financial_audit_bench\\llms.py",
+    "verified_lines": "56-61, 69-74, 77-87, 100-122",
+    "finding": "Prefix normalization and client selection are separate. Only gpt- with api_base=None takes the OpenAI Responses branch; other branches, including claude-, use LiteLLM completion/acompletion. api_base is attached to the LiteLLM request when non-None.",
+    "modification": "No source or skill files modified; proposed unified diff only.",
+    "citation_notes": "Source claims in the proposed diff are supported outside the diff by llms.py:56-61, 69-74, 77-87, and 118-119; llms.py SHA-256 is recorded in exact_reads."
+  },
+  "r12_scan": {
+    "corpus": [
+      "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\01_PLAN_LOI_D4.md",
+      "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\02_REGISTRY_LOI_D4.md",
+      "D:\\GRADUATION_THESIS\\FAB_D4_PLAN_CORE_2026-10-08\\03_PROMPT_SOL_PREP1_COORDINATOR.md",
+      "All six .agents SKILL.md files and both files under .agents\\skills\\*\\scripts\\"
+    ],
+    "patterns_case_insensitive": [
+      "B2",
+      "NAIVE-MERGE",
+      "ABL-PRES",
+      "ABL-ESC",
+      "epsilon_KR",
+      "ε_KR",
+      "percentile",
+      "bootstrap"
+    ],
+    "standalone_b2_boundary_scan": "(?<![A-Za-z0-9-])B2(?![A-Za-z0-9-])",
+    "hits": {
+      "01_PLAN_LOI_D4.md": "B2: 110,190,210,225,271,378,456,469,498,507,523,526,527,589,693; NAIVE-MERGE: 198,593; percentile/bootstrap: 432,604,661,669",
+      "02_REGISTRY_LOI_D4.md": "B2/substring: 33,39,55,100,123,128,157,161; NAIVE-MERGE: 81,101,154; ABL-PRES/ABL-ESC: 85,163",
+      "03_PROMPT_SOL_PREP1_COORDINATOR.md": "base token scan: no hits; expanded alias scan: naive merge and verify-then-revise at 116",
+      ".agents SKILL.md and scripts files": "no requested-token hits",
+      "standalone B2 exact-token hits": "01_PLAN_LOI_D4.md:190; 02_REGISTRY_LOI_D4.md:157",
+      "epsilon_KR and ε_KR": "no hits"
+    },
+    "disposition": "No live stale requested reference identified after context review; coordinator line 116 is retained as frozen PREP-1 prompt history; no R12 fix proposed.",
+    "alias_scan": {
+      "patterns_case_insensitive": [
+        "naive[ -]merge",
+        "verify[ -]then[ -]revise"
+      ],
+      "hits": {
+        "01_PLAN_LOI_D4.md": "naive[ -]merge: 198,593; verify[ -]then[ -]revise: none",
+        "02_REGISTRY_LOI_D4.md": "naive[ -]merge: 81,101,154; verify[ -]then[ -]revise: 157",
+        "03_PROMPT_SOL_PREP1_COORDINATOR.md": "naive[ -]merge and verify[ -]then[ -]revise: 116",
+        ".agents SKILL.md and scripts files": "no alias hits"
+      },
+      "dispositions": {
+        "01_PLAN_LOI_D4.md:198,593": "hyphenated NAIVE-MERGE explicitly descriptive-only",
+        "02_REGISTRY_LOI_D4.md:81,101,154": "hyphenated NAIVE-MERGE explicitly descriptive-only or historical mapping",
+        "02_REGISTRY_LOI_D4.md:157": "verify-then-revise is the superseded one-prompt B2 name mapped to B2-LV",
+        "03_PROMPT_SOL_PREP1_COORDINATOR.md:116": "both space-separated aliases occur in the old T1 evaluation list; owner-directed classification: intentional frozen PREP-1 prompt history, not a live A1 condition"
+      }
+    }
+  },
+  "rule_compliance": {
+    "budget": "$0; no web/network, provider/API, Docker, replay, grading, benchmark, or agent calls",
+    "secrets": "No .env, credentials, keys, or tokens read or printed",
+    "protected_material": "No tests, rubric, gold, judge, score/outcome material, or W0 workbooks read",
+    "code": "No code imports, executions, tests, or source modifications",
+    "writes": "Only three report/receipt files plus MANIFEST.sha256 inside PREP1B\\SKILLFIX; each file under 5 MB and text-only",
+    "nested_agents": "None spawned"
+  },
+  "outputs": [
+    "SKILL_PATCH_R11.md",
+    "STALE_REFERENCES.md",
+    "session_receipts.json",
+    "MANIFEST.sha256"
+  ],
+  "files_produced": "SKILL_PATCH_R11.md, STALE_REFERENCES.md, and session_receipts.json have per-file SHA-256 entries in MANIFEST.sha256; the manifest excludes its own hash."
+}
