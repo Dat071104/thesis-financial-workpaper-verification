@@ -1,0 +1,87 @@
+version: 2
+phase: B0
+source: 'Prompt 28; ruling 28a; frozen 23 r3 sections 6 and 8'
+seeds:
+  blind: 20261008
+  injector: 20261009
+  alignment_audit: 20261009
+  inference: 20261010
+  power: 20261013
+normalization:
+  default_decimals: 2
+  source: 'plan 01 section 2.2'
+alignment:
+  header_search_rows: 30
+  duplicate_policy: conservative
+  source: 'plan 01 section 2.2; B0 initial engineering choice, not DEV tuning'
+adjudication:
+  blocks_per_batch: 10
+  max_batches: 6
+  max_model_calls_per_batch: 60
+  max_model_calls_per_run: 200
+  attempts: 2
+  citation_max_chars: 300
+  swap_and_agree: true
+  source: 'plan 01 sections 2.3 and 2.6; ruling 14 A3-14'
+b2_lv:
+  units_per_batch: 10
+  max_batches: 6
+  cost_ratio_max: 1.2
+  source: 'registry 02 section 1.3 A2-02; initial DEV parameters, not yet cost-calibrated'
+b5:
+  rounds: 3
+  outputs: [2, 3]
+  source: 'Prompt 28 B0; registry 02 section 1.2'
+b3:
+  injector_deltas: [-7, -3, 3, 7]
+  tie_out_enabled: false
+  source: 'plan 01 section 7.3; initial reproducible synthetic error magnitudes; optional tie-out remains disabled'
+audits:
+  alignment_blocks: 50
+  alignment_min: 0.95
+  evidence_repairs: 30
+  confidence: 0.95
+  source: 'plan 01 sections 2.2.6, 2.3 and 7.3; Prompt 28'
+llm:
+  model: openai/gpt-6-luna
+  harness_model: openrouter/openai/gpt-6-luna
+  effort: medium
+  provider: OpenAI
+  allow_fallbacks: false
+  max_tokens: 4096
+  attempts: 2
+  source: '23 r3 section 1; B0 max_tokens initial engineering setting, pending T0 export pin'
+spend:
+  key_cap_usd: '20.00'
+  admission_fraction: '0.80'
+  source: 'Prompt 28; 23 r3 sections 6 and 7.1 (reservation design)'
+analysis:
+  exact_max_tasks: 16
+  sign_flips: 100000
+  bootstrap_samples: 10000
+  power_repetitions: 2000
+  confidence: 0.95
+  coverage_min: 0.93
+  alpha_one_sided: 0.025
+  alpha_holm: 0.025
+  mme_cr: 0.05
+  nim_kr: 0.02
+  target_effect: 0.10
+  final_tasks: 22
+  repetitions_per_task: 3
+  source: 'plan 01 sections 7.5, 7.6, 8.1, amended by ruling 14 A3-03 (R=3) and ruling 18 A4-03/A4-11; ruling 28a amendment precedence'
+  g2_reference_only:
+    implemented_here: false
+    point_min: 0.05
+    lower80_strict_min: 0
+    fsrm_min: 5
+    tasks_min: 3
+    source: '23 r3 section 5.7; ruling 28a; T0 computes G2'
+  g3_reference_only:
+    correction_min: 0.10
+    cost_ratio: 1.2
+    source: 'plan 01 section 7.4, historical base; amended early stop below'
+  g3_current:
+    stop_if_correction_at_most: 0
+    stop_if_kr_lower_above: 0
+    source: 'ruling 14 A3-02; ruling 18 A4-01; supersedes plan 01 section 7.4'
