@@ -62,8 +62,14 @@ def numeric_reference(rules,workbook_path,recalculator,tmp):
         preliminary=recalculator.recalc(tmp/'all-reference-raw.xlsx',tmp/'all-reference.xlsx')
     finally:
         reference.close()
-    numeric=[r for r in rules if preliminary.cell(r.sheet,r.cell) is not None and
-             number(preliminary.cell(r.sheet,r.cell).value) is not None]
+    def arithmetic_result(rule):
+        cell=preliminary.cell(rule.sheet,rule.cell)
+        if cell is None: return False
+        if number(cell.value) is not None: return True
+        # Blank guards are part of arithmetic formulas, not free-text conclusions.
+        # Excluding them makes the numeric scope change when an error is injected.
+        return cell.value=='' and bool(re.search(r'[+*/-]|\b(?:SUM|ROUND|ABS)\(',rule.formula,re.I))
+    numeric=[r for r in rules if arithmetic_result(r)]
     reference=load_workbook(workbook_path)
     try:
         for rule in numeric:
@@ -75,43 +81,54 @@ def numeric_reference(rules,workbook_path,recalculator,tmp):
     return numeric,result
 
 def run_b3(template_path, workbook_path, output_path, recalculator):
-    """No injector log is accepted as input; rules derive only from T."""
+    """Iterate arithmetic repairs to stability; no injector log is accepted."""
     from openpyxl import load_workbook
     original = sha256(workbook_path)
     rules = numeric_rules(template_path)
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True,exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=output_path.parent) as tmp:
-        tmp = Path(tmp)
-        cached = read(workbook_path,require_cache=False)
-        recalculated = recalculator.recalc(workbook_path,tmp/'recalculated.xlsx')
-        workbook = load_workbook(workbook_path)
-        repairs = []
-        try:
-            eligible,reference_values=numeric_reference(rules,workbook_path,recalculator,tmp)
-            for rule in eligible:
-                actual = workbook[rule.sheet][rule.cell]
-                old = cached.cell(rule.sheet,rule.cell)
-                new = recalculated.cell(rule.sheet,rule.cell)
-                correct = reference_values.cell(rule.sheet,rule.cell)
-                # Algebraically different, numerically consistent formulas are left untouched.
-                if correct is None or number(correct.value) is None or (new is not None and number(new.value) is None):
-                    continue
-                if new is None or not equivalent(new.value,correct.value,actual.number_format):
-                    actual.value = rule.formula
-                    repairs.append({'sheet':rule.sheet,'cell':rule.cell,'kind':rule.kind,'reason':'TEMPLATE_ARITHMETIC_RULE'})
-                elif old and old.value is not None and new and not equivalent(old.value,new.value,actual.number_format):
-                    repairs.append({'sheet':rule.sheet,'cell':rule.cell,'kind':rule.kind,'reason':'STALE_FORMULA_CACHE'})
-            if repairs:
-                save(workbook,tmp/'raw.xlsx')
-                recalculator.recalc(tmp/'raw.xlsx',output_path)
-            else:
-                shutil.copyfile(workbook_path,output_path)
-        finally:
-            workbook.close()
+    repairs = {}
+    with tempfile.TemporaryDirectory(dir=output_path.parent) as temporary:
+        tmp = Path(temporary)
+        eligible,reference = numeric_reference(rules,workbook_path,recalculator,tmp)
+        current = Path(workbook_path)
+        for iteration in range(len(eligible)+2):
+            cached = read(current,require_cache=False)
+            values = recalculator.recalc(current,tmp/f'values-{iteration}.xlsx')
+            workbook = load_workbook(current)
+            changed = False
+            try:
+                for rule in eligible:
+                    actual = workbook[rule.sheet][rule.cell]
+                    old,new,correct = (v.cell(rule.sheet,rule.cell) for v in (cached,values,reference))
+                    if correct is None or (number(correct.value) is None and correct.value!=''):
+                        continue
+                    reason = None
+                    if new is None or not equivalent(new.value,correct.value,actual.number_format):
+                        actual.value = rule.formula
+                        reason = 'TEMPLATE_ARITHMETIC_RULE'
+                    elif old and old.value is not None and new and not equivalent(old.value,new.value,actual.number_format):
+                        reason = 'STALE_FORMULA_CACHE'
+                    if reason:
+                        changed = True
+                        repairs[rule.sheet,rule.cell] = dict(sheet=rule.sheet,cell=rule.cell,kind=rule.kind,
+                            reason=reason,iteration=iteration+1)
+                if not changed:
+                    shutil.copyfile(current,output_path)
+                    break
+                raw = tmp/f'raw-{iteration}.xlsx'
+                save(workbook,raw)
+                calculated = tmp/f'current-{iteration}.xlsx'
+                recalculator.recalc(raw,calculated)
+                current = calculated
+            finally:
+                workbook.close()
+        else:
+            raise RuntimeError('B3_DID_NOT_REACH_ARITHMETIC_STABILITY')
     if sha256(workbook_path) != original:
         raise RuntimeError('IMMUTABLE_INPUT_CHANGED')
-    return {'scope':[r.__dict__ for r in rules],'repairs':repairs,'output_hash':sha256(output_path)}
+    return {'scope':[r.__dict__ for r in rules],
+            'repairs':[repairs[key] for key in sorted(repairs)],'output_hash':sha256(output_path)}
 
 def inject(template_path, workbook_path, output_path, recalculator, seed=None):
     from openpyxl import load_workbook

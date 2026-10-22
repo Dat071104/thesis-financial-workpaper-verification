@@ -17,10 +17,26 @@ class Record:
     title_block: str = ''
     kind: str = 'xlsx'
 
+class EvidencePayload(list):
+    """The complete immutable-in-use D payload, with one cached content fingerprint."""
+    @property
+    def sha256(self):
+        from d4.common import digest
+        if not hasattr(self,'_sha256'):
+            self._sha256=digest(self)
+        return self._sha256
+
 class EvidenceIndex:
     def __init__(self, records=(), failures=()):
         self.records = tuple(records)
         self.failures = tuple(failures)
+        self._payload=None
+
+    @property
+    def payload(self):
+        if self._payload is None:
+            self._payload=EvidencePayload(asdict(r) for r in self.records)
+        return self._payload
 
     def at(self, file, page_or_sheet, cell_or_line):
         return [r for r in self.records if (r.file, r.page_or_sheet, r.cell_or_line) ==

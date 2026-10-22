@@ -30,9 +30,16 @@ class Client:
         self.ledger = ledger
         self.transport = transport
         self.enable_network = enable_network
-        self.receipt_sink = receipt_sink or (lambda row: None)
+        self.receipts=[]
+        self.external_receipt_sink=receipt_sink
+        self.receipt_sink=self._record_receipt
         self.sequence = 0
         self.model_calls = 0
+
+    def _record_receipt(self,row):
+        self.receipts.append(row)
+        if self.external_receipt_sink:
+            self.external_receipt_sink(row)
 
     def call(self, messages, ceiling, parse=json.loads, phase='build'):
         config = self.params['llm']

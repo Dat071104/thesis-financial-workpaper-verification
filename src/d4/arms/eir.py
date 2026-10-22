@@ -61,7 +61,7 @@ def run_eir(task_id, template_path, w0_path, fresh_path, index, llm, recalculato
             admitted_ids = {b.id for b in admissible[:capacity]}
             context = {'procedure':procedure}
             if condition != 'B4E':
-                context['D'] = [asdict(r) for r in index.records]
+                context['D'] = index.payload
             for start in range(0, min(len(admissible),capacity), config['blocks_per_batch']):
                 batch = admissible[start:start+config['blocks_per_batch']]
                 originals = [blind(b, task_id, params=params)[0] for b in batch]

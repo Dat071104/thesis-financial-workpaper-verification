@@ -89,7 +89,7 @@ def run_merge(task, w0, fresh, output_dir, llm, index, procedure='', params=None
     # Candidate names have no source names. The adapter receives both files, D, and P.
     target = output_dir/'workbook.xlsx'
     receipt = llm.review(candidates['A'],target,{'candidate_A':str(candidates['A']),
-        'candidate_B':str(candidates['B']),'D':[asdict(r) for r in index.records],
+        'candidate_B':str(candidates['B']),'D':index.payload,
         'procedure':procedure,'instruction':'Reconcile both candidates against evidence, preserve correct work, submit one workbook.'})
     read(target,require_cache=False)
     report = {'task_id':task,'condition':'MERGE-AGENT','status':'OK', 'fresh_label':fresh_label,
@@ -131,7 +131,7 @@ def run_b2(task, template_path, w0, index, llm, recalculator, output_dir, blind_
             payloads.append(row)
         conf = params['b2_lv']
         capacity = conf['units_per_batch']*conf['max_batches']
-        context = {'D':[asdict(r) for r in index.records],'procedure':procedure}
+        context = {'D':index.payload,'procedure':procedure}
         triage = llm.triage(payloads,context,capacity) if len(units)>capacity else [u.id for u in units]
         if not isinstance(triage,list) or len(set(triage))!=len(triage) or any(i not in {u.id for u in units} for i in triage):
             triage = []

@@ -58,3 +58,9 @@ def test_required_forced_choice_even_abstaining():
     decision,*_=setup()
     decision.pop('forced_choice')
     with pytest.raises(ValueError): validate_decision(decision)
+
+def test_text_failure_is_a_block_failure_not_an_unhandled_exception():
+    decision,block,index,payload=setup('TEXT')
+    def unavailable(*args): raise ValueError('mock transport parse failure')
+    result=check(decision,block,index,payload,unavailable)
+    assert not result.passed and result.after=='WEAK' and 'TEXT_SESSION_INFRA' in result.reasons

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from decimal import Decimal, ROUND_HALF_UP
 import re
 
-from d4.common import load_params
+from d4.common import load_params, StopError
 from d4.extract.normalize import text, number, equivalent
 
 LEVELS = ('NONE', 'WEAK', 'STRONG')
@@ -150,7 +150,12 @@ def check(decision, block, index, payload, text_support=None):
             reasons.append('TEXT_SESSION_MISSING')
         elif not reasons:
             # The independent session receives no adjudicator verdict, confidence, or rationale.
-            text_choice = text_support('\n'.join(c['quote'] for c in citations), payload['A'], payload['B'])
+            try:
+                text_choice = text_support('\n'.join(c['quote'] for c in citations), payload['A'], payload['B'])
+            except StopError:
+                raise
+            except Exception:
+                reasons.append('TEXT_SESSION_INFRA')
             if text_choice not in ('A','B') or text_choice != decision['forced_choice']:
                 reasons.append('TEXT_CHECK_DISAGREED')
     after = LEVELS[max(0, LEVELS.index(before)-1)] if reasons else before

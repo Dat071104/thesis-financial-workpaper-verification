@@ -10,7 +10,7 @@ class MockLLM:
     def _record(self, kind, payload):
         def compact(value):
             if isinstance(value,dict):
-                return {k:({'record_count':len(v),'sha256':digest(v)} if k=='D' and isinstance(v,list) else compact(v)) for k,v in value.items()}
+                return {k:({'record_count':len(v),'sha256':getattr(v,'sha256',None) or digest(v)} if k=='D' and isinstance(v,list) else compact(v)) for k,v in value.items()}
             if isinstance(value,list): return [compact(v) for v in value]
             return value
         payload=compact(payload)

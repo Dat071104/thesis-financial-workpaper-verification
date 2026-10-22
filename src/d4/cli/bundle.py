@@ -33,6 +33,8 @@ class Bundle:
         self.receipt = json.loads(self.receipt_path.read_text(encoding='utf-8-sig'))
         policy_28b = '28b' in str(self.receipt.get('ruling',''))
         self.root = Path(self.receipt.get('export_root') or self.receipt['promotion']['final_share_root']).resolve()
+        if self.root != (self.receipt_path.parent/'SHARE_TO_BUILD').resolve():
+            raise StopError('EXPORT_ROOT_OUTSIDE_APPROVED_SHARE')
         self.paths = []
         verdict = self.receipt['audit_verdict']
         if verdict not in ('PASS','PASS_WITH_QUARANTINES','PASS_WITH_INFO_OPERATIONAL_SCOPE_DEVIATION'):
@@ -49,6 +51,20 @@ class Bundle:
         checks = []
         scanned_hashes = {}
         for row in self.rows:
+            if policy_28b:
+                source=Path(row['source_path'])
+                p03=Path(self.receipt['p03_source_root'])
+                if not source.is_relative_to(p03):
+                    raise StopError('EXPORT_SOURCE_OUTSIDE_P03')
+                parts=source.relative_to(p03).parts
+                task=row['task']
+                area=task.removeprefix('manufacturing_v1_01_')
+                allowed=(parts[:2]==('tasks',task) and (parts[2:]==('instruction.md',) or parts[2:3]==('environment',))) or (
+                    parts==('review_tasks',task+'_review','instruction.md') or
+                    parts==('review_tasks',task+'_review','environment','workspace',area+'_workpaper.xlsx')) or (
+                    parts[:2]==('inputs','manufacturing_v1_01'))
+                if not allowed:
+                    raise StopError('EXPORT_SOURCE_NOT_ALLOWLISTED')
             path = Path(row['export_path'])
             if path.is_symlink() or not path.resolve(strict=True).is_relative_to(self.root):
                 raise StopError('EXPORT_PATH_ESCAPE')

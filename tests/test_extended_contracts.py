@@ -13,7 +13,7 @@ from d4.extract import EvidenceIndex,Record
 from d4.llm.client import Client,SessionAdapter,HTTPResponse
 from d4.llm.ledger import SpendLedger
 from d4.analysis import sign_flip,inversion_ci
-from d4.analysis.audits import alignment_packet,evidence_packet,scope_error_rates
+from d4.analysis.audits import alignment_packet,evidence_packet,scope_error_rates,blind_check_report
 
 @pytest.mark.recalc
 def test_supported_repair_agrees_in_both_orders(pair,tmp_path,recalc):
@@ -96,3 +96,45 @@ def test_audit_packets_deterministic_and_empty_samples_honest(tmp_path):
     rates=scope_error_rates([{'scope':'same_page','support_label':'SUPPORTED','gate_passed':False},
                             {'scope':'same_page','support_label':'UNSUPPORTED','gate_passed':True}])
     assert rates['same_page']['false_reject']==1 and rates['same_page']['false_support']==1
+
+def test_blind_report_distinguishes_choices_from_guess_failures():
+    report=blind_check_report([{'phase':'M','block_id':'x','fresh_label':'A','forced_choice':'B'},
+                              {'phase':'M','block_id':'x','fresh_label':'A','fresh_guess':'A'}])
+    assert report['invalid_or_missing']==0 and report['accuracy']==1 and report['p_choose_A_by_phase']['M']==0
+
+def test_cost_accounting_and_budget_selection():
+    from d4.analysis.costs import full_costs,choose_b5_level,b2_budget_count
+    result=full_costs({'fresh':.03,'b1':.02,'m_adjudication':.04,'mr_adjudication':.05,'merge':.06})
+    assert str(result['M'])=='0.07' and str(result['M_R'])=='0.10'
+    assert choose_b5_level([.10,.10],[.08,.08],[.14,.14])==2
+    assert b2_budget_count(.10,.02,.03,10)==3
+    with pytest.raises(ValueError): full_costs({'fresh':None})
+
+@pytest.mark.recalc
+def test_b3_recalculates_until_masked_errors_are_exposed(tmp_path,recalc):
+    wb=Workbook();sheet=wb.active
+    sheet['A1']=10;sheet['A2']='=A1*2';sheet['A3']='=A2+5'
+    save(wb,tmp_path/'template.xlsx')
+    sheet['A2']='=(A1*2)-3';sheet['A3']='=(A2+5)+3'
+    save(wb,tmp_path/'broken-raw.xlsx');wb.close()
+    recalc.recalc(tmp_path/'broken-raw.xlsx',tmp_path/'broken.xlsx')
+    # A3 initially looks correct: the two arithmetic faults cancel.
+    assert read(tmp_path/'broken.xlsx').cell('Sheet','A3').value==25
+    result=run_b3(tmp_path/'template.xlsx',tmp_path/'broken.xlsx',tmp_path/'fixed.xlsx',recalc)
+    view=read(tmp_path/'fixed.xlsx')
+    assert view.cell('Sheet','A2').value==20 and view.cell('Sheet','A3').value==25
+    assert view.cell('Sheet','A3').formula=='=A2+5'
+    assert max(r['iteration'] for r in result['repairs'])>=2
+
+def test_bundle_rejects_a_forged_root_before_reading_data(tmp_path):
+    from d4.cli.bundle import Bundle
+    from d4.common import StopError
+    receipt=tmp_path/'receipt.json'
+    receipt.write_text(json.dumps({'ruling':'28b','promotion':{'final_share_root':str(tmp_path/'outside')}}))
+    with pytest.raises(StopError,match='OUTSIDE_APPROVED_SHARE'): Bundle(receipt)
+
+def test_shared_d_payload_fingerprint_is_stable():
+    from d4.common import digest
+    index=EvidenceIndex([Record('D.txt','1','1','synthetic source')])
+    assert index.payload is index.payload
+    assert index.payload.sha256==digest(index.payload)

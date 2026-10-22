@@ -77,7 +77,9 @@ def test_resumed_clients_have_distinct_atomic_reservations(tmp_path):
     def transport(*args):
         counter.append(1)
         return response(generation='gen'+str(len(counter)))
-    Client(led,transport=transport).call([],'.1')
+    first=Client(led,transport=transport)
+    first.call([],'.1')
+    assert first.receipts[0]['generation_id']=='gen1' and first.receipts[0]['provider']=='OpenAI'
     Client(led,transport=transport).call([],'.1')
     rows=led.snapshot()['requests']
     assert len(rows)==2 and len({r['id'] for r in rows})==2

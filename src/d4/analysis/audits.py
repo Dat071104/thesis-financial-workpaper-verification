@@ -57,7 +57,9 @@ def binomial_interval(successes,total,confidence=None):
     return {'lower':lower,'upper':upper,'n':total}
 
 def blind_check_report(rows):
-    valid=[r for r in rows if r.get('fresh_guess') in ('A','B') and r.get('fresh_label') in ('A','B')]
+    guesses=[r for r in rows if 'fresh_guess' in r]
+    valid=[r for r in guesses if r.get('fresh_guess') in ('A','B') and r.get('fresh_label') in ('A','B')]
+    expected=len({(r.get('phase'),r.get('block_id')) for r in rows if r.get('fresh_label') in ('A','B')})
     successes=sum(r['fresh_guess']==r['fresh_label'] for r in valid)
     phases=defaultdict(list)
     for row in rows:
@@ -65,7 +67,7 @@ def blind_check_report(rows):
             phases[row.get('phase','unknown')].append(row['forced_choice']=='A')
     return {'accuracy':successes/len(valid) if valid else None,'ci':binomial_interval(successes,len(valid)),
             'p_choose_A_by_phase':{phase:sum(values)/len(values) for phase,values in sorted(phases.items())},
-            'invalid_or_missing':len(rows)-len(valid),'synthetic_or_mock':True}
+            'invalid_or_missing':max(expected,len(guesses))-len(valid),'requested_blocks':expected,'synthetic_or_mock':True}
 
 def scope_error_rates(labels):
     grouped=defaultdict(list)
