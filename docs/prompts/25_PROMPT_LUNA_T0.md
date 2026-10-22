@@ -1,6 +1,6 @@
 # PROMPT: Codex Luna, D4 T0 (E1 evaluator + E1b early measurement + E2 headroom), hard cap $33
 
-> **Written by:** Claude (plan owner), 2026-10-19; **r2 2026-10-22 after the Sol T0 review (ruling `26`)**. **Sent by:** the owner, only after Claude has frozen `23_PREREG_V2_T0_2026-10-19.md` (r2) and filled its sha256 into the launch block.
+> **Written by:** Claude (plan owner), 2026-10-19; **r2 2026-10-22 after the Sol T0 review (ruling `26`)**. **Sent by:** the owner, only after Claude has frozen `23_PREREG_V2_T0_2026-10-19.md` (done: r3, 2026-10-22, S4 fixes per ruling `26` appendix 2) and filled its sha256 into the launch block (done).
 > **Authority:** the frozen PREREG-T0 (`23`) decides; this prompt only operationalizes it. If they conflict, `23` wins → record the conflict in `DEVIATIONS.md` and STOP if the conflict affects a gate.
 > **Why:** the professor approved the direction and asked for results ASAP (`22`). T0 measures (i) evaluator reliability (G1), (ii) what review fixes, misses and breaks, on luna and on 10 published reviewer models (RQ1a), (iii) shared errors between preparer and re-deriver (RQ1b), and (iv) headroom for EIR (G2).
 
@@ -19,7 +19,7 @@ T0 HARD CAP           = $33.00   (report-and-stop at $26.40 cumulative)
 T0 OUTPUT DIR         = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\runs\FAB_D4_T0_<YYYY-MM-DD>\
 REPO_ROOT             = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
 PREREG                = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\docs\plan\23_PREREG_V2_T0_2026-10-19.md
-PREREG SHA256         = <filled by Claude at freeze; also stored in the external file docs\plan\23_PREREG_V2_T0_2026-10-19.sha256>
+PREREG SHA256         = f00c12e987b6bfde96ccd4cf426ce8f9ac4a0613aff3ec62720d2c85371d02f5   (23 r3, frozen 2026-10-22; also in docs\plan\23_PREREG_V2_T0_2026-10-19.sha256; mismatch -> STOP)
 GRADERS (A5-05)       = (a-strict): exactly two graders. SV1 = <initials> (owner), SV2 = <initials> (partner)
 THIRD OPINION         = none | <initials>  (optional; UNRESOLVED DEV/PILOT items only, never FINAL; counts only if that person passes CALIB >= 8/10)
 OWNER WAIVER          = "Waive only AGENTS neutral-V2 contract check (owner, T0)"
@@ -46,7 +46,7 @@ OWNER WAIVER          = "Waive only AGENTS neutral-V2 contract check (owner, T0)
 | Role | Folder (sole writer) | Job | Spends money? |
 |---|---|---|---|
 | **R0 COORDINATOR** (you) | `T0_STATE\`, `RUN\`, `SHARE_TO_BUILD\`, `PACKAGE\` | Step 0; working copies; route probes; **all agent runs**; shared spend ledger; report; packaging | Yes: agent runs and route probes only, through the shared ledger |
-| **R-EVAL** (subagent, separate context) | `EVAL\`, `SEALED_FINAL\`, `HUMAN\OUT\`, `VERIFY_IN\` | Judge toolchain; every judge call (both judges); cohorts; metrics; human packets; the de-rubricked verifier package; gate computation | Yes: judge calls only, through the shared spend ledger |
+| **R-EVAL** (subagent, separate context) | `EVAL\`, `SEALED_FINAL\`, `HUMAN\OUT\`, `VERIFY_IN\` | Judge toolchain; every judge call (both judges); cohorts; metrics; human packets; the de-rubricked verifier package; gate computation | Yes: judge calls only, each one admitted by R0's `reserve()` (R0 is the **sole** ledger writer) |
 | **R-AUDIT** (subagent) | `AUDIT\` | Firewall audit; E1b replays and replay fidelity; DEV export scan and receipts; forbidden-access scan of trajectories | No |
 | **R-VERIFY** (subagent) | `VERIFY\` | Independent recompute of costs, cohorts, CR/KR, H_CR, G_R, LB80 and gate outcomes from `VERIFY_IN\` and the label files | No. Free metadata endpoints only (`/api/v1/key`, `/api/v1/generation`) |
 | **Owner / graders** | `HUMAN\IN\` | Human labels: SV1 and SV2 only (plus the optional third opinion); the `SV2_PREGRADE_SNAPSHOT` drop | n/a |
@@ -134,9 +134,11 @@ OWNER WAIVER          = "Waive only AGENTS neutral-V2 contract check (owner, T0)
 |---|---|
 | Hard cap | $33.00 (key limit **and** you) |
 | Shared ledger | `T0_STATE\SPEND_LEDGER.csv`, one ledger for R0 and R-EVAL. **Every** paid attempt (probe, agent attempt, judge vote request, retry, judge-2) is written `RESERVED` (with its cost ceiling) before it is sent and `SETTLED` after. Reconcile by `generation_id` via `/api/v1/generation`. The key `usage` before/after delta is only a reconciliation total; never use it to attribute cost to a run or a vote |
-| Admission | No new reservation once SETTLED + RESERVED >= **$26.40** |
+| Ledger writer | **R0 only.** R-EVAL requests every reservation through R0's `reserve()`. Check-and-reserve and settle are one transaction under a file lock; retries go through the same transaction (`23` §7.1) |
+| Holds | Stage `HOLD` rows from `23` §7.2: E1 $8.2, PRE1-R $4.1, E2 agents $3.5, E2 judge $6.2, judge-2 $3.0. S = settled, F = ceilings of in-flight REQ rows, H = remaining holds |
+| Admission | A REQ with ceiling r in stage X is admitted only if `S + F + H + max(0, r - h_X) <= $26.40` (h_X = remaining hold of X); min(r, h_X) moves from the hold to F (no double counting). E1b has no hold: admitted only if `S + F + H + r <= $26.40`. Settle returns (ceiling - actual) to the open hold of X, else to free headroom. Closing a stage releases its hold; the PRE1-R hold is released when G1(a)/(b) pass on PRE-1. Log every hold create/move/release |
 | Item in progress | A request or run that already has a `RESERVED` row. The <= $3 completion allowance applies only to the remaining cost of reserved-but-unfinished requests. Never open a new reservation after the threshold; then go to S11 -> S12 |
-| Soft caps | E1 $12 (includes the conditional PRE1-R) · E2 agents $5 · E2 judge $8 (k = 3) · judge-2 $3 · E1b = the remainder at the moment it opens (r1: $8). Reaching a soft cap stops that item; record it |
+| Soft caps | E1 $12.30 (includes the conditional PRE1-R; = 8.2 + 4.1) · E2 agents $5 · E2 judge $8 (k = 3) · judge-2 $3 · E1b = the remainder at the moment it opens (r1: $8). Reaching a soft cap stops that item; record it |
 | Reserve order | E1 (the PRE1-R reserve is held until G1(a)/(b) pass) -> E2 agents + E2 judging -> **judge-2 reserved in full ($3) before E1b opens**. E1b uses only the remainder: DEV first, PILOT best-effort, cut by the all-or-nothing-per-model rule, coverage reported |
 | If estimates stop fitting | Shrink the E1b soft cap first. Never cut E1, E2 or judge-2 |
 | Before every paid batch | Read `/api/v1/key`. If `limit_remaining` < $1.50 -> do not start |
@@ -245,9 +247,10 @@ For each probe:
 5. **B0-REJUDGE:** 23 W0 at **k = 3 fixed**, cache namespace independent of PRE.
 6. **SV2 snapshot gate (`23` §6.2).** The owner drops `SV2_PREGRADE_SNAPSHOT` into `HUMAN\IN\SV2_PREGRADE_SNAPSHOT\` (all method/baseline parameters and code SV2 wrote: decision rules, B3 baseline, fault-injector config, prompts). R0 computes its sha256 and logs a receipt in `T0_STATE\RECEIPTS.csv`. **Do not issue any packet to SV2 (including CALIB) until that receipt exists.**
 7. **Human packets, wave 1 (CALIB only).** Write `HUMAN\OUT\CALIB\` (§5) with `MANIFEST_CALIB.csv` and the flag file `HUMAN\OUT\READY_CALIB.flag`.
+   - **`CALIB_POOL` first (`23` §3.4, S4-01):** right after the downstream baseline is fixed and before any packet is drawn, draw once 20 DEV (task_id, criterion_id) pairs, seed 20261019, sorted order: first 10 = CALIB, next 10 = CALIB-R (locked even if unused). Remove `CALIB_POOL` by definition from the G1C population and the G2 frame, identically for judge, humans, N_s, numerators, denominators and CI.
    - CALIB = the **same** 10 DEV items for both graders. Key built by R-EVAL from rubric + evidence, labelled "AI-built key".
-   - **G1C** (30 semantic items, stratified 15/15, seed 20261019, from the symmetric cohort) is built now but **released to a grader only after that grader's CALIB is scored and passed** (S9, S10).
-   - R-EVAL checks the empty intersection of item_ids across CALIB, CALIB-R, G1C and G2 before any release.
+   - **G1C** (30 semantic items, stratified 15/15, seed 20261019, from the symmetric cohort minus `CALIB_POOL`; a short stratum takes all; total < 30 -> `BLOCKED_EVALUATOR`, never redraw) is built now but **released to a grader only after that grader's CALIB is scored and passed** (S9, S10).
+   - G1C and G2 **may** overlap (re-labelled blind in G2; G1C labels never reused; report the overlap count). R-EVAL checks, by base pair (task_id, criterion_id), that `CALIB_POOL` ∩ (G1C ∪ G2) is empty before any release. Non-empty = execution bug -> STOP and report; never rebuild a packet.
 
 ### S5. E2 agent runs (R0; `23` §5.1). Starts right after S3, in parallel with S4
 
@@ -288,7 +291,7 @@ For each probe:
 
 ### S8. G2 review items (R-EVAL; `23` §5.6)
 
-1. Build the strata FB / BF / CTRL from the error cohort and lock their sizes N_s. Sample per `23` §5.6: a direction stratum with N_s <= 30 is a census, otherwise 30 items with seed 20261019; CTRL = 20 agreement controls. Write `EVAL\G2_SAMPLING.json` (strata sizes, inclusion probabilities, weights).
+1. Build the strata FB / BF / CTRL from the G2 frame (error cohort minus `CALIB_POOL`) and lock their sizes N_s. Sample per `23` §5.6: a direction stratum with N_s <= 30 is a census, otherwise 30 items with seed 20261019; CTRL = 20 agreement controls. Write `EVAL\G2_SAMPLING.json` (strata sizes, inclusion probabilities, weights).
 2. Run judge-2 on all selected items (already reserved).
 3. Write `HUMAN\OUT\G2\` (§5, with `MANIFEST_G2.csv`) and `HUMAN\OUT\READY_G2.flag`. G2 is released to a grader only after that grader's CALIB is passed.
 
@@ -304,9 +307,9 @@ The owner drops label CSVs into `HUMAN\IN\` and replies `LABELS READY`. Then R-E
 
 ### S10. Gates and RQ1 tables (R-EVAL)
 
-1. **Calibration:** >= 8/10 per grader, κ. A grader who fails gets one CALIB-R packet (10 new DEV items, disjoint from CALIB); failing again -> `BLOCKED_EVALUATOR` for that grader. Only labels from graders who passed are accepted. CALIB and CALIB-R items are excluded from G1C and G2.
+1. **Calibration:** >= 8/10 per grader, κ. A grader who fails gets one CALIB-R packet (the second 10 of `CALIB_POOL`); failing again -> `BLOCKED_EVALUATOR` for that grader. Only labels from graders who passed are accepted. CALIB and CALIB-R items are excluded from G1C and G2.
 2. **G1(c):** reconciled human label vs judge, >= 24/30, Clopper–Pearson. Unresolved items count as disagreement. The optional third opinion applies only to UNRESOLVED DEV/PILOT items and only if that person passed CALIB.
-3. **G2:** apply `23` §5.6–§5.7 exactly (census vs sample route, the consistent per-task estimator, PRE rejected leaves the denominator, UNRESOLVED evaluated under R+ and R−, FSRM only with three reconciled human labels, the separate G_R rule, the judge-sensitivity flag). No discretion. Outcome per route: GO / INCONCLUSIVE / NO-GO / BLOCKED.
+3. **G2:** apply `23` §5.6–§5.7 exactly (census vs sample route, the consistent per-task estimator, PRE rejected leaves the denominator, item states COMPLETE/PARTIAL/MISSING, R+ and R− completions found exactly by Dinkelbach with the **full** gate (point estimate + CI + §5.7 conditions) computed in each scenario, FSRM only with three reconciled human labels, the separate G_R rule, the judge-sensitivity flag). No discretion. Outcome per route: GO / INCONCLUSIVE / NO-GO / BLOCKED.
 4. **RQ1a tables:** luna B1-NEW, both symmetric and gated; 10 models, gated, on the common intersection (`23` §4.1).
 5. **RQ1b tables** (`23` §4.2).
 
@@ -376,7 +379,7 @@ Graders are exactly SV1 and SV2 (plus the optional third opinion, UNRESOLVED DEV
 
 ## 6. Ledgers
 
-**`T0_STATE\SPEND_LEDGER.csv`** (shared by R0 and R-EVAL) has columns `ledger_id, ts, actor, kind(probe|agent|judge|judge2|retry), ref, status(RESERVED|SETTLED|CANCELLED), reserved_usd, settled_usd, generation_id, provider, cum_settled_plus_reserved`.
+**`T0_STATE\SPEND_LEDGER.csv`** (written by R0 only; R-EVAL requests via `reserve()`) has columns `ledger_id, ts, actor, requested_by, row_type(HOLD|REQ), stage, kind(probe|agent|judge|judge2|retry), ref, status(HELD|RESERVED|SETTLED|RELEASED|CANCELLED), reserved_usd, hold_remaining_usd, settled_usd, generation_id, provider, S_plus_F_plus_H`.
 
 **`T0_STATE\COST_LEDGER.csv`** (agent runs) uses the E0 columns plus `split, condition, seed_slot, attempt_index, order_index, recorder_status, slot_status(VALID|INFRA_FAIL)`.
 

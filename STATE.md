@@ -1,8 +1,15 @@
 # STATE D4: trạng thái hiện tại (Claude cập nhật sau mỗi bước)
 
-**Cập nhật lần cuối:** 2026-10-22 (muộn), Claude (phán quyết Sol T0, `23` DRAFT r2). Điểm vào: `HANDOFF.md`.
+**Cập nhật lần cuối:** 2026-10-22 (tối), Claude (kiểm đóng Sol, `23` r3 FROZEN). Điểm vào: `HANDOFF.md`.
 
-## MỚI NHẤT (10/22 muộn): Sol T0 review về, phán quyết 26, `23` DRAFT r2
+## MỚI NHẤT (10/22 tối): `23` r3 FROZEN
+
+- Sol kiểm đóng (`27` → `docs/reviews/SOL_CLOSURE_T0_2026-10-22.md`): "KHÔNG FREEZE": 10 CLOSED, 4 PARTIAL, 0 OPEN; lỗi mới S4-01 (frame CALIB/G1C/G2), S4-02 (R+/R− chưa thành phép tính), S4-03 (admission ledger), S4-04..06 MINOR.
+- Claude nhận cả sáu (`26` phụ lục 2), sửa: `CALIB_POOL` khoá trước + loại theo định nghĩa, G1C ∩ G2 được phép; trạng thái COMPLETE/PARTIAL/MISSING + R± bằng Dinkelbach, toàn bộ gate mỗi kịch bản; R0 writer duy nhất, HOLD/REQ, admission `S + F + H + max(0, r − h_X) ≤ 26.40`; E1 soft cap $12.30.
+- **`23` r3 FROZEN 2026-10-22**, sha256 `f00c12e987b6bfde96ccd4cf426ce8f9ac4a0613aff3ec62720d2c85371d02f5` (file `docs/plan/23_PREREG_V2_T0_2026-10-19.sha256`); đã điền vào launch block `25`.
+- **Việc tiếp theo:** tin nhắn thầy (D + 6) → `28_PROMPT_LUNA_BUILD_DEV` → gửi gói partner (22d) → owner nạp tiền, ký trần ở receipt launch (cuối) → T0.
+
+## (10/22 muộn): Sol T0 review về, phán quyết 26, `23` DRAFT r2
 
 - **Sol T0 review** (`docs/reviews/SOL_REVIEW_T0_2026-10-22.md`): 0 FATAL, 10 MAJOR, 4 MINOR (S3-01 → S3-14); verdict FREEZE SAU KHI SỬA.
 - **Phán quyết** `docs/rulings/26_PHAN_QUYET_SOL_T0_2026-10-22.md`: nhận cả 14 (13 A, S3-01 A-M: k = 3 cố định cho mọi contrast quyết định và B0; E1b gated dùng k = 1, nhãn mô tả).

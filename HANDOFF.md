@@ -8,7 +8,7 @@
 2. `STATE.md`: trạng thái, việc tiếp theo, lịch sử phiên.
 3. `PIPELINE.md`: vai trò, luật, quy ước thư mục (§6).
 4. `docs/rulings/22_PHAN_QUYET_GO_THAY_A5_2026-10-19.md`: thầy GO, A5 fast-track, lịch.
-5. `docs/plan/23_PREREG_V2_T0_2026-10-19.md` (DRAFT r2 sau Sol T0), `docs/prompts/25_PROMPT_LUNA_T0.md` (r2), `docs/reviews/SOL_REVIEW_T0_2026-10-22.md` và phán quyết `docs/rulings/26_PHAN_QUYET_SOL_T0_2026-10-22.md`. (`24` là prompt đã gửi Sol, chỉ tra khi cần.)
+5. `docs/plan/23_PREREG_V2_T0_2026-10-19.md` (**FROZEN r3** 10/22, sha256 `f00c12e9…02f5` ở file `.sha256` ngoài), `docs/prompts/25_PROMPT_LUNA_T0.md` (sha đã điền), `docs/reviews/SOL_REVIEW_T0_2026-10-22.md` và phán quyết `docs/rulings/26_PHAN_QUYET_SOL_T0_2026-10-22.md`. (`24` là prompt đã gửi Sol, chỉ tra khi cần.)
 6. Khi cần thêm: `docs/plan/01` + `02` (plan v3 + A2), `docs/rulings/14` (A3), `docs/rulings/18` (A4), `.agents/skills/d4-*`.
 7. Memory của Claude: `memory/claude/MEMORY.md` (snapshot 10/22). Bản chạy thật nằm trong thư mục memory của project Claude Code tương ứng.
 
@@ -31,7 +31,8 @@
   - OD-T0-1 chốt: judge-3 `gemini-4-argon` **không vào T0**, hoãn sang v2-C làm kiểm độ nhạy ứng viên.
   - OD-T0-4 chốt: người chấm = đúng hai người, SV1 (owner) và SV2 (partner), phương án **(a-strict)** (snapshot `SV2_PREGRADE_SNAPSHOT` trước mọi gói chấm; chi tiết `23` §6.2).
   - OD-T0-2 (nạp tiền, hai key) làm **cuối cùng**, sau khi gói partner đã gửi.
-- **Chưa có kết quả thực nghiệm khoa học nào.** T0 chưa chạy. `23` r2 chưa freeze (còn kiểm đóng file 27 và vài ô `<CLAUDE: …>`).
+  - Sol kiểm đóng (prompt `27` → `docs/reviews/SOL_CLOSURE_T0_2026-10-22.md`): 10 CLOSED, 4 PARTIAL, lỗi mới S4-01..03 MAJOR + S4-04..06 MINOR. Claude nhận cả sáu (`26` phụ lục 2), sửa thành `23` r3 và **FREEZE 2026-10-22** (sha256 `f00c12e987b6bfde96ccd4cf426ce8f9ac4a0613aff3ec62720d2c85371d02f5`).
+- **Chưa có kết quả thực nghiệm khoa học nào.** T0 chưa chạy (chờ owner nạp tiền, bước cuối).
 
 ## 3. Quyết định owner đang chờ
 
@@ -47,8 +48,8 @@
 
 ## 4. Việc của Claude ở phiên sau
 
-1. **27 (Sol kiểm đóng):** gửi Sol `23` r2 + `25` r2 + `26` để kiểm đóng (không mở vòng review mới). Trước đó điền các ô `<CLAUDE: …>` còn lại trong `23` và `25` (xem danh sách trong báo cáo cuối của phiên sửa 10/22).
-2. **Freeze `23`:** tính sha256 trên bytes cuối cùng, ghi vào file ngoài `docs/plan/23_PREREG_V2_T0_2026-10-19.sha256` (không nhúng vào `23`). Điền sha vào launch block của `25`.
+1. ~~27 kiểm đóng~~ và ~~freeze `23`~~: **XONG 10/22.** Sửa `23` từ đây chỉ bằng amendment có phiên bản.
+2. Viết lại tin nhắn mốc thời gian cho thầy (OD-T0-5) theo D + 6.
 3. **28:** viết `28_PROMPT_LUNA_BUILD_DEV` (Track B: xây EIR + baseline, **chỉ DEV**). Số 26 và 27 đã dùng.
 4. **Owner nạp tiền (OD-T0-2) làm cuối cùng**, sau khi gói partner đã gửi. Sau đó Luna chạy T0.
 5. Khi Luna trả zip T0:

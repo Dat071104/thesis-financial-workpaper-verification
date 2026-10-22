@@ -117,3 +117,18 @@ Cả 12 đường dẫn P01–P12 trong bảng `23` §1.2 **tồn tại** (kiể
 | C6 | G_R: cả judge lẫn người đều không đạt | Route không đạt (NO-GO cho M_R), không phải INCONCLUSIVE. Chỉ một đạt, một không → INCONCLUSIVE |
 | C7 | Cách giải UNRESOLVED | R+ / R− = gán nhãn làm ước lượng lớn nhất / nhỏ nhất; khác quyết định → INCONCLUSIVE |
 | C8 | Ngày freeze | Điền khi freeze |
+
+## Phụ lục 2: phán quyết kiểm đóng của Sol (S4, 2026-10-22) và freeze
+
+Nguồn: `docs/reviews/SOL_CLOSURE_T0_2026-10-22.md`, kết luận "KHÔNG FREEZE": 10 CLOSED, 4 PARTIAL (S3-06/07/08/09), 0 OPEN; lỗi mới 3 MAJOR + 3 MINOR. Claude nhận cả sáu, sửa ở `23` r3 và `25`, không cần vòng review mới (theo §5 của báo cáo closure).
+
+| ID | Phán quyết | Sửa (r3) |
+|---|---|---|
+| S4-01 (MAJOR) | A | `CALIB_POOL` = 20 cặp (task_id, criterion_id) DEV rút một lần trước mọi gói (10 CALIB + 10 CALIB-R). Loại **theo định nghĩa** khỏi quần thể G1C và frame G2, áp như nhau cho judge, người, N_s, tử/mẫu số, CI. **G1C ∩ G2 được phép** (chấm lại mù, không dùng lại nhãn G1C). Giao `CALIB_POOL` với G1C ∪ G2 khác rỗng = lỗi thực thi → STOP, không dựng lại gói. G1C thiếu mục → `BLOCKED_EVALUATOR`, không rút lại (`23` §3.4, §5.6; `25` S4.7, S8, S10) |
+| S4-02 (MAJOR) | A | Trạng thái mục COMPLETE/PARTIAL/MISSING; đóng góp e_i, d_i, f_i định nghĩa rõ; R+/R− giữ nhãn đã biết, điền phần thiếu, tìm cực trị chính xác bằng Dinkelbach; một estimator cho mọi kịch bản với w_s = N_s/n_s cố định; tính **toàn bộ** gate trong mỗi kịch bản; FSRM chỉ đếm COMPLETE (`23` §5.6 bước 3, 6; `25` S10.3) |
+| S4-03 (MAJOR) | A | R0 là writer duy nhất, `reserve()` nguyên tử dưới khoá file; dòng HOLD theo giai đoạn + REQ; admission `S + F + H + max(0, r − h_X) ≤ 26.40`; E1b chỉ dùng phần tự do; settle trả phần dư về hold; luật giải phóng hold (`23` §7.1; `25` §0, §3, §6) |
+| S4-04 (MINOR) | A | Giữ C4 (OR): chỉ bỏ so sánh khi (task < 8) **và** (tiêu chí lỗi < 40) (`23` §4.1) |
+| S4-05 (MINOR) | A | Trần mềm E1 = $12.30 = reserve 8.2 + 4.1 (`23` §7.2; `25` §3) |
+| S4-06 (MINOR) | A | "Hai người chấm chính"; người thứ ba được làm CALIB chỉ để phân giải UNRESOLVED DEV/PILOT (`23` §6.2) |
+
+**Freeze:** `23` = r3, FROZEN 2026-10-22. sha256 ở `docs/plan/23_PREREG_V2_T0_2026-10-19.sha256` và trong launch block của `25`. Chữ ký trần của owner ghi ở receipt launch lúc nạp tiền (không đổi bytes của `23`). Sửa sau freeze chỉ bằng amendment có phiên bản.
