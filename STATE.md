@@ -1,12 +1,22 @@
 # STATE D4: trạng thái hiện tại (Claude cập nhật sau mỗi bước)
 
-**Cập nhật lần cuối:** 2026-10-22, Claude (gom toàn bộ D4 về repo `Thesis-financial-workpaper-verification`). Điểm vào: `HANDOFF.md`.
+**Cập nhật lần cuối:** 2026-10-22 (muộn), Claude (phán quyết Sol T0, `23` DRAFT r2). Điểm vào: `HANDOFF.md`.
 
-## MỚI NHẤT (10/22): gom repo; T0 vẫn chờ owner
+## MỚI NHẤT (10/22 muộn): Sol T0 review về, phán quyết 26, `23` DRAFT r2
+
+- **Sol T0 review** (`docs/reviews/SOL_REVIEW_T0_2026-10-22.md`): 0 FATAL, 10 MAJOR, 4 MINOR (S3-01 → S3-14); verdict FREEZE SAU KHI SỬA.
+- **Phán quyết** `docs/rulings/26_PHAN_QUYET_SOL_T0_2026-10-22.md`: nhận cả 14 (13 A, S3-01 A-M: k = 3 cố định cho mọi contrast quyết định và B0; E1b gated dùng k = 1, nhãn mô tả).
+- **`23` = DRAFT r2 (sau Sol T0)**, `25` r2 khớp; `22d` §3 và §7 cập nhật. Chưa freeze; hash chỉ tính khi freeze và nằm ở file ngoài `docs/plan/23_PREREG_V2_T0_2026-10-19.sha256`.
+- **OD-T0-1 chốt:** judge-3 `gemini-4-argon` không vào T0, hoãn sang v2-C làm kiểm độ nhạy ứng viên.
+- **OD-T0-4 chốt:** người chấm = đúng hai người (SV1 owner, SV2 partner), phương án **(a-strict)** với `SV2_PREGRADE_SNAPSHOT` trước mọi gói chấm (`23` §6.2).
+- **OD-T0-2 (nạp tiền, hai key) làm cuối cùng**, sau khi gói partner đã gửi.
+- **Việc tiếp theo:** 27 Sol kiểm đóng → freeze `23` (sha ngoài file) → điền sha vào `25` → 28 `PROMPT_LUNA_BUILD_DEV` → owner nạp tiền (cuối) → T0. Lịch mới tương đối: D = ngày nạp tiền, báo cáo #1 ≈ D + 6.
+
+## (10/22, sớm hơn): gom repo; T0 vẫn chờ owner
 
 - Mọi thứ D4 đã nằm trong repo này (bản đồ ở `README.md` và `PATH_MAP.md`). Thư mục chạy nằm ở `runs/` (git-ignore); đường dẫn cũ chạy qua junction.
 - Gói partner `22b` + sơ đồ `22c` đã xong (10/19 tối). Owner thêm deck 10 slide (10/22).
-- **Chờ owner:** OD-T0-1 (thêm `gemini-4-argon` làm judge kiểm chéo, ưu tiên thấp nhất; `23` chưa sửa), cùng các việc 1 ở mục 10/19 dưới đây. Lịch A5 đang trễ khoảng 2 ngày, nên báo cáo #1 ≈ 10/28 có nguy cơ lùi.
+- (Đã cũ, xem mục MỚI NHẤT phía trên.) Chờ owner: OD-T0-1 (đã chốt: không vào T0) và các việc ở mục 10/19 dưới đây. Lịch A5 trễ khoảng 2 ngày; lịch mới theo D (ngày nạp tiền).
 
 ## 10/19: thầy GO → T0 + xây song song
 
@@ -42,7 +52,7 @@
 2. **[Sol]** Review → `docs/reviews/SOL_REVIEW_T0_<ngày>.md`.
 3. **[Claude]**
    - Phán quyết review → freeze `23` → điền sha vào `25`.
-   - Viết `26_PROMPT_LUNA_BUILD_DEV` (Track B).
+   - Viết `28_PROMPT_LUNA_BUILD_DEV` (Track B; số 26 và 27 đã dùng cho phán quyết Sol T0 và kiểm đóng).
 4. **[Luna]** T0, rồi Track B.
 5. **[Claude]** Phán quyết G1/G2 → báo cáo #1 cho thầy.
 
@@ -216,3 +226,4 @@ Handoff cho phiên sau: `HANDOFF.md` (thay `docs/handoffs/11_…`).
   - Sự cố đã xử lý:
     - `Move-Item` dừng giữa chừng ở GATE_M1 (object `.git` read-only), đã chuyển nốt bằng robocopy, đếm lại khớp;
     - 4 gói history lỡ rơi vào `AUTO_69_R417_CODEX\2026-10-0x\`, do biến PowerShell không phân biệt hoa thường; đã chuyển về, đủ 33 file.
+- **10/22 (muộn):** Sol T0 review về (0F/10M/4m). Claude nhận cả 14 finding, viết `docs/rulings/26_PHAN_QUYET_SOL_T0_2026-10-22.md`, sửa `23` → DRAFT r2 và `25` → r2 (k = 3 cố định, ranh giới FINAL bằng script, slot E2 cố định, tầng fidelity replay, thuật toán G2 đóng băng, vòng CALIB, ledger có reservation, bảng đường dẫn tuyệt đối, gói R-VERIFY khử rubric), cập nhật `22d`. OD-T0-1 = judge-3 hoãn sang v2-C; OD-T0-4 = (a-strict). Funding (OD-T0-2) làm cuối. Việc tiếp: 27 kiểm đóng, freeze, 28 BUILD_DEV.

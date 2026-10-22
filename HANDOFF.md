@@ -8,7 +8,7 @@
 2. `STATE.md`: trạng thái, việc tiếp theo, lịch sử phiên.
 3. `PIPELINE.md`: vai trò, luật, quy ước thư mục (§6).
 4. `docs/rulings/22_PHAN_QUYET_GO_THAY_A5_2026-10-19.md`: thầy GO, A5 fast-track, lịch.
-5. `docs/plan/23_PREREG_V2_T0_2026-10-19.md` (DRAFT), `docs/prompts/24_PROMPT_SOL_REVIEW_T0.md`, `docs/prompts/25_PROMPT_LUNA_T0.md`.
+5. `docs/plan/23_PREREG_V2_T0_2026-10-19.md` (DRAFT r2 sau Sol T0), `docs/prompts/25_PROMPT_LUNA_T0.md` (r2), `docs/reviews/SOL_REVIEW_T0_2026-10-22.md` và phán quyết `docs/rulings/26_PHAN_QUYET_SOL_T0_2026-10-22.md`. (`24` là prompt đã gửi Sol, chỉ tra khi cần.)
 6. Khi cần thêm: `docs/plan/01` + `02` (plan v3 + A2), `docs/rulings/14` (A3), `docs/rulings/18` (A4), `.agents/skills/d4-*`.
 7. Memory của Claude: `memory/claude/MEMORY.md` (snapshot 10/22). Bản chạy thật nằm trong thư mục memory của project Claude Code tương ứng.
 
@@ -24,33 +24,38 @@
 - **10/22:**
   - Owner đưa deck 10 slide (`deliverables/slides/Research_slides_10slide_revised.*`).
   - Claude gom toàn bộ D4 về repo này và đẩy lên GitHub private (xem §5).
-- **Chưa có kết quả thực nghiệm khoa học nào.** T0 chưa chạy. `23` chưa freeze. Chưa có review T0 của Sol.
+- **10/22 (sau đó):**
+  - Sol review T0 đã về (`docs/reviews/SOL_REVIEW_T0_2026-10-22.md`): 0 FATAL, 10 MAJOR, 4 MINOR (S3-01 → S3-14). Verdict: FREEZE SAU KHI SỬA.
+  - Claude phán quyết ở `docs/rulings/26_PHAN_QUYET_SOL_T0_2026-10-22.md`: nhận cả 14 (13 A, S3-01 A-M với k = 3 cố định).
+  - `23` chuyển thành **DRAFT r2 (sau Sol T0)**, `25` cập nhật theo; `22d` §3 và §7 cập nhật.
+  - OD-T0-1 chốt: judge-3 `gemini-4-argon` **không vào T0**, hoãn sang v2-C làm kiểm độ nhạy ứng viên.
+  - OD-T0-4 chốt: người chấm = đúng hai người, SV1 (owner) và SV2 (partner), phương án **(a-strict)** (snapshot `SV2_PREGRADE_SNAPSHOT` trước mọi gói chấm; chi tiết `23` §6.2).
+  - OD-T0-2 (nạp tiền, hai key) làm **cuối cùng**, sau khi gói partner đã gửi.
+- **Chưa có kết quả thực nghiệm khoa học nào.** T0 chưa chạy. `23` r2 chưa freeze (còn kiểm đóng file 27 và vài ô `<CLAUDE: …>`).
 
 ## 3. Quyết định owner đang chờ
 
 | # | Việc | Ghi chú của Claude |
 |---|---|---|
-| OD-T0-1 | **Thêm `gemini-4-argon` làm judge kiểm chéo thứ ba?** | 22b ghi "proposed, pending Sol"; `23` **chưa sửa**. Đề xuất: đồng ý, nhưng chỉ là kiểm độ nhạy trên các mục tranh chấp; không đổi luật quyết định nào. Chi phí ≈ +$1–3, đẩy cận trên T0 sát $33, nên xếp ưu tiên **thấp nhất** (chạy cuối, nếu còn tiền). Nếu owner đồng ý: Claude thêm vào `23` (judge-3, chỉ sensitivity) và `25` (launch block + priority list) **trước** khi gửi `24` cho Sol. |
-| OD-T0-2 | Nạp ≈ $60, tạo 2 key (D4-T0 $33, D4-BUILD $20) | Theo A5 |
-| OD-T0-3 | Gửi `24` cho Sol (timebox 24 giờ) | Đang trễ: lịch A5 dự kiến review 10/20 |
-| OD-T0-4 | Phân vai người chấm (A5-05; mặc định (a)) | |
-| OD-T0-5 | Nhắn thầy mốc thời gian (`22` §6) | Báo cáo #1 ≈ 10/28 **có nguy cơ trễ**, vì T0 (≈ 10/21–25) chưa bắt đầu |
+| OD-T0-1 | ~~Thêm `gemini-4-argon` làm judge thứ ba?~~ **ĐÃ CHỐT 10/22: không vào T0** | Hoãn sang v2-C làm kiểm độ nhạy ứng viên. Lý do: S3-01 (k = 3 cố định tăng chi phí judge) và S3-09 (reserve ưu tiên) làm hẹp trần $33. `23`/`25` không còn mục pending. (Gói `22b` cũ vẫn ghi "proposed, pending"; `22d` đã cập nhật.) |
+| OD-T0-2 | Nạp ≈ $60, tạo 2 key (D4-T0 $33, D4-BUILD $20) | Theo A5. **Làm cuối cùng**, sau khi gói partner đã gửi (chốt 10/22) |
+| OD-T0-3 | Gửi `24` cho Sol (timebox 24 giờ) | **XONG:** Sol review xong 10/22; phán quyết `26` |
+| OD-T0-4 | Phân vai người chấm (A5-05) | **ĐÃ CHỐT 10/22: (a-strict).** Đúng hai người chấm: SV1 (owner), SV2 (partner). SV2 snapshot + hash toàn bộ tham số/code phương pháp trước gói chấm đầu tiên; sau đó chỉ sửa hạ tầng tất định, demo shell, bug fix không đổi tham số. Ý kiến thứ ba (người quen của owner) tuỳ chọn, chỉ cho mục UNRESOLVED DEV/PILOT, không FINAL |
+| OD-T0-5 | Nhắn thầy mốc thời gian (`22` §6) | Mốc 10/28 của `22` đã quá hạn. Lịch mới tương đối: D = ngày owner nạp tiền; báo cáo #1 ≈ D + 6 (mục tiêu). Nên sửa tin nhắn gợi ý ở `22` §6 theo mốc này trước khi gửi thầy |
 
 **Judge chính giữ `gpt-5.6-luna`.** Các số của paper (13/45, 87.34%) đều do judge này chấm, nên Gate 1 chỉ so được với paper khi dùng cùng judge. Thứ cần là tính nhất quán, không phải model mới nhất. `claude-sonnet-5.5` là judge-2 khác họ để chống thiên vị cùng họ OpenAI. Giá OpenRouter đọc ngày 10/19 (REPORTED), $ mỗi 1M token in / out: luna-judge $0.20 / $1.20, sonnet-5.5 $2 / $10, gemini-4-argon $2 / $10, glm-5.3 $0.08 / $1.40.
 
 ## 4. Việc của Claude ở phiên sau
 
-1. Nếu owner trả lời OD-T0-1, sửa `23` và `25` cho khớp, rồi commit.
-2. Khi có `docs/reviews/SOL_REVIEW_T0_<ngày>.md`, việc cần làm:
-   - phán quyết từng finding (file `26_PHAN_QUYET_SOL_T0_<ngày>.md` hoặc ghép vào số kế tiếp);
-   - freeze `23` (sha256 vào `docs/plan/23_….sha256`);
-   - điền sha vào launch block của `25`.
-3. Viết `NN_PROMPT_LUNA_BUILD_DEV` (Track B: xây EIR + baseline, **chỉ DEV**). STATE ghi số dự kiến là `26`; nếu `26` đã dùng cho phán quyết thì lấy số kế tiếp.
-4. Khi Luna trả zip T0:
+1. **27 (Sol kiểm đóng):** gửi Sol `23` r2 + `25` r2 + `26` để kiểm đóng (không mở vòng review mới). Trước đó điền các ô `<CLAUDE: …>` còn lại trong `23` và `25` (xem danh sách trong báo cáo cuối của phiên sửa 10/22).
+2. **Freeze `23`:** tính sha256 trên bytes cuối cùng, ghi vào file ngoài `docs/plan/23_PREREG_V2_T0_2026-10-19.sha256` (không nhúng vào `23`). Điền sha vào launch block của `25`.
+3. **28:** viết `28_PROMPT_LUNA_BUILD_DEV` (Track B: xây EIR + baseline, **chỉ DEV**). Số 26 và 27 đã dùng.
+4. **Owner nạp tiền (OD-T0-2) làm cuối cùng**, sau khi gói partner đã gửi. Sau đó Luna chạy T0.
+5. Khi Luna trả zip T0:
    - kiểm sha;
    - phán quyết G1/G2;
    - viết báo cáo #1 cho thầy vào `deliverables/advisor/`.
-5. Sau mỗi bước: cập nhật `STATE.md` và file này, rồi commit và push.
+6. Sau mỗi bước: cập nhật `STATE.md` và file này, rồi commit và push.
 
 ## 5. Gom repo ngày 10/22 (đã làm, đã QA)
 
