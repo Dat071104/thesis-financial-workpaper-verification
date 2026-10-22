@@ -6,7 +6,7 @@ import re
 import shutil
 import tempfile
 
-from d4.common import load_params, sha256
+from d4.common import load_params, sha256, digest
 from d4.workbook import read, save
 from d4.extract.normalize import number, equivalent, text
 
@@ -88,12 +88,28 @@ def run_b3(template_path, workbook_path, output_path, recalculator):
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True,exist_ok=True)
     repairs = {}
+    unresolved = []
     with tempfile.TemporaryDirectory(dir=output_path.parent) as temporary:
         tmp = Path(temporary)
         eligible,reference = numeric_reference(rules,workbook_path,recalculator,tmp)
+        def residual(view):
+            rows=[]
+            for rule in eligible:
+                actual,expected=view.cell(rule.sheet,rule.cell),reference.cell(rule.sheet,rule.cell)
+                if actual and expected and not equivalent(actual.value,expected.value,actual.number_format):
+                    rows.append({'sheet':rule.sheet,'cell':rule.cell,'reason':'ARITHMETIC_COMPONENT_NOT_ACTIONABLE'})
+            return rows
         current = Path(workbook_path)
+        seen_states=set()
         for iteration in range(len(eligible)+2):
             cached = read(current,require_cache=False)
+            state=digest([(r.sheet,r.cell,repr(cached.cell(r.sheet,r.cell).value),str(cached.cell(r.sheet,r.cell).formula))
+                          for r in eligible if cached.cell(r.sheet,r.cell) is not None])
+            if state in seen_states:
+                unresolved=residual(cached)
+                shutil.copyfile(current,output_path)
+                break
+            seen_states.add(state)
             values = recalculator.recalc(current,tmp/f'values-{iteration}.xlsx')
             workbook = load_workbook(current)
             changed = False
@@ -104,7 +120,7 @@ def run_b3(template_path, workbook_path, output_path, recalculator):
                     if correct is None or (number(correct.value) is None and correct.value!=''):
                         continue
                     reason = None
-                    if new is None or not equivalent(new.value,correct.value,actual.number_format):
+                    if (new is None or not equivalent(new.value,correct.value,actual.number_format)) and actual.value!=rule.formula:
                         actual.value = rule.formula
                         reason = 'TEMPLATE_ARITHMETIC_RULE'
                     elif old and old.value is not None and new and not equivalent(old.value,new.value,actual.number_format):
@@ -114,6 +130,7 @@ def run_b3(template_path, workbook_path, output_path, recalculator):
                         repairs[rule.sheet,rule.cell] = dict(sheet=rule.sheet,cell=rule.cell,kind=rule.kind,
                             reason=reason,iteration=iteration+1)
                 if not changed:
+                    unresolved=residual(values)
                     shutil.copyfile(current,output_path)
                     break
                 raw = tmp/f'raw-{iteration}.xlsx'
@@ -128,7 +145,7 @@ def run_b3(template_path, workbook_path, output_path, recalculator):
     if sha256(workbook_path) != original:
         raise RuntimeError('IMMUTABLE_INPUT_CHANGED')
     return {'scope':[r.__dict__ for r in rules],
-            'repairs':[repairs[key] for key in sorted(repairs)],'output_hash':sha256(output_path)}
+            'repairs':[repairs[key] for key in sorted(repairs)],'unresolved':unresolved,'output_hash':sha256(output_path)}
 
 def inject(template_path, workbook_path, output_path, recalculator, seed=None):
     from openpyxl import load_workbook

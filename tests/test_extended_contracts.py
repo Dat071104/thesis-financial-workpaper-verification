@@ -138,3 +138,19 @@ def test_shared_d_payload_fingerprint_is_stable():
     index=EvidenceIndex([Record('D.txt','1','1','synthetic source')])
     assert index.payload is index.payload
     assert index.payload.sha256==digest(index.payload)
+
+@pytest.mark.recalc
+def test_b3_stops_safely_if_a_recalculation_makes_no_progress(tmp_path,recalc):
+    import shutil
+    wb=Workbook();wb.active['A1']=10;wb.active['A2']='=A1*2'
+    save(wb,tmp_path/'template.xlsx')
+    wb.active['A2']='=A1*2+3';save(wb,tmp_path/'raw-bad.xlsx');wb.close()
+    recalc.recalc(tmp_path/'raw-bad.xlsx',tmp_path/'bad.xlsx')
+    class NoProgress:
+        def recalc(self,source,target):
+            if Path(source).name.startswith('raw-'):
+                shutil.copyfile(tmp_path/'bad.xlsx',target)
+                return read(target)
+            return recalc.recalc(source,target)
+    result=run_b3(tmp_path/'template.xlsx',tmp_path/'bad.xlsx',tmp_path/'kept.xlsx',NoProgress())
+    assert result['unresolved'] and sha256(tmp_path/'kept.xlsx')==sha256(tmp_path/'bad.xlsx')
