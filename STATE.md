@@ -2,7 +2,14 @@
 
 **Cập nhật lần cuối:** 2026-10-22 (tối), Claude (kiểm đóng Sol, `23` r3 FROZEN). Điểm vào: `HANDOFF.md`.
 
-## MỚI NHẤT (10/22 tối): `23` r3 FROZEN
+## MỚI NHẤT (10/22 khuya): prompt 28 + gói partner 29
+
+- `28_PROMPT_SOL_BUILD_DEV.md`: GPT Sol là AI builder (B0 không API ngay; B1 trên DEV sau khi nạp tiền + có export T0 + G2 ≠ NO-GO). Ghi ở `26` phụ lục 3.
+- Partner (SV2) đổi vai: test độc lập, review milestone, demo, chấm điểm. Roadmap: `deliverables/partner/29_PARTNER_THESIS_ROADMAP_2026-10-22.md`; `22d` có banner.
+- Luật ngôn ngữ: file của bài viết bằng tiếng Anh; báo cáo chat viết bằng tiếng Việt.
+- Tin nhắn thầy: owner nói không cần.
+
+## (10/22 tối): `23` r3 FROZEN
 
 - Sol kiểm đóng (`27` → `docs/reviews/SOL_CLOSURE_T0_2026-10-22.md`): "KHÔNG FREEZE": 10 CLOSED, 4 PARTIAL, 0 OPEN; lỗi mới S4-01 (frame CALIB/G1C/G2), S4-02 (R+/R− chưa thành phép tính), S4-03 (admission ledger), S4-04..06 MINOR.
 - Claude nhận cả sáu (`26` phụ lục 2), sửa: `CALIB_POOL` khoá trước + loại theo định nghĩa, G1C ∩ G2 được phép; trạng thái COMPLETE/PARTIAL/MISSING + R± bằng Dinkelbach, toàn bộ gate mỗi kịch bản; R0 writer duy nhất, HOLD/REQ, admission `S + F + H + max(0, r − h_X) ≤ 26.40`; E1 soft cap $12.30.

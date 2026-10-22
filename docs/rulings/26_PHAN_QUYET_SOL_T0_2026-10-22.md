@@ -132,3 +132,9 @@ Nguồn: `docs/reviews/SOL_CLOSURE_T0_2026-10-22.md`, kết luận "KHÔNG FREEZ
 | S4-06 (MINOR) | A | "Hai người chấm chính"; người thứ ba được làm CALIB chỉ để phân giải UNRESOLVED DEV/PILOT (`23` §6.2) |
 
 **Freeze:** `23` = r3, FROZEN 2026-10-22. sha256 ở `docs/plan/23_PREREG_V2_T0_2026-10-19.sha256` và trong launch block của `25`. Chữ ký trần của owner ghi ở receipt launch lúc nạp tiền (không đổi bytes của `23`). Sửa sau freeze chỉ bằng amendment có phiên bản.
+
+## Phụ lục 3: builder và vai partner (2026-10-22 tối)
+
+- **Builder không phụ thuộc model.** Cụm "phiên builder Luna" trong `23` §6.2 được đọc là "phiên AI builder". Owner chỉ định GPT Sol (phiên mới, effort tối đa) qua prompt `28_PROMPT_SOL_BUILD_DEV.md`. Mọi luật của `23` §6 và §8 giữ nguyên, nên bytes và sha256 của `23` không đổi. Builder Sol không bao giờ review build của chính nó; v2-C do Claude và một phiên Sol reviewer mới (không có context build) review.
+- **Vai partner (SV2):** viết test độc lập dạng black-box theo spec `22d`, review từng milestone, dựng demo shell, chấm điểm với vai SV2. Partner không viết tham số phương pháp, nên `SV2_PREGRADE_SNAPSHOT` = danh sách file của partner kèm `PARAMS_SNAPSHOT_B0` của builder. Roadmap của partner: `deliverables/partner/29_PARTNER_THESIS_ROADMAP_2026-10-22.md`.
+- **Ngôn ngữ (owner, 10/22):** mọi file mới của bài (prompt, deliverable, thesis) viết hoàn toàn bằng tiếng Anh; báo cáo cho owner trong chat viết bằng tiếng Việt.

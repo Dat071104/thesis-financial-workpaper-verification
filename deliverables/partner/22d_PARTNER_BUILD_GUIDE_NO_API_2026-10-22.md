@@ -2,6 +2,8 @@
 
 **Date:** 2026-10-22 | **Status:** working guide, will be updated (10/22 after the Sol T0 review: §3 export gate and SV2 snapshot rule, §7 owner decisions) | **Cost of everything in this file: $0 (no API calls)**
 
+> **Role update (2026-10-22, evening).** Stages 1–7 below are now built by an AI builder (GPT Sol, prompt `docs/prompts/28_PROMPT_SOL_BUILD_DEV.md`). **Your role:** write independent black-box tests against this spec, review each milestone with the "done when" lists, build the demo shell, and grade as SV2. Your full roadmap and checklists are in `29_PARTNER_THESIS_ROADMAP_2026-10-22.md`. This file remains the **engineering spec** and the firewall rules (§3). Where this file says "you build", read it as "the builder builds, and you verify". The plan was frozen on 10/22; the dates in §1.2 and §7 are superseded by `29` §3.
+
 ---
 
 ## 0. In one minute

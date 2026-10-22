@@ -49,8 +49,8 @@
 ## 4. Việc của Claude ở phiên sau
 
 1. ~~27 kiểm đóng~~ và ~~freeze `23`~~: **XONG 10/22.** Sửa `23` từ đây chỉ bằng amendment có phiên bản.
-2. Viết lại tin nhắn mốc thời gian cho thầy (OD-T0-5) theo D + 6.
-3. **28:** viết `28_PROMPT_LUNA_BUILD_DEV` (Track B: xây EIR + baseline, **chỉ DEV**). Số 26 và 27 đã dùng.
+2. ~~Tin nhắn thầy~~: owner nói không cần (10/22).
+3. **28: XONG 10/22** → `docs/prompts/28_PROMPT_SOL_BUILD_DEV.md` (builder = GPT Sol, phiên mới; `26` phụ lục 3). Gói partner: `deliverables/partner/29_PARTNER_THESIS_ROADMAP_2026-10-22.md` + `22d` (banner vai mới). Việc tiếp: nhận báo cáo milestone của builder (`build/REPORT_*`), review; rồi owner nạp tiền → T0. Dòng cũ: viết `28_PROMPT_LUNA_BUILD_DEV` (Track B: xây EIR + baseline, **chỉ DEV**). Số 26 và 27 đã dùng.
 4. **Owner nạp tiền (OD-T0-2) làm cuối cùng**, sau khi gói partner đã gửi. Sau đó Luna chạy T0.
 5. Khi Luna trả zip T0:
    - kiểm sha;
