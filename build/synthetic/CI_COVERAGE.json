@@ -1,0 +1,1 @@
+{"assumptions":"Independent symmetric task errors; fixed tasks; no claim outside this generator.","coverage":0.955,"coverage_pass":true,"nominal":0.95,"null_size_one_sided":0.026,"repetitions":2000,"synthetic_only":true}

@@ -22,8 +22,33 @@ def test_typed_contract_good_and_bad(kind,case):
     decision,block,index,payload = setup(kind)
     support = lambda quote,a,b:'B'
     if case in (0,1,2,3,4):
+        if case==1:
+            # Citation matching must normalize case and whitespace.
+            for citation in decision['citations']+decision.get('operands',[]):
+                citation['quote']='  CASH   2024  10   20  '
+        elif case==2:
+            # Entity and period can be in different allowed XLSX context scopes.
+            for citation in decision['citations']+decision.get('operands',[]):
+                citation['quote']='10 20'
+            index=EvidenceIndex([Record('binder.xlsx','Evidence','B2','10 20','Cash','','2024')])
+        elif case==3:
+            # A PDF label and period may be on the same page outside the cited line.
+            for citation in decision['citations']+decision.get('operands',[]):
+                citation.update(file='binder.pdf',page_or_sheet='2',cell_or_line='7',quote='10 20')
+            index=EvidenceIndex([Record('binder.pdf','2','1','Cash 2024',kind='pdf'),
+                                 Record('binder.pdf','2','7','10 20',kind='pdf')])
+        elif case==4 and kind=='COMPUTED':
+            decision['expression']='ROUND(ABS(o0-o1)/3,2)'
+            payload['B'][0]['value']='3.33'
+        elif case==4 and kind=='VALUE':
+            decision['citations'][0]['quote']='Cash 2024 (1,234)'
+            index=EvidenceIndex([Record('binder.xlsx','Evidence','B2','Cash 2024 (1,234)')])
+            payload['B'][0]['value']=-1234
         if kind=='TEXT':
-            payload['B'][0]['value']='Conclusion supported'
+            payload['B'][0]['value']='No exceptions' if case==4 else 'Conclusion supported'
+            if case==4:
+                decision['citations'][0]['quote']='Cash 2024 no exceptions'
+                index=EvidenceIndex([Record('binder.xlsx','Evidence','B2','Cash 2024 no exceptions')])
         result = check(decision,block,index,payload,support)
         assert result.passed and result.after=='STRONG'
     else:

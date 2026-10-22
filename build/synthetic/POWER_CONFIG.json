@@ -1,0 +1,1 @@
+{"baseline_cr":0.3,"baseline_kr":0.01,"competitor_cost":0.11,"cost_ratio_max":1.2,"criteria_per_task":12,"error_fraction":0.15,"human_error":0.0,"instances":1,"method_cost":0.1,"repeat_correlation":0.5,"route_m_go":true,"route_mr_go":true,"severe_harm_lower":0.0,"synthetic_only":true,"target_effect":0.1,"task_sd":0.03}

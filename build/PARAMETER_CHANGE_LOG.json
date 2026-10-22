@@ -1,0 +1,15 @@
+[
+  {
+    "id": "B0-INITIAL-AUTHORING-001",
+    "phase": "B0",
+    "before_version": 1,
+    "after_version": 2,
+    "kind": "logged parameter authoring correction before any API call",
+    "reason": "Ruling28a requires amendment precedence:14 A3-03 changes main-trio repetitions from the historical plan's2 to3. Audit sizes/targets and injector magnitudes were centralized in the same file without changing their stated values.",
+    "diff": "version1->2; analysis.repetitions_per_task2->3; cite14 A3-03 and18; add audits50/.95/30/.95; move injector_deltas[-7,-3,3,7] and disabled tie-out into params.yaml",
+    "provenance_limit": "The initial uncommitted draft was not separately snapshotted before correction; this record is retrospective and does not claim a pre-existing hash receipt.",
+    "llm_condition_tuning_edits": 0,
+    "api_cost_usd": "0",
+    "evaluator_feedback_used": false
+  }
+]
