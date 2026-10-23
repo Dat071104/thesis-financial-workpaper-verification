@@ -4,6 +4,8 @@
 **Read with:** `22d_PARTNER_BUILD_GUIDE_NO_API_2026-10-22.md` (the engineering spec and the firewall rules, §3) and `22c_*` (architecture diagram).
 **Status of the plan:** the T0 experiment plan (`docs/plan/23_…`) has been reviewed twice by Sol and was **frozen on 2026-10-22**. Thresholds, seeds and splits no longer change.
 
+> **Update 2026-10-23 (r2).** The builder finished Phase B0 (`READY_FOR_API`, branch `build/sol-dev`, commit `199f7e6`; accepted in ruling `docs/rulings/30_…`). Your P2 work is now **verification of a finished build**, not of work in progress: §4 P2 below is updated. The short current-status roadmap is `docs/plan/31_ROADMAP_2026-10-23.md`. **Your first task is the snapshot receipt (P2.5)**: no grading packet, not even CALIB, can reach you without it.
+
 ---
 
 ## 0. One page summary
@@ -56,7 +58,7 @@ API amounts after P5 are estimates and are re-estimated from real DEV costs. Dat
 | Phase | Name | API $ | Main actor | Your part | Ends with | Target |
 |---|---|---|---|---|---|---|
 | P1 | Plan + freeze T0 | 0 | Claude, Sol | n/a | `23` frozen | **done 10/22** |
-| **P2** | **Build B0: no-API core** | 0 | Sol builder | **tests, reviews, demo** | `READY_FOR_API` + snapshot | **now → D** |
+| **P2** | **Build B0: no-API core** | 0 | Sol builder | **tests, review, demo, snapshot receipt** | `READY_FOR_API` (**done 10/22**) + your receipt | **now → before CALIB** |
 | P3 | T0: grader check, replay, headroom | ≤ 33 | Luna | **grading (CALIB, G1C, G2)** | Report #1 | D → D+6 |
 | P4 | G2 decision | 0 | Claude | read the ruling | GO / NO-GO / … | D+6 |
 | P5 | Build B1: LLM parts on DEV | ≤ 20 | Sol builder | **audits (alignment, gate precision)** | `V2C_INPUT_PACKAGE` | D+6 → D+13 |
@@ -70,16 +72,17 @@ API amounts after P5 are estimates and are re-estimated from real DEV costs. Dat
 
 ## 4. Phases in detail
 
-### P2: Build B0, no API (now)
+### P2: Build B0, no API (builder done 10/22; your part now)
 
-**What happens:** the Sol builder builds `22d` Stages 1–7 plus the arms (M, M_R), the baselines (B2-LV, MERGE-AGENT, B5, B4E, B3), the offline ablations and the statistics scripts, all with a fake (mock) LLM.
+**What happened:** the Sol builder built `22d` Stages 1–7 plus the arms (M, M_R), the baselines (B2-LV, B2-LV-BLIND, MERGE-AGENT, B5, B4E, B3), the offline ablations and the statistics scripts, all with a fake (mock) LLM. Its report: `build/READY_FOR_API.md` on branch `build/sol-dev` (140 tests pass, 8 DEV tasks, identical re-runs, $0).
 
 **Sub-phases and your checklist:**
 
 *P2.1 Setup*
-- [ ] Clone the repo; read `README.md`, `HANDOFF.md`, `22d` (all), and plan `01` §2 (ask the owner to translate any Vietnamese part you need).
-- [ ] Install Python 3.11+, `pytest` and LibreOffice; confirm you can recalculate a sample xlsx from a script.
-- [ ] Create your branch `test/sv2`. Your files live in `tests/independent/` and `src/d4/demo/`.
+- [ ] Clone the repo and check out `build/sol-dev`; read `README.md`, `22d` (all), plan `01` §2 (ask the owner to translate any Vietnamese part you need), and on the build branch `build/RUNBOOK_B0.md` and `build/READY_FOR_API.md`.
+- [ ] Install Python 3.11+, `pytest` and LibreOffice 7.4.7 (the builder's exact versions are in `build/TOOLING_PROVENANCE.json`); run the builder's suite once and confirm 140 pass.
+- [ ] Create your branch `test/sv2` **from `build/sol-dev`**. Your files live in `tests/independent/` and `src/d4/demo/`.
+- [ ] To call the code, read only its public surface: function signatures and docstrings, the CLI (`python -m d4.cli.suite --help`), `build/ANALYSIS_SCHEMA.md`, `build/RUNBOOK_B0.md`. Write each test from the `22d` spec **before** you look at how a function is implemented.
 
 *P2.2 Independent tests (black-box, written before you read the builder's code)*
 - [ ] **Stage 1 (read D):** a fixture PDF and a fixture xlsx with known text. Check that lookups return the right file, page/sheet and cell/line. Add at least 30 normalisation cases (`5%`, `(1,234)`, dates, spaces, "in thousands" only with a header).
@@ -90,20 +93,20 @@ API amounts after P5 are estimates and are re-estimated from real DEV costs. Dat
 - [ ] **Stage 6 (statistics):** a small example computed by hand matches the script; the same seed gives the same result.
 - [ ] **Stage 7 (mock pipeline):** malformed mock answers (bad JSON, missing citation, wrong file, missing `forced_choice`) always end as UNRESOLVED or INFRA, never as a silent change.
 
-*P2.3 Milestone reviews* (one per milestone M0–M5 of `22d` §6)
+*P2.3 Milestone review* (the builder delivered M0–M5 of `22d` §6 as one milestone, so you write **one** review)
 - [ ] Run the full test suite, yours and the builder's, and save the output.
-- [ ] Tick the `22d` "done when" list and note anything missing.
-- [ ] Write `reviews/SV2_REVIEW_M<n>.md`: passed / failed / unclear, with file paths.
+- [ ] Tick the `22d` "done when" list for Stages 1–7 and note anything missing.
+- [ ] Write `reviews/SV2_REVIEW_B0.md`: passed / failed / unclear, with file paths. Failed tests go to the owner, who relays them to the builder; the builder fixes the code or explains in `build/DEVIATIONS.md` why the test is wrong.
 
 *P2.4 Demo shell* (`22d` "Parallel stage")
 - [ ] **ASK** (a question about the source files) and **VERIFY** (run the pipeline), on the mock engine for now.
 - [ ] For each block, show the location, before/after values, the decision and the cited source. W0 stays immutable, the repaired file is saved as a new version, and every approval is logged.
 - [ ] The demo makes no claim the experiment has not shown.
 
-*P2.5 Exit*
-- [ ] The builder hands in `READY_FOR_API` and the parameter snapshot (`PARAMS_SNAPSHOT_B0`).
-- [ ] You send the owner your final review plus a list of your own files with sha256. This list is the `SV2_PREGRADE_SNAPSHOT`.
-- [ ] **From here on you do not edit method code or parameters.**
+*P2.5 Snapshot receipt (do this first; it blocks your grading in P3)*
+- [x] The builder handed in `READY_FOR_API` and the parameter snapshot `PARAMS_SNAPSHOT_B0` (sha256 `9444703e…a772`).
+- [ ] You declare that you wrote no method code, parameters or prompts, and list your own files so far (tests, demo) with sha256; an empty list is fine. The owner files the receipt `docs/receipts/SV2_PREGRADE_SNAPSHOT_<date>.md` using the template in ruling `30` §5, and you both sign it.
+- [ ] **From here on you do not edit method code or parameters.** Tests, reviews and the demo continue as normal.
 
 ### P3: T0 measurement (after D)
 
@@ -211,11 +214,11 @@ API amounts after P5 are estimates and are re-estimated from real DEV costs. Dat
 
 ## 7. Master checklist (tick as you go)
 
-- [ ] P2.1 setup done
+- [ ] P2.5 snapshot receipt signed (first; blocks CALIB); no more method edits
+- [ ] P2.1 setup done; builder suite passes on my machine
 - [ ] P2.2 independent tests for Stages 1–7 written and run
-- [ ] P2.3 reviews M0–M5 sent
+- [ ] P2.3 review of `READY_FOR_API` sent (`SV2_REVIEW_B0.md`)
 - [ ] P2.4 demo shell (mock) works
-- [ ] P2.5 my snapshot list sent; no more method edits
 - [ ] P3 CALIB passed; G1C and G2 labels returned and reconciled
 - [ ] P5 alignment audit (50) and gate precision (30) done
 - [ ] P6 demo claims checked against v2-C

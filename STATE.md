@@ -1,8 +1,18 @@
 # STATE D4: trạng thái hiện tại (Claude cập nhật sau mỗi bước)
 
-**Cập nhật lần cuối:** 2026-10-22 (tối), Claude (kiểm đóng Sol, `23` r3 FROZEN). Điểm vào: `HANDOFF.md`.
+**Cập nhật lần cuối:** 2026-10-23, Claude (phán quyết B0 `30`, roadmap `31`). Điểm vào: `HANDOFF.md`.
 
-## MỚI NHẤT (10/22 khuya): prompt 28 + gói partner 29
+## MỚI NHẤT (10/23): B0 READY_FOR_API được nhận; roadmap 31
+
+- Sol builder xong Phase B0: commit `199f7e6` trên `build/sol-dev` (worktree `D:\GRADUATION_THESIS\d4-build`). 140 test pass, 8 task DEV chạy mock đủ mọi arm/baseline, 415 artifact giống hệt qua 2 lần chạy, B3 sửa 460/460 lỗi cài, CI coverage tổng hợp 0.955, chi $0. Trước đó builder STOP một lần (lệch ngưỡng plan `01` §7.2 vs `23` §5.7), được giải bằng `28a`; export lại theo `28b` (ghi lại ở `30` phụ lục A).
+- Claude review → `docs/rulings/30_RULING_B0_READY_FOR_API_2026-10-23.md`: **ACCEPTED, PASS WITH ISSUES**, 0 lỗi chặn. Claude tự kiểm (VERIFIED): chạy lại pytest 140 pass; nhánh không có secret, không file > 5 MB, không đường dẫn cấm; mạng/env chỉ ở `llm/client.py`.
+- Trả lời câu hỏi builder (`30` §4): pin token theo receipt T0; B1 không cần harness adapter (dùng output E2); thêm tầng 20 block bị gate từ chối để đo false-reject; giả định power do Claude đặt ở v2-C.
+- **Đường găng mới:** receipt `SV2_PREGRADE_SNAPSHOT` (mẫu ở `30` §5) phải có trước CALIB. Partner không viết code phương pháp, nên receipt = sha `PARAMS_SNAPSHOT_B0` (`9444703e…a772`) + danh sách file của partner (có thể rỗng).
+- Roadmap ngắn tiếng Anh: `docs/plan/31_ROADMAP_2026-10-23.md` (P2–P10 có subphase). `29` lên r2: P2 thành kiểm build đã xong, receipt làm trước.
+- Nhánh `build/sol-dev` đã push lên origin; **chưa merge vào main** (đợi `V2C_INPUT_PACKAGE`). Thư mục proof (`d4-build/build/B0_PROOF_RUN*`, …) chỉ có ở máy này, không xoá.
+- **Việc tiếp theo:** partner ký receipt + P2 → owner nạp tiền (D) → Luna T0 (`25`) → Claude G1/G2 + báo cáo #1 → nếu G2 ≠ NO-GO: builder B1 ("Continue with Phase B1 per prompt 28 §3 and ruling 30 §3–§4").
+
+## (10/22 khuya): prompt 28 + gói partner 29
 
 - `28_PROMPT_SOL_BUILD_DEV.md`: GPT Sol là AI builder (B0 không API ngay; B1 trên DEV sau khi nạp tiền + có export T0 + G2 ≠ NO-GO). Ghi ở `26` phụ lục 3.
 - Partner (SV2) đổi vai: test độc lập, review milestone, demo, chấm điểm. Roadmap: `deliverables/partner/29_PARTNER_THESIS_ROADMAP_2026-10-22.md`; `22d` có banner.

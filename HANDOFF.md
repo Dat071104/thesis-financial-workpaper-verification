@@ -32,7 +32,8 @@
   - OD-T0-4 chốt: người chấm = đúng hai người, SV1 (owner) và SV2 (partner), phương án **(a-strict)** (snapshot `SV2_PREGRADE_SNAPSHOT` trước mọi gói chấm; chi tiết `23` §6.2).
   - OD-T0-2 (nạp tiền, hai key) làm **cuối cùng**, sau khi gói partner đã gửi.
   - Sol kiểm đóng (prompt `27` → `docs/reviews/SOL_CLOSURE_T0_2026-10-22.md`): 10 CLOSED, 4 PARTIAL, lỗi mới S4-01..03 MAJOR + S4-04..06 MINOR. Claude nhận cả sáu (`26` phụ lục 2), sửa thành `23` r3 và **FREEZE 2026-10-22** (sha256 `f00c12e987b6bfde96ccd4cf426ce8f9ac4a0613aff3ec62720d2c85371d02f5`).
-- **Chưa có kết quả thực nghiệm khoa học nào.** T0 chưa chạy (chờ owner nạp tiền, bước cuối).
+- **10/23:** Sol builder nộp B0 `READY_FOR_API` (commit `199f7e6`, nhánh `build/sol-dev`, worktree `D:\GRADUATION_THESIS\d4-build`). Claude nhận: `docs/rulings/30_RULING_B0_READY_FOR_API_2026-10-23.md` (PASS WITH ISSUES, 0 chặn; ghi lại `28a`/`28b` ở phụ lục A). Roadmap hiện hành: `docs/plan/31_ROADMAP_2026-10-23.md`; `29` lên r2. Nhánh build đã push, chưa merge.
+- **Chưa có kết quả thực nghiệm khoa học nào.** T0 chưa chạy (chờ receipt `SV2_PREGRADE_SNAPSHOT` của partner và owner nạp tiền).
 
 ## 3. Quyết định owner đang chờ
 
@@ -51,6 +52,7 @@
 1. ~~27 kiểm đóng~~ và ~~freeze `23`~~: **XONG 10/22.** Sửa `23` từ đây chỉ bằng amendment có phiên bản.
 2. ~~Tin nhắn thầy~~: owner nói không cần (10/22).
 3. **28: XONG 10/22** → `docs/prompts/28_PROMPT_SOL_BUILD_DEV.md` (builder = GPT Sol, phiên mới; `26` phụ lục 3). Gói partner: `deliverables/partner/29_PARTNER_THESIS_ROADMAP_2026-10-22.md` + `22d` (banner vai mới). Việc tiếp: nhận báo cáo milestone của builder (`build/REPORT_*`), review; rồi owner nạp tiền → T0. Dòng cũ: viết `28_PROMPT_LUNA_BUILD_DEV` (Track B: xây EIR + baseline, **chỉ DEV**). Số 26 và 27 đã dùng.
+3b. **B0: XONG 10/23** (phán quyết `30`). Việc tiếp của Claude: review kết quả test/review của partner (`SV2_REVIEW_B0.md`) khi owner chuyển; kiểm receipt `SV2_PREGRADE_SNAPSHOT` (mẫu `30` §5) trước CALIB. B1 không cần prompt mới: owner gửi builder câu "Continue with Phase B1 per prompt 28 §3 and ruling 30 §3–§4" khi đủ 3 điều kiện.
 4. **Owner nạp tiền (OD-T0-2) làm cuối cùng**, sau khi gói partner đã gửi. Sau đó Luna chạy T0.
 5. Khi Luna trả zip T0:
    - kiểm sha;
