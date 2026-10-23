@@ -32,7 +32,7 @@
   - OD-T0-4 chốt: người chấm = đúng hai người, SV1 (owner) và SV2 (partner), phương án **(a-strict)** (snapshot `SV2_PREGRADE_SNAPSHOT` trước mọi gói chấm; chi tiết `23` §6.2).
   - OD-T0-2 (nạp tiền, hai key) làm **cuối cùng**, sau khi gói partner đã gửi.
   - Sol kiểm đóng (prompt `27` → `docs/reviews/SOL_CLOSURE_T0_2026-10-22.md`): 10 CLOSED, 4 PARTIAL, lỗi mới S4-01..03 MAJOR + S4-04..06 MINOR. Claude nhận cả sáu (`26` phụ lục 2), sửa thành `23` r3 và **FREEZE 2026-10-22** (sha256 `f00c12e987b6bfde96ccd4cf426ce8f9ac4a0613aff3ec62720d2c85371d02f5`).
-- **10/23:** Sol builder nộp B0 `READY_FOR_API` (commit `199f7e6`, nhánh `build/sol-dev`, worktree `D:\GRADUATION_THESIS\d4-build`). Claude nhận: `docs/rulings/30_RULING_B0_READY_FOR_API_2026-10-23.md` (PASS WITH ISSUES, 0 chặn; ghi lại `28a`/`28b` ở phụ lục A). Roadmap hiện hành: `docs/plan/31_ROADMAP_2026-10-23.md`; `29` lên r2. Nhánh build chưa merge; push khi có mạng.
+- **10/23:** Sol builder nộp B0 `READY_FOR_API` (commit `199f7e6`, nhánh `build/sol-dev`, worktree `D:\GRADUATION_THESIS\d4-build`). Claude nhận: `docs/rulings/30_RULING_B0_READY_FOR_API_2026-10-23.md` (PASS WITH ISSUES, 0 chặn; ghi lại `28a`/`28b` ở phụ lục A). Roadmap hiện hành: `docs/plan/31_ROADMAP_2026-10-23.md`; `29` lên r2. Nhánh build đã push, chưa merge.
 - **Chưa có kết quả thực nghiệm khoa học nào.** T0 chưa chạy (chờ receipt `SV2_PREGRADE_SNAPSHOT` của partner và owner nạp tiền).
 
 ## 3. Quyết định owner đang chờ
