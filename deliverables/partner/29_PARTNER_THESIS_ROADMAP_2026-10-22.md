@@ -5,6 +5,8 @@
 **Status of the plan:** the T0 experiment plan (`docs/plan/23_…`) has been reviewed twice by Sol and was **frozen on 2026-10-22**. Thresholds, seeds and splits no longer change.
 
 > **Update 2026-10-23 (r2).** The builder finished Phase B0 (`READY_FOR_API`, branch `build/sol-dev`, commit `199f7e6`; accepted in ruling `docs/rulings/30_…`). Your P2 work is now **verification of a finished build**, not of work in progress: §4 P2 below is updated. The short current-status roadmap is `docs/plan/31_ROADMAP_2026-10-23.md`. **Your first task is the snapshot receipt (P2.5)**: no grading packet, not even CALIB, can reach you without it.
+>
+> **Access (r2.1, 2026-10-23).** Repository: `https://github.com/Dat071104/thesis-financial-workpaper-verification` (private; the owner sends you a collaborator invite). Method code is on branch `build/sol-dev` at commit `199f7e6` (current, pushed, unmerged on purpose); plans and rulings are on `main`. A short PDF handbook for you is `deliverables/partner/32_PARTNER_HANDBOOK_PAI_EN_2026-10-23.pdf`. Current status in three layers: engineering core **done** (mock) → independent verification **pending** (your P2) → paid scientific evaluation **next** (T0). See `31` §2–§3b.
 
 ---
 

@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D4 Partner Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Source of 32_PARTNER_HANDBOOK_PAI_EN_2026-10-23.pdf. Print with Edge/Chrome headless: A4, no margins, background graphics on. */
+  :root {
+    --navy: #14273e; --blue: #1e5f95; --grey: #445c72; --text: #263746;
+    --card: #f0f5f8; --row: #f7fafb; --bluebox: #eaf3fa; --amberbox: #fff5e5;
+    --amber: #e39b2d; --rule: #d5dee6; --green: #2f7d4f; --greenbox: #eaf6ef;
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: "Lato", "Segoe UI", Arial, sans-serif; color: var(--text); font-size: 9.3pt; line-height: 1.42; }
+  .page { width: 210mm; height: 297mm; position: relative; padding: 24mm 16mm 20mm 18mm; page-break-after: always; overflow: hidden; }
+  .page:last-child { page-break-after: auto; }
+  .hdr { position: absolute; top: 11mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; font-size: 7.1pt; color: var(--grey); border-bottom: 0.6pt solid var(--rule); padding-bottom: 2.4mm; }
+  .hdr b { color: var(--blue); }
+  .ftr { position: absolute; bottom: 10mm; left: 16mm; right: 16mm; display: flex; justify-content: space-between; font-size: 7pt; color: var(--grey); border-top: 0.6pt solid var(--rule); padding-top: 2.4mm; }
+  .kicker { font-weight: 700; color: var(--blue); font-size: 8.5pt; letter-spacing: .02em; margin: 0 0 5mm; }
+  h1 { font-weight: 900; color: var(--navy); font-size: 25.5pt; line-height: 1.12; margin: 0 0 3.5mm; }
+  .lead { font-size: 11.3pt; color: var(--grey); margin: 0 0 5mm; }
+  h2 { font-weight: 900; color: var(--navy); font-size: 16pt; margin: 0 0 3mm; }
+  h3 { font-weight: 700; color: var(--blue); font-size: 11.8pt; margin: 5mm 0 2mm; }
+  p { margin: 0 0 2.2mm; }
+  .callout { padding: 3.6mm 5mm; margin: 3mm 0 4mm; border-left: 1.6mm solid var(--blue); background: var(--bluebox); font-size: 9.8pt; color: var(--navy); }
+  .callout.amber { background: var(--amberbox); border-left-color: var(--amber); }
+  .callout.green { background: var(--greenbox); border-left-color: var(--green); }
+  .callout p:last-child { margin-bottom: 0; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; margin: 0 0 5mm; }
+  .stat { background: var(--card); text-align: center; padding: 4mm 2mm; }
+  .stat b { display: block; font-weight: 900; color: var(--navy); font-size: 16pt; }
+  .stat span { font-size: 8.1pt; color: var(--grey); }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; margin: 2mm 0 3mm; }
+  .flow div { background: var(--card); border: 0.5pt solid var(--rule); text-align: center; padding: 3mm 1.5mm; font-size: 8.8pt; }
+  .flow .n { display: block; font-weight: 900; color: var(--blue); font-size: 10pt; margin-bottom: 1.5mm; }
+  .flow .t { display: block; font-weight: 700; color: var(--navy); }
+  .phases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2mm; margin: 2mm 0 2mm; }
+  .phases div { background: var(--card); text-align: center; padding: 3mm 1mm; font-size: 8.8pt; }
+  .phases b { display: block; color: var(--blue); font-weight: 900; font-size: 10pt; margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.8pt; }
+  th { background: var(--navy); color: #fff; font-weight: 700; text-align: left; padding: 2.4mm 3mm; font-size: 8.6pt; }
+  td { padding: 2.2mm 3mm; vertical-align: top; border-bottom: 0.5pt solid #e3e9ee; }
+  tr:nth-child(even) td { background: var(--row); }
+  td:first-child { font-weight: 700; color: var(--navy); }
+  table.plain td:first-child { font-weight: 400; color: var(--text); }
+  .tag { display: inline-block; font-weight: 900; font-size: 8pt; padding: .4mm 2mm; border-radius: 1mm; color: #fff; }
+  .tag.done { background: var(--green); } .tag.pend { background: var(--amber); } .tag.next { background: var(--blue); }
+  .code { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; background: var(--bluebox); border-left: 1.6mm solid var(--blue); padding: 3mm 5mm; margin: 2mm 0 3mm; white-space: pre; color: var(--navy); line-height: 1.5; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.4pt; color: var(--navy); }
+  ul.dash { list-style: none; padding: 0; margin: 0 0 2mm; }
+  ul.dash li { margin: 0 0 1.8mm; }
+  ul.dash li::before { content: "- "; color: var(--blue); font-weight: 700; }
+  ul.check { list-style: none; padding: 0; margin: 1mm 0 2mm; }
+  ul.check li { margin: 0 0 1.4mm; padding-left: 5mm; position: relative; }
+  ul.check li::before { content: "\2610"; position: absolute; left: 0; color: var(--blue); }
+  ol.ten { list-style: none; padding: 0; margin: 0 0 3mm; }
+  ol.ten li { margin: 0 0 1.8mm; }
+  ol.ten b.n { color: var(--blue); font-weight: 900; }
+  table.tight td { padding: 1.5mm 3mm; }
+  table.tight th { padding: 1.8mm 3mm; }
+  .p1 .stat { padding: 2.6mm 2mm; }
+  .p1 .stats { margin-bottom: 3mm; }
+  .p1 h3 { margin-top: 3.5mm; }
+  .p1 .callout { margin: 2mm 0 3mm; padding: 3mm 5mm; }
+  .small { font-size: 8.1pt; color: var(--grey); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page p1">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <p class="kicker">PARTNER HANDBOOK / ENGLISH EDITION</p>
+  <h1>D4: From the finished core<br>to the thesis results</h1>
+  <p class="lead">Written for <b>Pai (Student 2)</b>, working with <b>Đạt (Student 1)</b>: the science, current status, the first tasks, paid experiments, and final deliverables.</p>
+  <div class="callout"><b>In one sentence:</b> D4 is not simply “use one more AI to review another AI.” The study tests whether independently redoing an audit workpaper from original evidence, then making only verified corrections, outperforms conventional AI review without causing additional damage.</div>
+  <div class="stats">
+    <div class="stat"><b>45</b><span>FAB audit tasks</span></div>
+    <div class="stat"><b>8 / 15 / 22</b><span>DEV / PILOT / FINAL</span></div>
+    <div class="stat"><b>140</b><span>Mock tests passed</span></div>
+    <div class="stat"><b>Not yet</b><span>Scientific results</span></div>
+  </div>
+
+  <h3>Where we stand: 23 October 2026, in three layers</h3>
+  <p>We are <b>not</b> starting the build from scratch. The code exists; what is missing is an independent check and the first real measurements.</p>
+  <table class="tight">
+    <tr><th style="width:30%">Layer</th><th style="width:15%">Status</th><th>What it means</th></tr>
+    <tr><td>1. Engineering core</td><td><span class="tag done">DONE</span></td><td>The no-API core ran end to end on all 8 DEV tasks with a fake LLM, gave byte-identical outputs over two runs, and passed 140 automated tests (ruling 30). This proves engineering behaviour, <b>not</b> that EIR works.</td></tr>
+    <tr><td>2. Independent verification</td><td><span class="tag pend">PENDING</span></td><td>Your part, and free: the SV2_PREGRADE_SNAPSHOT receipt, black-box tests against the spec, a review report, and a MOCK demo.</td></tr>
+    <tr><td>3. Paid scientific evaluation</td><td><span class="tag next">NEXT</span></td><td>T0 is the first step that produces real numbers. It starts on day <b>D</b>, when Đạt funds the API keys.</td></tr>
+  </table>
+
+  <h3>Repository (verified 23 Oct 2026)</h3>
+  <table class="plain tight">
+    <tr><td style="width:30%"><b>Repository</b></td><td><code>github.com/Dat071104/thesis-financial-workpaper-verification</code> &nbsp;(<b>private</b>: Đạt sends you a collaborator invite)</td></tr>
+    <tr><td><b>Branch <code>build/sol-dev</code></b></td><td>The method code. Current commit <code>199f7e6</code>, pushed, kept unmerged on purpose until the B1 hand-over. <b>This is the branch you test.</b></td></tr>
+    <tr><td><b>Branch <code>main</code></b></td><td>Plans, rulings, the roadmap (<code>docs/plan/31</code>) and this handbook. No method code.</td></tr>
+    <tr><td><b>Not on GitHub</b></td><td>FAB data and run outputs; DEV task material is shared by Đạt through a private channel.</td></tr>
+  </table>
+
+  <div class="callout amber"><b>Immediate joint priority:</b> accept the repo invite, sign the snapshot receipt with Đạt (ruling 30), set up your environment, and start independent tests. Real T0 experiments additionally require API funding; no separate data cleaning is needed first (page 6).</div>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>1</span></div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>1 What are we actually building?</h2>
+  <p>An <b>audit workpaper</b> is an Excel workbook that auditors use to reconcile or test financial records, such as cash, invoices, receivables, and payables. AI agents may generate workpapers incorrectly. A second AI reviewer is not automatically safe: it can miss the original mistakes or change correct cells.</p>
+  <h3>EIR: Evidence-First Independent Reperformance</h3>
+  <p>Instead of trusting the output workbook, EIR independently reconstructs the answer from source documents, compares the two workbooks, and permits corrections only after evidence checks.</p>
+  <div class="flow">
+    <div><span class="n">01</span><span class="t">Read sources</span>PDF, ledger, invoices</div>
+    <div><span class="n">02</span><span class="t">Redo independently</span>do not trust W0</div>
+    <div><span class="n">03</span><span class="t">Compare and group</span>cell differences into blocks</div>
+    <div><span class="n">04</span><span class="t">Blind LLM decision</span>A/B plus citations</div>
+    <div><span class="n">05</span><span class="t">Verify and patch</span>code checks; new file</div>
+  </div>
+  <p><b>Safety rule:</b> unsupported or invalid evidence means <b>UNRESOLVED / ESCALATE</b>, never a silent edit. W0 remains untouched.</p>
+  <h3>Illustrative example (made-up numbers, not a study result)</h3>
+  <div class="callout">Invoice A = <b>100</b> and invoice B = <b>200</b>. Workpaper W0 reports a total of <b>350</b>; the independent redo reports <b>300</b>. The blinded LLM selects A or B and cites the exact supporting documents or cells. Code checks 100 + 200 = 300. If the evidence is valid, a corrected copy is produced. If documents disagree or citations fail, the difference is left <b>UNRESOLVED</b>.</div>
+  <h3>Two versions of EIR</h3>
+  <table>
+    <tr><th style="width:14%">Arm</th><th style="width:34%">Starting workbook</th><th>Scientific question</th></tr>
+    <tr><td>M</td><td>Original workpaper W0</td><td>Can EIR repair the initial artifact?</td></tr>
+    <tr><td>M_R</td><td>W0 after a standard AI reviewer has edited it</td><td>Can EIR catch residual errors or reviewer-induced corruption?</td></tr>
+  </table>
+  <h3>What counts as an improvement?</h3>
+  <p>Measure <b>correct fixes</b>, <b>damage to previously correct work</b>, severity, and cost. An honest negative result can still be reported if the evaluation is valid. No positive effect has been established yet.</p>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>2</span></div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>2 Data, experimental rules, and roadmap</h2>
+  <p>FinancialAuditBench (FAB) contains 45 tasks divided into fixed subsets. These are scientific boundaries, not convenient folders.</p>
+  <table>
+    <tr><th style="width:13%">Subset</th><th style="width:9%">Tasks</th><th style="width:40%">Purpose</th><th>Access / rule</th></tr>
+    <tr><td>DEV</td><td>8</td><td>Build, debugging and permitted tuning</td><td>Builder and SV2 may access allowed DEV material.</td></tr>
+    <tr><td>PILOT</td><td>15</td><td>Blind assessment to select the strongest EIR arm and rival</td><td>No tuning against PILOT results.</td></tr>
+    <tr><td>FINAL</td><td>22</td><td>Sealed confirmatory test</td><td>Opened only under the frozen protocol.</td></tr>
+  </table>
+  <h3>Phases at a glance</h3>
+  <div class="phases">
+    <div><b>P2</b>Verify build<br>$0</div>
+    <div><b>P3–P4</b>T0 / G2<br>up to $33</div>
+    <div><b>P5–P6</b>B1 / freeze<br>up to $20</div>
+    <div><b>P7–P8</b>PILOT / power<br>$30–135</div>
+    <div><b>P9</b>FINAL<br>$40–70</div>
+    <div><b>P10</b>Thesis<br>parallel</div>
+  </div>
+  <p>Before day <b>D</b> (API credit): P2 at $0. Day D and later: paid measurements. P10 may run in parallel. All D+ dates are <b>targets, not guarantees</b>.</p>
+  <h3>Decision gates: explicit stop / go points</h3>
+  <table>
+    <tr><th style="width:9%">Gate</th><th style="width:47%">Question</th><th>If the evidence is insufficient</th></tr>
+    <tr><td>G1</td><td>Does the automated grader agree sufficiently with humans?</td><td>Stop to investigate grader reliability.</td></tr>
+    <tr><td>G2</td><td>Is there meaningful headroom beyond standard review?</td><td>NO-GO: stop developing the EIR improvement track.</td></tr>
+    <tr><td>G3</td><td>Does EIR outperform meaningful baselines on PILOT?</td><td>Report the negative or inconclusive pilot; limit claims.</td></tr>
+    <tr><td>E4</td><td>What is confirmed on the 22 sealed FINAL tasks?</td><td>Report POSITIVE / NEGATIVE / INCONCLUSIVE / BLOCKED as defined.</td></tr>
+  </table>
+  <div class="callout amber"><b>No moving the goalposts:</b> splits, thresholds, seeds, baseline definitions, and statistical tests follow the effective frozen protocol/rulings. Changes require a documented, versioned amendment.</div>
+  <div class="callout green"><b>Money follows evidence:</b> each paid phase opens only when the previous gate allows it. A failed gate is reported, never “rescued” with extra runs, new baselines or changed thresholds.</div>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>3</span></div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>3 How Pai starts: P2 before API funding</h2>
+  <p>P2 is the partner’s main independent engineering contribution. The task is <b>not</b> to rewrite the core; it is to challenge the finished build against the written specification and prepare a trustworthy demonstration.</p>
+  <h3>Step 0: Pai and Đạt sign a pre-grading snapshot</h3>
+  <p>With Đạt, create <b>docs/receipts/SV2_PREGRADE_SNAPSHOT_&lt;date&gt;.md</b> using ruling 30, section 5. Record the method snapshot hash, the source commit/tree, any SV2-authored files (an empty list is allowed), and both dated signatures. Pai confirms no method code, prompts or parameters were authored by Pai.</p>
+  <div class="callout amber"><b>Values to record:</b><br>
+    <b>build/PARAMS_SNAPSHOT_B0.json</b> (on <code>build/sol-dev</code>)<br>
+    SHA-256: <b>9444703ef863a753f8382f40da57eb8ada9e24714456b74cc095de03690aa772</b><br>
+    Source tree: <b>5d693c82…081f</b>; commit: <b>199f7e6</b> (current HEAD of <code>build/sol-dev</code>, verified 23 Oct 2026).<br>
+    Before signing, run <code>git rev-parse HEAD</code> on <code>build/sol-dev</code>. If it does not start with <code>199f7e6</code>, stop and ask Đạt.</div>
+  <h3>Step 1: Clone the repository and the build branch</h3>
+  <p>Accept Đạt’s collaborator invite first (the repository is private). Then:</p>
+  <div class="code">git clone https://github.com/Dat071104/thesis-financial-workpaper-verification.git
+cd thesis-financial-workpaper-verification
+git switch build/sol-dev
+git pull --ff-only
+git rev-parse HEAD          # expect 199f7e63eb49...
+git switch -c test/sv2      # your own working branch</div>
+  <p>Do not commit or push API keys, forbidden evaluation materials, or FAB data. Đạt shares allowed <b>DEV-only</b> source files from <b>build/SHARE_TO_BUILD/</b> through an approved private channel.</p>
+  <h3>Step 2: Understand the spec and reproduce the build</h3>
+  <p>- Read in order: <b>this handbook</b> → <b>22d engineering spec</b> (on <code>main</code>) → <b>build/RUNBOOK_B0.md</b> → <b>build/READY_FOR_API.md</b> (on <code>build/sol-dev</code>) → plan <b>01 section 2</b> (in Vietnamese; ask Đạt to translate the parts you need).</p>
+  <p>- Install <b>Python 3.11+</b>, pytest and LibreOffice according to <b>build/TOOLING_PROVENANCE.json</b> (LibreOffice 7.4.7; the builder used Python 3.14).</p>
+  <p>- Run the builder suite exactly as documented. The reference result is <b>140 passed</b>. Record the full command, environment, failure logs, and HEAD SHA.</p>
+  <h3>Step 3: Protect the method boundary</h3>
+  <p>After the snapshot, Pai must not modify decision-making code under <b>src/d4/</b>, except <b>src/d4/demo/</b>. Submit suspected defects through the independent review; the builder must fix or justify them without silently weakening tests.</p>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>4</span></div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>4 P2b: what independent tests must cover</h2>
+  <p><b>Black-box testing:</b> read the specification first, create an input and expected output, then call the implementation. Looking at code first can cause tests to repeat the code’s own mistaken assumptions.</p>
+  <table>
+    <tr><th style="width:24%">Stage</th><th>Mandatory tests / observations</th></tr>
+    <tr><td>1. Source reading</td><td>Create simple PDF/XLSX fixtures with known values. Require correct file/page/sheet/cell/line. Test at least 30 number-normalization cases: percentages, parentheses such as (1,234), dates, whitespace, and “in thousands” only if supported by headers.</td></tr>
+    <tr><td>2. Comparison</td><td>Workbook pairs with duplicate keys, inserted/deleted rows, formula references, 5% vs 0.05, brackets, scale, equal computed values under different formulas, and ambiguous row order (<b>ALIGN_AMBIGUOUS</b>). Two runs must match.</td></tr>
+    <tr><td>3. Evidence checks</td><td>For each of <b>VALUE / COMPUTED / TEXT</b>, at least 10 valid and 10 invalid citations. Unsupported quotes fail, valid derived totals pass, forbidden computations fail.</td></tr>
+    <tr><td>4. Patch decisions</td><td>Test every block-level and workbook-level rule. A patch producing <b>#REF!</b> must roll back. Original W0 hash remains unchanged.</td></tr>
+    <tr><td>5. B3 / injector</td><td>Planted arithmetic errors in the controlled test must be repaired; a correct workbook must remain unchanged.</td></tr>
+    <tr><td>6. Statistics</td><td>Hand-calculate a tiny example and compare it with the script. Same seed should produce the same result.</td></tr>
+    <tr><td>7. Mock pipeline</td><td>Malformed JSON, a missing citation, wrong source file, and missing <b>forced_choice</b> lead to <b>UNRESOLVED</b> or <b>INFRA</b>, never an unlogged workbook change.</td></tr>
+  </table>
+  <h3>P2 deliverables</h3>
+  <table>
+    <tr><th style="width:24%">Artifact</th><th>Expected location and evidence</th></tr>
+    <tr><td>Independent test suite</td><td><b>tests/independent/</b>: self-authored fixtures, expected/actual results and logs, separated by stage.</td></tr>
+    <tr><td>Review report</td><td><b>reviews/SV2_REVIEW_B0.md</b>: pass / fail / unclear against the “done when” criteria in spec 22d.</td></tr>
+    <tr><td>Bug resolution</td><td>Builder repairs defects with evidence or explains discrepancies in <b>build/DEVIATIONS.md</b>. Do not weaken a failing test silently.</td></tr>
+    <tr><td>Mock demo</td><td><b>src/d4/demo/</b>: ASK with cited source; VERIFY showing location, before/after, decision and evidence. Clearly display <b>MOCK</b>.</td></tr>
+  </table>
+  <div class="callout"><b>P2 exit:</b> the snapshot is signed, the review is delivered, and all independent tests either pass or have a documented response from the builder. “The script runs” is not sufficient.</div>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>5</span></div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>5 P3–P4: measure T0 and decide G2</h2>
+  <p>The date API funding becomes available is <b>D</b>. T0 is targeted for D through D+6 under the <b>D4-T0 $33 hard cap</b>. The separate <b>D4-BUILD $20 cap</b> funds the later B1 stage.</p>
+  <div class="callout green"><b>No separate data cleaning before T0.</b> FAB stays exactly as published and the split is frozen. Luna’s T0 prompt (25) does all preparation at $0 before the first paid call: it checks every path and hash, makes byte-for-byte working copies of the 23 DEV + PILOT tasks, applies two known Dockerfile fixes, and runs a mock-tested preflight and a firewall audit. Any mismatch stops the run with nothing spent. <b>Grader quality itself cannot be confirmed for free</b>: that is exactly what G1 measures inside T0.</div>
+  <h3>Three questions T0 must answer</h3>
+  <p>- <b>E1 / G1 · Grader reliability:</b> how well does the automated grading agree with independent human judgments? Invalid grading would undermine all later comparisons.</p>
+  <p>- <b>E1b / RQ1 · Reviewer errors:</b> replay 10 published AI reviewers, then quantify correct fixes and corruption of correct criteria.</p>
+  <p>- <b>E2 / G2 · Headroom:</b> compare ordinary review against fresh independent re-performance over 23 DEV/PILOT tasks. Does the redo rescue errors the reviewer misses?</p>
+  <h3>Pai’s grading assignments</h3>
+  <table class="tight">
+    <tr><th style="width:12%">Batch</th><th style="width:20%">Load</th><th>How to grade</th></tr>
+    <tr><td>CALIB</td><td>10 items; pass ≥ 8/10</td><td>Practice against a key. One retry with 10 new items; if both attempts fail, that grader’s labels cannot be used.</td></tr>
+    <tr><td>G1C</td><td>30 items</td><td>Evaluate the automatic grader’s verdicts. Two humans label separately, then reconcile.</td></tr>
+    <tr><td>G2</td><td>About 40–80 items</td><td>Each item has three unnamed/shuffled versions of one criterion. Label pass/fail for each.</td></tr>
+    <tr><td>Protocol</td><td>~4 min/item</td><td>Do not confer before independent labels; preserve the supplied CSV schema. Unresolved disputes remain <b>UNRESOLVED</b>.</td></tr>
+  </table>
+  <div class="callout amber"><b>Data-access boundary:</b> Pai may see assigned blinded grading packets, <b>not</b> raw PILOT/FINAL files, gold rubrics, judge scores, API keys, or .env files. A grader packet does not grant general access to the underlying split.</div>
+  <h3>G2 ruling: the four possible outcomes</h3>
+  <table class="tight">
+    <tr><th style="width:22%">Outcome</th><th>Consequence</th></tr>
+    <tr><td>GO</td><td>Continue to P5 for M, M_R, or both arms with demonstrated headroom.</td></tr>
+    <tr><td>INCONCLUSIVE</td><td>Not enough evidence. Claude issues a ruling, often permitting only a narrower P5.</td></tr>
+    <tr><td>NO-GO</td><td>Stop EIR-method development and stop spending on it. RQ1, grader validation, and the demonstrator remain thesis contributions.</td></tr>
+    <tr><td>BLOCKED</td><td>Repair grader or infrastructure first and decide again; do not claim a gate passed.</td></tr>
+  </table>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>6</span></div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>6 If G2 passes: from real build to FINAL</h2>
+  <table>
+    <tr><th style="width:24%">Phase / timing / budget</th><th>Objective and SV2 contribution</th></tr>
+    <tr><td>P5 · B1<br><span class="small">D+6 to D+13<br>≤ $20</span></td><td>Builder uses a real LLM on 8 DEV tasks and logs strictly limited tuning. Pai and Đạt audit <b>50 alignment blocks</b> (target ≥ 95%) plus <b>30 accepted and 20 rejected repairs</b> for evidence validity under blind rules. Learn the severity codebook. Update demo to read-only real DEV logs. Stop B1 spend at $16 for buffer.</td></tr>
+    <tr><td>P6 · Freeze v2-C<br><span class="small">D+13 to D+16<br>$0</span></td><td>Freeze remaining configuration, experimental comparisons, power assumptions, and evaluation plan before PILOT/FINAL. A new Sol session (not the builder) reviews the preregistration. Pai checks demo claims and documents limitations.</td></tr>
+    <tr><td>P7 · E3 / G3<br><span class="small">D+16 to D+22<br>~$30–50</span></td><td>Run 15 PILOT tasks under the frozen protocol. Both graders assess about <b>60–120</b> blinded items for fixes, corruptions, and severity. Choose <b>M*</b> (best EIR arm) and <b>S*</b> (strongest competitor).</td></tr>
+    <tr><td>P8 · Power check<br><span class="small">D+23<br>$0–85</span></td><td>Evaluate statistical power before seeing any FINAL results. If 22 tasks are insufficient, SV1 decides on allowed augmentation and extra spending. No primary partner task.</td></tr>
+    <tr><td>P9 · E4 FINAL<br><span class="small">D+24 to D+32<br>~$40–70</span></td><td>On 22 FINAL tasks, run <b>M*</b>, <b>B1-NEW</b> (standard reviewer), and <b>S*</b> twice each. Both graders label about <b>120–200</b> blinded items. Report H1/H2 using frozen POSITIVE, NEGATIVE-HARM, NEGATIVE-NO-MEANINGFUL-GAIN, INCONCLUSIVE or BLOCKED rules.</td></tr>
+    <tr><td>P10 · Thesis<br><span class="small">In parallel to D+40<br>$0</span></td><td>Pai leads <b>Chapter 6: System &amp; Demo</b>, co-writes system details in Chapter 3, and helps with charts/tables in Chapter 5. Show real logs including one baseline success, one EIR failure, and one ESCALATE case.</td></tr>
+  </table>
+  <div class="callout"><b>Severity:</b> SERIOUS means an edit changes a reported balance/total, an audit conclusion or exception flag, or deletes valid evidence. All other cases are classified using the frozen codebook as MINOR; do not redefine severity during grading.</div>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>7</span></div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>7 Responsibilities, thesis writing and costs</h2>
+  <table>
+    <tr><th style="width:24%">Role</th><th>Primary responsibility</th></tr>
+    <tr><td>Đạt / Student 1</td><td>Final coordination, data permissions, API spending, protocol/ruling orchestration, most theory and experimental reporting.</td></tr>
+    <tr><td>Pai / Student 2</td><td>Independent snapshot, setup, black-box tests and review, demo, blind human grading, system-focused thesis contributions.</td></tr>
+    <tr><td>Claude</td><td>Plan/rulings, reviewing independent reports, final G1/G2/G3/E4 rulings and scheduled study updates.</td></tr>
+    <tr><td>Sol builder</td><td>Core development, corrections, and controlled B1 implementation only once authorized.</td></tr>
+    <tr><td>Luna executor</td><td>Run T0, E3 and E4 under the protocol; does not replace human adjudication.</td></tr>
+  </table>
+  <h3>Planned thesis chapter leads</h3>
+  <table>
+    <tr><th style="width:55%">Chapter(s)</th><th>Lead</th></tr>
+    <tr><td>1. Introduction / 2. Background</td><td>Đạt writes; Pai reviews.</td></tr>
+    <tr><td>3. EIR methodology</td><td>Đạt leads; Pai co-writes system components.</td></tr>
+    <tr><td>4. Experimental design / 5. Results</td><td>Đạt leads; Pai reviews and contributes tables/figures.</td></tr>
+    <tr><td>6. System and demo</td><td><b>Pai leads.</b></td></tr>
+    <tr><td>7. Limitations and future work</td><td>Đạt writes; Pai reviews.</td></tr>
+  </table>
+  <h3>Planned API budget and workload</h3>
+  <table>
+    <tr><th style="width:55%">Item</th><th>Cost / estimate</th></tr>
+    <tr><td>P2 / P6 / P10</td><td>$0 API cost</td></tr>
+    <tr><td>P3 / T0</td><td>≤ $33 hard cap</td></tr>
+    <tr><td>P5 / B1</td><td>≤ $20 hard cap; stop at $16</td></tr>
+    <tr><td>P7 / PILOT</td><td>About $30–50</td></tr>
+    <tr><td>P8 / extra runs if power is low</td><td>$0–85, only if justified</td></tr>
+    <tr><td>P9 / FINAL</td><td>About $40–70</td></tr>
+    <tr><td>Estimated total</td><td><b>About $125–260</b> (revise after actual P5 costs)</td></tr>
+  </table>
+  <p><b>Pai’s effort estimated in the roadmap:</b> about <b>25–35 hours</b> of grading and audits, plus roughly <b>1–2 part-time weeks</b> of P2 engineering, the demo, and Chapter 6. These are planning estimates, not guaranteed completion dates.</p>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>8</span></div>
+</section>
+
+<!-- PAGE 9 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>8 Spending plan and outputs: where money goes</h2>
+  <p>This is a <b>usage-based LLM API experiment</b>, not a paid ChatGPT subscription. Money buys model inference requests made by the experiment runner (ordinary review, EIR decisions, baseline comparisons and repeats), through OpenRouter keys with hard spending limits.</p>
+  <h3>Practical spending sequence (managed by Đạt)</h3>
+  <p>- <b>1. Keep P2 free.</b> Pai runs tests and a MOCK demo; no API charges are needed to start independent verification.</p>
+  <p>- <b>2. Check readiness, then fund D4-T0 at exactly $33.</b> Before funding: snapshot receipt signed, Docker Desktop working on the machine that holds the FAB data, T0 launch block filled. No data cleaning step. The funding date is day D.</p>
+  <p>- <b>3. Reserve a separate D4-BUILD key capped at $20.</b> Spend it only if G2 permits P5; stop B1 calls at $16 to retain a $4 buffer.</p>
+  <p>- <b>4. Recalculate costs after P5.</b> Based on measured tokens, calls and failures, Đạt approves or rejects E3 (about $30–50), any power-related extension (up to $85), and E4 (about $40–70).</p>
+  <p>- <b>5. Track real bills.</b> Keys stay outside Git; every paid request is logged in a spend ledger; runs stop at the cap. No API key is shared with Pai.</p>
+  <div class="callout amber"><b>Budget:</b> basic plan ≈ <b>$125–175</b> without augmentation; with up to $85 of justified extra runs, ≈ <b>$125–260</b>. P3 and P5 are hard capped; later amounts are <b>estimates, not prices or already-paid bills</b>.</div>
+  <h3>What we can hand over after each milestone</h3>
+  <table>
+    <tr><th style="width:22%">Milestone</th><th>Concrete scientific or engineering output</th></tr>
+    <tr><td>P2 / $0</td><td>Signed snapshot, reproducible environment log, independent test suite and review report, plus clearly marked MOCK demo.</td></tr>
+    <tr><td>P3–P4 / ≤ $33</td><td>Human-vs-automatic grader reliability check, RQ1 reviewer fix/break measurements, headroom comparison and a defensible G1/G2 GO / NO-GO ruling.</td></tr>
+    <tr><td>P5–P6 / ≤ $20</td><td>Real LLM EIR implementation on DEV, cost/evidence/alignment audit, demo reading real DEV logs and frozen v2-C preregistration.</td></tr>
+    <tr><td>P7–P8 / ≈ $30–135</td><td>Out-of-tuning-sample PILOT comparison, G3 selection or negative result, and pre-FINAL statistical power decision.</td></tr>
+    <tr><td>P9 / ≈ $40–70</td><td>Sealed FINAL result: estimated benefits, accidental damage, severity and cost vs standard review and the strongest competitor, with uncertainty.</td></tr>
+    <tr><td>P10 / writing</td><td>Complete thesis chapters, executable EIR prototype, evidence-traceable demo, methods, statistical analyses and honest limitations.</td></tr>
+  </table>
+  <p class="small"><b>Important:</b> a scientifically negative finding is still reportable if the grader, design and execution are valid. A complete package does not guarantee a positive EIR result or university acceptance; those require the actual study and supervisor assessment.</p>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>9</span></div>
+</section>
+
+<!-- PAGE 10 -->
+<section class="page">
+  <div class="hdr"><b>D4 / EIR THESIS</b><span>Partner handbook r2 &nbsp;|&nbsp; 23 Oct 2026</span></div>
+  <h2>9 Pai: first ten actions</h2>
+  <p>Use these as an ordered startup checklist. They are more important than writing new core features.</p>
+  <ol class="ten">
+    <li><b class="n">01.</b> Accept Đạt’s invite to the private repository <code>Dat071104/thesis-financial-workpaper-verification</code>.</li>
+    <li><b class="n">02.</b> Clone it, switch to <b>build/sol-dev</b>, confirm HEAD starts with <code>199f7e6</code>, and create your <b>test/sv2</b> branch.</li>
+    <li><b class="n">03.</b> Sign the <b>SV2_PREGRADE_SNAPSHOT</b> with Đạt before receiving any grading item.</li>
+    <li><b class="n">04.</b> Read engineering spec <b>22d</b>, RUNBOOK and READY_FOR_API; log ambiguities for Đạt.</li>
+    <li><b class="n">05.</b> Reproduce the environment and builder tests (140 passed); save the exact command, result, and commit SHA.</li>
+    <li><b class="n">06.</b> Receive only authorized DEV materials through a private approved channel; do not push secrets or private task data.</li>
+    <li><b class="n">07.</b> Design and run seven groups of independent black-box tests <b>from the spec</b>.</li>
+    <li><b class="n">08.</b> Submit <b>reviews/SV2_REVIEW_B0.md</b> with pass/fail/unclear evidence and logs.</li>
+    <li><b class="n">09.</b> Build a clearly labelled MOCK ASK/VERIFY demo without changing W0.</li>
+    <li><b class="n">10.</b> When authorized, complete CALIB, G1C and G2 independently, preserving CSV schemas.</li>
+  </ol>
+  <h3>Four mistakes to avoid</h3>
+  <ul class="dash">
+    <li><b>Claiming EIR wins because mock tests passed.</b> Mock testing establishes engineering behavior only, not the scientific hypothesis.</li>
+    <li><b>Opening restricted datasets, rubrics, scores, or credentials.</b> The firewall is a scientific integrity constraint.</li>
+    <li><b>Editing the method or thresholds after the snapshot</b>, or redefining a negative result into a positive result.</li>
+    <li><b>Assuming a thesis is automatically accepted after any stopping gate.</b> A valid reportable study still requires advisor/committee approval.</li>
+  </ul>
+  <h3>Terms at a glance</h3>
+  <table>
+    <tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+    <tr><td>W0</td><td>Original agent-generated workbook; it must be preserved.</td></tr>
+    <tr><td>Block</td><td>A group of related workbook differences decided as a unit.</td></tr>
+    <tr><td>Mock LLM</td><td>Predetermined fake responses used to test the pipeline without API charges.</td></tr>
+    <tr><td>Headroom</td><td>Potential improvement beyond what a strong baseline already achieves.</td></tr>
+    <tr><td>Blind grading</td><td>The grader does not know which system produced the output.</td></tr>
+    <tr><td>UNRESOLVED / INFRA</td><td>Failure classifications; never permission for a silent patch.</td></tr>
+  </table>
+  <p class="small"><b>Source and version:</b> handbook r2, prepared for Pai from D4 Roadmap r3 (23 Oct 2026). The original plan, spec 22d, and ruling 30 remain authoritative. Repository, branches and commit verified against GitHub on 23 Oct 2026.</p>
+  <div class="ftr"><span>Based on D4 Roadmap r3 (docs/plan/31). The original protocol and rulings take precedence.</span><span>10</span></div>
+</section>
+
+</body>
+</html>

@@ -1,103 +1,109 @@
-# PIPELINE D4: quy trình ổn định cho thesis hướng #4
+# PIPELINE D4: the standing process for thesis direction #4
 
-**Hiệu lực:** từ 2026-10-07, theo chỉ đạo của owner. Chỉ owner được sửa file này, hoặc Claude sửa khi owner yêu cầu rõ.
-**Phạm vi:** mọi việc thuộc thesis "Evidence-grounded verification and risk-controlled repair of LLM-generated financial work products" (FAB).
-**Trạng thái hiện tại:** xem `STATE.md` (trước 10/22 là `01_STATE_D4.md`), file này cập nhật sau mỗi bước.
+**In force:** since 2026-10-07, by the owner's instruction. Only the owner edits this file, or Claude when the owner explicitly asks (English translation made on owner request, 2026-10-23).
+**Scope:** all work on the thesis "Evidence-grounded verification and risk-controlled repair of LLM-generated financial work products" (FAB).
+**Current status:** see `STATE.md` (before 10/22: `01_STATE_D4.md`), updated after every step.
 
 ---
 
-## 1. Vai trò
+## 1. Roles
 
-| Vai trò | Ai | Làm | Không làm |
+| Role | Who | Does | Does not |
 |---|---|---|---|
-| **Owner** | Hai sinh viên | Quyết: tiền, key, gửi thầy, ký gate cuối. Chuyển file giữa các bên. | — |
-| **Plan owner** | Claude | Viết kế hoạch, PREREG, registry, prompt executor, lời nhắn. Ra phán quyết gate dựa trên báo cáo. Cập nhật `STATE.md`. | Không tự chạy thực nghiệm, API hay Docker, trừ khi owner bảo rõ trong phiên đó |
-| **Reviewer** | Sol (GPT) | Bắt lỗi, phản biện, đề xuất cải thiện trên bản của Claude, **một vòng mỗi artifact**, theo format ở §5 | Không viết lại kế hoạch từ đầu. Không phải người viết chính của artifact nào. |
-| **Executor** | Luna (`gpt-6-luna`, effort max; subagent cũng vậy) | Chạy đúng prompt, ghi receipt/hash, dừng ở gate | Không đề xuất hay chọn method. Không sửa file đã freeze. |
-| **Người chấm** | 2 sinh viên + 1 chuyên gia (tập con) | Human validation theo codebook, chấm mù | — |
+| **Owner** | The two students (SV1 coordinates) | Decides money, keys, what goes to the professor, final gate sign-off. Relays files between parties. | — |
+| **Plan owner** | Claude | Writes plans, PREREGs, registry, executor prompts, messages. Rules on gates from the reports. Updates `STATE.md`. | Does not run experiments, API calls or Docker unless the owner says so explicitly in that session |
+| **Reviewer** | Sol (GPT) | Finds errors, challenges and suggests improvements on Claude's drafts, **one round per artifact**, in the format of §5 | Does not rewrite a plan from scratch; is never the main author of an artifact |
+| **Builder** | Sol, in a separate session (prompt `28`) | Builds the method code on DEV only, on branch `build/sol-dev` | Never sees PILOT/FINAL, rubrics or scores |
+| **Executor** | Luna (`gpt-6-luna`, effort max; subagents the same) | Runs the prompt exactly, records receipts and hashes, stops at gates | Does not propose or choose methods; does not edit frozen files |
+| **Partner (SV2)** | Student 2 | Independent tests, milestone review, demo, blind human grading (`29`, `31`) | Does not author method code, prompts or parameters after the snapshot |
+| **Graders** | SV1 + SV2 (an outside expert only for optional UNRESOLVED DEV/PILOT items) | Human validation by codebook, blind | — |
 
-Mâu thuẫn giữa Claude và Sol:
-- Claude ghi rõ chấp nhận hay bác từng điểm, kèm lý do.
-- Điểm nào còn bất đồng sau một vòng thì **owner quyết**.
+Disagreements between Claude and Sol:
+- Claude states accept or reject for each point, with reasons.
+- Anything still disputed after one round is **decided by the owner**.
 
 ---
 
-## 2. Vòng làm việc chuẩn (mỗi pha)
+## 2. Standard cycle (each phase)
 
 ```
-Claude: kế hoạch / PREREG nháp + prompt Luna + lời nhắn cho Sol
-   → [owner chuyển] → Sol review (format §5, một vòng)
-   → Claude sửa, ghi bảng chấp nhận/bác → hai bên ký → FREEZE (sha256)
-   → owner: duyệt tiền tầng đó + đặt key (biến môi trường, không dán key)
-   → Luna chạy → báo cáo + zip + hash → DỪNG ở gate
-   → Claude ra phán quyết gate (Sol bắt lỗi nếu cần) → cập nhật 01_STATE_D4.md → pha sau
+Claude: draft plan / PREREG + Luna prompt + note for Sol
+   → [owner relays] → Sol review (format §5, one round)
+   → Claude revises, records accept/reject table → both sign → FREEZE (sha256)
+   → owner: approves that tier's money + sets the key (environment variable, never pasted)
+   → Luna runs → report + zip + hashes → STOPS at the gate
+   → Claude rules on the gate (Sol checks if needed) → updates STATE.md → next phase
 ```
 
 ---
 
-## 3. Chuỗi pha và gate (chi tiết trong kế hoạch v2)
+## 3. Phases and gates
 
-PREP-1 → E0 → E1 [G1] → E2 [G2] → DEV → freeze v2-C → E3 [G3] → mở niêm phong FINAL → E4 → E4b → E5 → E6 (demo) → viết.
+Current form (roadmap `31`): P2 verify build → P3 T0 (E1 [G1], E1b, E2 [G2]) → P4 G2 decision → P5 B1 on DEV → P6 freeze v2-C → P7 E3 PILOT [G3] → P8 power check → P9 E4 FINAL → P10 thesis and demo.
 
-**Nhánh thất bại đã định sẵn:**
-- **F-DET:** judge không dùng được.
-- **F-PRES:** không có headroom sửa lỗi nhưng có corruption đáng kể. Cần mini-prereg.
-- **F-FLOOR:** characterization + khung đánh giá.
+**Pre-defined failure branches:**
+- **F-DET:** the judge is unusable.
+- **F-PRES:** no repair headroom but significant corruption. Needs a mini-PREREG.
+- **F-FLOOR:** characterization + evaluation framework.
 
-Không được sinh nhánh mới sau khi đã xem kết quả.
-
----
-
-## 4. Luật bất biến
-
-1. **Firewall.** Rubric, gold và mọi thứ dẫn xuất từ rubric (A2 map) không bao giờ vào M, baseline hay demo.
-2. **Freeze.** Mọi gate, ngưỡng, prompt, seed và split được freeze bằng sha256 **trước** khi có dữ liệu liên quan. Sửa sau freeze phải có amendment. Không bao giờ sửa trên FINAL.
-3. **Niêm phong FINAL.**
-   - Kết quả từng task của FINAL nằm trong `SEALED_FINAL/` cho tới v2-C.
-   - Phiên build M chỉ xem số tổng hợp của PILOT.
-4. **Tiền:**
-   - một `COST_LEDGER.csv`;
-   - trần mỗi pha = ước tính × 1.25; dừng ở 80% để báo;
-   - mỗi tầng một key có hạn mức;
-   - cắt W0 thêm trước, không cắt điều kiện bắt buộc;
-   - ước tính lại sau DEV.
-5. **An toàn:**
-   - không đọc hay in `.env`;
-   - replay chỉ trong container;
-   - không restart Docker daemon;
-   - sandbox của run mới không được lộ rubric/gold/trajectory.
-6. **Trung thực:**
-   - nhãn VERIFIED / REPORTED / INFERENCE;
-   - lỗi provider không phải output;
-   - kết quả âm hoặc INCONCLUSIVE vẫn được báo cáo, không "cứu" method.
-7. **Tên gọi:** "Sol" là reviewer; model là "gpt-5.6-sol" hoặc "gpt-6.1-sol".
+No new branch may be created after seeing results.
 
 ---
 
-## 5. Format review của Sol (bắt buộc, để vòng review ngắn)
+## 4. Invariant rules
 
-Mỗi điểm một dòng:
-
-`[ID] | BLOCKER / MAJOR / MINOR | file:mục | vấn đề | đề xuất sửa cụ thể | nếu không sửa thì hậu quả là gì`
-
-- Cuối bản review: **APPROVE / APPROVE WITH CHANGES / REJECT**.
-- Không gửi kèm bản kế hoạch viết lại.
+1. **Firewall.** Rubrics, gold answers and anything derived from rubrics (the A2 map) never enter M, the baselines or the demo.
+2. **Freeze.** Every gate, threshold, prompt, seed and split is frozen by sha256 **before** the relevant data exists. Changes after a freeze need an amendment. Never change anything on FINAL.
+3. **Sealed FINAL.**
+   - Per-task FINAL results stay in `SEALED_FINAL/` until v2-C.
+   - The session building M sees only aggregate PILOT numbers.
+4. **Money:**
+   - one `COST_LEDGER.csv` (in T0: `SPEND_LEDGER.csv`);
+   - cap per phase = estimate × 1.25; stop at 80% to report;
+   - one key with a hard limit per tier;
+   - cut extra W0 first, never a mandatory condition;
+   - re-estimate after DEV;
+   - money follows evidence: a failed gate is never rescued by extra spending.
+5. **Safety:**
+   - never read or print `.env`;
+   - replay only inside containers;
+   - never restart the Docker daemon;
+   - a new run's sandbox must not expose rubric, gold or trajectories.
+6. **Honesty:**
+   - labels VERIFIED / REPORTED / INFERENCE;
+   - provider errors are not outputs;
+   - negative or INCONCLUSIVE results are reported; the method is never "rescued".
+7. **Names:** "Sol" is the reviewer/builder; the model is "gpt-5.6-sol" or "gpt-6.1-sol".
+8. **Language:** every repository file in English.
 
 ---
 
-## 6. Quy ước thư mục
+## 5. Sol review format (mandatory, to keep rounds short)
 
-Từ 2026-10-22 mọi thứ của D4 nằm trong một repo: `D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\` (GitHub private `Dat071104/thesis-financial-workpaper-verification`). Bản đồ đường dẫn cũ → mới: `PATH_MAP.md`.
+One line per point:
 
-| Thư mục (trong repo) | Nội dung | Ai viết |
+`[ID] | BLOCKER / MAJOR / MINOR | file:section | problem | concrete fix | consequence if not fixed`
+
+- End with: **APPROVE / APPROVE WITH CHANGES / REJECT**.
+- Do not attach a rewritten plan.
+
+---
+
+## 6. Folder conventions
+
+Since 2026-10-22 everything D4 is in one repo: `D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\` (private GitHub `Dat071104/thesis-financial-workpaper-verification`). Old → new paths: `PATH_MAP.md`.
+
+| Folder (in the repo) | Content | Writer |
 |---|---|---|
-| `PIPELINE.md`, `STATE.md`, `HANDOFF.md` | Quy trình, trạng thái, điểm vào phiên sau | Claude |
-| `docs\plan\` | Plan, registry, ngân sách, PREREG (freeze kèm `.sha256` cạnh file) | Claude; Sol ký |
-| `docs\rulings\`, `docs\prompts\`, `docs\handoffs\` | Phán quyết, prompt cho Sol/Luna, handoff cũ | Claude |
-| `docs\reviews\` | Review của Sol | Sol |
-| `deliverables\{advisor,partner,expert,slides}\` | Bản gửi thầy / partner / chuyên gia, slide | Claude + nhóm |
-| `evidence\` | Output đã nhận của PREP-1, PREP-1b, red team | Luna/agent (read-only sau khi nhận) |
-| `runs\FAB_D4_<PHA>_<ngày>\` | Output của Luna cho từng pha (git-ignore; chỉ package/zip được nhận vào `evidence\`) | Luna (mỗi thư mục con một người viết) |
-| `_handoff\` | Zip gửi Sol/thầy (git-ignore) | Claude |
+| `PIPELINE.md`, `STATE.md`, `HANDOFF.md`, `README.md` | Process, status, entry point, index | Claude |
+| `docs\plan\` | Plans, registry, budget, PREREGs (frozen with a `.sha256` next to the file), roadmap | Claude; Sol signs |
+| `docs\rulings\`, `docs\prompts\`, `docs\handoffs\` | Rulings, prompts for Sol/Luna, old handoffs | Claude |
+| `docs\reviews\` | Sol reviews | Sol |
+| `docs\receipts\` | Signed receipts (e.g. `SV2_PREGRADE_SNAPSHOT_<date>.md`) | Owner + partner |
+| `deliverables\{advisor,partner,expert,slides}\` | Documents for the professor / partner / experts, slides | Claude + team |
+| `evidence\` | Accepted outputs of PREP-1, PREP-1b, red team | Luna/agents (read-only once accepted) |
+| `runs\FAB_D4_<PHASE>_<date>\` | Luna outputs per phase (git-ignored; only accepted packages move to `evidence\`) | Luna (one writer per subfolder) |
+| `_handoff\` | Zips for Sol/professor (git-ignored) | Claude |
+| Branch `build/sol-dev` | Method code (`src/d4/`), builder reports, partner tests on `test/sv2` | Sol builder; partner in `tests/independent/`, `reviews/`, `src/d4/demo/` |
 
-Các thư mục cũ `runs\FAB_GATE_M1_*`, `runs\FAB_P0_*`, `runs\FAB_D4_E0_*` và mọi thứ trong `history\` là READ-ONLY, chỉ để tra bằng chứng. Đường dẫn cũ `D:\GRADUATION_THESIS\FAB_GATE_M1_2026-10-05` v.v. vẫn chạy qua junction.
+`runs\FAB_GATE_M1_*`, `runs\FAB_P0_*`, `runs\FAB_D4_E0_*` and everything in `history\` are READ-ONLY, for evidence lookup only. Old paths such as `D:\GRADUATION_THESIS\FAB_GATE_M1_2026-10-05` still work through junctions.
