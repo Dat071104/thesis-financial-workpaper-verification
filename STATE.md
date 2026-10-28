@@ -1,18 +1,25 @@
 # STATE D4: current status (Claude updates this after every step)
 
-**Last update:** 2026-10-23, Claude (repo cleanup in English, roadmap `31` r3, partner handbook `32`). Entry point: `HANDOFF.md`.
+**Last update:** 2026-10-28, Claude (partner P2 ruling `33`, snapshot receipt draft, prompt `25` r3). Entry point: `HANDOFF.md`.
 
-## Status in three layers (2026-10-23)
+## Status in three layers (2026-10-28)
 
 | Layer | Status | Evidence |
 |---|---|---|
 | 1. Engineering core | **DONE** (mock only) | B0 `READY_FOR_API`, ruling `30` |
-| 2. Independent verification | **PENDING** | Partner P2: snapshot receipt, black-box tests, review, mock demo (`31` §4 P2) |
+| 2. Independent verification | **ACCEPTED WITH OPEN ITEMS** (ruling `33`) | Pai: 148 independent tests + 140 builder = 288 pass; M0–M5 reviews; mock demo. Open: receipt signatures, M5 rerun, review index |
 | 3. Paid scientific evaluation | **NEXT** | T0 (prompt `25`) starts on day D, when the owner funds the keys |
 
 **No scientific result exists yet.**
 
-## Latest (10/23, afternoon): repo cleanup, roadmap 31 r3, handbook 32
+## Latest (10/28): partner P2 accepted; receipt draft; prompt 25 r3
+
+- Pai's branch `test/Pai_baseline` @ `737ab15` (= `199f7e6` + tests, demo, reviews). No method code changed (VERIFIED). Ruling `33`: P2 ACCEPTED WITH OPEN ITEMS; M2 → DEFERRED to P5c; M5 closable by rerunning the 8-task mock suite.
+- Receipt draft `docs/receipts/SV2_PREGRADE_SNAPSHOT_2026-10-28.md` (17 partner files hashed). **Needs both signatures before CALIB.**
+- F33-01: the owner's local merge of Pai's branch into `main` was undone (`main` reset to `3750dc1`; merge kept on local branch `backup/merge-39903c6`). `3750dc1` had never reached GitHub; pushed now.
+- OD-T0-6 settled: backbone stays `gpt-6-luna`; executor = `gpt-6.1-terra` (fallback luna max, never mixed). Prompt `25` r3 pre-fills the launch block (key file `D:\GRADUATION_THESIS\_keys\D4_T0.key`, graders Dat/Pai). `gpt-6.1-terra` as backbone = candidate X2 transfer check in v2-C. Fund `D4-BUILD` only when G2 ≠ NO-GO.
+
+## (10/23, afternoon): repo cleanup, roadmap 31 r3, handbook 32
 
 - The owner and Codex asked whether data cleaning is needed before paying. Answer, now written in `31` §3b: **no**. FAB stays as published, the split is frozen, and all preparation (working copies, two Dockerfile pin fixes, E0 patches, env-only judge loader, preflight checks, firewall audit) is done by Luna at $0 inside T0 (`25` Step 0, S1, S2). Grader *agreement with humans* cannot be confirmed before paying: that is G1, measured inside T0.
 - `31` r3 adds: the three-layer status, repository and branch facts, the pre-payment readiness checklist (§3b), the "money follows evidence" rule (§5 rule 7), four FAQ entries. No phase, gate, threshold or budget changed.
@@ -31,8 +38,8 @@
 
 ## Next steps
 
-1. **Owner:** invite the partner to the private repo; send handbook `32`; sign the snapshot receipt with the partner; send the DEV folder privately.
-2. **Owner:** tick the readiness checklist (`31` §3b), then fund the keys (`D4-T0` $33, `D4-BUILD` $20). That day is **D**.
+1. **Owner + Pai:** sign the snapshot receipt; owner sends Pai the DEV folder privately; Pai closes ruling `33` §4 items.
+2. **Owner:** `docker info`; fund key `D4-T0` ($33 hard limit) and write it to `D:\GRADUATION_THESIS\_keys\D4_T0.key`; fill the output-dir date in `25`. That day is **D**. `D4-BUILD` ($20) only after G2 ≠ NO-GO.
 3. **Luna:** T0 (prompt `25`), output to `runs\FAB_D4_T0_<date>\`.
 4. **Claude:** check the T0 package, rule G1/G2, write Report #1 for the professor (≈ D+6).
 5. If G2 ≠ NO-GO: the owner tells the builder "Continue with Phase B1 per prompt 28 §3 and ruling 30 §3–§4."
@@ -48,7 +55,7 @@
 | Split | DEV 8 / PILOT 15 / FINAL 22, signed 10/10 (manifest sha `a0357c8c…7f97`). FINAL is the only independent confirmatory set. |
 | Graders | Exactly two: SV1 (owner) and SV2 (partner), option **(a-strict)**: snapshot before any grading packet (`23` §6.2). |
 | Judges | Main judge `gpt-5.6-luna` (same judge as the FAB paper, so G1 is comparable); judge-2 `claude-sonnet-5.5` (different family). Judge-3 `gemini-4-argon` deferred to v2-C. |
-| Backbone | `gpt-6-luna`, effort medium (owner, 10/07). |
+| Backbone | `gpt-6-luna`, effort medium (owner, 10/07; reconfirmed 10/28, OD-T0-6). Executor for T0: `gpt-6.1-terra` (ruling `33`). |
 | Roles | Claude = plan owner; Sol = reviewer (and, in a separate session, builder per `28`); Luna = executor; partner = independent tests, review, demo, grader; owner decides (`PIPELINE.md` §1). |
 | Earlier gates | P0 CLOSED (infrastructure only). PREP-1, PREP-1b, E0 smoke: ACCEPTED, PASS WITH ISSUES (rulings `04`, `07`, `12`). |
 
@@ -88,4 +95,5 @@
 - **10/12–10/18:** short plan `21` sent to the professor; team built the 40-slide deck.
 - **10/19:** professor GO ("implement… results ASAP"); FAB release checked (E1b must replay); `22` (A5), `23` (PREREG-T0 draft), `24` (Sol prompt), `25` (Luna T0). Evening: partner package `22b` and corrected architecture diagram `22c`.
 - **10/22:** everything D4 consolidated into this repo (`PATH_MAP.md`); QA: 163 plan files hash-checked, run folders counted before/after, 0 secrets, `MANIFEST.sha256` rebuilt. Sol T0 review (0 FATAL / 10 MAJOR / 4 MINOR) → ruling `26`, all accepted; Sol closure check `27` → six more findings accepted; **`23` r3 frozen**. Prompt `28` (Sol builder, DEV only) and partner roadmap `29`.
+- **10/28:** Pai's P2 work reviewed → ruling `33`, receipt draft, prompt `25` r3; local merge undone; `main` pushed.
 - **10/23:** B0 accepted (ruling `30`), roadmap `31`; both branches pushed. Afternoon: roadmap `31` r3 (pre-payment readiness), handbook `32`, live files translated to English.

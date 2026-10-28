@@ -1,6 +1,6 @@
 # PROMPT: Codex Luna, D4 T0 (E1 evaluator + E1b early measurement + E2 headroom), hard cap $33
 
-> **Written by:** Claude (plan owner), 2026-10-19; **r2 2026-10-22 after the Sol T0 review (ruling `26`)**. **Sent by:** the owner, only after Claude has frozen `23_PREREG_V2_T0_2026-10-19.md` (done: r3, 2026-10-22, S4 fixes per ruling `26` appendix 2) and filled its sha256 into the launch block (done).
+> **Written by:** Claude (plan owner), 2026-10-19; **r2 2026-10-22 after the Sol T0 review (ruling `26`)**; **r3 2026-10-28: executor model `gpt-6.1-terra` and launch block pre-filled (ruling `33`); no change to PREREG `23`, backbone, judges, caps or steps**. **Sent by:** the owner, only after Claude has frozen `23_PREREG_V2_T0_2026-10-19.md` (done: r3, 2026-10-22, S4 fixes per ruling `26` appendix 2) and filled its sha256 into the launch block (done).
 > **Authority:** the frozen PREREG-T0 (`23`) decides; this prompt only operationalizes it. If they conflict, `23` wins → record the conflict in `DEVIATIONS.md` and STOP if the conflict affects a gate.
 > **Why:** the professor approved the direction and asked for results ASAP (`22`). T0 measures (i) evaluator reliability (G1), (ii) what review fixes, misses and breaks, on luna and on 10 published reviewer models (RQ1a), (iii) shared errors between preparer and re-deriver (RQ1b), and (iv) headroom for EIR (G2).
 
@@ -13,15 +13,16 @@ D4_ROUTE              = openrouter
 AGENT MODEL           = openrouter/openai/gpt-6-luna   (effort medium; provider pinned OpenAI)
 JUDGE MODEL           = openai/gpt-5.6-luna            (official FAB judge; effort medium; provider pinned OpenAI)
 JUDGE-2 MODEL         = anthropic/claude-sonnet-5.5    (sensitivity judge; provider pinned Anthropic)
-KEY SOURCE            = ENV  |  FILE:<absolute path of a one-line file containing only OPENROUTER_API_KEY=...>
+EXECUTOR MODEL        = gpt-6.1-terra, highest reasoning effort the Codex UI offers, for R0 and EVERY subagent (owner, 2026-10-28, ruling 33 §5; record the actual model + effort in T0_STATE\SESSION_RECEIPTS.json)
+KEY SOURCE            = FILE:D:\GRADUATION_THESIS\_keys\D4_T0.key   (outside the repo; one line: OPENROUTER_API_KEY=...; created by the owner on day D)
 KEY                   = D4-T0, HARD credit limit $33.00
 T0 HARD CAP           = $33.00   (report-and-stop at $26.40 cumulative)
-T0 OUTPUT DIR         = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\runs\FAB_D4_T0_<YYYY-MM-DD>\
+T0 OUTPUT DIR         = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\runs\FAB_D4_T0_<YYYY-MM-DD>\   (owner: replace <YYYY-MM-DD> with day D)
 REPO_ROOT             = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
 PREREG                = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\docs\plan\23_PREREG_V2_T0_2026-10-19.md
 PREREG SHA256         = f00c12e987b6bfde96ccd4cf426ce8f9ac4a0613aff3ec62720d2c85371d02f5   (23 r3, frozen 2026-10-22; also in docs\plan\23_PREREG_V2_T0_2026-10-19.sha256; mismatch -> STOP)
-GRADERS (A5-05)       = (a-strict): exactly two graders. SV1 = <initials> (owner), SV2 = <initials> (partner)
-THIRD OPINION         = none | <initials>  (optional; UNRESOLVED DEV/PILOT items only, never FINAL; counts only if that person passes CALIB >= 8/10)
+GRADERS (A5-05)       = (a-strict): exactly two graders. SV1 = Dat (owner), SV2 = Pai (partner)
+THIRD OPINION         = none
 OWNER WAIVER          = "Waive only AGENTS neutral-V2 contract check (owner, T0)"
 ```
 
@@ -29,9 +30,10 @@ OWNER WAIVER          = "Waive only AGENTS neutral-V2 contract check (owner, T0)
 
 ## 0. Model policy, session and roles
 
-**Model policy:**
-- You run as `gpt-6-luna`, reasoning effort **max**.
-- Every subagent MUST also be `gpt-6-luna`, effort **max**.
+**Model policy (r3, 2026-10-28, ruling `33` §5: executor only; the backbone and judges in the launch block are unchanged):**
+- You run as the launch block's EXECUTOR MODEL (`gpt-6.1-terra`), at the highest reasoning effort available.
+- Every subagent MUST use the same model and effort. If the platform cannot guarantee that, use the fallback below; never mix models across roles.
+- Fallback, only if `gpt-6.1-terra` is unavailable in Codex: `gpt-6-luna`, effort max, for every role. Record which one ran.
 - **R-EVAL must be a separate subagent context.** If the platform cannot provide a separate R-EVAL context, or cannot guarantee model and effort for it, do **not** do the role yourself: stop with `BLOCKED_FIREWALL` before the first hidden read (`23` §8.1). The "do that role yourself, sequentially" fallback is allowed only for R-AUDIT and R-VERIFY, which never touch rubric, tests or FINAL.
 - No recursive spawning. At most 3 subagents at once.
 - Context separation is a procedural measure, not OS-level isolation.
