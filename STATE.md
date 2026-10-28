@@ -15,7 +15,8 @@
 ## Latest (10/28): partner P2 accepted; receipt draft; prompt 25 r3
 
 - Pai's branch `test/Pai_baseline` @ `737ab15` (= `199f7e6` + tests, demo, reviews). No method code changed (VERIFIED). Ruling `33`: P2 ACCEPTED WITH OPEN ITEMS; M2 → DEFERRED to P5c; M5 closable by rerunning the 8-task mock suite.
-- Receipt draft `docs/receipts/SV2_PREGRADE_SNAPSHOT_2026-10-28.md` (17 partner files hashed). **Needs both signatures before CALIB.**
+- Receipt `docs/receipts/SV2_PREGRADE_SNAPSHOT_2026-10-28.md` (17 partner files hashed) **SIGNED 10/28** (Dat; Pai's consent relayed by Dat, Pai to confirm). **P2 closed.**
+- Runbook for the team: `deliverables/team/34_RUNBOOK_P3_P5_2026-10-28.{html,pdf}` (P3 sub-steps, money, grading, P4 outcomes, Report #1, P5).
 - F33-01: the owner's local merge of Pai's branch into `main` was undone (`main` reset to `3750dc1`; merge kept on local branch `backup/merge-39903c6`). `3750dc1` had never reached GitHub; pushed now.
 - OD-T0-6 settled: backbone stays `gpt-6-luna`; executor = `gpt-6.1-terra` (fallback luna max, never mixed). Prompt `25` r3 pre-fills the launch block (key file `D:\GRADUATION_THESIS\_keys\D4_T0.key`, graders Dat/Pai). `gpt-6.1-terra` as backbone = candidate X2 transfer check in v2-C. Fund `D4-BUILD` only when G2 ≠ NO-GO.
 
@@ -38,7 +39,7 @@
 
 ## Next steps
 
-1. **Owner + Pai:** sign the snapshot receipt; owner sends Pai the DEV folder privately; Pai closes ruling `33` §4 items.
+1. **Owner:** send Pai the DEV folder privately; Pai closes ruling `33` §4 items (non-blocking). Follow runbook `34`.
 2. **Owner:** `docker info`; fund key `D4-T0` ($33 hard limit) and write it to `D:\GRADUATION_THESIS\_keys\D4_T0.key`; fill the output-dir date in `25`. That day is **D**. `D4-BUILD` ($20) only after G2 ≠ NO-GO.
 3. **Luna:** T0 (prompt `25`), output to `runs\FAB_D4_T0_<date>\`.
 4. **Claude:** check the T0 package, rule G1/G2, write Report #1 for the professor (≈ D+6).

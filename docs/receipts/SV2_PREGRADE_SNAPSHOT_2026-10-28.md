@@ -1,4 +1,4 @@
-# SV2_PREGRADE_SNAPSHOT (DRAFT until both signatures are filled in)
+# SV2_PREGRADE_SNAPSHOT (SIGNED 2026-10-28)
 
 **Template:** ruling `30` §5. **Prepared by:** Claude, 2026-10-28, from `origin/test/Pai_baseline` at commit `737ab15`. **Checked by T0:** R-EVAL logs this file's sha256 before it issues any grading packet to SV2, CALIB included (PREREG `23` §6.2).
 
@@ -44,7 +44,7 @@ Review notes in `reviews/` are reports, not method or test inputs, and are not l
 
 | Role | Name / initials | Date | Signature |
 |---|---|---|---|
-| SV2 (partner) | | | |
-| SV1 (owner) | | | |
+| SV2 (partner) | Pai | 2026-10-28 | Agreed; consent relayed by SV1 in the 10/28 session. Pai confirms by a reply or a commit on `test/Pai_baseline` referencing this file |
+| SV1 (owner) | Dat | 2026-10-28 | Agreed (recorded by Claude on the owner's instruction, 10/28 session) |
 
 Tests and the demo may continue after this date; they are not method parameters (ruling `30` §5).

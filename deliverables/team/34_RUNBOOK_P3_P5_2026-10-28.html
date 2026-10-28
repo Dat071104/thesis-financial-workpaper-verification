@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D4 Runbook P3–P5</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+  :root { --ink:#1b2430; --muted:#5b6675; --line:#d5dbe3; --accent:#0f5c7a; --soft:#eef4f7; --warn:#9a3b1b; --warnbg:#fbf0ea; --ok:#1d6b45; --okbg:#eaf5ee; }
+  * { box-sizing:border-box; }
+  body { font-family:"Segoe UI",Arial,sans-serif; color:var(--ink); background:#fff; font-size:10.2pt; line-height:1.42; margin:0; }
+  h1 { font-size:19pt; margin:0 0 2mm; color:var(--accent); }
+  h2 { font-size:13pt; margin:7mm 0 2mm; padding-bottom:1mm; border-bottom:2px solid var(--accent); color:var(--accent); break-after:avoid; }
+  h3 { font-size:11pt; margin:4.5mm 0 1.5mm; break-after:avoid; }
+  p { margin:1.2mm 0 2mm; }
+  .meta { color:var(--muted); font-size:9pt; margin-bottom:4mm; }
+  table { width:100%; border-collapse:collapse; margin:1.5mm 0 3mm; font-size:9.2pt; break-inside:auto; }
+  th, td { border:1px solid var(--line); padding:1.4mm 2mm; vertical-align:top; text-align:left; }
+  th { background:var(--soft); font-weight:600; }
+  tr { break-inside:avoid; }
+  code { font-family:Consolas,monospace; font-size:8.8pt; background:#f3f5f8; padding:0 1mm; border-radius:2px; }
+  pre { font-family:Consolas,monospace; font-size:8.6pt; background:#f3f5f8; border:1px solid var(--line); padding:2mm 3mm; white-space:pre-wrap; margin:1.5mm 0 3mm; break-inside:avoid; }
+  ul, ol { margin:1mm 0 2.5mm; padding-left:6mm; }
+  li { margin:0.6mm 0; }
+  .box { border-left:4px solid var(--accent); background:var(--soft); padding:2mm 3.5mm; margin:2.5mm 0 3.5mm; break-inside:avoid; }
+  .warn { border-left-color:var(--warn); background:var(--warnbg); }
+  .ok { border-left-color:var(--ok); background:var(--okbg); }
+  .tag { display:inline-block; font-size:8pt; font-weight:600; padding:0 1.6mm; border-radius:2px; background:var(--soft); color:var(--accent); }
+  .num { text-align:right; white-space:nowrap; }
+  .small { font-size:8.6pt; color:var(--muted); }
+  .pb { break-before:page; }
+</style>
+</head>
+<body>
+
+<h1>D4 Runbook: P3 (T0) → P4 (G2) → P5 (B1)</h1>
+<div class="meta">2026-10-28 · Claude (plan owner) · For: Dat (owner, SV1) and Pai (partner, SV2) · Authority: PREREG <code>23</code> (frozen), prompt <code>25</code> r3, rulings <code>30</code>, <code>33</code>, roadmap <code>31</code>. If this runbook and those files disagree, those files win.</div>
+
+<div class="box ok"><b>Where we are.</b> P2 is <b>done</b>: the build passed review (ruling 30), Pai's 288 tests pass, and the <code>SV2_PREGRADE_SNAPSHOT</code> receipt is signed (10/28). <b>No scientific result exists yet.</b> The next step is the first paid one: <b>T0</b>.</div>
+
+<h2>1. One-page summary</h2>
+<table>
+<tr><th style="width:13%">Phase</th><th>What it is</th><th style="width:15%">Money</th><th style="width:14%">When</th><th style="width:20%">Ends with</th></tr>
+<tr><td><b>P2</b> Verify build</td><td>Independent tests, review, demo, snapshot receipt</td><td class="num">$0</td><td>Done 10/28</td><td>Receipt signed</td></tr>
+<tr><td><b>P3</b> T0</td><td>Check the AI grader (E1); measure what 10 published AI reviewers fix and break (E1b); measure headroom for EIR (E2); two humans grade</td><td class="num">≤ $33 key cap</td><td>D → D+5</td><td>Package zip</td></tr>
+<tr><td><b>P4</b> G2 decision</td><td>Claude verifies the package and rules G1 / G2; Report #1 to the professor</td><td class="num">$0</td><td>D+6 / D+7</td><td>GO / INCONCLUSIVE / NO-GO / BLOCKED</td></tr>
+<tr><td><b>P5</b> B1</td><td>Only if G2 ≠ NO-GO. Full EIR (all 7 steps) with a real LLM on the 8 DEV tasks; tuning; human audits</td><td class="num">≤ $20 key cap</td><td>D+7 → D+14</td><td><code>V2C_INPUT_PACKAGE</code></td></tr>
+<tr><td>P6–P10</td><td>Freeze v2-C → PILOT (G3, Report #2) → power check → FINAL (E4) → thesis</td><td class="num">≈ $70–205</td><td>D+14 → D+40</td><td>Thesis</td></tr>
+</table>
+<p><b>Money rule:</b> each paid phase opens only when the previous gate allows it. A failed gate is reported, never "rescued" with extra spending.</p>
+
+<h2>2. Money, exactly</h2>
+<table>
+<tr><th>Item</th><th class="num">Amount</th><th>When</th><th>Notes</th></tr>
+<tr><td>OpenRouter credit purchase</td><td class="num">$35–40</td><td>Day D</td><td>Not exactly $30: T0 can legitimately spend up to ≈ $29.40, and running out mid-run (HTTP 402) stops the whole campaign. Unused credit stays for P5.</td></tr>
+<tr><td>Key <code>D4-T0</code> credit limit</td><td class="num">exactly $33.00</td><td>Day D</td><td>The executor stops at Step 0 if the limit is missing or above $33.</td></tr>
+<tr><td>Key <code>D4-BUILD</code> credit limit</td><td class="num">$20.00</td><td><b>Only after G2 ≠ NO-GO</b></td><td>Builder stops itself at $16. Top up credit then if the balance is below $20.</td></tr>
+<tr><td>Executor (Codex, <code>gpt-6.1-terra</code>)</td><td class="num">$0 OpenRouter</td><td>P3</td><td>Uses the Codex plan quota, not OpenRouter credit.</td></tr>
+</table>
+
+<h3>Where the T0 money goes (stage holds from prompt 25 §3; INFERENCE)</h3>
+<table>
+<tr><th>Stage</th><th>What is paid for</th><th class="num">Hold / cap</th></tr>
+<tr><td>S3 probes</td><td>5 one-word test calls (route check)</td><td class="num">&lt; $0.03</td></tr>
+<tr><td>E1</td><td>Official judge <code>gpt-5.6-luna</code> re-grades the 45 original workpapers, 2 passes × 3 votes</td><td class="num">$8.20</td></tr>
+<tr><td>PRE1-R</td><td>One extra 45-workpaper pass, only if G1(a)/(b) fail; released otherwise</td><td class="num">$4.10</td></tr>
+<tr><td>E2 agents</td><td>69 runs of <code>gpt-6-luna</code> (E0 measured ≈ $0.03–0.04 per run)</td><td class="num">$3.50 (cap $5)</td></tr>
+<tr><td>E2 judging</td><td>Grading the 69 outputs, 3 votes each</td><td class="num">$6.20 (cap $8)</td></tr>
+<tr><td>Judge-2</td><td><code>claude-sonnet-5.5</code> re-grades the G2 items (same-family bias check)</td><td class="num">$3.00</td></tr>
+<tr><td>E1b</td><td>Grading the replayed published reviews of 10 models; gets whatever is left</td><td class="num">remainder (≈ $4–8)</td></tr>
+<tr><td colspan="2"><b>Report-and-stop line</b> (+ ≤ $3 to finish requests already reserved)</td><td class="num"><b>$26.40</b></td></tr>
+</table>
+
+<h2>3. P2: closed</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Builder suite (140) + Pai's independent suite (148) + demo tests</td><td>PASS (Pai, 10/28)</td></tr>
+<tr><td>Pai changed no method code</td><td>VERIFIED by Claude (diff <code>199f7e6..737ab15</code>)</td></tr>
+<tr><td><code>docs/receipts/SV2_PREGRADE_SNAPSHOT_2026-10-28.md</code></td><td><b>SIGNED 10/28</b> (Dat; Pai's consent relayed by Dat — Pai confirms with a reply or a commit)</td></tr>
+<tr><td>Pai's cleanups (ruling 33 §4: review index, M2 → DEFERRED, logs into <code>reviews/</code>, rename demo task id; M5 rerun once the DEV folder arrives)</td><td>Open, <b>non-blocking</b>; do them during P3 waiting time</td></tr>
+</table>
+<p class="small">From the signing date Pai edits nothing under <code>src/d4/</code> except <code>src/d4/demo/</code>.</p>
+
+<h2 class="pb">4. P3 — T0, step by step</h2>
+
+<h3>P3.0 Owner pre-flight (day D, ≈ 1 hour, $0)</h3>
+<ol>
+<li><b>Docker:</b> start Docker Desktop, then in PowerShell: <code>docker info</code> must print server info.</li>
+<li><b>OpenRouter:</b> buy $35–40 credit. Create key <code>D4-T0</code> with credit limit <b>$33</b>.</li>
+<li><b>Key file:</b> with Notepad, create <code>D:\GRADUATION_THESIS\_keys\D4_T0.key</code> containing one line: <code>OPENROUTER_API_KEY=sk-or-...</code>. Never paste the key in a chat, the repo, or a command line.</li>
+<li><b>Prompt 25:</b> in <code>docs/prompts/25_PROMPT_LUNA_T0.md</code>, replace <code>&lt;YYYY-MM-DD&gt;</code> in <code>T0 OUTPUT DIR</code> with day D. Everything else in the launch block is pre-filled.</li>
+<li><b>Codex:</b> new thread, persistent memory OFF, model <code>gpt-6.1-terra</code> at the highest effort offered (if unavailable: <code>gpt-6-luna</code> max for everything). Paste first the executor contract <code>D:\GRADUATION_THESIS\AUTO_69_R417_CODEX\ADVISOR_DIRECTIVES_2026-09-23\06_PROMPT_LUNA_EXECUTOR_CONTRACT.md</code>, then the whole prompt 25.</li>
+<li>Leave the PC on and do not use Docker for anything else while T0 runs.</li>
+</ol>
+
+<h3>P3.1 – P3.9 What the executor does</h3>
+<table>
+<tr><th style="width:8%">Sub</th><th style="width:22%">Step (prompt 25)</th><th>What happens</th><th style="width:13%">Money</th><th style="width:19%">Question answered</th></tr>
+<tr><td>P3.1</td><td>Step 0, S1, S2</td><td>Checks every source path and hash, the key cap and the split (8/15/22); copies the 23 DEV+PILOT tasks; Dockerfile pin fix; env-only key loader; judge-code preflight with mock transport; firewall audit. <b>Any mismatch = STOP with $0 spent.</b></td><td class="num">$0</td><td>Is the set-up clean and safe?</td></tr>
+<tr><td>P3.2</td><td>S3 probes</td><td>One-word calls through the agent, judge and judge-2 routes; provider must match the pin.</td><td class="num">&lt; $0.03</td><td>Right model, right provider?</td></tr>
+<tr><td>P3.3</td><td>S4 · E1</td><td>Judge re-grades all 45 original workpapers twice (k = 3). FINAL is graded inside a sealed script; only aggregate counts come out. Then B0-REJUDGE, worksheet update, CALIB packet.</td><td class="num">$8.2 (+4.1)</td><td><b>G1(a)/(b):</b> is the judge stable, and does it reproduce the paper's 13/45?</td></tr>
+<tr><td>P3.4</td><td>S5 · E2 runs</td><td>69 agent runs on 23 tasks: normal review (B1-NEW) and independent redo from evidence (FRESH, 2 seeds). Fixed shuffled schedule; ≤ 2 attempts per slot. DEV outputs exported (no scores) for P5.</td><td class="num">≈ $2.4</td><td>Inputs for G2 and RQ1b</td></tr>
+<tr><td>P3.5</td><td>S6 · E2 grading</td><td>All 69 outputs graded, 3 votes each.</td><td class="num">≈ $6.2</td><td>Correction / corruption rates</td></tr>
+<tr><td>P3.6</td><td>S7 · E1b</td><td>Replays 230 published review runs of 10 models (DEV, then PILOT) offline in Docker; grades the faithful replays.</td><td class="num">remainder</td><td><b>RQ1a:</b> what do AI reviewers fix and break?</td></tr>
+<tr><td>P3.7</td><td>S8 · G2 items</td><td>Builds the G2 sample; judge-2 grades it.</td><td class="num">$3</td><td>Same-family judge bias</td></tr>
+<tr><td>P3.8</td><td>S9 · humans</td><td>Waits for your labels (section 5).</td><td class="num">$0</td><td><b>G1(c)</b>, G2</td></tr>
+<tr><td>P3.9</td><td>S10 – S12</td><td>Computes G1, G2, RQ1a/b tables; an independent role recomputes everything first; zips the package.</td><td class="num">$0</td><td>Gate outcomes</td></tr>
+</table>
+
+<h3>Expected timeline (INFERENCE)</h3>
+<table>
+<tr><th>Day</th><th>Machine</th><th>People</th></tr>
+<tr><td>D</td><td>P3.1–P3.2; E1 and E2 runs start in parallel</td><td>Owner: pre-flight, launch</td></tr>
+<tr><td>D+1</td><td>E1 done → CALIB packet ready; E2 runs continue (≤ 2 containers)</td><td>Both: CALIB (≈ 45 min each)</td></tr>
+<tr><td>D+2 – D+4</td><td>E2 grading, E1b replays, G2 items</td><td>Both: G1C + G2 (≈ 6–8 h each), then reconcile together</td></tr>
+<tr><td>D+5</td><td>Gates, verification, zip</td><td>Owner: send zip to Claude</td></tr>
+</table>
+
+<h2 class="pb">5. Hand grading: exactly what Dat and Pai do</h2>
+<p>The executor stops and posts a short chat message when a wave is ready. Packets appear in <code>runs\FAB_D4_T0_&lt;date&gt;\HUMAN\OUT\</code>. Pai receives his packet from Dat (the PC with <code>runs\</code>); never via GitHub.</p>
+<table>
+<tr><th style="width:15%">Wave</th><th>Items</th><th style="width:16%">Time each</th><th>Pass rule</th></tr>
+<tr><td>1. CALIB</td><td>The same 10 DEV criteria for both. For each: PASS / FAIL / UNSURE.</td><td>≈ 45 min</td><td>≥ 8/10 against the key. One retry (CALIB-R, 10 new items); failing twice = that grader's labels are not used.</td></tr>
+<tr><td>2a. G1C</td><td>30 criteria: PASS / FAIL / UNSURE from the cells and evidence shown; compared with the AI judge afterwards (you never see its verdict).</td><td>≈ 2 h</td><td>Reconciled human label agrees with the judge on ≥ 24/30.</td></tr>
+<tr><td>2b. G2</td><td>40–80 items; each shows one criterion in three unnamed versions (original, version 1, version 2) in random order. Label each version.</td><td>≈ 4–6 h</td><td>Feeds the G2 gate.</td></tr>
+<tr><td>Reconcile</td><td>After <b>both</b> have labelled alone, fill <code>RECONCILED_&lt;packet&gt;.csv</code> together. Disagreement you cannot settle → <code>UNRESOLVED</code>.</td><td>≈ 1–2 h</td><td>Never force agreement.</td></tr>
+</table>
+<h3>How to return labels</h3>
+<ol>
+<li>Open <code>ITEMS.html</code> and <code>CODEBOOK.md</code>; fill <code>LABELS_TEMPLATE_&lt;grader&gt;.csv</code> (columns as given; do not rename or reorder).</li>
+<li>Dat copies both CSVs into <code>HUMAN\IN\</code>, then types <code>LABELS READY</code> in the Codex thread.</li>
+<li>A wrong schema gets one resubmission; a second failure blocks that grader.</li>
+</ol>
+<div class="box warn"><b>Grading rules.</b> Label alone first. Never discuss an item before both have labelled it. Never open rubric files, FAB <code>tests/</code>, <code>EVAL\</code>, <code>SEALED_FINAL\</code>, PILOT/FINAL folders, <code>.env</code> or keys. Never pass any criterion, score or comment to a builder session. Never upload anything from <code>runs\</code> to GitHub.</div>
+
+<h2>6. End of P3: what exists</h2>
+<ul>
+<li><code>runs\FAB_D4_T0_&lt;date&gt;\_handoff\FAB_D4_T0_&lt;date&gt;.zip</code> + its sha256 (stays local; Dat sends it to Claude).</li>
+<li>Inside: <code>T0_REPORT.md</code> (gates, tables, spend, issues), spend ledger, independent recompute (<code>VERIFY\</code>), firewall audit, replay fidelity, sealed-FINAL aggregates only.</li>
+<li>The executor's last chat message (≤ 200 words): zip path, G1 verdict, G2 per route, luna's correction/corruption rates, 10-model range (or "per-model tables only"), total spend, blockers.</li>
+</ul>
+
+<h2 class="pb">7. P4 — G2 decision and Report #1 (D+6 / D+7, $0)</h2>
+<h3>P4 sub-steps</h3>
+<ol>
+<li><b>Owner:</b> tell Claude "T0 done" with the zip path.</li>
+<li><b>Claude:</b> verifies hashes and spend; checks the independent recompute agrees with every gate; writes ruling <code>35</code> (G1, G2, issues).</li>
+<li><b>Claude:</b> writes Report #1 (English PDF, ≈ 4 pages) in <code>deliverables/advisor/</code> plus a short cover email text.</li>
+<li><b>Owner:</b> emails the professor (below). Pai reads ruling 35.</li>
+</ol>
+
+<h3>G2 outcome → what happens to the money and the thesis</h3>
+<table>
+<tr><th style="width:16%">Outcome</th><th>Meaning</th><th>Next spend</th><th>Thesis</th></tr>
+<tr><td><b>GO</b></td><td>The independent redo catches errors that normal review misses</td><td>Fund <code>D4-BUILD</code> $20 → P5</td><td>Full path to E4</td></tr>
+<tr><td><b>INCONCLUSIVE</b></td><td>Not enough evidence either way</td><td>Claude rules; usually a narrower P5 (≤ $20)</td><td>Likely full path, narrower scope</td></tr>
+<tr><td><b>NO-GO</b></td><td>The redo finds nothing extra</td><td><b>Stop.</b> $0 more on the method</td><td>RQ1 (10 AI reviewers: fixes vs breaks, validated grader) + shared-error analysis + system + demo</td></tr>
+<tr><td><b>BLOCKED</b> (G1 fails)</td><td>Grader or infrastructure not trustworthy</td><td>Fix first; no method spend</td><td>Grader-reliability study + system + demo</td></tr>
+</table>
+
+<h3>Report #1 to the professor</h3>
+<table>
+<tr><th style="width:24%">Section</th><th>Content</th></tr>
+<tr><td>1. Question and what ran</td><td>One paragraph: E1, E1b, E2 on FAB DEV+PILOT; FINAL sealed; spend.</td></tr>
+<tr><td>2. Is the grader trustworthy? (G1)</td><td>Stability, reproduction of the paper's 13/45, human agreement X/30 with confidence interval.</td></tr>
+<tr><td>3. What do AI reviewers fix and break? (RQ1a)</td><td>Table: correction rate / corruption rate for luna and the 10 published models (incl. Opus 5.5, GPT-5.6 Sol, GPT-6 Astra). Answers "is this only a weak-model problem?".</td></tr>
+<tr><td>4. Shared errors (RQ1b)</td><td>How often the preparer and the redo fail the same criterion.</td></tr>
+<tr><td>5. Decision (G2)</td><td>GO / NO-GO and what it means.</td></tr>
+<tr><td>6. Next step and date</td><td>P5 (if GO) and the target date of Report #2 (≈ D+22). Optional question for the professor: run the X2 transfer check on <code>gpt-6.1-terra</code>?</td></tr>
+</table>
+<p><b>How to submit:</b> Dat emails the professor with the PDF attached and a 3–4 line summary (Claude drafts it). No raw data, no zip, no repository link unless asked. Pai is copied.</p>
+
+<h2 class="pb">8. P5 — B1: real LLM on DEV (only if G2 ≠ NO-GO)</h2>
+<div class="box"><b>Opens only when all three hold:</b> key <code>D4-BUILD</code> funded ($20 limit); T0 exported its E2 DEV outputs (<code>SHARE_TO_BUILD\DEV\</code>, no scores); G2 ≠ NO-GO. Then Dat opens the Sol builder session (worktree <code>D:\GRADUATION_THESIS\d4-build</code>, branch <code>build/sol-dev</code>) and sends exactly: <i>"Continue with Phase B1 per prompt 28 §3 and ruling 30 §3–§4."</i></div>
+<table>
+<tr><th style="width:8%">Sub</th><th>What</th><th style="width:14%">Who</th><th style="width:12%">Money</th><th style="width:20%">Done when</th></tr>
+<tr><td>P5a</td><td>Entry checks: firewall re-audit; LibreOffice Windows vs FAB Docker recalculation on the 8 DEV workpapers; ≤ 5 test calls</td><td>Sol builder</td><td class="num">≈ $0.10</td><td>No decision-changing difference; cost per call known</td></tr>
+<tr><td>P5b</td><td>Run EIR arms M and M_R and all baselines on DEV with the real LLM; at most 3 logged tuning edits per condition, for build reasons only (crashes, bad citations, alignment, cost), never from scores</td><td>Sol builder</td><td class="num">≈ $8–14</td><td>Decision logs + tuning log</td></tr>
+<tr><td>P5c</td><td>Human audits (blind): alignment 50 blocks (target ≥ 95% correct); evidence gate 30 accepted repairs + 20 rejected; severity codebook practice</td><td>Dat + Pai label; builder computes</td><td class="num">$0</td><td>Audit results with CIs</td></tr>
+<tr><td>P5d</td><td>Real cost table; re-estimate P7/P9; hard stop at $16</td><td>Sol builder</td><td class="num">—</td><td><code>V2C_INPUT_PACKAGE</code></td></tr>
+<tr><td>P5e</td><td>Pai reruns the independent suite on the new builder commit (regression); demo switches to real DEV decision logs (read-only)</td><td>Pai</td><td class="num">$0</td><td>Suite green or failures reported</td></tr>
+<tr><td>P5f</td><td>Claude reviews the package (ruling 36)</td><td>Claude</td><td class="num">$0</td><td>Accepted → P6</td></tr>
+</table>
+<p class="small">P5 dollar splits are INFERENCE from E0 costs; the $20 key limit and the $16 self-stop are the only hard numbers. Pai's P5 time ≈ 4–5 h.</p>
+
+<h2>9. After P5 (summary)</h2>
+<table>
+<tr><th>Phase</th><th>What</th><th class="num">Money</th><th>Target</th></tr>
+<tr><td>P6</td><td>Claude freezes PREREG v2-C (EIR arms, E3/E4 design, power assumptions; X2 terra check if the owner wants it); fresh Sol review once</td><td class="num">$0</td><td>D+17</td></tr>
+<tr><td>P7 · E3</td><td>15 PILOT tasks, all conditions; G3 picks the best EIR arm (M*) and the strongest rival (S*); Report #2</td><td class="num">≈ $30–50</td><td>D+23</td></tr>
+<tr><td>P8</td><td>Power check before any FINAL result; owner decides on extra runs</td><td class="num">$0–85</td><td>D+24</td></tr>
+<tr><td>P9 · E4</td><td>22 sealed FINAL tasks, once: H1 (EIR vs normal review), H2 (EIR vs S*)</td><td class="num">≈ $40–70</td><td>D+33</td></tr>
+<tr><td>P10</td><td>Thesis chapters, demo, optional expert session</td><td class="num">$0</td><td>D+40</td></tr>
+<tr><td colspan="2"><b>Total project (incl. T0 and B1)</b></td><td class="num"><b>≈ $125–260</b></td><td></td></tr>
+</table>
+
+<h2>10. Who does what</h2>
+<table>
+<tr><th style="width:14%">Who</th><th>P3 (T0)</th><th>P4</th><th>P5 (if GO)</th></tr>
+<tr><td><b>Dat</b></td><td>Pre-flight; launch; CALIB, G1C, G2 labels; reconcile with Pai; drop CSVs; <code>LABELS READY</code>; send zip to Claude</td><td>Email Report #1</td><td>Fund <code>D4-BUILD</code>; send the B1 line to the builder; audit labels</td></tr>
+<tr><td><b>Pai</b></td><td>CALIB, G1C, G2 labels; reconcile; meanwhile ruling 33 cleanups</td><td>Read ruling 35</td><td>Alignment + evidence-gate audits; regression rerun; demo on real DEV logs</td></tr>
+<tr><td><b>Executor</b> (Codex)</td><td>Runs prompt 25 end to end</td><td>—</td><td>—</td></tr>
+<tr><td><b>Claude</b></td><td>On call for STOP reports only</td><td>Verify; ruling 35; Report #1 + email draft</td><td>Ruling 36; then v2-C</td></tr>
+<tr><td><b>Sol builder</b></td><td>Idle</td><td>Idle</td><td>Runs B1</td></tr>
+</table>
+
+<div class="box warn"><b>If anything STOPs.</b> Do not improvise a fix or re-run by hand. Copy the executor's STOP message to Claude. Common causes: key limit not $33, Docker down, a hash mismatch, a provider error (401/402/403).</div>
+
+</body>
+</html>

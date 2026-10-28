@@ -18,7 +18,7 @@ Old paths in older files or receipts: see `PATH_MAP.md`. Older numbered files ma
 ## 2. Where we are (10/28)
 
 - **Engineering core: DONE (mock).** The Sol builder delivered B0 `READY_FOR_API` (commit `199f7e6`, branch `build/sol-dev`, worktree `D:\GRADUATION_THESIS\d4-build`). Accepted in ruling `30`: PASS WITH ISSUES, no blockers.
-- **Independent verification: ACCEPTED WITH OPEN ITEMS** (ruling `33`). Pai's work is on branch `test/Pai_baseline` @ `737ab15` (never merge it into `main` before `V2C_INPUT_PACKAGE`). Receipt draft `docs/receipts/SV2_PREGRADE_SNAPSHOT_2026-10-28.md` awaits both signatures (blocks CALIB).
+- **Independent verification: ACCEPTED WITH OPEN ITEMS** (ruling `33`). Pai's work is on branch `test/Pai_baseline` @ `737ab15` (never merge it into `main` before `V2C_INPUT_PACKAGE`). Receipt `docs/receipts/SV2_PREGRADE_SNAPSHOT_2026-10-28.md` SIGNED 10/28; P2 closed. Team runbook: `deliverables/team/34_RUNBOOK_P3_P5_2026-10-28.pdf`.
 - **Paid scientific evaluation: NEXT.** T0 starts on day D, when the owner funds the keys. No data cleaning is needed first (`31` §3b).
 - **No scientific result exists yet.**
 
@@ -37,7 +37,7 @@ Old paths in older files or receipts: see `PATH_MAP.md`. Older numbered files ma
 
 ## 4. Claude's next tasks
 
-1. Check the signed `SV2_PREGRADE_SNAPSHOT` receipt and Pai's closing items (ruling `33` §4).
+1. On a STOP report from the T0 executor: diagnose only, no improvised re-runs. Next numbered files: `35` (G1/G2 ruling), `36` (B1 ruling).
 2. At day D: check the T0 launch block of `25` is complete.
 3. When Luna returns the T0 package: verify hashes; rule G1/G2; write Report #1 for the professor in `deliverables/advisor/`.
 4. If G2 ≠ NO-GO: B1 needs no new prompt. The owner tells the builder "Continue with Phase B1 per prompt 28 §3 and ruling 30 §3–§4."
