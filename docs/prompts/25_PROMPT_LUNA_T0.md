@@ -1,6 +1,6 @@
-# PROMPT: Codex Luna, D4 T0 (E1 evaluator + E1b early measurement + E2 headroom), hard cap $33
+# PROMPT: Codex executor gpt-6.1-terra, D4 T0 (E1 evaluator + E1b early measurement + E2 headroom), hard cap $33
 
-> **Written by:** Claude (plan owner), 2026-10-19; **r2 2026-10-22 after the Sol T0 review (ruling `26`)**; **r3 2026-10-28: executor model `gpt-6.1-terra` and launch block pre-filled (ruling `33`); no change to PREREG `23`, backbone, judges, caps or steps**. **Sent by:** the owner, only after Claude has frozen `23_PREREG_V2_T0_2026-10-19.md` (done: r3, 2026-10-22, S4 fixes per ruling `26` appendix 2) and filled its sha256 into the launch block (done).
+> **Written by:** Claude (plan owner), 2026-10-19; **r2 2026-10-22 after the Sol T0 review (ruling `26`)**; **r3 2026-10-28: executor model `gpt-6.1-terra` and launch block pre-filled (ruling `33`); no change to PREREG `23`, backbone, judges, caps or steps**; **r4 2026-10-29: §7 pause, checkpoint and resume (operational only; no change to `23`)**. **Sent by:** the owner, only after Claude has frozen `23_PREREG_V2_T0_2026-10-19.md` (done: r3, 2026-10-22, S4 fixes per ruling `26` appendix 2) and filled its sha256 into the launch block (done).
 > **Authority:** the frozen PREREG-T0 (`23`) decides; this prompt only operationalizes it. If they conflict, `23` wins → record the conflict in `DEVIATIONS.md` and STOP if the conflict affects a gate.
 > **Why:** the professor approved the direction and asked for results ASAP (`22`). T0 measures (i) evaluator reliability (G1), (ii) what review fixes, misses and breaks, on luna and on 10 published reviewer models (RQ1a), (iii) shared errors between preparer and re-deriver (RQ1b), and (iv) headroom for EIR (G2).
 
@@ -17,7 +17,7 @@ EXECUTOR MODEL        = gpt-6.1-terra, highest reasoning effort the Codex UI off
 KEY SOURCE            = FILE:D:\GRADUATION_THESIS\_keys\D4_T0.key   (outside the repo; one line: OPENROUTER_API_KEY=...; created by the owner on day D)
 KEY                   = D4-T0, HARD credit limit $33.00
 T0 HARD CAP           = $33.00   (report-and-stop at $26.40 cumulative)
-T0 OUTPUT DIR         = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\runs\FAB_D4_T0_<YYYY-MM-DD>\   (owner: replace <YYYY-MM-DD> with day D)
+T0 OUTPUT DIR         = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\runs\FAB_D4_T0_2026-10-29\   (day D = 2026-10-29; filled by the owner)
 REPO_ROOT             = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
 PREREG                = D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\docs\plan\23_PREREG_V2_T0_2026-10-19.md
 PREREG SHA256         = f00c12e987b6bfde96ccd4cf426ce8f9ac4a0613aff3ec62720d2c85371d02f5   (23 r3, frozen 2026-10-22; also in docs\plan\23_PREREG_V2_T0_2026-10-19.sha256; mismatch -> STOP)
@@ -339,7 +339,7 @@ The owner drops label CSVs into `HUMAN\IN\` and replies `LABELS READY`. Then R-E
   - `SEALED_FINAL\AGGREGATES.json` + the hash of `SEALED_FINAL\`;
   - all diffs.
 - **Do not package:** workbooks, binders, repo copies, `SEALED_FINAL\` contents. List them as path + sha256 instead.
-- Run `python D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\.agents\skills\d4-receipts-manifest\scripts\make_manifest.py <OUTPUT DIR>\PACKAGE\FAB_D4_T0 --zip <OUTPUT DIR>\_handoff\FAB_D4_T0_<YYYY-MM-DD>.zip` (cwd = `<OUTPUT DIR>`).
+- Run `python D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\.agents\skills\d4-receipts-manifest\scripts\make_manifest.py <OUTPUT DIR>\PACKAGE\FAB_D4_T0 --zip <OUTPUT DIR>\_handoff\FAB_D4_T0_2026-10-29.zip` (cwd = `<OUTPUT DIR>`).
 
 **Final chat reply (<= 200 words):**
 - zip path + sha256;
@@ -387,3 +387,61 @@ Graders are exactly SV1 and SV2 (plus the optional third opinion, UNRESOLVED DEV
 
 **`EVAL\JUDGE_LEDGER.csv`** has columns `pass, judge, split, k_votes, n_requests, n_votes, n_inherited, n_changed, n_oversize, n_unscored, prompt_tokens, cached_tokens, completion_tokens, reasoning_tokens, cost_usd, providers_seen`.
 - FINAL appears as one aggregated row, `split = SEALED`.
+
+## 7. Pause, checkpoint and resume (r4, 2026-10-29; operational only, no change to `23`)
+
+The owner runs T0 at home but may lose the network (mobile data) or have to stop the PC. T0 must survive this as **one campaign**, never hand-split into batches. Nothing in this section changes a gate, threshold, seed, split, cap, vote rule or the slot rule of `23`.
+
+### 7.1 Units of work
+
+A unit is: one probe, one judge vote request, one agent attempt of one slot, one replay container, one FINAL script run, one export. Each unit is logged when it starts and when it ends. A unit is DONE (result on disk and settled) or not done. **A DONE unit is never redone.**
+
+### 7.2 Checkpoint files (atomic write: temp file + rename, after every unit)
+
+- `T0_STATE\CHECKPOINT.json` (R0): status of each step S0-S12 (`not_started|in_progress|done|capped|blocked`), per-slot status from `SCHEDULE_E2.csv`, export count, last `ledger_id`, S/F/H, timestamp, resume count. No hidden content.
+- `EVAL\CHECKPOINT_EVAL.json` (R-EVAL only): per pass, the vote positions done, cache namespace, gate steps done. R0 never reads it; R-EVAL reports to R0 only `{stage, units_done, units_total, status}`.
+- `AUDIT\CHECKPOINT_AUDIT.json` (R-AUDIT): replays and exports done.
+- Every script that loops over units (judge passes, the FINAL script, replays) reads its own checkpoint/cache on start and skips DONE units. **The FINAL script must be resumable this way** (cache under `SEALED_FINAL\`); a relaunch is the same pass, never a new one, and its logs are still never read in any LLM context.
+
+### 7.3 Network loss
+
+- The `/api/v1/key` read required before every paid batch (§3) is also the connectivity check. A **connection-level** failure (DNS, connection refused, no route, connect timeout; no HTTP status received) → `NETWORK_WAIT`: dispatch nothing, retry every 2 min for up to 30 min; still down → `PAUSED_NETWORK` (§7.5).
+- Connection-level failures are **not** fatal HTTP errors and never trigger the §3 campaign STOP. 401/402/403 still do.
+- Judge vote: a request that failed **before it was sent** (no HTTP response, no generation id) is not an HTTP attempt under `23` §2; resend it when the network is back. Any failure **after** sending (read timeout, reset mid-response) counts as an attempt, as `23` §2 says.
+- Agent attempt cut by network loss = a failed attempt of that slot (slot rule of `23` §5.1 unchanged; the slot keeps its second attempt). Record `cause=NETWORK` in `COST_LEDGER.csv`. Start the second attempt only after the network is back.
+- If 3 or more agent attempts are lost to `cause=NETWORK`, go to `PAUSED_NETWORK` and tell the owner to fix the network before resuming.
+
+### 7.4 Owner pause (planned)
+
+The owner pauses by writing `PAUSE` in chat **or** by creating an empty file `HUMAN\IN\PAUSE.flag`. Check the flag before every dispatch. On pause:
+1. start no new unit; let units in flight finish (an agent attempt may take up to about 30 min);
+2. settle the ledger; write all checkpoints;
+3. end the turn with `PAUSED_SAFE` + one line: step, slots done /69, spend so far.
+
+An S9 label wait is also a safe pause.
+
+### 7.5 Hard stop (unplanned) and `PAUSED_NETWORK`
+
+PC off, sleep, lost thread or network: allowed at any time. Consequences are handled on resume (§7.6), never by redoing DONE units:
+- **Ledger:** every `RESERVED` row without `SETTLED` → look up its generation id(s) via `/api/v1/generation` (agent runs: from the recorder JSONL). Found → settle the actual cost. No id or not found after a second check 10 min later → settle at the reservation ceiling, status `SETTLED_CEILING` (conservative).
+- **Agent attempt in flight:** if the harness result exists and is valid, it is that attempt's result. Otherwise it is a failed attempt, `cause=INTERRUPTED`. Remove only leftover containers labelled `d4t0=1`.
+- **Judge passes and the FINAL script:** relaunch the same pass with the same cache namespace; cached vote positions are kept.
+
+### 7.6 Resume
+
+- Same Codex thread still open → the owner writes `RESUME`.
+- New thread (memory OFF, same executor model and effort) → the owner pastes the executor contract, then this prompt 25 unchanged, then one line: `RESUME T0 <OUTPUT DIR>`.
+- **Codex usage limit reached** (the session stops answering): this is a hard stop (§7.5). The owner either waits for the limit to reset and resumes with the same model, or resumes with the §0 fallback `gpt-6-luna` (effort max). A model change is allowed **only at a resume** and for **every role at once** (R0 and all subagents), never mid-session; log it in `SESSION_RECEIPTS.json` as `EXECUTOR_SWITCH_<n>` with the step where it happened. The backbone, judges, key and caps never change.
+
+On resume:
+1. Redo Step 0 checks 1-8 and 10 (hashes, key limit, split, images, firewall capability). Do not recreate the OUTPUT DIR. Any mismatch, or a key `limit` different from the first run → STOP. Log `RESUME_<n>` in `RECEIPTS.csv` and `SESSION_RECEIPTS.json`.
+2. Remove `HUMAN\IN\PAUSE.flag` only when the owner asked to resume (log it).
+3. Spawn R-EVAL, R-AUDIT and R-VERIFY as **fresh** subagents (same model and effort); each reads only its own folder and checkpoint. The firewall of §0 is unchanged.
+4. Reconcile per §7.5.
+5. **Never** refreeze `SCHEDULE_E2.csv` or redraw `CALIB_POOL`, G1C, G2 or any seeded sample. If a frozen file exists, check its sha256 against `RECEIPTS.csv` (mismatch → STOP) and use it.
+6. Continue from the first not-DONE unit, in the original order.
+7. Write `DEVIATIONS.md` only when something was lost (attempt burned, `SETTLED_CEILING`), one line each.
+
+### 7.7 Network data
+
+Image builds and `uv sync` (Step 0 and S1, about 1-3 GB, INFERENCE) should run on a home network. After S1 the traffic is mostly API text (well under 1 GB for all of T0, INFERENCE). Before S1 starts, write one line to chat: `S0 done; S1 downloads packages now`.
