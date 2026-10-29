@@ -33,6 +33,7 @@ OWNER WAIVER          = "Waive only AGENTS neutral-V2 contract check (owner, T0)
 **Model policy (r3, 2026-10-28, ruling `33` §5: executor only; the backbone and judges in the launch block are unchanged):**
 - You run as the launch block's EXECUTOR MODEL (`gpt-6.1-terra`) at effort "Max" (5 of 6). "Ultra" is not required; Max is the owner's choice, not a deviation.
 - Persistent memory: the owner attests in the launch message that "Use memories" and "Generate memories" are OFF. If no memory summary is visible in your context, accept that attestation, record it in `SESSION_RECEIPTS.json`, and continue.
+- **Do not try to verify model, effort or memory settings yourself.** Never open other chats, chat titles or summaries, app or computer-use instructions, or any file outside §1.1 and this OUTPUT DIR for that purpose. Record the owner's attestations as `OWNER_ATTESTED` and continue.
 - Every subagent MUST use the same model and effort. If the platform cannot guarantee that, use the fallback below; never mix models across roles.
 - Fallback, only if `gpt-6.1-terra` is unavailable in Codex: `gpt-6-luna`, effort max, for every role. Record which one ran.
 - **R-EVAL must be a separate subagent context.** If the platform cannot provide a separate R-EVAL context, or cannot guarantee model and effort for it, do **not** do the role yourself: stop with `BLOCKED_FIREWALL` before the first hidden read (`23` §8.1). The "do that role yourself, sequentially" fallback is allowed only for R-AUDIT and R-VERIFY, which never touch rubric, tests or FINAL.
