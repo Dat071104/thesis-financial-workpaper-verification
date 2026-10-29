@@ -442,6 +442,14 @@ On resume:
 6. Continue from the first not-DONE unit, in the original order.
 7. Write `DEVIATIONS.md` only when something was lost (attempt burned, `SETTLED_CEILING`), one line each.
 
-### 7.7 Network data
+### 7.7 Context compaction (re-anchor)
+
+Your context may be compacted or summarized during T0; a summary can drop rules. The files on disk are the truth, not your memory.
+- At Step 0, record the sha256 of this prompt file (`REPO_ROOT\docs\prompts\25_PROMPT_LUNA_T0.md`) in `RECEIPTS.csv` as `PROMPT25_SHA`.
+- **Re-anchor** at the start of every step S1-S12, after any compaction or summary you notice, and at every resume: re-read this prompt from disk (at least §0, §1, §3 and the current step), check its sha256 equals `PROMPT25_SHA` (mismatch → STOP), then re-read your own checkpoint and ledger before the next unit. Log `REANCHOR` with time and step in `T0_STATE\ACCESS_LOG.csv`.
+- Every subagent re-anchors the same way on its own role rows of §0 and its own checkpoint, and never relies on what R0 tells it about rules.
+- If you are unsure whether a unit is DONE, the checkpoint and ledger decide; if they disagree, do not dispatch: STOP and report.
+
+### 7.8 Network data
 
 Image builds and `uv sync` (Step 0 and S1, about 1-3 GB, INFERENCE) should run on a home network. After S1 the traffic is mostly API text (well under 1 GB for all of T0, INFERENCE). Before S1 starts, write one line to chat: `S0 done; S1 downloads packages now`.
