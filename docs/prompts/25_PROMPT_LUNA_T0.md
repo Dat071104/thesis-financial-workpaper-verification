@@ -13,7 +13,7 @@ D4_ROUTE              = openrouter
 AGENT MODEL           = openrouter/openai/gpt-6-luna   (effort medium; provider pinned OpenAI)
 JUDGE MODEL           = openai/gpt-5.6-luna            (official FAB judge; effort medium; provider pinned OpenAI)
 JUDGE-2 MODEL         = anthropic/claude-sonnet-5.5    (sensitivity judge; provider pinned Anthropic)
-EXECUTOR MODEL        = gpt-6.1-terra, highest reasoning effort the Codex UI offers, for R0 and EVERY subagent (owner, 2026-10-28, ruling 33 §5; record the actual model + effort in T0_STATE\SESSION_RECEIPTS.json)
+EXECUTOR MODEL        = gpt-6.1-terra, reasoning effort "Max" (5 of 6 in the Codex UI; NOT "Ultra"; owner decision 2026-10-29), for R0 and EVERY subagent (owner, 2026-10-28, ruling 33 §5; record the actual model + effort in T0_STATE\SESSION_RECEIPTS.json)
 KEY SOURCE            = FILE:D:\GRADUATION_THESIS\_keys\D4_T0.key   (outside the repo; one line: OPENROUTER_API_KEY=...; created by the owner on day D)
 KEY                   = D4-T0, HARD credit limit $33.00
 T0 HARD CAP           = $33.00   (report-and-stop at $26.40 cumulative)
@@ -31,7 +31,8 @@ OWNER WAIVER          = "Waive only AGENTS neutral-V2 contract check (owner, T0)
 ## 0. Model policy, session and roles
 
 **Model policy (r3, 2026-10-28, ruling `33` §5: executor only; the backbone and judges in the launch block are unchanged):**
-- You run as the launch block's EXECUTOR MODEL (`gpt-6.1-terra`), at the highest reasoning effort available.
+- You run as the launch block's EXECUTOR MODEL (`gpt-6.1-terra`) at effort "Max" (5 of 6). "Ultra" is not required; Max is the owner's choice, not a deviation.
+- Persistent memory: the owner attests in the launch message that "Use memories" and "Generate memories" are OFF. If no memory summary is visible in your context, accept that attestation, record it in `SESSION_RECEIPTS.json`, and continue.
 - Every subagent MUST use the same model and effort. If the platform cannot guarantee that, use the fallback below; never mix models across roles.
 - Fallback, only if `gpt-6.1-terra` is unavailable in Codex: `gpt-6-luna`, effort max, for every role. Record which one ran.
 - **R-EVAL must be a separate subagent context.** If the platform cannot provide a separate R-EVAL context, or cannot guarantee model and effort for it, do **not** do the role yourself: stop with `BLOCKED_FIREWALL` before the first hidden read (`23` §8.1). The "do that role yourself, sequentially" fallback is allowed only for R-AUDIT and R-VERIFY, which never touch rubric, tests or FINAL.
