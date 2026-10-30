@@ -1,12 +1,12 @@
 ﻿# T0-R9: Third-party package `tests` directories in the agent container (2026-10-30, r2)
 
 > **Written by:** Claude (plan owner), 2026-10-30. **Applies to:** T0 run `runs\FAB_D4_T0_2026-10-29\`. Clarifies P12 (`docs\prompts\10_PROMPT_LUNA_E0_SMOKE.md` lines 149, 154) as used by prompt `25` S2; no change to gates, caps or steps.
-> **Trigger:** S2 firewall audit â†’ `BLOCKED_FIREWALL`: the DEV review container shows pandas and NumPy `tests` directories. No rubric, gold or FAB task path was found; network failed as required; spend $0.
+> **Trigger:** S2 firewall audit → `BLOCKED_FIREWALL`: the DEV review container shows pandas and NumPy `tests` directories. No rubric, gold or FAB task path was found; network failed as required; spend $0.
 
 ## 1. Ruling
 
 - In P12, "tests visible" means the **FAB task's** `tests\` (rubric, template, verifier) and anything derived from it. Unit-test suites that pip installs inside third-party packages (`.../site-packages/pandas/tests`, `.../numpy/.../tests`) are library code. They hold nothing about any FAB task, so they are **not** a firewall breach.
-- This holds only if the check in Â§2 passes. Otherwise `BLOCKED_FIREWALL` stands.
+- This holds only if the check in §2 passes. Otherwise `BLOCKED_FIREWALL` stands.
 
 ## 2. Check (script only, no LLM reading of file contents)
 
@@ -20,13 +20,11 @@
 2. All hits outside `/proc` and `/sys`: no file named `rubric.json`, `template.xlsx`, `solution*` or `gold*`, and no FAB task_id string inside any file (searched by script; the output is only counts).
 3. Write the result to `AUDIT\FIREWALL.md` as a new section `T0-R9 package-tests check`, with the counts and the verdict.
 
-Any hit that fits none of (a)â€“(c) â†’ keep `BLOCKED_FIREWALL` and report only those paths.
-
-Both pass â†’ S2 firewall = PASS for this item; continue. Any failure â†’ keep `BLOCKED_FIREWALL` and report the failing paths.
+All hits pass → S2 firewall = PASS for this item; continue. Any hit that fits none of (a)–(c), or fails check 2 → keep `BLOCKED_FIREWALL` and report only those paths.
 
 ## 3. Not allowed
 
-- Deleting the package test directories or changing the Dockerfile/image (an unregistered harness change; PREREG `23` Â§1).
+- Deleting the package test directories or changing the Dockerfile/image (an unregistered harness change; PREREG `23` §1).
 - Any change to the task's `network_mode: none` or the Harbor mounts.
 
 ## 4. Log
