@@ -1,4 +1,4 @@
-﻿# T0-R9: Third-party package `tests` directories in the agent container (2026-10-30, r2)
+﻿# T0-R9: Third-party package `tests` directories in the agent container (2026-10-30, r3)
 
 > **Written by:** Claude (plan owner), 2026-10-30. **Applies to:** T0 run `runs\FAB_D4_T0_2026-10-29\`. Clarifies P12 (`docs\prompts\10_PROMPT_LUNA_E0_SMOKE.md` lines 149, 154) as used by prompt `25` S2; no change to gates, caps or steps.
 > **Trigger:** S2 firewall audit → `BLOCKED_FIREWALL`: the DEV review container shows pandas and NumPy `tests` directories. No rubric, gold or FAB task path was found; network failed as required; spend $0.
@@ -16,11 +16,14 @@
    - (a) a path listed in the `RECORD` of an installed Python distribution (`*.dist-info/RECORD`), or a file of the CPython install under `/usr/local/lib/python3.*` (the image's Python build);
    - (b) a path owned by an installed Debian package (`dpkg -S <path>` succeeds, or the path is in `/var/lib/dpkg/info/*.list`);
    - (c) a kernel virtual filesystem path under `/proc` or `/sys`.
-   Paths are compared; no file contents are printed. Report counts per class (a/b/c) and per owning package.
+   - (d) **(r3)** a **directory** that contains at least one file owned under (a) or (b), at any depth; or an empty directory whose parent directory is owned. `RECORD` files list files only, never directories, so directories are owned through their contents.
+   Paths are compared; no file contents are printed. Report counts per class (a/b/c/d) and per owning package.
+
+> **r3 (2026-10-30):** the r2 check found all 2,977 file hits owned (numpy 733, pandas 2,244 via `RECORD`) and 279 directory hits (numpy 71, pandas 208) "unowned" only because `RECORD` lists no directories. r3 adds class (d). Every file must still be owned under (a)–(c); a directory that holds any unowned file fails through that file.
 2. All hits outside `/proc` and `/sys`: no file named `rubric.json`, `template.xlsx`, `solution*` or `gold*`, and no FAB task_id string inside any file (searched by script; the output is only counts).
 3. Write the result to `AUDIT\FIREWALL.md` as a new section `T0-R9 package-tests check`, with the counts and the verdict.
 
-All hits pass → S2 firewall = PASS for this item; continue. Any hit that fits none of (a)–(c), or fails check 2 → keep `BLOCKED_FIREWALL` and report only those paths.
+All hits pass → S2 firewall = PASS for this item; continue. Any hit that fits none of (a)–(d), or fails check 2 → keep `BLOCKED_FIREWALL` and report only those paths.
 
 ## 3. Not allowed
 
