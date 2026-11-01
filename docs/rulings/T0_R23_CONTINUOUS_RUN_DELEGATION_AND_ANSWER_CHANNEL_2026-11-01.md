@@ -28,6 +28,12 @@ R0 may decide the following itself. Each decision gets one `DEVIATIONS.md` line 
 6. **Unreadable files in ruling-added integrity checks** (T0-R20 §4).
 7. **New output and log paths** for a new pass (T0-R18 §3).
 8. **Lane-local ordering:** what to work on next inside a lane, and moving to the next registered step when a step finishes.
+9. **Precedent (r2):** a case that is materially the same as one an earlier T0 ruling already decided. It must match on the same cause, the same kind of component and the same fix, and the fix must not touch any §2 item. Apply that ruling's decision and cite it in the `DECISIONS.jsonl` line (`precedent: T0-R<nn>`). Examples:
+   - another settled call with no stored verdict → T0-R16/T0-R21 retry rule;
+   - another prepare-stage collision → T0-R22 serialize and void;
+   - another unreadable file in an added check → T0-R20.
+
+   If you are unsure whether the match holds, it does not: ask.
 
 ## 2. Still STOP and ask (unchanged, campaign-wide or lane-local as T0-R19 §3)
 
