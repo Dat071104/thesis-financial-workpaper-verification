@@ -1,0 +1,84 @@
+ROUND 2 - PACKETS A AND B - READ THIS FIRST          (rules: ruling T0-R35, 2026-11-11)
+
+This zip replaces every earlier round-2 zip. Do not use an older copy.
+These rules apply to BOTH graders (SV1 = owner, SV2 = Pai). Where the older grading guide
+differs, this file wins.
+
+WHAT YOU GRADE
+  Packet A (PacketA = G1C): 30 items, ONE label each.
+  Packet B (PacketB = G2):  30 items, THREE labels each (W0, Version 1, Version 2).
+  There is no answer key in round 2 and no personal score. Your honest labels ARE the measurement.
+  Do not try to reach any number.
+
+BEFORE YOU START
+  1. Read PacketA/CODEBOOK.md and PacketB/CODEBOOK.md (Packet B's codebook is different: three views).
+  2. Open GRADER.html in Chrome or Edge, in a NORMAL window (not private/incognito: your progress
+     is saved in the browser). Do not clear browser data until you have downloaded your files.
+
+PACKET A (first sitting)
+  1. In GRADER pick PacketA/ITEMS.html, then PacketA/LABELS_TEMPLATE_SV2.csv (owner: SV1 files).
+  2. For each item: P = PASS, F = FAIL, U = UNSURE. N = note. Enter = next item.
+  3. When 30/30 are done: "Download CSV" -> LABELS_G1C_SV2.csv (owner: LABELS_G1C_SV1.csv).
+
+PACKET B (a separate sitting; take a break first)
+  1. Reload GRADER.html. Pick PacketB/ITEMS.html, then PacketB/LABELS_TEMPLATE_SV2.csv.
+  2. Each item has three boxes: W0, Version 1, Version 2. Keys 1/2/3 choose a box. P/F/U fill the
+     highlighted box and move to the next box. An item gets its tick only when all three are filled.
+  3. Decide EACH box on its own against the criterion. Do not ask "which version is better".
+     Two boxes that show the same evidence get the same label.
+  4. "Download CSV" -> LABELS_G2_SV2.csv (owner: LABELS_G2_SV1.csv).
+
+RULES
+  - Grade alone. No AI of any kind. No discussion of any item with the other grader until the
+    owner tells you the independent files are LOCKED.
+  - Use ITEMS.html only. Do not open workbooks or binders. Do not look up the FAB benchmark
+    (repository, paper, rubric) online or offline during round 2.
+  - Item ids and file paths carry no evidence. Draw no conclusion from them.
+  - When the evidence shown is not enough to decide: UNSURE. Never guess. A guess is worse than UNSURE.
+  - A criterion may appear in both packets. Grade it again from scratch; do not look up your Packet A label.
+  - Sittings of at most about 90 minutes. Fatigue makes labels worse.
+  - Once you download and send a file, it is final (only a format error can be fixed, once).
+
+NOTE CODES (start the note with a code; a few words after it are welcome; no commas)
+  On every UNSURE:  NOT_SHOWN    the evidence needed is not in the packet
+                    AMBIGUOUS    the criterion can honestly be read both ways
+                    CONFLICT     the shown evidence contradicts itself
+                    OTHER
+  On every FAIL:    NO_ANSWER    a required answer is absent
+                    WRONG_NUMBER a value differs beyond any stated tolerance
+                    WRONG_ITEM   wrong account, period, record or row
+                    UNIT         scale, sign or format
+                    TEXT         the wording or conclusion does not meet the criterion
+                    OTHER
+  PASS needs no code.
+  Packet B: put the view first, for example:  W0 WRONG_NUMBER; V2 NOT_SHOWN
+  If a table is broken or unreadable: PACKET_PROBLEM. Tell the owner only the item id, nothing else.
+
+WHAT THE EVIDENCE TABLE SHOWS
+  - Every value is read from the workbook itself.
+  - A formula cell shows its value, then [formula: =...].
+  - A number with a display format shows it, e.g. 0.05 [format: 0.0%] is 5.0% in Excel.
+    Use the format and nearby labels to read units (thousands, %, sign).
+  - (empty) = the cell is empty. (empty text) = a formula returned empty text.
+    (spaces only: n) = the cell holds only spaces.
+  - Some items show a whole sheet or a long list. Use Ctrl+F to find a label, account, cell or amount.
+
+HAND-IN
+  Pai: send LABELS_G1C_SV2.csv and LABELS_G2_SV2.csv to the owner. That is all.
+  Owner: download your own two files BEFORE you receive Pai's. Never open Pai's CSV.
+  The owner runs SUBMIT_LABELS.bat. Round-2 files are accepted only after the Study 1 follow-up
+  plan is frozen; until then, keep the files.
+
+AFTER THE LOCK: RECONCILIATION (both graders together, one session)
+  The owner runs the lock. It writes a worksheet listing ONLY the boxes where your labels differ.
+  Boxes where you agreed are fixed and are not discussed. If you both said UNSURE, the box stays
+  unresolved.
+  For each worksheet row, in order:
+    1. The grader named in "speaks_first" says their label and the exact evidence (cell or text in
+       ITEMS.html) first. Then the other grader.
+    2. Agree on PASS or FAIL only if the shown evidence and the codebook decide it. Write the deciding
+       evidence in "reason" (a few words, no commas).
+    3. If you still disagree, or one of you would only be giving in, write UNRESOLVED.
+       No deferring to the senior grader, no coin flip, no balancing.
+  Edit only the "final" and "reason" columns, in Notepad or VS Code (never Excel). No AI.
+  Then the owner runs finalize.
