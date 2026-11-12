@@ -167,9 +167,14 @@ def _write_manifest(path: Path, rows: list[dict[str, str]]) -> None:
     os.replace(temporary, path)
 
 
-def run_dev(repo_root: Path) -> None:
-    """Generate 10 binders per industry, safely resuming verified prior rows."""
-    manifest_path = repo_root / "build" / "spike" / "WORLD_MANIFEST_DEV.csv"
+def run_dev(repo_root: Path, manifest_path: Path | None = None) -> None:
+    """Generate 10 binders per industry, safely resuming verified prior rows.
+
+    ``manifest_path`` (builder addition) lets a re-run write its own manifest, so the
+    committed ``WORLD_MANIFEST_DEV.csv`` can be compared against a fresh run.
+    """
+    if manifest_path is None:
+        manifest_path = repo_root / "build" / "spike" / "WORLD_MANIFEST_DEV.csv"
     previous: dict[tuple[str, str], dict[str, str]] = {}
     if manifest_path.exists():
         with manifest_path.open("r", encoding="utf-8", newline="") as stream:
@@ -215,11 +220,15 @@ def main() -> None:
     parser.add_argument(
         "--repo-root", type=Path, default=Path(__file__).resolve().parents[2]
     )
+    parser.add_argument(
+        "--manifest", type=Path, default=None,
+        help="write/verify this manifest instead of build/spike/WORLD_MANIFEST_DEV.csv",
+    )
     args = parser.parse_args()
     repo_root = args.repo_root.resolve()
     if not (repo_root / "handoff_spike" / "README_PAI.md").is_file():
         raise ValueError(f"not the spike repository root: {repo_root}")
-    run_dev(repo_root)
+    run_dev(repo_root, args.manifest.resolve() if args.manifest else None)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,5 @@
+rows 20 hash/count columns compared 6 mismatches 0
+manufacturing Pai mean 36.46 min 25.96 max 58.82
+manufacturing rerun mean 15.95 min 11.68 max 22.10
+staffing_services Pai mean 23.69 min 17.56 max 30.62
+staffing_services rerun mean 12.00 min 9.27 max 15.67
