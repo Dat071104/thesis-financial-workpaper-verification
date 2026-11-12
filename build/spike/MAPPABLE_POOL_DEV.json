@@ -1,0 +1,102 @@
+{
+  "manufacturing|AGGREGATE": {
+    "binders_with_fewer_than_6": 2,
+    "cells_if_first_six_mappable_per_binder": 57,
+    "eligible": 93,
+    "mappable": 93,
+    "mappable_not_degenerate": 93,
+    "mappable_not_degenerate_per_binder": {
+      "max": 15,
+      "mean": 9.3,
+      "min": 4
+    },
+    "reasons": {},
+    "unmapped": 0,
+    "unmapped_inside_fiscal_year": 0,
+    "unmapped_outside_fiscal_year": 0
+  },
+  "manufacturing|ARITHMETIC": {
+    "binders_with_fewer_than_6": 0,
+    "cells_if_first_six_mappable_per_binder": 60,
+    "eligible": 3965,
+    "mappable": 3636,
+    "mappable_not_degenerate": 3092,
+    "mappable_not_degenerate_per_binder": {
+      "max": 364,
+      "mean": 309.2,
+      "min": 251
+    },
+    "reasons": {
+      "NO_OPERAND_RECORD": 329
+    },
+    "unmapped": 329,
+    "unmapped_inside_fiscal_year": 0,
+    "unmapped_outside_fiscal_year": 329
+  },
+  "manufacturing|COPY": {
+    "binders_with_fewer_than_6": 0,
+    "cells_if_first_six_mappable_per_binder": 60,
+    "eligible": 3965,
+    "mappable": 3965,
+    "mappable_not_degenerate": 3965,
+    "mappable_not_degenerate_per_binder": {
+      "max": 438,
+      "mean": 396.5,
+      "min": 342
+    },
+    "reasons": {},
+    "unmapped": 0,
+    "unmapped_inside_fiscal_year": 0,
+    "unmapped_outside_fiscal_year": 0
+  },
+  "staffing_services|AGGREGATE": {
+    "binders_with_fewer_than_6": 0,
+    "cells_if_first_six_mappable_per_binder": 60,
+    "eligible": 2087,
+    "mappable": 2087,
+    "mappable_not_degenerate": 2087,
+    "mappable_not_degenerate_per_binder": {
+      "max": 310,
+      "mean": 208.7,
+      "min": 37
+    },
+    "reasons": {},
+    "unmapped": 0,
+    "unmapped_inside_fiscal_year": 0,
+    "unmapped_outside_fiscal_year": 0
+  },
+  "staffing_services|ARITHMETIC": {
+    "binders_with_fewer_than_6": 10,
+    "cells_if_first_six_mappable_per_binder": 0,
+    "eligible": 3772,
+    "mappable": 3772,
+    "mappable_not_degenerate": 0,
+    "mappable_not_degenerate_per_binder": {
+      "max": 0,
+      "mean": 0,
+      "min": 0
+    },
+    "reasons": {},
+    "unmapped": 0,
+    "unmapped_inside_fiscal_year": 0,
+    "unmapped_outside_fiscal_year": 0
+  },
+  "staffing_services|COPY": {
+    "binders_with_fewer_than_6": 0,
+    "cells_if_first_six_mappable_per_binder": 60,
+    "eligible": 3772,
+    "mappable": 3445,
+    "mappable_not_degenerate": 3445,
+    "mappable_not_degenerate_per_binder": {
+      "max": 398,
+      "mean": 344.5,
+      "min": 291
+    },
+    "reasons": {
+      "NO_OPERAND_RECORD": 327
+    },
+    "unmapped": 327,
+    "unmapped_inside_fiscal_year": 0,
+    "unmapped_outside_fiscal_year": 327
+  }
+}

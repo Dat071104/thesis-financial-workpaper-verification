@@ -1,4 +1,4 @@
-"""W0 receipts: pinned upstream, environment, and a byte snapshot of ``src/d4``.
+r"""W0 receipts: pinned upstream, environment, and a byte snapshot of ``src/d4``.
 
 Run with the FAB interpreter so the package list is the one that generates the worlds::
 

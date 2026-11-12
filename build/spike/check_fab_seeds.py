@@ -1,4 +1,4 @@
-"""Seed-range check over generated binders.
+r"""Seed-range check over generated binders.
 
 Walks the given roots for ``generation_manifest.json`` files and reads ONLY the ``seed``
 value from each (nothing else from the file is kept or printed).  Every seed must lie in a
