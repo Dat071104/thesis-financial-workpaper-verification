@@ -9,5 +9,8 @@ __pycache__/
 
 # Local-only run data (FAB data, trajectories, workbooks, env copies): never commit
 runs/
+build/tooling/
+build/recalc_test_cache/
+.pytest_cache/
 **/env_copy*
 *.sha256.tmp
