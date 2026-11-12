@@ -1,0 +1,4 @@
+Tests run on commit f4a6b7c542f7396ea17f484faad561786022bd77 (final code of Phase C: src/ and tests/ unchanged afterwards, only documents and outputs follow)
+Command: pytest tests/spike/test_gen_keep.py  (Pai's Part A tests: stock vs wrapper on 3 seeds x 2 industries, same-seed repeatability, refusal to overwrite)
+.......                                                                  [100%]
+7 passed in 184.73s (0:03:04)

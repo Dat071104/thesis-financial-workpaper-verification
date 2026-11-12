@@ -1,0 +1,4 @@
+Checked after the test runs, on commit f4a6b7c542f7396ea17f484faad561786022bd77
+src/d4 is byte-identical to the initial snapshot
+git diff --stat 3023c53 HEAD -- src/d4: 0 lines (0 means no change)
+dbf1c88b97600f8ec2037a3531eaa2436f4c17d7fd6726d01b1986d67a46ad86 *src/d4s2/solver_displayed.py

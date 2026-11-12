@@ -1,0 +1,5 @@
+Tests run on commit f4a6b7c542f7396ea17f484faad561786022bd77
+Command: pytest tests/spike  (all spike tests, including the frozen solver's own tests)
+........................................................................ [ 79%]
+...................                                                      [100%]
+91 passed in 334.01s (0:05:34)

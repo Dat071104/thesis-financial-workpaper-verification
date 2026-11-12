@@ -1,0 +1,4 @@
+Tests run on commit f4a6b7c542f7396ea17f484faad561786022bd77
+Command: pytest tests/spike/test_exact_answers.py  (Pai's Part B test: all 20 DEV binders, exact mapped targets, at least 30 cells per family)
+.                                                                        [100%]
+1 passed in 14.49s
