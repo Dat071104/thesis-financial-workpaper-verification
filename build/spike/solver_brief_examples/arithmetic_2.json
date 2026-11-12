@@ -1,0 +1,482 @@
+{
+  "pack_id": "PK-2721de01",
+  "task_text": "In the register \"Sales invoices and customer support\" (For the year ended December 31, 2025), the invoice Total for invoice INV-54125 is not shown. The invoice is to Zimvale Manufacturing, Inc., dated 2025-09-01, for: Finished metal bar B; ASTM A1011; slit and edge conditioned. Using only the records provided, compute the invoice Total in US dollars as gross amount minus discounts plus freight minus rebates plus tax.",
+  "records": [
+    {
+      "record_id": "r1",
+      "document": "Complete annual revenue detail",
+      "sheet": "Annual Revenue Detail",
+      "fields": [
+        {
+          "label": "Source Line ID",
+          "value": "Invoice line 0381",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-54252",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice Date",
+          "value": "2025-11-09",
+          "kind": "date"
+        },
+        {
+          "label": "Customer",
+          "value": "Quaxley Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Goods / Services",
+          "value": "Finished metal bar A; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Gross",
+          "value": "12391.08",
+          "kind": "number"
+        },
+        {
+          "label": "Rebate",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Zimvale Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-54123",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-09-01",
+          "kind": "date"
+        },
+        {
+          "label": "Customer PO",
+          "value": "PO-25-7298",
+          "kind": "text"
+        },
+        {
+          "label": "Sales order",
+          "value": "SO-2025-30298",
+          "kind": "text"
+        },
+        {
+          "label": "Approved quote",
+          "value": "QT-25-1298",
+          "kind": "text"
+        },
+        {
+          "label": "Goods/services",
+          "value": "Finished metal coil B; ASTM A36; pickled and oiled",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 60",
+          "kind": "text"
+        },
+        {
+          "label": "Taxes",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Tax treatment",
+          "value": "Resale Exempt",
+          "kind": "text"
+        },
+        {
+          "label": "Exemption certificate",
+          "value": "SYN-Q4N-263109-12",
+          "kind": "text"
+        },
+        {
+          "label": "Discounts",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Freight",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Zimvale Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-53882",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-02-24",
+          "kind": "date"
+        },
+        {
+          "label": "Customer PO",
+          "value": "PO-25-7126",
+          "kind": "text"
+        },
+        {
+          "label": "Sales order",
+          "value": "SO-2025-30126",
+          "kind": "text"
+        },
+        {
+          "label": "Approved quote",
+          "value": "QT-25-1126",
+          "kind": "text"
+        },
+        {
+          "label": "Goods/services",
+          "value": "Finished metal bar B; ASTM A1011; pickled and oiled",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 60",
+          "kind": "text"
+        },
+        {
+          "label": "Taxes",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Tax treatment",
+          "value": "Resale Exempt",
+          "kind": "text"
+        },
+        {
+          "label": "Exemption certificate",
+          "value": "SYN-Q4N-263109-12",
+          "kind": "text"
+        },
+        {
+          "label": "Discounts",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Freight",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r4",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Zimvale Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-54125",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-09-01",
+          "kind": "date"
+        },
+        {
+          "label": "Customer PO",
+          "value": "PO-25-7321",
+          "kind": "text"
+        },
+        {
+          "label": "Sales order",
+          "value": "SO-2025-30321",
+          "kind": "text"
+        },
+        {
+          "label": "Approved quote",
+          "value": "QT-25-1321",
+          "kind": "text"
+        },
+        {
+          "label": "Goods/services",
+          "value": "Finished metal bar B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 60",
+          "kind": "text"
+        },
+        {
+          "label": "Taxes",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Tax treatment",
+          "value": "Resale Exempt",
+          "kind": "text"
+        },
+        {
+          "label": "Exemption certificate",
+          "value": "SYN-Q4N-263109-12",
+          "kind": "text"
+        },
+        {
+          "label": "Discounts",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Freight",
+          "value": "145.81",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r5",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Zimvale Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-54171",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-09-22",
+          "kind": "date"
+        },
+        {
+          "label": "Customer PO",
+          "value": "PO-25-7303",
+          "kind": "text"
+        },
+        {
+          "label": "Sales order",
+          "value": "SO-2025-30303",
+          "kind": "text"
+        },
+        {
+          "label": "Approved quote",
+          "value": "QT-25-1303",
+          "kind": "text"
+        },
+        {
+          "label": "Goods/services",
+          "value": "Finished metal coil B; ASTM A1011; mill finish",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 60",
+          "kind": "text"
+        },
+        {
+          "label": "Taxes",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Tax treatment",
+          "value": "Resale Exempt",
+          "kind": "text"
+        },
+        {
+          "label": "Exemption certificate",
+          "value": "SYN-Q4N-263109-12",
+          "kind": "text"
+        },
+        {
+          "label": "Discounts",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Freight",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r6",
+      "document": "Complete annual revenue detail",
+      "sheet": "Annual Revenue Detail",
+      "fields": [
+        {
+          "label": "Source Line ID",
+          "value": "Invoice line 0297",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-54144",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice Date",
+          "value": "2025-09-09",
+          "kind": "date"
+        },
+        {
+          "label": "Customer",
+          "value": "Quixley Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Goods / Services",
+          "value": "Finished metal coil A; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Gross",
+          "value": "12553.2",
+          "kind": "number"
+        },
+        {
+          "label": "Rebate",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r7",
+      "document": "Complete annual revenue detail",
+      "sheet": "Annual Revenue Detail",
+      "fields": [
+        {
+          "label": "Source Line ID",
+          "value": "Invoice line 0177",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-53943",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice Date",
+          "value": "2025-04-11",
+          "kind": "date"
+        },
+        {
+          "label": "Customer",
+          "value": "Quilmont Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Goods / Services",
+          "value": "Finished metal bar B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Gross",
+          "value": "4446.26",
+          "kind": "number"
+        },
+        {
+          "label": "Rebate",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r8",
+      "document": "Complete annual revenue detail",
+      "sheet": "Annual Revenue Detail",
+      "fields": [
+        {
+          "label": "Source Line ID",
+          "value": "Invoice line 0321",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-54125",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice Date",
+          "value": "2025-09-01",
+          "kind": "date"
+        },
+        {
+          "label": "Customer",
+          "value": "Zimvale Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Goods / Services",
+          "value": "Finished metal bar B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Gross",
+          "value": "3645.18",
+          "kind": "number"
+        },
+        {
+          "label": "Rebate",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    }
+  ]
+}

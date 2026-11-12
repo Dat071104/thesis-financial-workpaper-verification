@@ -1,0 +1,482 @@
+{
+  "pack_id": "PK-bd7b7d80",
+  "task_text": "In the register \"Sales invoices and customer support\" (For the year ended December 31, 2025), the invoice Total for invoice INV-39396 is not shown. The invoice is to Zixford Manufacturing, Inc., dated 2025-11-22, for: Finished metal sheet B; ASTM A1011; slit and edge conditioned. Using only the records provided, compute the invoice Total in US dollars as gross amount minus discounts plus freight minus rebates plus tax.",
+  "records": [
+    {
+      "record_id": "r1",
+      "document": "Complete annual revenue detail",
+      "sheet": "Annual Revenue Detail",
+      "fields": [
+        {
+          "label": "Source Line ID",
+          "value": "Invoice line 0153",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-39005",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice Date",
+          "value": "2025-04-26",
+          "kind": "date"
+        },
+        {
+          "label": "Customer",
+          "value": "Quilmont Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Goods / Services",
+          "value": "Finished metal sheet B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Gross",
+          "value": "4525.92",
+          "kind": "number"
+        },
+        {
+          "label": "Rebate",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "document": "Complete annual revenue detail",
+      "sheet": "Annual Revenue Detail",
+      "fields": [
+        {
+          "label": "Source Line ID",
+          "value": "Invoice line 0357",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-39337",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice Date",
+          "value": "2025-10-23",
+          "kind": "date"
+        },
+        {
+          "label": "Customer",
+          "value": "Zimvale Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Goods / Services",
+          "value": "Finished metal sheet B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Gross",
+          "value": "18236.4",
+          "kind": "number"
+        },
+        {
+          "label": "Rebate",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Zixford Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-39396",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-11-22",
+          "kind": "date"
+        },
+        {
+          "label": "Customer PO",
+          "value": "PO-25-7417",
+          "kind": "text"
+        },
+        {
+          "label": "Sales order",
+          "value": "SO-2025-30417",
+          "kind": "text"
+        },
+        {
+          "label": "Approved quote",
+          "value": "QT-25-1417",
+          "kind": "text"
+        },
+        {
+          "label": "Goods/services",
+          "value": "Finished metal sheet B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 30",
+          "kind": "text"
+        },
+        {
+          "label": "Taxes",
+          "value": "153.52",
+          "kind": "number"
+        },
+        {
+          "label": "Tax treatment",
+          "value": "Taxable",
+          "kind": "text"
+        },
+        {
+          "label": "Exemption certificate",
+          "value": "—",
+          "kind": "text"
+        },
+        {
+          "label": "Discounts",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Freight",
+          "value": "86.97",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r4",
+      "document": "Complete annual revenue detail",
+      "sheet": "Annual Revenue Detail",
+      "fields": [
+        {
+          "label": "Source Line ID",
+          "value": "Invoice line 0417",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-39396",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice Date",
+          "value": "2025-11-22",
+          "kind": "date"
+        },
+        {
+          "label": "Customer",
+          "value": "Zixford Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Goods / Services",
+          "value": "Finished metal sheet B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Gross",
+          "value": "2174.34",
+          "kind": "number"
+        },
+        {
+          "label": "Rebate",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r5",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Quilmont Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-39005",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-04-26",
+          "kind": "date"
+        },
+        {
+          "label": "Customer PO",
+          "value": "PO-25-7153",
+          "kind": "text"
+        },
+        {
+          "label": "Sales order",
+          "value": "SO-2025-30153",
+          "kind": "text"
+        },
+        {
+          "label": "Approved quote",
+          "value": "QT-25-1153",
+          "kind": "text"
+        },
+        {
+          "label": "Goods/services",
+          "value": "Finished metal sheet B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 30",
+          "kind": "text"
+        },
+        {
+          "label": "Taxes",
+          "value": "421.86",
+          "kind": "number"
+        },
+        {
+          "label": "Tax treatment",
+          "value": "Taxable",
+          "kind": "text"
+        },
+        {
+          "label": "Exemption certificate",
+          "value": "—",
+          "kind": "text"
+        },
+        {
+          "label": "Discounts",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Freight",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r6",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Zixford Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-38933",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-03-18",
+          "kind": "date"
+        },
+        {
+          "label": "Customer PO",
+          "value": "PO-25-7105",
+          "kind": "text"
+        },
+        {
+          "label": "Sales order",
+          "value": "SO-2025-30105",
+          "kind": "text"
+        },
+        {
+          "label": "Approved quote",
+          "value": "QT-25-1105",
+          "kind": "text"
+        },
+        {
+          "label": "Goods/services",
+          "value": "Finished metal plate B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 30",
+          "kind": "text"
+        },
+        {
+          "label": "Taxes",
+          "value": "802.15",
+          "kind": "number"
+        },
+        {
+          "label": "Tax treatment",
+          "value": "Taxable",
+          "kind": "text"
+        },
+        {
+          "label": "Exemption certificate",
+          "value": "—",
+          "kind": "text"
+        },
+        {
+          "label": "Discounts",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Freight",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r7",
+      "document": "Complete annual revenue detail",
+      "sheet": "Annual Revenue Detail",
+      "fields": [
+        {
+          "label": "Source Line ID",
+          "value": "Invoice line 0381",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-39382",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice Date",
+          "value": "2025-11-18",
+          "kind": "date"
+        },
+        {
+          "label": "Customer",
+          "value": "Quixley Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Goods / Services",
+          "value": "Finished metal sheet A; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Gross",
+          "value": "2204.84",
+          "kind": "number"
+        },
+        {
+          "label": "Rebate",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r8",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Zixford Manufacturing, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-38981",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-04-15",
+          "kind": "date"
+        },
+        {
+          "label": "Customer PO",
+          "value": "PO-25-7129",
+          "kind": "text"
+        },
+        {
+          "label": "Sales order",
+          "value": "SO-2025-30129",
+          "kind": "text"
+        },
+        {
+          "label": "Approved quote",
+          "value": "QT-25-1129",
+          "kind": "text"
+        },
+        {
+          "label": "Goods/services",
+          "value": "Finished metal coil B; ASTM A1011; slit and edge conditioned",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 30",
+          "kind": "text"
+        },
+        {
+          "label": "Taxes",
+          "value": "200.71",
+          "kind": "number"
+        },
+        {
+          "label": "Tax treatment",
+          "value": "Taxable",
+          "kind": "text"
+        },
+        {
+          "label": "Exemption certificate",
+          "value": "—",
+          "kind": "text"
+        },
+        {
+          "label": "Discounts",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Freight",
+          "value": "0",
+          "kind": "number"
+        }
+      ]
+    }
+  ]
+}

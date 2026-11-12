@@ -1,0 +1,342 @@
+{
+  "pack_id": "PK-f03aaf56",
+  "task_text": "In the register \"Sales invoices and customer support\" (For the year ended December 31, 2025), the Quantity on invoice INV-39118 is not shown. The invoice is to Zarvex Manufacturing, Inc., dated 2025-06-28, for: Finished metal sheet B; ASTM A36; slit and edge conditioned. Using only the records provided, report the quantity on this invoice, as a number in the unit of measure used in the records.",
+  "records": [
+    {
+      "record_id": "r1",
+      "document": "Shipment delivery or acceptance evidence",
+      "sheet": "Shipment, delivery, or",
+      "fields": [
+        {
+          "label": "Ship/delivery/acceptance date",
+          "value": "2025-06-23",
+          "kind": "date"
+        },
+        {
+          "label": "Destination",
+          "value": "Customer warehouse",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "FOB shipping point",
+          "kind": "text"
+        },
+        {
+          "label": "Customer acknowledgment",
+          "value": "signed proof of delivery",
+          "kind": "text"
+        },
+        {
+          "label": "Quantity",
+          "value": "0.29",
+          "kind": "number"
+        },
+        {
+          "label": "Invoice link",
+          "value": "INV-39089",
+          "kind": "text"
+        },
+        {
+          "label": "Support reference",
+          "value": "Shp Mo 2506 reference 020 (0.29 tons)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "document": "Shipment delivery or acceptance evidence",
+      "sheet": "Shipment, delivery, or",
+      "fields": [
+        {
+          "label": "Ship/delivery/acceptance date",
+          "value": "2025-06-23",
+          "kind": "date"
+        },
+        {
+          "label": "Destination",
+          "value": "Customer warehouse",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "FOB shipping point",
+          "kind": "text"
+        },
+        {
+          "label": "Customer acknowledgment",
+          "value": "signed proof of delivery",
+          "kind": "text"
+        },
+        {
+          "label": "Quantity",
+          "value": "0.82",
+          "kind": "number"
+        },
+        {
+          "label": "Invoice link",
+          "value": "INV-39097",
+          "kind": "text"
+        },
+        {
+          "label": "Support reference",
+          "value": "Shp Mo 2506 reference 020 (0.82 tons)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "document": "Shipment delivery or acceptance evidence",
+      "sheet": "Shipment, delivery, or",
+      "fields": [
+        {
+          "label": "Ship/delivery/acceptance date",
+          "value": "2025-06-23",
+          "kind": "date"
+        },
+        {
+          "label": "Destination",
+          "value": "Customer warehouse",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "FOB shipping point",
+          "kind": "text"
+        },
+        {
+          "label": "Customer acknowledgment",
+          "value": "signed proof of delivery",
+          "kind": "text"
+        },
+        {
+          "label": "Quantity",
+          "value": "0.48",
+          "kind": "number"
+        },
+        {
+          "label": "Invoice link",
+          "value": "INV-39104",
+          "kind": "text"
+        },
+        {
+          "label": "Support reference",
+          "value": "Shp Mo 2506 reference 020 (0.48 tons)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r4",
+      "document": "Shipment delivery or acceptance evidence",
+      "sheet": "Shipment, delivery, or",
+      "fields": [
+        {
+          "label": "Ship/delivery/acceptance date",
+          "value": "2025-06-23",
+          "kind": "date"
+        },
+        {
+          "label": "Destination",
+          "value": "Customer warehouse",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "FOB shipping point",
+          "kind": "text"
+        },
+        {
+          "label": "Customer acknowledgment",
+          "value": "signed proof of delivery",
+          "kind": "text"
+        },
+        {
+          "label": "Quantity",
+          "value": "0.63",
+          "kind": "number"
+        },
+        {
+          "label": "Invoice link",
+          "value": "INV-39067",
+          "kind": "text"
+        },
+        {
+          "label": "Support reference",
+          "value": "Shp Mo 2506 reference 020 (0.63 tons)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r5",
+      "document": "Shipment delivery or acceptance evidence",
+      "sheet": "Shipment, delivery, or",
+      "fields": [
+        {
+          "label": "Ship/delivery/acceptance date",
+          "value": "2025-06-23",
+          "kind": "date"
+        },
+        {
+          "label": "Destination",
+          "value": "Customer warehouse",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "FOB shipping point",
+          "kind": "text"
+        },
+        {
+          "label": "Customer acknowledgment",
+          "value": "signed proof of delivery",
+          "kind": "text"
+        },
+        {
+          "label": "Quantity",
+          "value": "0.42",
+          "kind": "number"
+        },
+        {
+          "label": "Invoice link",
+          "value": "INV-39103",
+          "kind": "text"
+        },
+        {
+          "label": "Support reference",
+          "value": "Shp Mo 2506 reference 020 (0.42 tons)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r6",
+      "document": "Shipment delivery or acceptance evidence",
+      "sheet": "Shipment, delivery, or",
+      "fields": [
+        {
+          "label": "Ship/delivery/acceptance date",
+          "value": "2025-06-23",
+          "kind": "date"
+        },
+        {
+          "label": "Destination",
+          "value": "Customer warehouse",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "FOB shipping point",
+          "kind": "text"
+        },
+        {
+          "label": "Customer acknowledgment",
+          "value": "signed proof of delivery",
+          "kind": "text"
+        },
+        {
+          "label": "Quantity",
+          "value": "0.67",
+          "kind": "number"
+        },
+        {
+          "label": "Invoice link",
+          "value": "INV-39114",
+          "kind": "text"
+        },
+        {
+          "label": "Support reference",
+          "value": "Shp Mo 2506 reference 020 (0.67 tons)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r7",
+      "document": "Shipment delivery or acceptance evidence",
+      "sheet": "Shipment, delivery, or",
+      "fields": [
+        {
+          "label": "Ship/delivery/acceptance date",
+          "value": "2025-06-23",
+          "kind": "date"
+        },
+        {
+          "label": "Destination",
+          "value": "Customer warehouse",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "FOB shipping point",
+          "kind": "text"
+        },
+        {
+          "label": "Customer acknowledgment",
+          "value": "signed proof of delivery",
+          "kind": "text"
+        },
+        {
+          "label": "Quantity",
+          "value": "0.2",
+          "kind": "number"
+        },
+        {
+          "label": "Invoice link",
+          "value": "INV-39118",
+          "kind": "text"
+        },
+        {
+          "label": "Support reference",
+          "value": "Shp Mo 2506 reference 020 (0.2 tons)",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r8",
+      "document": "Shipment delivery or acceptance evidence",
+      "sheet": "Shipment, delivery, or",
+      "fields": [
+        {
+          "label": "Ship/delivery/acceptance date",
+          "value": "2025-06-23",
+          "kind": "date"
+        },
+        {
+          "label": "Destination",
+          "value": "Customer warehouse",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "FOB shipping point",
+          "kind": "text"
+        },
+        {
+          "label": "Customer acknowledgment",
+          "value": "signed proof of delivery",
+          "kind": "text"
+        },
+        {
+          "label": "Quantity",
+          "value": "0.94",
+          "kind": "number"
+        },
+        {
+          "label": "Invoice link",
+          "value": "INV-39074",
+          "kind": "text"
+        },
+        {
+          "label": "Support reference",
+          "value": "Shp Mo 2506 reference 020 (0.94 tons)",
+          "kind": "text"
+        }
+      ]
+    }
+  ]
+}

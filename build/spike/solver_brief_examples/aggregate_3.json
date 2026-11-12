@@ -1,0 +1,302 @@
+{
+  "pack_id": "PK-7d8501e9",
+  "task_text": "In the register \"Sales invoices and customer support\" (For the year ended December 31, 2025), the Hours on invoice INV-60211 are not shown. The invoice is to Voxford Workforce Solutions, Inc., dated 2025-09-30, for: contract staffing services - approved assignment hours, service period 09/05/2025 to 09/26/2025. Using only the records provided, compute the total hours billed on this invoice as the sum of the billable hours of all approved time records for it.",
+  "records": [
+    {
+      "record_id": "r1",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-09-19",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60211",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000018-Employee record 005",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Joseph Zixford",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "40",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-09-26",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60189",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000018-Employee record 015",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Thomas Quilmont",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "31.5",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-09-19",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60211",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000018-Employee record 015",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Thomas Quilmont",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "40",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r4",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-09-26",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60211",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000018-Employee record 015",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Thomas Quilmont",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "8.5",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r5",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-09-12",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60211",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000018-Employee record 015",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Thomas Quilmont",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "40",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r6",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-09-12",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60211",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000018-Employee record 005",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Joseph Zixford",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "2.75",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r7",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-12-05",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60358",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quaxley Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000010-Employee record 015",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Thomas Quilmont",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "19",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r8",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-09-05",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60211",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000018-Employee record 004",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Karen Vovstein",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "25.75",
+          "kind": "number"
+        }
+      ]
+    }
+  ]
+}

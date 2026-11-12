@@ -1,0 +1,282 @@
+{
+  "pack_id": "PK-02570eb0",
+  "task_text": "In the register \"Sales invoices and customer support\" (For the year ended December 31, 2025), the invoice Total for invoice INV-21156 is not shown. The invoice is to Voxford Workforce Solutions, Inc., dated 2025-03-31, for: contract staffing services - approved assignment hours, service period 03/28/2025 to 03/28/2025. Using only the records provided, compute the invoice Total in US dollars as gross amount minus discounts plus freight minus rebates plus tax.",
+  "records": [
+    {
+      "record_id": "r1",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21484",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-10-31",
+          "kind": "date"
+        },
+        {
+          "label": "Goods/services",
+          "value": "contract staffing services - approved assignment hours, service period 10/31/2025 to 10/31/2025",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 45",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "document": "Complete annual revenue detail",
+      "sheet": "Complete annual revenue detail",
+      "fields": [
+        {
+          "label": "Staffing invoice-line ID",
+          "value": "INV-21156",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing invoice number",
+          "value": "INV-21156",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing service and posting dates",
+          "value": "2025-03-31",
+          "kind": "date"
+        },
+        {
+          "label": "Staffing service description",
+          "value": "contract staffing services - approved assignment hours, service period 03/28/2025 to 03/28/2025",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing gross and net amount",
+          "value": "7162.5",
+          "kind": "number"
+        },
+        {
+          "label": "Executed agreement",
+          "value": "Customer contract 018",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "document": "Complete annual revenue detail",
+      "sheet": "Complete annual revenue detail",
+      "fields": [
+        {
+          "label": "Staffing invoice-line ID",
+          "value": "INV-21182",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing invoice number",
+          "value": "INV-21182",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing service and posting dates",
+          "value": "2025-03-31",
+          "kind": "date"
+        },
+        {
+          "label": "Staffing service description",
+          "value": "contract staffing services - approved assignment hours, service period 03/28/2025 to 03/28/2025",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing gross and net amount",
+          "value": "6240",
+          "kind": "number"
+        },
+        {
+          "label": "Executed agreement",
+          "value": "Customer contract 024",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r4",
+      "document": "Complete annual revenue detail",
+      "sheet": "Complete annual revenue detail",
+      "fields": [
+        {
+          "label": "Staffing invoice-line ID",
+          "value": "INV-21167",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing invoice number",
+          "value": "INV-21167",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing service and posting dates",
+          "value": "2025-03-31",
+          "kind": "date"
+        },
+        {
+          "label": "Staffing service description",
+          "value": "contract staffing services - approved assignment hours, service period 03/28/2025 to 03/28/2025",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing gross and net amount",
+          "value": "9945",
+          "kind": "number"
+        },
+        {
+          "label": "Executed agreement",
+          "value": "Customer contract 010",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r5",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21111",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-01-31",
+          "kind": "date"
+        },
+        {
+          "label": "Goods/services",
+          "value": "contract staffing services - approved assignment hours, service period 01/31/2025 to 01/31/2025",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 45",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r6",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21156",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-03-31",
+          "kind": "date"
+        },
+        {
+          "label": "Goods/services",
+          "value": "contract staffing services - approved assignment hours, service period 03/28/2025 to 03/28/2025",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 45",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r7",
+      "document": "Sales invoices and customer support",
+      "sheet": "Sales invoices and customer",
+      "fields": [
+        {
+          "label": "Customer",
+          "value": "Voxford Workforce Solutions, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21177",
+          "kind": "text"
+        },
+        {
+          "label": "Invoice date",
+          "value": "2025-03-31",
+          "kind": "date"
+        },
+        {
+          "label": "Goods/services",
+          "value": "contract staffing services - approved assignment hours, service period 03/28/2025 to 03/28/2025",
+          "kind": "text"
+        },
+        {
+          "label": "Terms",
+          "value": "net 45",
+          "kind": "text"
+        }
+      ]
+    },
+    {
+      "record_id": "r8",
+      "document": "Complete annual revenue detail",
+      "sheet": "Complete annual revenue detail",
+      "fields": [
+        {
+          "label": "Staffing invoice-line ID",
+          "value": "INV-21177",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing invoice number",
+          "value": "INV-21177",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing service and posting dates",
+          "value": "2025-03-31",
+          "kind": "date"
+        },
+        {
+          "label": "Staffing service description",
+          "value": "contract staffing services - approved assignment hours, service period 03/28/2025 to 03/28/2025",
+          "kind": "text"
+        },
+        {
+          "label": "Staffing gross and net amount",
+          "value": "3675",
+          "kind": "number"
+        },
+        {
+          "label": "Executed agreement",
+          "value": "Customer contract 018",
+          "kind": "text"
+        }
+      ]
+    }
+  ]
+}

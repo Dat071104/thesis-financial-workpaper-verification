@@ -1,0 +1,302 @@
+{
+  "pack_id": "PK-d7da32be",
+  "task_text": "In the register \"Sales invoices and customer support\" (For the year ended December 31, 2025), the Hours on invoice INV-21277 are not shown. The invoice is to Quexford Staffing Services, LLC, dated 2025-06-30, for: contract staffing services - approved assignment hours, service period 06/06/2025 to 06/13/2025. Using only the records provided, compute the total hours billed on this invoice as the sum of the billable hours of all approved time records for it.",
+  "records": [
+    {
+      "record_id": "r1",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-06-06",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21277",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quexford Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000011-Employee record 012",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Patricia Quelvale",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "33",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-12-05",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21592",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quexford Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000011-Employee record 012",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Patricia Quelvale",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "39.25",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-06-06",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21277",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quexford Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000011-Employee record 008",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vaxwell",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "40",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r4",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-08-08",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21390",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quexford Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000011-Employee record 012",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Patricia Quelvale",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "27.5",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r5",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-11-21",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21517",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quexford Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000011-Employee record 008",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vaxwell",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "15.75",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r6",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-11-21",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21517",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quexford Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000011-Employee record 012",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Patricia Quelvale",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "40",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r7",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-06-13",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21277",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quexford Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000011-Employee record 012",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Patricia Quelvale",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "32.75",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r8",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-06-06",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-21292",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Quexford Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000011-Employee record 012",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Patricia Quelvale",
+          "kind": "text"
+        },
+        {
+          "label": "Billable Hours",
+          "value": "7",
+          "kind": "number"
+        }
+      ]
+    }
+  ]
+}

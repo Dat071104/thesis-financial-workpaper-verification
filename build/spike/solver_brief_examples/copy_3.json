@@ -1,0 +1,302 @@
+{
+  "pack_id": "PK-b208e70f",
+  "task_text": "In the register \"Sales invoices and customer support\" (For the year ended December 31, 2025), the Bill rate on invoice INV-60424 is not shown. The invoice is to Zephirax Staffing Services, LLC, dated 2025-12-19, for: contract staffing services - approved assignment hours, service period 12/19/2025 to 12/19/2025. Using only the records provided, report the bill rate applied to this invoice, in US dollars per hour.",
+  "records": [
+    {
+      "record_id": "r1",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-07-18",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60133",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Zephirax Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000008-Employee record 016",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vultane",
+          "kind": "text"
+        },
+        {
+          "label": "Bill Rate",
+          "value": "120",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-05-23",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60054",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Zephirax Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000008-Employee record 016",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vultane",
+          "kind": "text"
+        },
+        {
+          "label": "Bill Rate",
+          "value": "120",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-12-19",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60426",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Zephirax Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000004-Employee record 016",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vultane",
+          "kind": "text"
+        },
+        {
+          "label": "Bill Rate",
+          "value": "60",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r4",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-12-19",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60424",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Zephirax Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000008-Employee record 016",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vultane",
+          "kind": "text"
+        },
+        {
+          "label": "Bill Rate",
+          "value": "120",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r5",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-05-16",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60054",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Zephirax Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000008-Employee record 016",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vultane",
+          "kind": "text"
+        },
+        {
+          "label": "Bill Rate",
+          "value": "120",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r6",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-02-07",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-59986",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Zephirax Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000008-Employee record 016",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vultane",
+          "kind": "text"
+        },
+        {
+          "label": "Bill Rate",
+          "value": "120",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r7",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-12-19",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60431",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Zephirax Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000008-Employee record 018",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Sarah Zixwater",
+          "kind": "text"
+        },
+        {
+          "label": "Bill Rate",
+          "value": "120",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "record_id": "r8",
+      "document": "Approved Assignment Time and Billing Reconciliation",
+      "sheet": "Approved Assignment Time",
+      "fields": [
+        {
+          "label": "Week Ending",
+          "value": "2025-07-25",
+          "kind": "date"
+        },
+        {
+          "label": "Invoice",
+          "value": "INV-60133",
+          "kind": "text"
+        },
+        {
+          "label": "Customer",
+          "value": "Zephirax Staffing Services, LLC",
+          "kind": "text"
+        },
+        {
+          "label": "Assignment",
+          "value": "ASN-CUS-SYN-R4K-000008-Employee record 016",
+          "kind": "text"
+        },
+        {
+          "label": "Worker",
+          "value": "Linda Vultane",
+          "kind": "text"
+        },
+        {
+          "label": "Bill Rate",
+          "value": "120",
+          "kind": "number"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "pack_id": "PK-708b8202",
+  "task_text": "In the register \"Inventory-to-GL reconciliation and rollforward\" (For the year ended December 31, 2025), the Gross inventory for SKU RM-4752 is not shown. Using only the records provided, compute the gross inventory cost in US dollars for this SKU as the sum of the total cost of all of its inventory lots.",
+  "records": [
+    {
+      "record_id": "r1",
+      "document": "Detailed inventory listing or perpetual records",
+      "sheet": "Detailed inventory listing or",
+      "fields": [
+        {
+          "label": "SKU",
+          "value": "RM-4744",
+          "kind": "text"
+        },
+        {
+          "label": "Lot / layer key",
+          "value": "Layer 0074",
+          "kind": "text"
+        },
+        {
+          "label": "Category",
+          "value": "Raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "value": "Metal processing and storage area",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Total",
+          "value": "6632.88",
+          "kind": "number"
+        },
+        {
+          "label": "Cost method",
+          "value": "fifo",
+          "kind": "text"
+        },
+        {
+          "label": "Owner",
+          "value": "Vultane Industries, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Condition",
+          "value": "raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Date",
+          "value": "2025-12-31",
+          "kind": "date"
+        }
+      ]
+    },
+    {
+      "record_id": "r2",
+      "document": "Detailed inventory listing or perpetual records",
+      "sheet": "Detailed inventory listing or",
+      "fields": [
+        {
+          "label": "SKU",
+          "value": "RM-4758",
+          "kind": "text"
+        },
+        {
+          "label": "Lot / layer key",
+          "value": "Layer 0076",
+          "kind": "text"
+        },
+        {
+          "label": "Category",
+          "value": "Raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "value": "Metal processing and storage area",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Total",
+          "value": "15620.82",
+          "kind": "number"
+        },
+        {
+          "label": "Cost method",
+          "value": "fifo",
+          "kind": "text"
+        },
+        {
+          "label": "Owner",
+          "value": "Vultane Industries, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Condition",
+          "value": "raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Date",
+          "value": "2025-12-31",
+          "kind": "date"
+        }
+      ]
+    },
+    {
+      "record_id": "r3",
+      "document": "Detailed inventory listing or perpetual records",
+      "sheet": "Detailed inventory listing or",
+      "fields": [
+        {
+          "label": "SKU",
+          "value": "RM-4732",
+          "kind": "text"
+        },
+        {
+          "label": "Lot / layer key",
+          "value": "Layer 0073",
+          "kind": "text"
+        },
+        {
+          "label": "Category",
+          "value": "Raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "value": "Metal processing and storage area",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Total",
+          "value": "7013.32",
+          "kind": "number"
+        },
+        {
+          "label": "Cost method",
+          "value": "fifo",
+          "kind": "text"
+        },
+        {
+          "label": "Owner",
+          "value": "Vultane Industries, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Condition",
+          "value": "raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Date",
+          "value": "2025-12-31",
+          "kind": "date"
+        }
+      ]
+    },
+    {
+      "record_id": "r4",
+      "document": "Detailed inventory listing or perpetual records",
+      "sheet": "Detailed inventory listing or",
+      "fields": [
+        {
+          "label": "SKU",
+          "value": "RM-4746",
+          "kind": "text"
+        },
+        {
+          "label": "Lot / layer key",
+          "value": "LOT-4592",
+          "kind": "text"
+        },
+        {
+          "label": "Category",
+          "value": "Raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "value": "Metal processing and storage area",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Total",
+          "value": "0",
+          "kind": "number"
+        },
+        {
+          "label": "Cost method",
+          "value": "fifo",
+          "kind": "text"
+        },
+        {
+          "label": "Owner",
+          "value": "Vultane Industries, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Condition",
+          "value": "raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Date",
+          "value": "2025-12-31",
+          "kind": "date"
+        }
+      ]
+    },
+    {
+      "record_id": "r5",
+      "document": "Detailed inventory listing or perpetual records",
+      "sheet": "Detailed inventory listing or",
+      "fields": [
+        {
+          "label": "SKU",
+          "value": "RM-4736",
+          "kind": "text"
+        },
+        {
+          "label": "Lot / layer key",
+          "value": "Layer 0061",
+          "kind": "text"
+        },
+        {
+          "label": "Category",
+          "value": "Raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "value": "Metal processing and storage area",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Total",
+          "value": "12125.18",
+          "kind": "number"
+        },
+        {
+          "label": "Cost method",
+          "value": "fifo",
+          "kind": "text"
+        },
+        {
+          "label": "Owner",
+          "value": "Vultane Industries, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Condition",
+          "value": "raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Date",
+          "value": "2025-12-31",
+          "kind": "date"
+        }
+      ]
+    },
+    {
+      "record_id": "r6",
+      "document": "Detailed inventory listing or perpetual records",
+      "sheet": "Detailed inventory listing or",
+      "fields": [
+        {
+          "label": "SKU",
+          "value": "RM-4752",
+          "kind": "text"
+        },
+        {
+          "label": "Lot / layer key",
+          "value": "Layer 0072",
+          "kind": "text"
+        },
+        {
+          "label": "Category",
+          "value": "Raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "value": "Metal processing and storage area",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Total",
+          "value": "2503.9",
+          "kind": "number"
+        },
+        {
+          "label": "Cost method",
+          "value": "fifo",
+          "kind": "text"
+        },
+        {
+          "label": "Owner",
+          "value": "Vultane Industries, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Condition",
+          "value": "raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Date",
+          "value": "2025-12-31",
+          "kind": "date"
+        }
+      ]
+    },
+    {
+      "record_id": "r7",
+      "document": "Detailed inventory listing or perpetual records",
+      "sheet": "Detailed inventory listing or",
+      "fields": [
+        {
+          "label": "SKU",
+          "value": "RM-4752",
+          "kind": "text"
+        },
+        {
+          "label": "Lot / layer key",
+          "value": "Layer 0075",
+          "kind": "text"
+        },
+        {
+          "label": "Category",
+          "value": "Raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "value": "Metal processing and storage area",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Total",
+          "value": "2528.44",
+          "kind": "number"
+        },
+        {
+          "label": "Cost method",
+          "value": "fifo",
+          "kind": "text"
+        },
+        {
+          "label": "Owner",
+          "value": "Vultane Industries, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Condition",
+          "value": "raw material",
+          "kind": "text"
+        },
+        {
+          "label": "Date",
+          "value": "2025-12-31",
+          "kind": "date"
+        }
+      ]
+    },
+    {
+      "record_id": "r8",
+      "document": "Detailed inventory listing or perpetual records",
+      "sheet": "Detailed inventory listing or",
+      "fields": [
+        {
+          "label": "SKU",
+          "value": "FG-4807",
+          "kind": "text"
+        },
+        {
+          "label": "Lot / layer key",
+          "value": "Layer 0241",
+          "kind": "text"
+        },
+        {
+          "label": "Category",
+          "value": "Finished goods",
+          "kind": "text"
+        },
+        {
+          "label": "Location",
+          "value": "Metal processing and storage area",
+          "kind": "text"
+        },
+        {
+          "label": "UOM",
+          "value": "ton",
+          "kind": "text"
+        },
+        {
+          "label": "Total",
+          "value": "1642.18",
+          "kind": "number"
+        },
+        {
+          "label": "Cost method",
+          "value": "fifo",
+          "kind": "text"
+        },
+        {
+          "label": "Owner",
+          "value": "Vultane Industries, Inc.",
+          "kind": "text"
+        },
+        {
+          "label": "Condition",
+          "value": "finished goods",
+          "kind": "text"
+        },
+        {
+          "label": "Date",
+          "value": "2025-12-31",
+          "kind": "date"
+        }
+      ]
+    }
+  ]
+}
