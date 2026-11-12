@@ -1,0 +1,5 @@
+date_utc,phase,actor,access_type,target,purpose,result
+2026-11-12,0,builder,read,"worktree d4-spike only: docs/prompts/37_PROMPT_OPUS_SPIKE_P_GEN_1.md; handoff_spike/README_PAI.md; src/d4s2; tests/spike; build/spike; _upstream/fab source and uv.lock","specification and review of Parts A and B; W0 receipts",inside the worktree
+2026-11-12,0,builder,outside-read,none,,"no file outside the worktree was opened or listed: runs/, d4-build/build/, SHARE_TO_BUILD/EVAL/SEALED_FINAL/HUMAN/VERIFY* folders, any .env, and the three plan files were not needed in Phase 0"
+2026-11-12,0,builder,network-pypi,"uv sync --frozen --python 3.12 in _upstream/fab (uv.lock sha256 4ea453b2c7b883233dc7099db5943953a7d4a7c45d7ee0897d3397a6d8c8928e)",create the FAB virtual environment _upstream/fab/.venv,"97 packages installed from the lock file (log: spike_out/uv_sync_fab.log, not committed); CPython 3.12.13 was already installed; no other network access"
+2026-11-12,0,builder,model-or-api-call,none,,"no model call, no API key, no .env read"
