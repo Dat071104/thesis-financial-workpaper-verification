@@ -1,0 +1,1327 @@
+seed,industry,path,family,cell_map_count,line_map_count,delivery
+7100010,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100010,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,7446,0,delivered
+7100010,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,3066,0,delivered
+7100010,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,136,0,delivered
+7100010,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,180,0,delivered
+7100010,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100010,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,21,0,delivered
+7100010,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100010,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,144,0,delivered
+7100010,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100010,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,73,0,delivered
+7100010,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100010,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,37,0,delivered
+7100010,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100010,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100010,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100010,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100010,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,341,0,delivered
+7100010,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100010,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100010,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,584,0,delivered
+7100010,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1680,0,delivered
+7100010,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100010,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100010,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100010,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100010,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,2981,0,delivered
+7100010,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100010,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100010,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100010,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100010,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,manufacturing,pbc_package/documents/invoices/synthetic insurance vendor 001 SIV-22163.txt,ap_and_accruals,0,1,delivered
+7100010,manufacturing,pbc_package/documents/invoices/synthetic general operating vendor 001 INV-52623.txt,ap_and_accruals,0,1,delivered
+7100010,manufacturing,pbc_package/documents/invoices/synthetic general operating vendor 001 INV-52691.txt,ap_and_accruals,0,1,delivered
+7100010,manufacturing,pbc_package/documents/invoices/synthetic insurance vendor 001 SIV-22250.txt,ap_and_accruals,0,1,delivered
+7100010,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 5182.txt,ap_and_accruals,0,1,delivered
+7100010,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 002 2025-0206.txt,ap_and_accruals,0,1,delivered
+7100010,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 200159.txt,ap_and_accruals,0,1,delivered
+7100010,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 002 2025-0304.txt,ap_and_accruals,0,1,delivered
+7100010,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100010,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100010,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100010,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100010,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100010,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100010,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100010,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100010,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Purchase Order.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81073 Goods Received Note.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Supplier Invoice SP-202601-01.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3519 Purchase Order.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81024 Goods Received Note.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3519 Supplier Invoice 2025-0260.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3516 Purchase Order.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81018 Goods Received Note.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3516 Supplier Invoice 2025-0256.txt,inventory,0,1,delivered
+7100010,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100010,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100010,manufacturing,direct_to_auditor/AR Confirmation - Quaxley Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100010,manufacturing,direct_to_auditor/AR Confirmation - Vovstein Industries Inc.txt,accounts_receivable,0,1,delivered
+7100010,manufacturing,direct_to_auditor/AR Confirmation - Quilmont Products Company.txt,accounts_receivable,0,1,delivered
+7100010,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100010,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100010,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100010,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100010,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100010,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100010,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100010,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100010,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100010,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100010,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100011,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100011,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,6222,0,delivered
+7100011,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,2562,0,delivered
+7100011,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,112,0,delivered
+7100011,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,150,0,delivered
+7100011,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100011,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,24,0,delivered
+7100011,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100011,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,138,0,delivered
+7100011,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,8,0,delivered
+7100011,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,70,0,delivered
+7100011,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100011,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,31,0,delivered
+7100011,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100011,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100011,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100011,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100011,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,353,0,delivered
+7100011,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100011,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100011,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,560,0,delivered
+7100011,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1660,0,delivered
+7100011,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100011,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100011,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100011,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100011,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,2035,0,delivered
+7100011,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100011,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100011,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100011,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100011,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,manufacturing,pbc_package/documents/invoices/synthetic utilities vendor 001 SUV-23786.txt,ap_and_accruals,0,1,delivered
+7100011,manufacturing,pbc_package/documents/invoices/synthetic utilities vendor 001 SUV-23941.txt,ap_and_accruals,0,1,delivered
+7100011,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 INV-07858.txt,ap_and_accruals,0,1,delivered
+7100011,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 4575.txt,ap_and_accruals,0,1,delivered
+7100011,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100011,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100011,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100011,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100011,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100011,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100011,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100011,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100011,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3570 Purchase Order.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81070 Goods Received Note.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3570 Supplier Invoice SU-202601-01.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3520 Purchase Order.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81022 Goods Received Note.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3520 Supplier Invoice INV-07567.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3517 Purchase Order.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81016 Goods Received Note.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3517 Supplier Invoice INV-07543.txt,inventory,0,1,delivered
+7100011,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100011,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100011,manufacturing,direct_to_auditor/AR Confirmation - Quilmont Products Company.txt,accounts_receivable,0,1,delivered
+7100011,manufacturing,direct_to_auditor/AR Confirmation - Quixley Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100011,manufacturing,direct_to_auditor/AR Confirmation - Zixford Industries Inc.txt,accounts_receivable,0,1,delivered
+7100011,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100011,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100011,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100011,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100011,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,8,0,delivered
+7100011,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100011,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100011,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100011,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100011,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100011,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100012,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100012,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,5814,0,delivered
+7100012,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,2394,0,delivered
+7100012,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,120,0,delivered
+7100012,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,140,0,delivered
+7100012,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100012,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,18,0,delivered
+7100012,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100012,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,138,0,delivered
+7100012,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,8,0,delivered
+7100012,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,70,0,delivered
+7100012,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100012,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,25,0,delivered
+7100012,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100012,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100012,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100012,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100012,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,317,0,delivered
+7100012,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100012,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100012,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,560,0,delivered
+7100012,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1680,0,delivered
+7100012,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100012,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100012,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100012,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100012,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,2607,0,delivered
+7100012,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100012,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100012,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100012,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100012,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 2025-0528.txt,ap_and_accruals,0,1,delivered
+7100012,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 002 663756.txt,ap_and_accruals,0,1,delivered
+7100012,manufacturing,pbc_package/documents/invoices/synthetic insurance vendor 001 INV-66538.txt,ap_and_accruals,0,1,delivered
+7100012,manufacturing,pbc_package/documents/invoices/synthetic general operating vendor 001 4337.txt,ap_and_accruals,0,1,delivered
+7100012,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 002 663806.txt,ap_and_accruals,0,1,delivered
+7100012,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 SPF-3974.txt,ap_and_accruals,0,1,delivered
+7100012,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 002 99631.txt,ap_and_accruals,0,1,delivered
+7100012,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100012,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100012,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100012,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100012,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100012,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100012,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100012,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100012,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3570 Purchase Order.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81070 Goods Received Note.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3570 Supplier Invoice SP-202601-01.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3522 Purchase Order.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81023 Goods Received Note.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3522 Supplier Invoice SPF-3871.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3513 Purchase Order.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81017 Goods Received Note.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3513 Supplier Invoice SPF-3855.txt,inventory,0,1,delivered
+7100012,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100012,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100012,manufacturing,direct_to_auditor/AR Confirmation - Zimvale Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100012,manufacturing,direct_to_auditor/AR Confirmation - Quotley Products Company.txt,accounts_receivable,0,1,delivered
+7100012,manufacturing,direct_to_auditor/AR Confirmation - Vovstein Industries Inc.txt,accounts_receivable,0,1,delivered
+7100012,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100012,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100012,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100012,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100012,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,8,0,delivered
+7100012,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100012,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100012,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100012,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100012,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100012,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100013,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100013,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,7344,0,delivered
+7100013,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,3024,0,delivered
+7100013,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,124,0,delivered
+7100013,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,180,0,delivered
+7100013,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100013,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,18,0,delivered
+7100013,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100013,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,144,0,delivered
+7100013,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100013,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,73,0,delivered
+7100013,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100013,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,37,0,delivered
+7100013,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100013,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100013,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100013,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100013,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,329,0,delivered
+7100013,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100013,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100013,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,584,0,delivered
+7100013,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1700,0,delivered
+7100013,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100013,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100013,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100013,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100013,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,1133,0,delivered
+7100013,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100013,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100013,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100013,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100013,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 340848.txt,ap_and_accruals,0,1,delivered
+7100013,manufacturing,pbc_package/documents/invoices/synthetic utilities vendor 001 3410.txt,ap_and_accruals,0,1,delivered
+7100013,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 341414.txt,ap_and_accruals,0,1,delivered
+7100013,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 SPF-4728.txt,ap_and_accruals,0,1,delivered
+7100013,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 341440.txt,ap_and_accruals,0,1,delivered
+7100013,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 SPF-4737.txt,ap_and_accruals,0,1,delivered
+7100013,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100013,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100013,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100013,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100013,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100013,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100013,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100013,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100013,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Purchase Order.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81073 Goods Received Note.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Supplier Invoice SP-202601-01.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3501 Purchase Order.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81006 Goods Received Note.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3501 Supplier Invoice SPF-4482.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3505 Purchase Order.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81003 Goods Received Note.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3505 Supplier Invoice INV-30991.txt,inventory,0,1,delivered
+7100013,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100013,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100013,manufacturing,direct_to_auditor/AR Confirmation - Quixley Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100013,manufacturing,direct_to_auditor/AR Confirmation - Zarvex Products Company.txt,accounts_receivable,0,1,delivered
+7100013,manufacturing,direct_to_auditor/AR Confirmation - Quilmont Products Company.txt,accounts_receivable,0,1,delivered
+7100013,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100013,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100013,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100013,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100013,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100013,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100013,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100013,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100013,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100013,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100013,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100014,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100014,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,7123,0,delivered
+7100014,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,2933,0,delivered
+7100014,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,160,0,delivered
+7100014,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,160,0,delivered
+7100014,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100014,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,24,0,delivered
+7100014,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100014,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,142,0,delivered
+7100014,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,10,0,delivered
+7100014,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,72,0,delivered
+7100014,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100014,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,31,0,delivered
+7100014,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100014,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100014,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100014,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100014,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,425,0,delivered
+7100014,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100014,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100014,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,576,0,delivered
+7100014,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1690,0,delivered
+7100014,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100014,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100014,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100014,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100014,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,1122,0,delivered
+7100014,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100014,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100014,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100014,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100014,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 318143.txt,ap_and_accruals,0,1,delivered
+7100014,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 318159.txt,ap_and_accruals,0,1,delivered
+7100014,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 318266.txt,ap_and_accruals,0,1,delivered
+7100014,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100014,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100014,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100014,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100014,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100014,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100014,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100014,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100014,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3572 Purchase Order.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81072 Goods Received Note.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3572 Supplier Invoice SM-202601-01.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3501 Purchase Order.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81006 Goods Received Note.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3501 Supplier Invoice 316895.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3570 Purchase Order.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81070 Goods Received Note.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3570 Supplier Invoice 318236.txt,inventory,0,1,delivered
+7100014,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100014,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100014,manufacturing,direct_to_auditor/AR Confirmation - Zixford Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100014,manufacturing,direct_to_auditor/AR Confirmation - Zarvex Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100014,manufacturing,direct_to_auditor/AR Confirmation - Zaxburg Industries Inc.txt,accounts_receivable,0,1,delivered
+7100014,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100014,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100014,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100014,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100014,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,10,0,delivered
+7100014,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100014,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100014,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100014,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100014,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100014,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100015,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100015,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,7021,0,delivered
+7100015,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,2891,0,delivered
+7100015,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,136,0,delivered
+7100015,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,170,0,delivered
+7100015,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100015,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,21,0,delivered
+7100015,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100015,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,144,0,delivered
+7100015,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100015,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,73,0,delivered
+7100015,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100015,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,37,0,delivered
+7100015,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100015,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100015,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100015,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100015,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,425,0,delivered
+7100015,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100015,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100015,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,584,0,delivered
+7100015,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1720,0,delivered
+7100015,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100015,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100015,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100015,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100015,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,2519,0,delivered
+7100015,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100015,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100015,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100015,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100015,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 4861.txt,ap_and_accruals,0,1,delivered
+7100015,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 4863.txt,ap_and_accruals,0,1,delivered
+7100015,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 4868.txt,ap_and_accruals,0,1,delivered
+7100015,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 4869.txt,ap_and_accruals,0,1,delivered
+7100015,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100015,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100015,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100015,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100015,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100015,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100015,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100015,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100015,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Purchase Order.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81073 Goods Received Note.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Supplier Invoice SM-202601-01.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3560 Purchase Order.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81055 Goods Received Note.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3560 Supplier Invoice 4835.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3551 Purchase Order.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81049 Goods Received Note.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3551 Supplier Invoice 4825.txt,inventory,0,1,delivered
+7100015,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100015,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100015,manufacturing,direct_to_auditor/AR Confirmation - Vorquex Products Company.txt,accounts_receivable,0,1,delivered
+7100015,manufacturing,direct_to_auditor/AR Confirmation - Quixley Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100015,manufacturing,direct_to_auditor/AR Confirmation - Quilmont Products Company.txt,accounts_receivable,0,1,delivered
+7100015,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100015,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100015,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100015,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100015,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100015,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100015,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100015,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100015,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100015,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100015,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100016,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100016,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,7072,0,delivered
+7100016,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,2912,0,delivered
+7100016,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,204,0,delivered
+7100016,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,150,0,delivered
+7100016,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100016,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,21,0,delivered
+7100016,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100016,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,144,0,delivered
+7100016,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100016,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,73,0,delivered
+7100016,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100016,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,37,0,delivered
+7100016,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100016,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100016,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100016,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100016,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,353,0,delivered
+7100016,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100016,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100016,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,584,0,delivered
+7100016,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1690,0,delivered
+7100016,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100016,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100016,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100016,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100016,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,726,0,delivered
+7100016,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100016,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100016,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100016,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100016,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 002 249409.txt,ap_and_accruals,0,1,delivered
+7100016,manufacturing,pbc_package/documents/invoices/synthetic insurance vendor 001 2025-0620.txt,ap_and_accruals,0,1,delivered
+7100016,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 SMF-20526.txt,ap_and_accruals,0,1,delivered
+7100016,manufacturing,pbc_package/documents/invoices/synthetic general operating vendor 001 INV-07613.txt,ap_and_accruals,0,1,delivered
+7100016,manufacturing,pbc_package/documents/invoices/synthetic insurance vendor 001 2025-0665.txt,ap_and_accruals,0,1,delivered
+7100016,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 002 5516.txt,ap_and_accruals,0,1,delivered
+7100016,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 215073.txt,ap_and_accruals,0,1,delivered
+7100016,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 002 249646.txt,ap_and_accruals,0,1,delivered
+7100016,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100016,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100016,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100016,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100016,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100016,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100016,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100016,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100016,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Purchase Order.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81073 Goods Received Note.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Supplier Invoice SP-202601-01.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3526 Purchase Order.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81029 Goods Received Note.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3526 Supplier Invoice 214941.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3522 Purchase Order.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81023 Goods Received Note.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3522 Supplier Invoice 214934.txt,inventory,0,1,delivered
+7100016,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100016,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100016,manufacturing,direct_to_auditor/AR Confirmation - Quorland Industries Inc.txt,accounts_receivable,0,1,delivered
+7100016,manufacturing,direct_to_auditor/AR Confirmation - Quotley Products Company.txt,accounts_receivable,0,1,delivered
+7100016,manufacturing,direct_to_auditor/AR Confirmation - Zenvard Industries Inc.txt,accounts_receivable,0,1,delivered
+7100016,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100016,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100016,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100016,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100016,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100016,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100016,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100016,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100016,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100016,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100016,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100017,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100017,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,6426,0,delivered
+7100017,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,2646,0,delivered
+7100017,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,192,0,delivered
+7100017,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,140,0,delivered
+7100017,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100017,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,15,0,delivered
+7100017,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100017,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,74,0,delivered
+7100017,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,6,0,delivered
+7100017,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,38,0,delivered
+7100017,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100017,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,13,0,delivered
+7100017,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100017,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100017,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100017,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100017,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,377,0,delivered
+7100017,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100017,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100017,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,304,0,delivered
+7100017,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1630,0,delivered
+7100017,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100017,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100017,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100017,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100017,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,3091,0,delivered
+7100017,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100017,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100017,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100017,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100017,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 190354.txt,ap_and_accruals,0,1,delivered
+7100017,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 2025-0122.txt,ap_and_accruals,0,1,delivered
+7100017,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 190551.txt,ap_and_accruals,0,1,delivered
+7100017,manufacturing,pbc_package/documents/invoices/synthetic repairs and maintenance vendor 001 2617.txt,ap_and_accruals,0,1,delivered
+7100017,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100017,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100017,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100017,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100017,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100017,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100017,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100017,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100017,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3538 Purchase Order.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81038 Goods Received Note.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3538 Supplier Invoice SP-202601-01.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3512 Purchase Order.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81010 Goods Received Note.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3512 Supplier Invoice SUV-9420.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3502 Purchase Order.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81004 Goods Received Note.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3502 Supplier Invoice SUV-9415.txt,inventory,0,1,delivered
+7100017,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100017,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100017,manufacturing,direct_to_auditor/AR Confirmation - Quelvale Industries Inc.txt,accounts_receivable,0,1,delivered
+7100017,manufacturing,direct_to_auditor/AR Confirmation - Quixley Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100017,manufacturing,direct_to_auditor/AR Confirmation - Quotley Products Company.txt,accounts_receivable,0,1,delivered
+7100017,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100017,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100017,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100017,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100017,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,6,0,delivered
+7100017,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100017,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100017,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100017,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100017,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100017,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100018,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100018,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,5899,0,delivered
+7100018,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,2429,0,delivered
+7100018,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,168,0,delivered
+7100018,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,130,0,delivered
+7100018,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100018,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,15,0,delivered
+7100018,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100018,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,144,0,delivered
+7100018,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100018,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,73,0,delivered
+7100018,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100018,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,37,0,delivered
+7100018,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100018,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100018,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100018,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100018,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,425,0,delivered
+7100018,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100018,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100018,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,584,0,delivered
+7100018,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1730,0,delivered
+7100018,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100018,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100018,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100018,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100018,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,2882,0,delivered
+7100018,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100018,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100018,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100018,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100018,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 669654.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic general operating vendor 001 4816.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 002 INV-80240.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 SPF-3304.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 002 953.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic general operating vendor 001 4829.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic insurance vendor 001 2025-0873.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 SPF-3336.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 002 954.txt,ap_and_accruals,0,1,delivered
+7100018,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100018,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100018,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100018,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100018,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100018,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100018,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100018,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100018,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Purchase Order.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81073 Goods Received Note.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3573 Supplier Invoice SP-202601-01.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3518 Purchase Order.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81014 Goods Received Note.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3518 Supplier Invoice 2025-0836.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3507 Purchase Order.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81008 Goods Received Note.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3507 Supplier Invoice 2025-0829.txt,inventory,0,1,delivered
+7100018,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100018,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100018,manufacturing,direct_to_auditor/AR Confirmation - Vovstein Industries Inc.txt,accounts_receivable,0,1,delivered
+7100018,manufacturing,direct_to_auditor/AR Confirmation - Vultane Industries Inc.txt,accounts_receivable,0,1,delivered
+7100018,manufacturing,direct_to_auditor/AR Confirmation - Quorland Industries Inc.txt,accounts_receivable,0,1,delivered
+7100018,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100018,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100018,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100018,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100018,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,12,0,delivered
+7100018,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100018,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100018,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100018,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100018,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100018,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100019,manufacturing,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100019,manufacturing,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,7038,0,delivered
+7100019,manufacturing,pbc_package/revenue/Shipment delivery or acceptance evidence.xlsx,revenue,2898,0,delivered
+7100019,manufacturing,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,256,0,delivered
+7100019,manufacturing,pbc_package/revenue/Credit memos returns deductions and chargebacks.xlsx,revenue,150,0,delivered
+7100019,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100019,manufacturing,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,15,0,delivered
+7100019,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100019,manufacturing,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,62,0,delivered
+7100019,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,6,0,delivered
+7100019,manufacturing,pbc_package/ap_and_accruals/Received-not-invoiced and unmatched receipts.xlsx,ap_and_accruals,32,0,delivered
+7100019,manufacturing,pbc_package/ap_and_accruals/Accrued expenses rollforward.xlsx,ap_and_accruals,2,0,delivered
+7100019,manufacturing,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,7,0,delivered
+7100019,manufacturing,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100019,manufacturing,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100019,manufacturing,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100019,manufacturing,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100019,manufacturing,pbc_package/inventory/Detailed inventory listing or perpetual records.xlsx,inventory,701,0,delivered
+7100019,manufacturing,pbc_package/inventory/Inventory-to-GL reconciliation and rollforward.xlsx,inventory,185,0,delivered
+7100019,manufacturing,pbc_package/inventory/Physical count instructions and results.xlsx,inventory,47,0,delivered
+7100019,manufacturing,pbc_package/inventory/Raw-material and purchased-component cost support.xlsx,inventory,256,0,delivered
+7100019,manufacturing,pbc_package/inventory/WIP and finished-goods cost buildup.xlsx,inventory,1680,0,delivered
+7100019,manufacturing,pbc_package/inventory/Shipping and receiving cutoff.xlsx,inventory,0,0,delivered
+7100019,manufacturing,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,1,0,delivered
+7100019,manufacturing,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100019,manufacturing,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,1,0,delivered
+7100019,manufacturing,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,1760,0,delivered
+7100019,manufacturing,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100019,manufacturing,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100019,manufacturing,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100019,manufacturing,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100019,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,manufacturing,pbc_package/documents/invoices/synthetic management fees vendor 001 218982.txt,ap_and_accruals,0,1,delivered
+7100019,manufacturing,pbc_package/documents/invoices/synthetic professional fees vendor 001 5086.txt,ap_and_accruals,0,1,delivered
+7100019,manufacturing,pbc_package/documents/invoices/synthetic repairs and maintenance vendor 001 INV-76410.txt,ap_and_accruals,0,1,delivered
+7100019,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100019,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100019,manufacturing,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100019,manufacturing,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100019,manufacturing,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100019,manufacturing,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100019,manufacturing,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100019,manufacturing,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100019,manufacturing,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3532 Purchase Order.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81032 Goods Received Note.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3532 Supplier Invoice SM-202601-01.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3502 Purchase Order.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81004 Goods Received Note.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3502 Supplier Invoice 2025-0875.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3512 Purchase Order.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/RCV-81015 Goods Received Note.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory_purchase_support/PO-3512 Supplier Invoice SUV-27393.txt,inventory,0,1,delivered
+7100019,manufacturing,pbc_package/documents/inventory/Steel Production Orders and Yield.xlsx,inventory,0,0,delivered
+7100019,manufacturing,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100019,manufacturing,direct_to_auditor/AR Confirmation - Zarvex Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100019,manufacturing,direct_to_auditor/AR Confirmation - Quixley Manufacturing Inc.txt,accounts_receivable,0,1,delivered
+7100019,manufacturing,direct_to_auditor/AR Confirmation - Zaxburg Industries Inc.txt,accounts_receivable,0,1,delivered
+7100019,manufacturing,direct_to_auditor/Inventory Count Observation 2025-12-31.txt,inventory,0,5,delivered
+7100019,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,manufacturing,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,manufacturing,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100019,manufacturing,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100019,manufacturing,pbc_package/ap_and_accruals/Detailed AP aging or unpaid invoice listing.xlsx,ap_and_accruals,4,0,delivered
+7100019,manufacturing,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,6,0,delivered
+7100019,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100019,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100019,manufacturing,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100019,manufacturing,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100019,manufacturing,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100019,manufacturing,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100010,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100010,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,2888,0,delivered
+7100010,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,128,0,delivered
+7100010,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100010,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,21,0,delivered
+7100010,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100010,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100010,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100010,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100010,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100010,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100010,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100010,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5546,0,delivered
+7100010,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100010,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,511,0,delivered
+7100010,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,1336,0,delivered
+7100010,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,4799,0,delivered
+7100010,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,847,0,delivered
+7100010,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100010,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100010,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100010,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100010,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100010,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100010,staffing_services,pbc_package/documents/agreements/Voxford Workforce Solutions Inc Staffing Services Agreement.txt,revenue,0,0,delivered
+7100010,staffing_services,pbc_package/documents/agreements/Zenvoque Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100010,staffing_services,pbc_package/documents/agreements/Valtronix Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100010,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100010,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100010,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100010,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100010,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100010,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100010,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100010,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100010,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100010,staffing_services,direct_to_auditor/AR Confirmation - Quexford Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100010,staffing_services,direct_to_auditor/AR Confirmation - Quexford Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100010,staffing_services,direct_to_auditor/AR Confirmation - Quixley Workforce Solutions Inc.txt,accounts_receivable,0,1,delivered
+7100010,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100010,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100010,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100010,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100010,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5546,0,delivered
+7100010,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100010,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100010,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100010,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100010,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100011,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100011,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,3216,0,delivered
+7100011,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,140,0,delivered
+7100011,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100011,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,18,0,delivered
+7100011,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100011,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100011,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100011,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100011,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100011,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100011,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100011,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,6043,0,delivered
+7100011,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100011,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,552,0,delivered
+7100011,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,1400,0,delivered
+7100011,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,5214,0,delivered
+7100011,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,781,0,delivered
+7100011,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100011,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100011,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100011,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100011,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100011,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100011,staffing_services,pbc_package/documents/agreements/Zephirax Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100011,staffing_services,pbc_package/documents/agreements/Zephirax Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100011,staffing_services,pbc_package/documents/agreements/Quexford Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100011,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100011,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100011,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100011,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100011,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100011,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100011,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100011,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100011,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100011,staffing_services,direct_to_auditor/AR Confirmation - Zixwater Workforce Solutions Inc.txt,accounts_receivable,0,1,delivered
+7100011,staffing_services,direct_to_auditor/AR Confirmation - Quovalize Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100011,staffing_services,direct_to_auditor/AR Confirmation - Valtronix Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100011,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100011,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100011,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100011,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100011,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,6043,0,delivered
+7100011,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100011,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100011,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100011,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100011,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100012,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100012,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,3456,0,delivered
+7100012,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,156,0,delivered
+7100012,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100012,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,27,0,delivered
+7100012,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100012,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100012,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100012,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100012,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100012,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100012,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100012,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,7693,0,delivered
+7100012,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100012,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,582,0,delivered
+7100012,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,2090,0,delivered
+7100012,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,6804,0,delivered
+7100012,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,363,0,delivered
+7100012,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100012,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100012,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100012,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100012,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100012,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100012,staffing_services,pbc_package/documents/agreements/Quilmaven Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100012,staffing_services,pbc_package/documents/agreements/Quixley Workforce Solutions Inc Staffing Services Agreement.txt,revenue,0,0,delivered
+7100012,staffing_services,pbc_package/documents/agreements/Voxford Workforce Solutions Inc Staffing Services Agreement.txt,revenue,0,0,delivered
+7100012,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100012,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100012,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100012,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100012,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100012,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100012,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100012,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100012,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100012,staffing_services,direct_to_auditor/AR Confirmation - Quilmaven Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100012,staffing_services,direct_to_auditor/AR Confirmation - Zixmantel Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100012,staffing_services,direct_to_auditor/AR Confirmation - Zenvoque Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100012,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100012,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100012,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100012,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100012,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,7693,0,delivered
+7100012,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100012,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100012,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100012,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100012,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100013,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100013,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,3232,0,delivered
+7100013,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,576,0,delivered
+7100013,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100013,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,18,0,delivered
+7100013,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100013,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100013,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100013,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100013,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100013,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100013,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100013,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,6789,0,delivered
+7100013,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100013,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,554,0,delivered
+7100013,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,1764,0,delivered
+7100013,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,5956,0,delivered
+7100013,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,286,0,delivered
+7100013,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100013,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100013,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100013,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100013,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100013,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100013,staffing_services,pbc_package/documents/agreements/Quovalize Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100013,staffing_services,pbc_package/documents/agreements/Quilmaven Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100013,staffing_services,pbc_package/documents/agreements/Quexford Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100013,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100013,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100013,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100013,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100013,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100013,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100013,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100013,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100013,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100013,staffing_services,direct_to_auditor/AR Confirmation - Quexford Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100013,staffing_services,direct_to_auditor/AR Confirmation - Quilmaven Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100013,staffing_services,direct_to_auditor/AR Confirmation - Quaxley Workforce Solutions Inc.txt,accounts_receivable,0,1,delivered
+7100013,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100013,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100013,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100013,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100013,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,6789,0,delivered
+7100013,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100013,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100013,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100013,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100013,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100014,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100014,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,3024,0,delivered
+7100014,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,372,0,delivered
+7100014,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100014,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,21,0,delivered
+7100014,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100014,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100014,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100014,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100014,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100014,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100014,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100014,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,4327,0,delivered
+7100014,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100014,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,528,0,delivered
+7100014,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,650,0,delivered
+7100014,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,3546,0,delivered
+7100014,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,55,0,delivered
+7100014,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100014,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100014,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100014,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100014,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100014,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100014,staffing_services,pbc_package/documents/agreements/Zixmantel Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100014,staffing_services,pbc_package/documents/agreements/Zephirax Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100014,staffing_services,pbc_package/documents/agreements/Quilmaven Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100014,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100014,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100014,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100014,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100014,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100014,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100014,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100014,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100014,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100014,staffing_services,direct_to_auditor/AR Confirmation - Vaxilume Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100014,staffing_services,direct_to_auditor/AR Confirmation - Quilmaven Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100014,staffing_services,direct_to_auditor/AR Confirmation - Quexford Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100014,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100014,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100014,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100014,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100014,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,4327,0,delivered
+7100014,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100014,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100014,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100014,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100014,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100015,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100015,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,2848,0,delivered
+7100015,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,276,0,delivered
+7100015,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100015,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,18,0,delivered
+7100015,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100015,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100015,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100015,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100015,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100015,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100015,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100015,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5329,0,delivered
+7100015,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100015,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,506,0,delivered
+7100015,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,1250,0,delivered
+7100015,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,4592,0,delivered
+7100015,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,187,0,delivered
+7100015,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100015,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100015,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100015,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100015,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100015,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100015,staffing_services,pbc_package/documents/agreements/Zarvexion Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100015,staffing_services,pbc_package/documents/agreements/Zixmantel Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100015,staffing_services,pbc_package/documents/agreements/Quilmaven Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100015,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100015,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100015,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100015,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100015,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100015,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100015,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100015,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100015,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100015,staffing_services,direct_to_auditor/AR Confirmation - Zephirax Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100015,staffing_services,direct_to_auditor/AR Confirmation - Zarvexion Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100015,staffing_services,direct_to_auditor/AR Confirmation - Quilmaven Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100015,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100015,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100015,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100015,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100015,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5329,0,delivered
+7100015,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100015,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100015,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100015,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100015,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100016,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100016,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,2584,0,delivered
+7100016,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,208,0,delivered
+7100016,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100016,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,18,0,delivered
+7100016,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100016,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100016,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100016,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100016,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100016,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100016,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100016,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5204,0,delivered
+7100016,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100016,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,473,0,delivered
+7100016,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,1336,0,delivered
+7100016,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,4533,0,delivered
+7100016,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,924,0,delivered
+7100016,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100016,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100016,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100016,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100016,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100016,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100016,staffing_services,pbc_package/documents/agreements/Zixmantel Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100016,staffing_services,pbc_package/documents/agreements/Voxford Workforce Solutions Inc Staffing Services Agreement.txt,revenue,0,0,delivered
+7100016,staffing_services,pbc_package/documents/agreements/Zephirax Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100016,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100016,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100016,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100016,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100016,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100016,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100016,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100016,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100016,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100016,staffing_services,direct_to_auditor/AR Confirmation - Zephirax Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100016,staffing_services,direct_to_auditor/AR Confirmation - Quexford Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100016,staffing_services,direct_to_auditor/AR Confirmation - Quilmaven Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100016,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100016,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100016,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100016,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100016,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5204,0,delivered
+7100016,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100016,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100016,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100016,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100016,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100017,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100017,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,3152,0,delivered
+7100017,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,112,0,delivered
+7100017,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100017,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,24,0,delivered
+7100017,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100017,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100017,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100017,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100017,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100017,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100017,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100017,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,6321,0,delivered
+7100017,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100017,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,544,0,delivered
+7100017,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,1575,0,delivered
+7100017,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,5508,0,delivered
+7100017,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,935,0,delivered
+7100017,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100017,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100017,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100017,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100017,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100017,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100017,staffing_services,pbc_package/documents/agreements/Quovalize Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100017,staffing_services,pbc_package/documents/agreements/Vaxilume Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100017,staffing_services,pbc_package/documents/agreements/Zaxvento Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100017,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100017,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100017,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100017,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100017,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100017,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100017,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100017,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100017,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100017,staffing_services,direct_to_auditor/AR Confirmation - Zephirax Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100017,staffing_services,direct_to_auditor/AR Confirmation - Quexford Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100017,staffing_services,direct_to_auditor/AR Confirmation - Quovalize Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100017,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100017,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100017,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100017,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100017,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,6321,0,delivered
+7100017,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100017,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100017,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100017,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100017,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100018,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100018,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,2656,0,delivered
+7100018,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,232,0,delivered
+7100018,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100018,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,18,0,delivered
+7100018,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100018,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100018,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100018,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100018,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100018,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100018,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100018,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5441,0,delivered
+7100018,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100018,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,482,0,delivered
+7100018,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,1414,0,delivered
+7100018,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,4752,0,delivered
+7100018,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,1111,0,delivered
+7100018,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100018,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100018,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100018,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100018,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100018,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100018,staffing_services,pbc_package/documents/agreements/Quexford Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100018,staffing_services,pbc_package/documents/agreements/Zarvexion Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100018,staffing_services,pbc_package/documents/agreements/Zenvoque Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100018,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100018,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100018,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100018,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100018,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100018,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100018,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100018,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100018,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100018,staffing_services,direct_to_auditor/AR Confirmation - Quexford Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100018,staffing_services,direct_to_auditor/AR Confirmation - Quovalize Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100018,staffing_services,direct_to_auditor/AR Confirmation - Quixley Workforce Solutions Inc.txt,accounts_receivable,0,1,delivered
+7100018,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100018,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100018,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100018,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100018,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5441,0,delivered
+7100018,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100018,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100018,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100018,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100018,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
+7100019,staffing_services,pbc_package/accounts_receivable/Detailed AR aging.xlsx,accounts_receivable,3,0,delivered
+7100019,staffing_services,pbc_package/revenue/Sales invoices and customer support.xlsx,revenue,3120,0,delivered
+7100019,staffing_services,pbc_package/accounts_receivable/Subsequent cash receipts.xlsx,accounts_receivable,520,0,delivered
+7100019,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100019,staffing_services,pbc_package/revenue/Receivable cutoff population.xlsx,revenue,18,0,delivered
+7100019,staffing_services,pbc_package/ap_and_accruals/Vendor invoices purchase orders and receiving support.xlsx,ap_and_accruals,0,0,delivered
+7100019,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100019,staffing_services,pbc_package/ap_and_accruals/Purchase cutoff population.xlsx,ap_and_accruals,1,0,delivered
+7100019,staffing_services,pbc_package/fixed_assets/Detailed fixed-asset register.xlsx,fixed_assets,121,0,delivered
+7100019,staffing_services,pbc_package/fixed_assets/Fixed-asset rollforward and GL reconciliation.xlsx,fixed_assets,31,0,delivered
+7100019,staffing_services,pbc_package/fixed_assets/Depreciation recalculation.xlsx,fixed_assets,28,0,delivered
+7100019,staffing_services,pbc_package/fixed_assets/Capitalization and depreciation policy.xlsx,fixed_assets,12,0,delivered
+7100019,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5289,0,delivered
+7100019,staffing_services,pbc_package/revenue/Revenue-to-GL reconciliation.xlsx,revenue,1,0,delivered
+7100019,staffing_services,pbc_package/revenue/Revenue-stream mapping and accounting policy.xlsx,revenue,540,0,delivered
+7100019,staffing_services,pbc_package/revenue/Customer contracts POs and sales orders.xlsx,revenue,1077,0,delivered
+7100019,staffing_services,pbc_package/revenue/Pricing and quantity support.xlsx,revenue,4484,0,delivered
+7100019,staffing_services,pbc_package/payroll/Employee roster with annual compensation.xlsx,payroll,143,0,delivered
+7100019,staffing_services,pbc_package/foundational/Prior-year final trial balance audited.xlsx,foundational,2,0,delivered
+7100019,staffing_services,pbc_package/foundational/Current-year trial balance final post-close with account mapping.xlsx,foundational,2,0,delivered
+7100019,staffing_services,pbc_package/foundational/Chart of accounts with FSLI mapping.xlsx,foundational,0,0,delivered
+7100019,staffing_services,pbc_package/documents/bank_statements/DEC25 Operating Stmt.txt,cash,0,2,delivered
+7100019,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100019,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100019,staffing_services,pbc_package/documents/agreements/Zaxvento Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100019,staffing_services,pbc_package/documents/agreements/Quexford Staffing Services LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100019,staffing_services,pbc_package/documents/agreements/Zixmantel Personnel Network LLC Staffing Services Agreement.txt,revenue,0,0,delivered
+7100019,staffing_services,pbc_package/documents/Payroll Register Detail 2025.xlsx,payroll,0,0,delivered
+7100019,staffing_services,pbc_package/documents/payroll/HR Authorization Register 2025.txt,payroll,0,1,delivered
+7100019,staffing_services,pbc_package/documents/payroll/Payroll Settlement Report 2025.txt,payroll,0,2,delivered
+7100019,staffing_services,pbc_package/documents/payroll/Subsequent Payroll Report 2026.txt,payroll,0,4,delivered
+7100019,staffing_services,pbc_package/documents/payroll/Payroll Accrual Reconciliation 2025.txt,payroll,0,7,delivered
+7100019,staffing_services,pbc_package/documents/bank_statements/DEC25 Payroll Stmt.txt,payroll,0,2,delivered
+7100019,staffing_services,pbc_package/documents/bank_statements/JAN26 Payroll Stmt.txt,payroll,0,2,delivered
+7100019,staffing_services,pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx,payroll,0,0,delivered
+7100019,staffing_services,direct_to_auditor/Bank Confirmation 12.31.2025.txt,cash,0,2,delivered
+7100019,staffing_services,direct_to_auditor/AR Confirmation - Zaxvento Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100019,staffing_services,direct_to_auditor/AR Confirmation - Quexford Staffing Services LLC.txt,accounts_receivable,0,1,delivered
+7100019,staffing_services,direct_to_auditor/AR Confirmation - Valtronix Personnel Network LLC.txt,accounts_receivable,0,1,delivered
+7100019,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,staffing_services,pbc_package/documents/cash/Cash Account Listing and Reconciliations.xlsx,cash,0,0,delivered
+7100019,staffing_services,pbc_package/documents/bank_statements/JAN26 Operating Stmt.txt,cash,0,2,delivered
+7100019,staffing_services,pbc_package/accounts_receivable/Allowance for credit losses.xlsx,accounts_receivable,0,0,delivered
+7100019,staffing_services,pbc_package/ap_and_accruals/Subsequent disbursement testing.xlsx,ap_and_accruals,2,0,delivered
+7100019,staffing_services,pbc_package/revenue/Complete annual revenue detail.xlsx,revenue,5289,0,delivered
+7100019,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100019,staffing_services,pbc_package/documents/Complete Journal Entry Population.xlsx,journal_entries,4,0,delivered
+7100019,staffing_services,pbc_package/Package Index.xlsx,package_control,0,0,delivered
+7100019,staffing_services,planning/Financial Audit Planning Inputs.txt,audit_planning,0,0,delivered
+7100019,staffing_services,planning/Financial Audit Planning Inputs.json,audit_planning,0,0,private_removed
