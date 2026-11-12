@@ -1,120 +1,179 @@
 {
-  "manufacturing|AGGREGATE": {
-    "binders_with_fewer_than_6": 2,
-    "cells_if_first_six_mappable_per_binder": 57,
-    "eligible": 93,
-    "mappable": 93,
-    "mappable_not_degenerate": 93,
-    "mappable_not_degenerate_per_binder": {
-      "max": 15,
-      "mean": 9.3,
-      "min": 4
+  "binders": 20,
+  "cells": {
+    "manufacturing|AGGREGATE": {
+      "binders_with_fewer_than_6_in_scope_mappable": 2,
+      "cells_under_cr06": 57,
+      "eligible": 93,
+      "exactness_failed_all": 0,
+      "in_scope": 93,
+      "in_scope_exactness_failed": 0,
+      "in_scope_mappable": 93,
+      "in_scope_mappable_not_degenerate": 93,
+      "in_scope_mappable_not_degenerate_per_binder": {
+        "max": 15,
+        "mean": 9.3,
+        "min": 4
+      },
+      "in_scope_reasons": {},
+      "in_scope_unmapped": 0,
+      "out_of_scope": 0,
+      "out_of_scope_mappable": 0,
+      "out_of_scope_reasons": {},
+      "out_of_scope_unmapped": 0,
+      "shortcut_other_all": 3,
+      "shortcut_other_document_all": 3,
+      "shortcut_other_document_in_scope": 3,
+      "shortcut_other_in_scope": 3,
+      "shortcut_scanned_all": 93,
+      "shortcut_scanned_in_scope": 93
     },
-    "reasons": {},
-    "shortcut_including_operand_records": 3,
-    "shortcut_other": 3,
-    "shortcut_other_document": 3,
-    "unmapped": 0,
-    "unmapped_inside_fiscal_year": 0,
-    "unmapped_outside_fiscal_year": 0
+    "manufacturing|ARITHMETIC": {
+      "binders_with_fewer_than_6_in_scope_mappable": 0,
+      "cells_under_cr06": 60,
+      "eligible": 3965,
+      "exactness_failed_all": 0,
+      "in_scope": 3636,
+      "in_scope_exactness_failed": 0,
+      "in_scope_mappable": 3636,
+      "in_scope_mappable_not_degenerate": 3092,
+      "in_scope_mappable_not_degenerate_per_binder": {
+        "max": 364,
+        "mean": 309.2,
+        "min": 251
+      },
+      "in_scope_reasons": {},
+      "in_scope_unmapped": 0,
+      "out_of_scope": 329,
+      "out_of_scope_mappable": 0,
+      "out_of_scope_reasons": {
+        "NO_OPERAND_RECORD": 329
+      },
+      "out_of_scope_unmapped": 329,
+      "shortcut_other_all": 3092,
+      "shortcut_other_document_all": 3092,
+      "shortcut_other_document_in_scope": 3092,
+      "shortcut_other_in_scope": 3092,
+      "shortcut_scanned_all": 3092,
+      "shortcut_scanned_in_scope": 3092
+    },
+    "manufacturing|COPY": {
+      "binders_with_fewer_than_6_in_scope_mappable": 0,
+      "cells_under_cr06": 60,
+      "eligible": 3965,
+      "exactness_failed_all": 0,
+      "in_scope": 3636,
+      "in_scope_exactness_failed": 0,
+      "in_scope_mappable": 3636,
+      "in_scope_mappable_not_degenerate": 3636,
+      "in_scope_mappable_not_degenerate_per_binder": {
+        "max": 406,
+        "mean": 363.6,
+        "min": 309
+      },
+      "in_scope_reasons": {},
+      "in_scope_unmapped": 0,
+      "out_of_scope": 329,
+      "out_of_scope_mappable": 329,
+      "out_of_scope_reasons": {},
+      "out_of_scope_unmapped": 0,
+      "shortcut_other_all": 3636,
+      "shortcut_other_document_all": 3636,
+      "shortcut_other_document_in_scope": 3636,
+      "shortcut_other_in_scope": 3636,
+      "shortcut_scanned_all": 3965,
+      "shortcut_scanned_in_scope": 3636
+    },
+    "staffing_services|AGGREGATE": {
+      "binders_with_fewer_than_6_in_scope_mappable": 0,
+      "cells_under_cr06": 60,
+      "eligible": 2087,
+      "exactness_failed_all": 0,
+      "in_scope": 2087,
+      "in_scope_exactness_failed": 0,
+      "in_scope_mappable": 2087,
+      "in_scope_mappable_not_degenerate": 2087,
+      "in_scope_mappable_not_degenerate_per_binder": {
+        "max": 310,
+        "mean": 208.7,
+        "min": 37
+      },
+      "in_scope_reasons": {},
+      "in_scope_unmapped": 0,
+      "out_of_scope": 0,
+      "out_of_scope_mappable": 0,
+      "out_of_scope_reasons": {},
+      "out_of_scope_unmapped": 0,
+      "shortcut_other_all": 2087,
+      "shortcut_other_document_all": 2087,
+      "shortcut_other_document_in_scope": 2087,
+      "shortcut_other_in_scope": 2087,
+      "shortcut_scanned_all": 2087,
+      "shortcut_scanned_in_scope": 2087
+    },
+    "staffing_services|ARITHMETIC": {
+      "binders_with_fewer_than_6_in_scope_mappable": 10,
+      "cells_under_cr06": 60,
+      "eligible": 3772,
+      "exactness_failed_all": 0,
+      "in_scope": 3445,
+      "in_scope_exactness_failed": 0,
+      "in_scope_mappable": 3445,
+      "in_scope_mappable_not_degenerate": 0,
+      "in_scope_mappable_not_degenerate_per_binder": {
+        "max": 0,
+        "mean": 0,
+        "min": 0
+      },
+      "in_scope_reasons": {},
+      "in_scope_unmapped": 0,
+      "out_of_scope": 327,
+      "out_of_scope_mappable": 327,
+      "out_of_scope_reasons": {},
+      "out_of_scope_unmapped": 0,
+      "shortcut_other_all": 0,
+      "shortcut_other_document_all": 0,
+      "shortcut_other_document_in_scope": 0,
+      "shortcut_other_in_scope": 0,
+      "shortcut_scanned_all": 0,
+      "shortcut_scanned_in_scope": 0
+    },
+    "staffing_services|COPY": {
+      "binders_with_fewer_than_6_in_scope_mappable": 0,
+      "cells_under_cr06": 60,
+      "eligible": 3772,
+      "exactness_failed_all": 0,
+      "in_scope": 3445,
+      "in_scope_exactness_failed": 0,
+      "in_scope_mappable": 3445,
+      "in_scope_mappable_not_degenerate": 3445,
+      "in_scope_mappable_not_degenerate_per_binder": {
+        "max": 398,
+        "mean": 344.5,
+        "min": 291
+      },
+      "in_scope_reasons": {},
+      "in_scope_unmapped": 0,
+      "out_of_scope": 327,
+      "out_of_scope_mappable": 0,
+      "out_of_scope_reasons": {
+        "NO_OPERAND_RECORD": 327
+      },
+      "out_of_scope_unmapped": 327,
+      "shortcut_other_all": 2487,
+      "shortcut_other_document_all": 0,
+      "shortcut_other_document_in_scope": 0,
+      "shortcut_other_in_scope": 2487,
+      "shortcut_scanned_all": 3445,
+      "shortcut_scanned_in_scope": 3445
+    }
   },
-  "manufacturing|ARITHMETIC": {
-    "binders_with_fewer_than_6": 0,
-    "cells_if_first_six_mappable_per_binder": 60,
-    "eligible": 3965,
-    "mappable": 3636,
-    "mappable_not_degenerate": 3092,
-    "mappable_not_degenerate_per_binder": {
-      "max": 364,
-      "mean": 309.2,
-      "min": 251
-    },
-    "reasons": {
-      "NO_OPERAND_RECORD": 329
-    },
-    "shortcut_including_operand_records": 3092,
-    "shortcut_other": 3092,
-    "shortcut_other_document": 3092,
-    "unmapped": 329,
-    "unmapped_inside_fiscal_year": 0,
-    "unmapped_outside_fiscal_year": 329
+  "criterion": {
+    "all_exactness_failed": 0,
+    "confirmed": true,
+    "in_scope_display_failures": 0,
+    "in_scope_exactness_failed": 0,
+    "in_scope_value_mismatches": 0
   },
-  "manufacturing|COPY": {
-    "binders_with_fewer_than_6": 0,
-    "cells_if_first_six_mappable_per_binder": 60,
-    "eligible": 3965,
-    "mappable": 3965,
-    "mappable_not_degenerate": 3965,
-    "mappable_not_degenerate_per_binder": {
-      "max": 438,
-      "mean": 396.5,
-      "min": 342
-    },
-    "reasons": {},
-    "shortcut_including_operand_records": 3965,
-    "shortcut_other": 3636,
-    "shortcut_other_document": 3636,
-    "unmapped": 0,
-    "unmapped_inside_fiscal_year": 0,
-    "unmapped_outside_fiscal_year": 0
-  },
-  "staffing_services|AGGREGATE": {
-    "binders_with_fewer_than_6": 0,
-    "cells_if_first_six_mappable_per_binder": 60,
-    "eligible": 2087,
-    "mappable": 2087,
-    "mappable_not_degenerate": 2087,
-    "mappable_not_degenerate_per_binder": {
-      "max": 310,
-      "mean": 208.7,
-      "min": 37
-    },
-    "reasons": {},
-    "shortcut_including_operand_records": 2087,
-    "shortcut_other": 2087,
-    "shortcut_other_document": 2087,
-    "unmapped": 0,
-    "unmapped_inside_fiscal_year": 0,
-    "unmapped_outside_fiscal_year": 0
-  },
-  "staffing_services|ARITHMETIC": {
-    "binders_with_fewer_than_6": 10,
-    "cells_if_first_six_mappable_per_binder": 0,
-    "eligible": 3772,
-    "mappable": 3772,
-    "mappable_not_degenerate": 0,
-    "mappable_not_degenerate_per_binder": {
-      "max": 0,
-      "mean": 0,
-      "min": 0
-    },
-    "reasons": {},
-    "shortcut_including_operand_records": 0,
-    "shortcut_other": 0,
-    "shortcut_other_document": 0,
-    "unmapped": 0,
-    "unmapped_inside_fiscal_year": 0,
-    "unmapped_outside_fiscal_year": 0
-  },
-  "staffing_services|COPY": {
-    "binders_with_fewer_than_6": 0,
-    "cells_if_first_six_mappable_per_binder": 60,
-    "eligible": 3772,
-    "mappable": 3445,
-    "mappable_not_degenerate": 3445,
-    "mappable_not_degenerate_per_binder": {
-      "max": 398,
-      "mean": 344.5,
-      "min": 291
-    },
-    "reasons": {
-      "NO_OPERAND_RECORD": 327
-    },
-    "shortcut_including_operand_records": 3445,
-    "shortcut_other": 2487,
-    "shortcut_other_document": 0,
-    "unmapped": 327,
-    "unmapped_inside_fiscal_year": 0,
-    "unmapped_outside_fiscal_year": 327
-  }
+  "pool": "dev"
 }

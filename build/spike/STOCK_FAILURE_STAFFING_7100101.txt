@@ -1,0 +1,5 @@
+Independent STOCK generator runs (financial_audit_bench.synthetic_binders.fsm.run_synthetic_binder, not the d4s2 wrapper),
+pinned FAB fc8a5cc76f71c399a93b91ac7d0290ee188a356c, Python 3.12, default settings, no retry, no patch.
+
+staffing_services 7100101: STOCK FAILED: ValueError: PBC validation failed: [{'request_id': 'DOC-AR-CONFIRMATION-1', 'field': 'ar_confirmed_balance_1', 'line': 18, 'expected': '$157,350.00', 'actual': 'Balance                                                            $120,195.00'}]
+manufacturing 7100024: STOCK FAILED: ValueError: PBC validation failed: [{'request_id': 'DOC-AR-CONFIRMATION-1', 'field': 'ar_confirmed_balance_1', 'line': 18, 'expected': '$92,018.61', 'actual': 'Balance                                                             $45,151.90'}]

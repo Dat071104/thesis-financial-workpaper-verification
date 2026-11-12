@@ -1,10 +1,13 @@
-r"""How many of ALL structurally eligible cells could be given a displayed-operand pack?
+r"""How many of ALL structurally eligible cells could be given a displayed-operand pack, split by CR-06 scope.
 
-Information for the coordinator only.  Part B's kept set (first six eligible per family per binder)
-is NOT changed here and nothing in this module feeds the kept set.  The templates and eligibility
-are Part B's own (``exact_answers._revenue_candidates`` / ``_inventory_candidates`` with the
-per-binder cap lifted); the display check is ``d4s2.packs.make_plan``.  Output is counts only:
-``build/spike/MAPPABLE_POOL_DEV.json`` and ``.md``.
+Information plus the CR-06 integrity guard.  The kept set of Part B is NOT changed by this module.
+Templates and eligibility are Part B's own (``exact_answers._revenue_candidates`` and
+``_inventory_candidates`` with the per-binder cap lifted); the display check is
+``d4s2.packs.make_plan``; the exactness check is ``d4s2.pool_exactness.pool_for_binder``; the scope
+is ``d4s2.selection.in_scope`` (CR-06).  Output is counts only.
+
+    python -m d4s2.mappable_pool                 # DEV pool  -> build/spike/MAPPABLE_POOL_DEV.{json,md}
+    python -m d4s2.mappable_pool --pool confirm  # CONFIRM   -> build/spike/MAPPABLE_POOL_CONFIRM.json
 """
 
 from __future__ import annotations
@@ -12,18 +15,20 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
 import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 from d4s2 import exact_answers
-from d4s2.exact_answers import FAMILIES
+from d4s2.exact_answers import FAMILIES, PER_BINDER_FAMILY_CAP
 from d4s2.fileutil import write_text
 from d4s2.packs import BinderContext, Unmapped, make_plan
 from d4s2.part_a import INDUSTRIES, sha256_file
+from d4s2.pool_exactness import pool_for_binder
 from d4s2.shortcuts import BinderIndex
+
+MANIFESTS = {"dev": "WORLD_MANIFEST_DEV.csv", "confirm": "WORLD_MANIFEST_CONFIRM.csv"}
 
 
 def full_pool_candidates(repo_root: Path, industry: str, seed: int) -> list[dict[str, Any]]:
@@ -41,99 +46,147 @@ def full_pool_candidates(repo_root: Path, industry: str, seed: int) -> list[dict
     return revenue + inventory
 
 
-def analyse(repo_root: Path) -> dict[str, Any]:
-    manifest = repo_root / "build" / "spike" / "WORLD_MANIFEST_DEV.csv"
+def _blank() -> dict[str, Any]:
+    return {
+        "eligible": 0, "in_scope": 0, "out_of_scope": 0,
+        "in_scope_mappable": 0, "in_scope_mappable_not_degenerate": 0, "in_scope_unmapped": 0,
+        "in_scope_reasons": Counter(), "in_scope_exactness_failed": 0,
+        "out_of_scope_mappable": 0, "out_of_scope_unmapped": 0, "out_of_scope_reasons": Counter(),
+        "exactness_failed_all": 0, "cells_under_cr06": 0,
+        "shortcut_scanned_in_scope": 0, "shortcut_other_in_scope": 0, "shortcut_other_document_in_scope": 0,
+        "shortcut_scanned_all": 0, "shortcut_other_all": 0, "shortcut_other_document_all": 0,
+    }
+
+
+def analyse(repo_root: Path, pool: str = "dev") -> dict[str, Any]:
+    from d4s2.selection import in_scope  # imported here: selection imports this module
+
+    manifest = repo_root / "build" / "spike" / MANIFESTS[pool]
     rows = list(csv.DictReader(manifest.open("r", encoding="utf-8", newline="")))
-    cells: dict[str, dict[str, Any]] = {}
+    cells: dict[str, dict[str, Any]] = {f"{i}|{f}": _blank() for i in INDUSTRIES for f in FAMILIES}
     per_binder: dict[str, list[int]] = defaultdict(list)
-    first_six: Counter[str] = Counter()
     for row in rows:
         industry, seed = row["industry"], int(row["seed"])
         private = repo_root / "private" / f"{industry}_{seed}" / "sampled_world"
         assert sha256_file(private / "sampled_world.json") == row["world_sha256"]
         ctx = BinderContext(repo_root, industry, seed)
-        year = re.search(r"(\d{4})", ctx.tables["INV" if "INV" in ctx.tables else "ROLL"].period)
-        fiscal_year = year.group(1) if year else ""
-        binder_counts: Counter[str] = Counter()
         index = BinderIndex(ctx.binder)
+        exactness = {
+            (cell["family"], cell["cell"]): not (cell["formula_eq_gold"] and cell["cellmap_eq_gold"] and cell["displayed_eq_gold"])
+            for cell in pool_for_binder(repo_root, industry, seed, row["world_sha256"], row["pbc_file_map_sha256"])["cells"]
+        }
+        binder_counts: Counter[str] = Counter()
+        binder_scope: Counter[str] = Counter()
         for candidate in full_pool_candidates(repo_root, industry, seed):
             key = f"{industry}|{candidate['family']}"
-            c = cells.setdefault(key, {
-                "eligible": 0, "mappable": 0, "mappable_not_degenerate": 0, "unmapped": 0,
-                "reasons": Counter(), "unmapped_outside_fiscal_year": 0, "unmapped_inside_fiscal_year": 0,
-                "shortcut_other": 0, "shortcut_other_document": 0, "shortcut_including_operand_records": 0})
+            c = cells[key]
             c["eligible"] += 1
+            failed = exactness[(candidate["family"], candidate["target_cell"])]
+            c["exactness_failed_all"] += failed
+            scoped = in_scope(ctx, candidate)
+            c["in_scope" if scoped else "out_of_scope"] += 1
+            binder_scope[key] += scoped
+            if scoped:
+                c["in_scope_exactness_failed"] += failed
             try:
                 plan, _ = make_plan(ctx, candidate)
             except Unmapped as problem:
-                c["unmapped"] += 1
-                c["reasons"][problem.reason] += 1
-                if candidate["family"] != "AGGREGATE" or industry != "manufacturing":
-                    table = ctx.tables["INV"]
-                    invoice_date = table.by_number[int(re.sub(r"\D", "", candidate["target_cell"]))].cells["Invoice date"].value
-                    c["unmapped_outside_fiscal_year" if str(getattr(invoice_date, "year", "")) != fiscal_year
-                      else "unmapped_inside_fiscal_year"] += 1
+                if scoped:
+                    c["in_scope_unmapped"] += 1
+                    c["in_scope_reasons"][problem.reason] += 1
+                else:
+                    c["out_of_scope_unmapped"] += 1
+                    c["out_of_scope_reasons"][problem.reason] += 1
                 continue
-            c["mappable"] += 1
-            if plan.tag is None:
-                c["mappable_not_degenerate"] += 1
+            c["in_scope_mappable" if scoped else "out_of_scope_mappable"] += 1
+            if plan.tag is not None:
+                continue
+            if scoped:
+                c["in_scope_mappable_not_degenerate"] += 1
                 binder_counts[key] += 1
-                target_table = ctx.tables[plan.target_table]
-                found = index.hits(
-                    plan.key, candidate["gold_value"],
-                    (target_table.document, target_table.sheet, plan.target_row.number),
-                    {(ctx.tables[name].document, ctx.tables[name].sheet, row.number) for name, row in plan.true_rows})
-                c["shortcut_other"] += bool(found["other"])
-                sources = {(ctx.tables[name].document, ctx.tables[name].sheet) for name, _ in plan.true_rows}
-                sources.add((target_table.document, target_table.sheet))
-                c["shortcut_other_document"] += any(hit not in sources for hit in found["other"])
-                c["shortcut_including_operand_records"] += bool(found["including_operand_records"])
-        for key in {f"{industry}|{family}" for family in FAMILIES}:
-            per_binder[key].append(binder_counts[key])
-            first_six[key] += min(6, binder_counts[key])
+            target_table = ctx.tables[plan.target_table]
+            found = index.hits(
+                plan.key, candidate["gold_value"],
+                (target_table.document, target_table.sheet, plan.target_row.number),
+                {(ctx.tables[name].document, ctx.tables[name].sheet, true_row.number) for name, true_row in plan.true_rows})
+            sources = {(ctx.tables[name].document, ctx.tables[name].sheet) for name, _ in plan.true_rows}
+            sources.add((target_table.document, target_table.sheet))
+            other_document = any(hit not in sources for hit in found["other"])
+            c["shortcut_scanned_all"] += 1
+            c["shortcut_other_all"] += bool(found["other"])
+            c["shortcut_other_document_all"] += other_document
+            if scoped:
+                c["shortcut_scanned_in_scope"] += 1
+                c["shortcut_other_in_scope"] += bool(found["other"])
+                c["shortcut_other_document_in_scope"] += other_document
+        for key in cells:
+            if key.startswith(industry + "|"):
+                per_binder[key].append(binder_counts[key])
+                cells[key]["cells_under_cr06"] += min(PER_BINDER_FAMILY_CAP, binder_scope[key])
         print(f"analysed {industry} {seed}", flush=True)
-    out = {}
+    out: dict[str, Any] = {"pool": pool, "binders": len(rows), "cells": {}}
     for key, c in cells.items():
-        counts = per_binder[key]
-        out[key] = {
-            **{k: v for k, v in c.items() if k != "reasons"}, "reasons": dict(c["reasons"]),
-            "mappable_not_degenerate_per_binder": {
+        counts = per_binder[key] or [0]
+        out["cells"][key] = {
+            **{k: v for k, v in c.items() if not isinstance(v, Counter)},
+            "in_scope_reasons": dict(c["in_scope_reasons"]), "out_of_scope_reasons": dict(c["out_of_scope_reasons"]),
+            "in_scope_mappable_not_degenerate_per_binder": {
                 "mean": round(statistics.mean(counts), 2), "min": min(counts), "max": max(counts)},
-            "binders_with_fewer_than_6": sum(1 for n in counts if n < 6),
-            "cells_if_first_six_mappable_per_binder": first_six[key],
+            "binders_with_fewer_than_6_in_scope_mappable": sum(1 for n in counts if n < PER_BINDER_FAMILY_CAP),
         }
+    cs = list(out["cells"].values())
+    out["criterion"] = {
+        "in_scope_value_mismatches": sum(c["in_scope_reasons"].get("OPERAND_VALUE_MISMATCH", 0)
+                                         + c["in_scope_reasons"].get("OPERAND_COUNT_MISMATCH", 0) for c in cs),
+        "in_scope_exactness_failed": sum(c["in_scope_exactness_failed"] for c in cs),
+        "in_scope_display_failures": sum(c["in_scope_unmapped"] for c in cs),
+        "all_exactness_failed": sum(c["exactness_failed_all"] for c in cs),
+    }
+    out["criterion"]["confirmed"] = (out["criterion"]["in_scope_value_mismatches"] == 0
+                                     and out["criterion"]["in_scope_exactness_failed"] == 0
+                                     and out["criterion"]["in_scope_display_failures"] == 0)
     return out
 
 
-def render(result: dict[str, Any]) -> str:
-    lines = ["# P-GEN-1 C1: how many eligible cells can be given a displayed-operand pack (DEV, counts only)", "",
-             "Information for the coordinator. Part B's kept set is unchanged. All structurally eligible cells (per-binder cap lifted) are "
-             "run through the same display check as the packs. \"Mappable\" means the declared operands are displayed under the numeric rule "
-             "(CR-03); the degenerate ARITHMETIC tag follows CR-04.", "",
-             "| Industry | Family | Eligible | Mappable | Mappable, not degenerate | Unmapped | NO_OPERAND_RECORD | OPERAND_VALUE_MISMATCH | OPERAND_COUNT_MISMATCH | "
-             "Mappable-not-degenerate per binder (mean / min / max) | Binders with < 6 | Cells if the first six MAPPABLE per binder were kept |",
-             "|---|---|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|"]
-    for key, c in result.items():
+def render(result: dict[str, Any], title: str) -> str:
+    cells = result["cells"]
+    lines = [f"# {title}", "",
+             "Counts only. Part B's kept set is unchanged by this analysis. All structurally eligible cells (per-binder cap lifted) are run through "
+             "the display check used for the packs (CR-03) and split by the CR-06 fiscal-year scope. \"Mappable\" means the declared operands are "
+             "displayed under the numeric rule; the degenerate ARITHMETIC tag follows CR-04. Exactness compares formula, generator cell map and "
+             "delivered cell with the world value (exact `Decimal` equality).", "",
+             f"Binders: {result['binders']}.", "",
+             "| Industry | Family | Eligible | In scope (CR-06) | Out of scope | In scope: mappable | In scope: mappable, not degenerate | In scope: unmapped | "
+             "In scope: NO_OPERAND_RECORD | In scope: VALUE or COUNT mismatch | In scope: exactness failures | Cells kept under CR-06 | "
+             "In-scope mappable-not-degenerate per binder (mean / min / max) | Binders with < 6 |",
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|"]
+    for key, c in cells.items():
         industry, family = key.split("|")
-        r, p = c["reasons"], c["mappable_not_degenerate_per_binder"]
-        lines.append(f"| {industry} | {family} | {c['eligible']} | {c['mappable']} | {c['mappable_not_degenerate']} | {c['unmapped']} | "
-                     f"{r.get('NO_OPERAND_RECORD', 0)} | {r.get('OPERAND_VALUE_MISMATCH', 0)} | {r.get('OPERAND_COUNT_MISMATCH', 0)} | "
-                     f"{p['mean']} / {p['min']} / {p['max']} | {c['binders_with_fewer_than_6']} | {c['cells_if_first_six_mappable_per_binder']} |")
+        r, p = c["in_scope_reasons"], c["in_scope_mappable_not_degenerate_per_binder"]
+        mism = r.get("OPERAND_VALUE_MISMATCH", 0) + r.get("OPERAND_COUNT_MISMATCH", 0)
+        lines.append(f"| {industry} | {family} | {c['eligible']} | {c['in_scope']} | {c['out_of_scope']} | {c['in_scope_mappable']} | "
+                     f"{c['in_scope_mappable_not_degenerate']} | {c['in_scope_unmapped']} | {r.get('NO_OPERAND_RECORD', 0)} | {mism} | "
+                     f"{c['in_scope_exactness_failed']} | {c['cells_under_cr06']} | {p['mean']} / {p['min']} / {p['max']} | "
+                     f"{c['binders_with_fewer_than_6_in_scope_mappable']} |")
+    lines += ["", "Out-of-scope cells (invoice date outside the audited fiscal year), for contrast:", "",
+              "| Industry | Family | Out of scope | Out of scope: mappable | Out of scope: unmapped | of which NO_OPERAND_RECORD |",
+              "|---|---|---:|---:|---:|---:|"]
+    for key, c in cells.items():
+        industry, family = key.split("|")
+        if c["out_of_scope"]:
+            lines.append(f"| {industry} | {family} | {c['out_of_scope']} | {c['out_of_scope_mappable']} | {c['out_of_scope_unmapped']} | "
+                         f"{c['out_of_scope_reasons'].get('NO_OPERAND_RECORD', 0)} |")
     lines += ["", "Shortcut rate (CR-02 definition, see `PACK_FUNNEL_DEV.md`) over the mappable, not degenerate cells of the whole eligible pool:", "",
-              "| Industry | Family | Mappable, not degenerate | Shortcut: other record | rate | of which in a different document or sheet | rate | Shortcut: incl. operand records | rate |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for key, c in result.items():
+              "| Industry | Family | Scope | Cells scanned | Shortcut: other record | rate | of which in a different document or sheet | rate |",
+              "|---|---|---|---:|---:|---:|---:|---:|"]
+    for key, c in cells.items():
         industry, family = key.split("|")
-        n = c["mappable_not_degenerate"] or 1
-        lines.append(f"| {industry} | {family} | {c['mappable_not_degenerate']} | {c['shortcut_other']} | {100 * c['shortcut_other'] / n:.1f}% | "
-                     f"{c['shortcut_other_document']} | {100 * c['shortcut_other_document'] / n:.1f}% | "
-                     f"{c['shortcut_including_operand_records']} | {100 * c['shortcut_including_operand_records'] / n:.1f}% |")
-    lines += ["", "Unmapped revenue cells by the fiscal year of their invoice date (the register of the year ended December 31, 2025 also lists "
-              "invoices dated in the prior and the next year):", "",
-              "| Industry | Family | Unmapped, invoice date outside the fiscal year | Unmapped, invoice date inside the fiscal year |", "|---|---|---:|---:|"]
-    for key, c in result.items():
-        industry, family = key.split("|")
-        if c["unmapped"] and (industry, family) != ("manufacturing", "AGGREGATE"):
-            lines.append(f"| {industry} | {family} | {c['unmapped_outside_fiscal_year']} | {c['unmapped_inside_fiscal_year']} |")
+        for scope, tag in (("in scope", "in_scope"), ("all", "all")):
+            n = c[f"shortcut_scanned_{tag}"]
+            if n:
+                lines.append(f"| {industry} | {family} | {scope} | {n} | {c[f'shortcut_other_{tag}']} | "
+                             f"{100 * c[f'shortcut_other_{tag}'] / n:.1f}% | {c[f'shortcut_other_document_{tag}']} | "
+                             f"{100 * c[f'shortcut_other_document_{tag}'] / n:.1f}% |")
     lines.append("")
     return "\n".join(lines)
 
@@ -141,11 +194,18 @@ def render(result: dict[str, Any]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
-    root = parser.parse_args().repo_root.resolve()
-    result = analyse(root)
-    write_text(root / "build" / "spike" / "MAPPABLE_POOL_DEV.json", json.dumps(result, indent=2, sort_keys=True) + "\n")
-    write_text(root / "build" / "spike" / "MAPPABLE_POOL_DEV.md", render(result))
-    print(render(result))
+    parser.add_argument("--pool", choices=("dev", "confirm"), default="dev")
+    args = parser.parse_args()
+    root = args.repo_root.resolve()
+    result = analyse(root, args.pool)
+    spike = root / "build" / "spike"
+    name = args.pool.upper()
+    write_text(spike / f"MAPPABLE_POOL_{name}.json", json.dumps(result, indent=2, sort_keys=True) + "\n")
+    if args.pool == "dev":
+        write_text(spike / "MAPPABLE_POOL_DEV.md",
+                   render(result, "P-GEN-1: how many eligible cells can be given a displayed-operand pack (DEV, by CR-06 scope)"))
+    print(render(result, f"MAPPABLE POOL {name}"))
+    print(json.dumps(result["criterion"]))
 
 
 if __name__ == "__main__":

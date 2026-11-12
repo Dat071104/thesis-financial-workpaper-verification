@@ -3,9 +3,9 @@
     "dev"
   ],
   "counts_by_range": {
-    "dev": 24
+    "dev": 44
   },
-  "manifests_found": 24,
+  "manifests_found": 44,
   "registered_range_retry_collisions": 0,
   "violations": []
 }

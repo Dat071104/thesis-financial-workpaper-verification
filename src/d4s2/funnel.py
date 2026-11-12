@@ -23,11 +23,13 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
 
 
-def compute(repo_root: Path) -> dict[str, Any]:
+def compute(repo_root: Path, label: str = "dev") -> dict[str, Any]:
+    """Funnel for one pack label: ``dev`` (Part B's original selection), ``dev_cr06`` or ``confirm_cr06``."""
     private = repo_root / "private"
-    kept_rows = read_jsonl(private / "PART_B_TARGETS_DEV.jsonl")
-    built = read_jsonl(private / "PACK_GOLD_DEV.jsonl")
-    unmapped = read_jsonl(private / "PACK_UNMAPPED_DEV.jsonl")
+    suffix = label.upper()
+    kept_rows = read_jsonl(private / ("PART_B_TARGETS_DEV.jsonl" if label == "dev" else f"KEPT_{suffix}.jsonl"))
+    built = read_jsonl(private / f"PACK_GOLD_{suffix}.jsonl")
+    unmapped = read_jsonl(private / f"PACK_UNMAPPED_{suffix}.jsonl")
     cells: dict[str, dict[str, Any]] = {}
     for industry in INDUSTRIES:
         for family in FAMILIES:
@@ -93,13 +95,10 @@ def compute(repo_root: Path) -> dict[str, Any]:
     return out
 
 
-def render(result: dict[str, Any]) -> str:
-    lines = ["# P-GEN-1 C1: pack funnel and shortcut rates (DEV, counts only)", "",
-             "Part B's kept cells (first six eligible per family per binder; not widened, not replaced) "
-             "are taken through pack building. `BUILDER_UNMAPPED` cells are counted by reason and never dropped silently. "
-             "`ARITHMETIC_DEGENERATE` packs (all non-gross components zero) are built but do not count toward the family bar.",
-             "", "## Funnel", "",
-             "| Industry | Family | Part B kept | Packs built | of which ARITHMETIC_DEGENERATE | Built and counting toward the bar | BUILDER_UNMAPPED | "
+def render_section(result: dict[str, Any], title: str, intro: str, kept_header: str) -> list[str]:
+    lines = [f"## {title}", "", intro,
+             "", "### Funnel", "",
+             f"| Industry | Family | {kept_header} | Packs built | of which ARITHMETIC_DEGENERATE | Built and counting toward the bar | BUILDER_UNMAPPED | "
              "NO_OPERAND_RECORD | OPERAND_VALUE_MISMATCH | OPERAND_COUNT_MISMATCH | TARGET_ROW_UNREADABLE |",
              "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     totals = Counter()
@@ -113,7 +112,7 @@ def render(result: dict[str, Any]) -> str:
             totals[name] += c[name]
     lines.append(f"| **all** | | {totals['kept']} | {totals['built']} | {totals['built_degenerate']} | "
                  f"{totals['counting_toward_bar']} | {totals['unmapped']} | | | | |")
-    lines += ["", "## Shortcut rate (CR-02): another delivered record with the same key shows the gold value exactly", "",
+    lines += ["", "### Shortcut rate (CR-02): another delivered record with the same key shows the gold value exactly", "",
               "Scanned: every worksheet of every `.xlsx` file in the delivered binder. A record is a worksheet row holding the key "
               "(invoice number or SKU) in a text cell and the gold value in a numeric cell (exact `Decimal` equality). "
               "\"Other\" excludes the target row and the declared operand records; \"incl. operand records\" excludes only the target row "
@@ -134,7 +133,7 @@ def render(result: dict[str, Any]) -> str:
             industry, family = key.split("|")
             lines.append(f"- {industry} {family}: " + "; ".join(f"{src} ({n})" for src, n in c["shortcut_sources"].items()))
     lines += ["", f"Cells that could not be scanned (target row unreadable): {result['unscannable_cells']}.", "",
-              "## Pack composition and caveats", "",
+              "### Pack composition and caveats", "",
               "| Industry | Family | True records per pack (count of packs) | Packs with several same-key operand rows (COPY) | Formula cells shown | of which operand cells | Operands via rounded display |",
               "|---|---|---|---:|---:|---:|---:|"]
     for key, c in result["cells"].items():
@@ -143,18 +142,39 @@ def render(result: dict[str, Any]) -> str:
         lines.append(f"| {industry} | {family} | {composition} | {c['same_key_rows_gt1']} | {c['formula_cells_shown']} | "
                      f"{c['formula_operand_cells_shown']} | {c['displayed_rounded']} |")
     lines.append("")
-    return "\n".join(lines)
+    return lines
+
+
+def render_document(original: dict[str, Any], cr06: dict[str, Any]) -> str:
+    head = ["# P-GEN-1 C1: pack funnels and shortcut rates (DEV, counts only)", "",
+            "Two funnels are kept. **A** is the original selection (Part B's first six eligible cells per family per binder). "
+            "**B** is the CR-06 selection (first six eligible cells whose invoice date, or for inventory SKUs the register period, lies inside "
+            "the audited fiscal year stated in the register's period label). CR-06 is a value-blind scope rule; it was adopted on the DEV binders "
+            "after funnel A had shown that the first six invoices by number are prior-year invoices with no displayed operand records. "
+            "By the owner's decision, A is the PRIMARY analysis and alone determines the Phase C outcome label; B is a SECONDARY sensitivity analysis "
+            "(what would move the label up), and any PASS/NARROW difference between A and B rests on CR-06. The confirmation of CR-06 on untouched "
+            "binders is in `CONFIRM_POOL_CR06.md`. "
+            "`BUILDER_UNMAPPED` cells are counted by reason and never dropped silently; `ARITHMETIC_DEGENERATE` packs (all non-gross components zero) "
+            "are built but do not count toward the family bar.", ""]
+    section_a = render_section(original, "A. Original selection (PRIMARY: alone determines the Phase C label)",
+                               "Part B's kept cells, not widened, not replaced.", "Part B kept")
+    section_b = render_section(cr06, "B. CR-06 selection (SECONDARY sensitivity analysis only)",
+                               "Same builder, same rules; only the eligibility of a target changed (first six eligible inside the audited fiscal year).",
+                               "CR-06 kept")
+    return "\n".join(head + section_a + section_b)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
     root = parser.parse_args().repo_root.resolve()
-    result = compute(root)
+    original, cr06 = compute(root, "dev"), compute(root, "dev_cr06")
     spike = root / "build" / "spike"
-    write_text(spike / "PACK_FUNNEL_DEV.json", json.dumps(result, indent=2, sort_keys=True) + "\n")
-    write_text(spike / "PACK_FUNNEL_DEV.md", render(result))
-    print(render(result))
+    write_text(spike / "PACK_FUNNEL_DEV.json", json.dumps(original, indent=2, sort_keys=True) + "\n")
+    write_text(spike / "PACK_FUNNEL_DEV_CR06.json", json.dumps(cr06, indent=2, sort_keys=True) + "\n")
+    document = render_document(original, cr06)
+    write_text(spike / "PACK_FUNNEL_DEV.md", document)
+    print(document)
 
 
 if __name__ == "__main__":

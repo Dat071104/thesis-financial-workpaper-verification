@@ -1,11 +1,15 @@
-r"""Build packs for Part B's kept cells on the 20 DEV binders (or the 4 example binders).
+r"""Build packs for the kept cells of a pool (20 DEV binders, CONFIRM binders, or the 4 example binders).
 
     set PYTHONUTF8=1 && set PYTHONPATH=src
-    _upstream\fab\.venv\Scripts\python.exe -m d4s2.pack_run            # 20 DEV binders
-    _upstream\fab\.venv\Scripts\python.exe -m d4s2.pack_run --examples # 4 example binders
+    python -m d4s2.pack_run                                  # DEV, original selection (Part B's kept cells)
+    python -m d4s2.pack_run --selection cr06                 # DEV, CR-06 fiscal-year scope
+    python -m d4s2.pack_run --pool confirm --selection cr06  # CONFIRM pool, CR-06 scope
+    python -m d4s2.pack_run --examples                       # 4 example binders (not part of the CR-06 work)
 
-Payloads go to ``spike_out/packs/{dev,examples}/``; gold and unmapped reasons go to ``private/``;
-payload hashes go to ``build/spike/``.  Funnel and shortcut counts are in ``d4s2.funnel``.
+Payloads go to ``spike_out/packs/<label>/`` (label: dev, dev_cr06, confirm_cr06, confirm_original,
+examples); gold, unmapped reasons and kept cells go to ``private/``; payload hashes of the DEV labels
+go to ``build/spike/``.  Funnel and shortcut counts are in ``d4s2.funnel``.  ``--examples`` rewrites
+``build/spike/solver_brief_examples/`` and is not rerun in the CR-06 work.
 """
 
 from __future__ import annotations
@@ -25,6 +29,7 @@ from d4s2.mappable_pool import full_pool_candidates
 from d4s2.pack_checks import verify_pack
 from d4s2.packs import BinderContext, Unmapped, build_one, make_plan, stable_hash
 from d4s2.part_a import INDUSTRIES
+from d4s2.selection import manifest_binders, select
 
 
 def payload_text(payload: dict[str, Any]) -> str:
@@ -62,9 +67,28 @@ def example_candidates(repo_root: Path) -> dict[tuple[str, int], list[dict[str, 
     return grouped
 
 
-def run(repo_root: Path, examples: bool = False, write: bool = True) -> dict[str, Any]:
-    label = "examples" if examples else "dev"
-    grouped = example_candidates(repo_root) if examples else dev_candidates(repo_root)
+MANIFESTS = {"dev": "WORLD_MANIFEST_DEV.csv", "confirm": "WORLD_MANIFEST_CONFIRM.csv"}
+
+
+def label_for(pool: str, selection: str, examples: bool) -> str:
+    if examples:
+        return "examples"
+    return "dev" if (pool, selection) == ("dev", "original") else f"{pool}_{selection}"
+
+
+def pool_candidates(repo_root: Path, pool: str, selection: str) -> dict[tuple[str, int], list[dict[str, Any]]]:
+    if (pool, selection) == ("dev", "original"):
+        return dev_candidates(repo_root)  # Part B's committed selection, read back from the private targets
+    grouped = {}
+    for industry, seed in manifest_binders(repo_root, MANIFESTS[pool]):
+        grouped[(industry, seed)] = select(repo_root, BinderContext(repo_root, industry, seed), selection == "cr06")
+    return grouped
+
+
+def run(repo_root: Path, examples: bool = False, write: bool = True,
+        pool: str = "dev", selection: str = "original") -> dict[str, Any]:
+    label = label_for(pool, selection, examples)
+    grouped = example_candidates(repo_root) if examples else pool_candidates(repo_root, pool, selection)
     built, unmapped = [], []
     for (industry, seed), candidates in sorted(grouped.items()):
         ctx = BinderContext(repo_root, industry, seed)
@@ -93,10 +117,14 @@ def run(repo_root: Path, examples: bool = False, write: bool = True) -> dict[str
                    "".join(json.dumps(r["gold"], sort_keys=True) + "\n" for r in built))
         write_text(private / f"PACK_UNMAPPED_{suffix}.jsonl",
                    "".join(json.dumps(r, sort_keys=True) + "\n" for r in unmapped))
-        if not examples:
-            write_text(repo_root / "build" / "spike" / "PACKS_DEV_HASHES.csv",
+        if not examples and label != "dev":
+            kept = [c for _, candidates in sorted(grouped.items()) for c in candidates]
+            write_text(private / f"KEPT_{suffix}.jsonl", "".join(json.dumps(c, sort_keys=True) + "\n" for c in kept))
+        if label in ("dev", "dev_cr06"):
+            name = "PACKS_DEV_HASHES.csv" if label == "dev" else "PACKS_DEV_CR06_HASHES.csv"
+            write_text(repo_root / "build" / "spike" / name,
                        "pack_id,payload_sha256\n" + "".join(f"{p},{d}\n" for p, d in sorted(hashes)))
-        else:
+        if examples:
             brief = repo_root / "build" / "spike" / "solver_brief_examples"
             if brief.exists():
                 shutil.rmtree(brief)
@@ -112,9 +140,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--examples", action="store_true")
+    parser.add_argument("--pool", choices=("dev", "confirm"), default="dev")
+    parser.add_argument("--selection", choices=("original", "cr06"), default="original")
     args = parser.parse_args()
-    result = run(args.repo_root.resolve(), examples=args.examples)
-    print(f"built {len(result['built'])}, unmapped {len(result['unmapped'])}")
+    result = run(args.repo_root.resolve(), examples=args.examples, pool=args.pool, selection=args.selection)
+    print(f"{result['label']}: built {len(result['built'])}, unmapped {len(result['unmapped'])}")
 
 
 if __name__ == "__main__":

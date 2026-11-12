@@ -1,0 +1,176 @@
+{
+  "cells": {
+    "manufacturing|AGGREGATE": {
+      "built": 57,
+      "built_degenerate": 0,
+      "counting_toward_bar": 57,
+      "displayed_rounded": 0,
+      "formula_cells_shown": 0,
+      "formula_operand_cells_shown": 0,
+      "kept": 57,
+      "same_key_rows_gt1": 0,
+      "scanned": 57,
+      "shortcut_including_operand_records": 1,
+      "shortcut_other": 1,
+      "shortcut_other_document": 1,
+      "shortcut_sources": {
+        "pbc_package/inventory/Raw-material and purchased-component cost support.xlsx | Raw-material and": 1
+      },
+      "true_records_per_pack": {
+        "2": 53,
+        "3": 2,
+        "5": 1,
+        "6": 1
+      },
+      "unmapped": 0,
+      "unmapped_reasons": {
+        "NO_OPERAND_RECORD": 0,
+        "OPERAND_COUNT_MISMATCH": 0,
+        "OPERAND_VALUE_MISMATCH": 0,
+        "TARGET_ROW_UNREADABLE": 0
+      }
+    },
+    "manufacturing|ARITHMETIC": {
+      "built": 60,
+      "built_degenerate": 12,
+      "counting_toward_bar": 48,
+      "displayed_rounded": 0,
+      "formula_cells_shown": 0,
+      "formula_operand_cells_shown": 0,
+      "kept": 60,
+      "same_key_rows_gt1": 0,
+      "scanned": 60,
+      "shortcut_including_operand_records": 60,
+      "shortcut_other": 60,
+      "shortcut_other_document": 60,
+      "shortcut_sources": {
+        "pbc_package/documents/Complete Journal Entry Population.xlsx | Complete Journal Entry": 60
+      },
+      "true_records_per_pack": {
+        "2": 60
+      },
+      "unmapped": 0,
+      "unmapped_reasons": {
+        "NO_OPERAND_RECORD": 0,
+        "OPERAND_COUNT_MISMATCH": 0,
+        "OPERAND_VALUE_MISMATCH": 0,
+        "TARGET_ROW_UNREADABLE": 0
+      }
+    },
+    "manufacturing|COPY": {
+      "built": 60,
+      "built_degenerate": 0,
+      "counting_toward_bar": 60,
+      "displayed_rounded": 0,
+      "formula_cells_shown": 0,
+      "formula_operand_cells_shown": 0,
+      "kept": 60,
+      "same_key_rows_gt1": 0,
+      "scanned": 60,
+      "shortcut_including_operand_records": 60,
+      "shortcut_other": 60,
+      "shortcut_other_document": 60,
+      "shortcut_sources": {
+        "pbc_package/revenue/Complete annual revenue detail.xlsx | Annual Revenue Detail": 60
+      },
+      "true_records_per_pack": {
+        "1": 60
+      },
+      "unmapped": 0,
+      "unmapped_reasons": {
+        "NO_OPERAND_RECORD": 0,
+        "OPERAND_COUNT_MISMATCH": 0,
+        "OPERAND_VALUE_MISMATCH": 0,
+        "TARGET_ROW_UNREADABLE": 0
+      }
+    },
+    "staffing_services|AGGREGATE": {
+      "built": 60,
+      "built_degenerate": 0,
+      "counting_toward_bar": 60,
+      "displayed_rounded": 0,
+      "formula_cells_shown": 0,
+      "formula_operand_cells_shown": 0,
+      "kept": 60,
+      "same_key_rows_gt1": 0,
+      "scanned": 60,
+      "shortcut_including_operand_records": 60,
+      "shortcut_other": 60,
+      "shortcut_other_document": 60,
+      "shortcut_sources": {
+        "pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx | Billing Reconciliation": 60,
+        "pbc_package/revenue/Complete annual revenue detail.xlsx | Complete annual revenue detail": 60
+      },
+      "true_records_per_pack": {
+        "2": 11,
+        "3": 14,
+        "4": 15,
+        "5": 13,
+        "6": 7
+      },
+      "unmapped": 0,
+      "unmapped_reasons": {
+        "NO_OPERAND_RECORD": 0,
+        "OPERAND_COUNT_MISMATCH": 0,
+        "OPERAND_VALUE_MISMATCH": 0,
+        "TARGET_ROW_UNREADABLE": 0
+      }
+    },
+    "staffing_services|ARITHMETIC": {
+      "built": 60,
+      "built_degenerate": 60,
+      "counting_toward_bar": 0,
+      "displayed_rounded": 0,
+      "formula_cells_shown": 0,
+      "formula_operand_cells_shown": 0,
+      "kept": 60,
+      "same_key_rows_gt1": 0,
+      "scanned": 60,
+      "shortcut_including_operand_records": 60,
+      "shortcut_other": 60,
+      "shortcut_other_document": 60,
+      "shortcut_sources": {
+        "pbc_package/documents/Complete Journal Entry Population.xlsx | Complete Journal Entry": 60,
+        "pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx | Billing Reconciliation": 60
+      },
+      "true_records_per_pack": {
+        "2": 60
+      },
+      "unmapped": 0,
+      "unmapped_reasons": {
+        "NO_OPERAND_RECORD": 0,
+        "OPERAND_COUNT_MISMATCH": 0,
+        "OPERAND_VALUE_MISMATCH": 0,
+        "TARGET_ROW_UNREADABLE": 0
+      }
+    },
+    "staffing_services|COPY": {
+      "built": 60,
+      "built_degenerate": 0,
+      "counting_toward_bar": 60,
+      "displayed_rounded": 0,
+      "formula_cells_shown": 0,
+      "formula_operand_cells_shown": 0,
+      "kept": 60,
+      "same_key_rows_gt1": 48,
+      "scanned": 60,
+      "shortcut_including_operand_records": 60,
+      "shortcut_other": 48,
+      "shortcut_other_document": 0,
+      "shortcut_sources": {
+        "pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx | Approved Assignment Time": 48
+      },
+      "true_records_per_pack": {
+        "1": 60
+      },
+      "unmapped": 0,
+      "unmapped_reasons": {
+        "NO_OPERAND_RECORD": 0,
+        "OPERAND_COUNT_MISMATCH": 0,
+        "OPERAND_VALUE_MISMATCH": 0,
+        "TARGET_ROW_UNREADABLE": 0
+      }
+    }
+  },
+  "unscannable_cells": 0
+}
