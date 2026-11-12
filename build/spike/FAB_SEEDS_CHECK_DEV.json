@@ -1,0 +1,11 @@
+{
+  "allowed": [
+    "dev"
+  ],
+  "counts_by_range": {
+    "dev": 40
+  },
+  "manifests_found": 40,
+  "registered_range_retry_collisions": 0,
+  "violations": []
+}

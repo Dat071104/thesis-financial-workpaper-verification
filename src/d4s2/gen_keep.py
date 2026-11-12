@@ -16,15 +16,23 @@ from financial_audit_bench.synthetic_binders import fsm
 from financial_audit_bench.synthetic_binders.models import SyntheticBinderConfig
 from financial_audit_bench.synthetic_binders.utils import write_json
 
+from d4s2.seeds import require_allowed_seed
+
 
 def run_synthetic_binder_keep(
-    config: SyntheticBinderConfig, private_root: Path
+    config: SyntheticBinderConfig,
+    private_root: Path,
+    allowed_seed_ranges: tuple[str, ...] = ("dev",),
 ) -> dict[str, Any]:
     """Generate one binder and move the hidden world out of its delivered folder.
 
     Existing output and private directories are refused so a retry cannot silently
     overwrite an earlier world or binder.  The caller must supply separate paths.
+    The seed must lie in ``allowed_seed_ranges`` (default: the DEV range only) and none
+    of its FAB retry seeds may fall in another registered range; checked before any
+    file is written (added by the builder, see build/spike/DEVIATIONS.md).
     """
+    require_allowed_seed(config.seed, allowed_seed_ranges)
     run_dir = Path(config.output_dir)
     private_root = Path(private_root)
     private_dir = private_root / f"{config.business_type}_{config.seed}"
