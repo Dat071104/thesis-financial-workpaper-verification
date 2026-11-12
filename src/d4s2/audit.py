@@ -235,9 +235,11 @@ def main() -> None:
             rows.append(",".join([run, r["pack_id"], r["industry"], r["family"], r["tag"] or "", r["class"],
                                   '"' + (r["sub"] or "") + '"']) + chr(10))
     write_text(spike / "SOLVABILITY_PER_PACK.csv", "".join(rows))  # no gold values: pack ids are opaque
-    for run, audited in audits.items():  # the solver's raw answers (they hold no gold) for reproducibility
+    # The solver's raw answers equal the gold on every SOLVED_MATCH pack, so they are
+    # gold-equivalent (and would unseal the human-audit key). Keep them under private/ only.
+    for run, audited in audits.items():
         raw = (root / "spike_out" / "answers" / f"{RUNS[run]}.jsonl").read_text(encoding="utf-8")
-        write_text(spike / "solver_answers" / f"{run}.jsonl", raw)
+        write_text(root / "private" / "solver_answers" / f"{run}.jsonl", raw)
     text = render(audits, summaries, solver_hash)
     write_text(spike / "SOLVABILITY.md", text)
     print(text)
