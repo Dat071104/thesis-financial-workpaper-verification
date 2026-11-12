@@ -299,7 +299,8 @@ def _write_text(path: Path, text: str) -> None:
     os.replace(temporary, path)
 
 
-def run_part_b(repo_root: Path) -> dict[str, Any]:
+def run_part_b(repo_root: Path, out_dir: Path | None = None) -> dict[str, Any]:
+    """Run Part B; ``out_dir`` (builder addition) redirects the three outputs for a clean re-run."""
     manifest_path = repo_root / "build" / "spike" / "WORLD_MANIFEST_DEV.csv"
     with manifest_path.open("r", encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -326,9 +327,9 @@ def run_part_b(repo_root: Path) -> dict[str, Any]:
     if len(all_candidates) != len({(c["industry"], c["seed"], c["target_path"], c["target_sheet"], c["target_cell"]) for c in all_candidates}):
         raise AssertionError("duplicate target across binders")
 
-    private_path = repo_root / "private" / "PART_B_TARGETS_DEV.jsonl"
+    private_path = (out_dir or repo_root / "private") / "PART_B_TARGETS_DEV.jsonl"
     _write_text(private_path, "".join(json.dumps(c, sort_keys=True) + "\n" for c in all_candidates))
-    inventory_path = repo_root / "build" / "spike" / "LINEAGE_INVENTORY_DEV.csv"
+    inventory_path = (out_dir or repo_root / "build" / "spike") / "LINEAGE_INVENTORY_DEV.csv"
     fieldnames = ("seed", "industry", "path", "family", "cell_map_count", "line_map_count", "delivery")
     buffer = io.StringIO(newline="")
     writer = csv.DictWriter(buffer, fieldnames=fieldnames)
@@ -361,15 +362,17 @@ def run_part_b(repo_root: Path) -> dict[str, Any]:
     lines.append(f"{sum(unlinked.values())} file entries have neither a cell map nor a line map, across {len(unlinked)} distinct paths. They are excluded from exact-answer candidates:")
     lines.extend(f"- `{path}` ({count} file-map entries across 20 binders)" for path, count in sorted(unlinked.items()))
     lines.extend(["", "Private per-cell answer values, world links, and operands are in `private/PART_B_TARGETS_DEV.jsonl`; they must not enter a model-visible pack.", ""])
-    _write_text(repo_root / "build" / "spike" / "COVERAGE.md", "\n".join(lines))
+    _write_text((out_dir or repo_root / "build" / "spike") / "COVERAGE.md", "\n".join(lines))
     return {"candidates": len(all_candidates), "kept": kept, "eligible": eligibility, "unlinked": len(unlinked)}
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--out-dir", type=Path, default=None,
+                        help="write targets JSONL, lineage CSV and COVERAGE.md here instead of private/ and build/spike/")
     args = parser.parse_args()
-    result = run_part_b(args.repo_root.resolve())
+    result = run_part_b(args.repo_root.resolve(), args.out_dir.resolve() if args.out_dir else None)
     print(f"Part B verified {result['candidates']} exact cells across 20 DEV binders")
 
 

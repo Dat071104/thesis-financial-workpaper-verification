@@ -55,3 +55,90 @@ Eligibility uses record counts, IDs, and mapped field presence; it does not use 
 - `planning/Financial Audit Planning Inputs.txt` (20 file-map entries across 20 binders)
 
 Private per-cell answer values, world links, and operands are in `private/PART_B_TARGETS_DEV.jsonl`; they must not enter a model-visible pack.
+
+<!-- BEGIN BUILDER ADDITION (Phase 0): full-pool exactness, funnel, per-binder statistics -->
+
+## Builder addition (Phase 0): full eligible pool, not only the kept cells
+
+Everything below was added by the builder after Parts A and B were committed. The selection rule above is unchanged (first 6 per family per binder). The three templates were run over **all** structurally eligible cells on the 20 DEV binders. For each cell, three values are compared with the retained-world value by exact `Decimal` equality (no tolerance): the independent formula, the generator's `cell_map` value, and the value read from the delivered workbook cell.
+
+Eligible counts here equal the table above: **True**. First-six selection equals Part B's target file: **identical**.
+
+| Industry | Family | Eligible | Formula != world | cell_map != world | Displayed != world | Displayed cells that are formulas | Kept | Kept that fail any check |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| manufacturing | COPY | 3965 | 0 | 0 | 0 | 0 | 60 | 0 |
+| manufacturing | AGGREGATE | 93 | 0 | 0 | 0 | 0 | 57 | 0 |
+| manufacturing | ARITHMETIC | 3965 | 0 | 0 | 0 | 0 | 60 | 0 |
+| staffing_services | COPY | 3772 | 0 | 0 | 0 | 0 | 60 | 0 |
+| staffing_services | AGGREGATE | 2087 | 0 | 0 | 0 | 0 | 60 | 0 |
+| staffing_services | ARITHMETIC | 3772 | 0 | 0 | 0 | 0 | 60 | 0 |
+
+COPY is a **tautology at world level**: its formula reads the same world field it is compared with, so `Formula != world` is 0 by construction. Its only independent checks are the `cell_map` and displayed-cell columns. The real independence of COPY must come from Part C: the operand must be a *displayed* record other than the masked target.
+
+### Per-binder statistics (10 DEV binders per industry)
+
+| Industry | Family | Eligible per binder (mean / min / max) | Kept per binder (mean / min / max) | Binders with < 6 eligible | Binders with 0 eligible | Operands per kept cell (mean / min / max) |
+|---|---|---|---|---:|---:|---|
+| manufacturing | COPY | 396.5 / 342 / 438 | 6 / 6 / 6 | 0 | 0 | 1 / 1 / 1 |
+| manufacturing | AGGREGATE | 9.3 / 4 / 15 | 5.7 / 4 / 6 | 2 | 0 | 2.158 / 2 / 6 |
+| manufacturing | ARITHMETIC | 396.5 / 342 / 438 | 6 / 6 / 6 | 0 | 0 | 5 / 5 / 5 |
+| staffing_services | COPY | 377.2 / 323 / 432 | 6 / 6 / 6 | 0 | 0 | 1 / 1 / 1 |
+| staffing_services | AGGREGATE | 208.7 / 37 / 310 | 6 / 6 / 6 | 0 | 0 | 3.85 / 2 / 6 |
+| staffing_services | ARITHMETIC | 377.2 / 323 / 432 | 6 / 6 / 6 | 0 | 0 | 5 / 5 / 5 |
+
+### Eligibility funnel (sum over the 10 DEV binders of each industry)
+
+**manufacturing**
+
+- `inventory_mapped_rows`: 250
+- `inventory_rows_lots_1`: 105
+- `inventory_rows_lots_2to6`: 93
+- `inventory_rows_lots_gt6`: 2
+- `inventory_rows_with_sku_and_gross_inventory`: 200
+- `revenue_cells_copy_eligible`: 3965
+- `revenue_mapped_rows`: 3965
+- `revenue_rows_single_line_invoice`: 3965
+- `revenue_rows_with_invoice_marker`: 3965
+
+**staffing_services**
+
+- `revenue_cells_copy_eligible`: 3772
+- `revenue_mapped_rows`: 3772
+- `revenue_rows_single_line_invoice`: 3772
+- `revenue_rows_with_invoice_marker`: 3772
+- `staffing_single_line_rows_with_quantity_time_entries_0`: 327
+- `staffing_single_line_rows_with_quantity_time_entries_1`: 958
+- `staffing_single_line_rows_with_quantity_time_entries_2to6`: 2087
+- `staffing_single_line_rows_with_quantity_time_entries_gt6`: 400
+
+### Same worksheet row used by several kept families
+
+- manufacturing: 177 kept cells sit on 117 distinct worksheet rows (rows carrying more than one kept family: {'ARITHMETIC+COPY': 60}). Because selection is first-6 by invoice number for every family, COPY and ARITHMETIC targets share the same invoice rows; a pack must mask only its own target cell and may still display the sibling cells of that row.
+- staffing_services: 180 kept cells sit on 120 distinct worksheet rows (rows carrying more than one kept family: {'ARITHMETIC+COPY': 60}). Because selection is first-6 by invoice number for every family, COPY and ARITHMETIC targets share the same invoice rows; a pack must mask only its own target cell and may still display the sibling cells of that row.
+
+### Same-row leakage and ARITHMETIC operand displayability (informational, not a selection rule)
+
+The displayed invoice rows carry these mapped fields (union over the 10 binders):
+
+- manufacturing: Approved quote, Customer, Customer PO, Discounts, Exemption certificate, Freight, Goods/services, Invoice, Invoice date, Price, Quantity, Sales order, Tax rate, Tax treatment, Taxes, Terms, Total
+- staffing_services: Customer, Goods/services, Invoice, Invoice date, Price, Quantity, Terms, Total
+
+The ARITHMETIC template uses world fields (gross, discount, freight, rebate, tax). 
+
+- manufacturing: 3965 eligible ARITHMETIC rows; rows with non-zero discount / freight / rebate / tax: 729 / 879 / 0 / 2792; world gross != world quantity x world unit price: 3216.
+- staffing_services: 3772 eligible ARITHMETIC rows; rows with non-zero discount / freight / rebate / tax: 0 / 0 / 0 / 0; world gross != world quantity x world unit price: 0.
+
+Row-recoverable = the masked target can be recovered, rounded half-up to cents and compared exactly with the world value, from the OTHER displayed cells of the same row using Total = Quantity x Price (ARITHMETIC: Total from Quantity and Price; COPY Price: Total / Quantity; COPY Quantity and AGGREGATE Quantity: Total / Price). If this is high, masking only the target cell does not make the target depend on a separate source record.
+
+| Industry | Family | Eligible | Row-recoverable (eligible) | Kept | Row-recoverable (kept) |
+|---|---|---:|---:|---:|---:|
+| manufacturing | COPY | 3965 | 3940 | 60 | 60 |
+| manufacturing | AGGREGATE | 93 | n/a (inventory file) | 57 | n/a |
+| manufacturing | ARITHMETIC | 3965 | 3020 | 60 | 60 |
+| staffing_services | COPY | 3772 | 3772 | 60 | 60 |
+| staffing_services | AGGREGATE | 2087 | 2087 | 60 | 60 |
+| staffing_services | ARITHMETIC | 3772 | 3772 | 60 | 60 |
+
+Mismatch examples (if any) are written to `private/POOL_MISMATCH_EXAMPLES_DEV.jsonl`, not to this file. Raw numbers: `build/spike/POOL_EXACTNESS_DEV.json`. Reproduce: `python -m d4s2.pool_exactness`.
+
+<!-- END BUILDER ADDITION -->

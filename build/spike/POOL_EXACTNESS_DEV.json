@@ -1,0 +1,275 @@
+{
+  "diagnostics": {
+    "manufacturing": {
+      "arithmetic_rows": 3965,
+      "discount_nonzero_rows": 729,
+      "freight_nonzero_rows": 879,
+      "rebate_nonzero_rows": 0,
+      "revenue_displayed_fields:Approved quote|Customer|Customer PO|Discounts|Exemption certificate|Freight|Goods/services|Invoice|Invoice date|Price|Quantity|Sales order|Tax rate|Tax treatment|Taxes|Terms|Total": 10,
+      "tax_nonzero_rows": 2792,
+      "world_gross_ne_qty_x_unit_price_rows": 3216
+    },
+    "staffing_services": {
+      "arithmetic_rows": 3772,
+      "discount_nonzero_rows": 0,
+      "freight_nonzero_rows": 0,
+      "rebate_nonzero_rows": 0,
+      "revenue_displayed_fields:Customer|Goods/services|Invoice|Invoice date|Price|Quantity|Terms|Total": 10,
+      "tax_nonzero_rows": 0,
+      "world_gross_ne_qty_x_unit_price_rows": 0
+    }
+  },
+  "funnel": {
+    "manufacturing": {
+      "inventory_mapped_rows": 250,
+      "inventory_rows_lots_1": 105,
+      "inventory_rows_lots_2to6": 93,
+      "inventory_rows_lots_gt6": 2,
+      "inventory_rows_with_sku_and_gross_inventory": 200,
+      "revenue_cells_copy_eligible": 3965,
+      "revenue_mapped_rows": 3965,
+      "revenue_rows_single_line_invoice": 3965,
+      "revenue_rows_with_invoice_marker": 3965
+    },
+    "staffing_services": {
+      "revenue_cells_copy_eligible": 3772,
+      "revenue_mapped_rows": 3772,
+      "revenue_rows_single_line_invoice": 3772,
+      "revenue_rows_with_invoice_marker": 3772,
+      "staffing_single_line_rows_with_quantity_time_entries_0": 327,
+      "staffing_single_line_rows_with_quantity_time_entries_1": 958,
+      "staffing_single_line_rows_with_quantity_time_entries_2to6": 2087,
+      "staffing_single_line_rows_with_quantity_time_entries_gt6": 400
+    }
+  },
+  "mismatch_example_count_recorded": 0,
+  "row_overlap": {
+    "manufacturing": {
+      "distinct_kept_rows": 117,
+      "kept_cells": 177,
+      "rows_carrying_more_than_one_kept_family": {
+        "ARITHMETIC+COPY": 60
+      }
+    },
+    "staffing_services": {
+      "distinct_kept_rows": 120,
+      "kept_cells": 180,
+      "rows_carrying_more_than_one_kept_family": {
+        "ARITHMETIC+COPY": 60
+      }
+    }
+  },
+  "selection_cross_check_vs_part_b": "identical",
+  "stats": {
+    "manufacturing|AGGREGATE": {
+      "any_check_failed": 0,
+      "binders_with_fewer_than_6_eligible": 2,
+      "binders_with_zero_eligible": 0,
+      "cellmap_ne_world": 0,
+      "displayed_formula_cells": 0,
+      "displayed_missing": 0,
+      "displayed_ne_world": 0,
+      "eligible": 93,
+      "eligible_per_binder": {
+        "max": 15,
+        "mean": 9.3,
+        "min": 4
+      },
+      "formula_ne_world": 0,
+      "kept": 57,
+      "kept_any_check_failed": 0,
+      "kept_per_binder": {
+        "max": 6,
+        "mean": 5.7,
+        "min": 4
+      },
+      "operands_per_eligible_cell": {
+        "max": 6,
+        "mean": 2.226,
+        "min": 2
+      },
+      "operands_per_kept_cell": {
+        "max": 6,
+        "mean": 2.158,
+        "min": 2
+      },
+      "row_recoverable_eligible": 0,
+      "row_recoverable_kept": 0
+    },
+    "manufacturing|ARITHMETIC": {
+      "any_check_failed": 0,
+      "binders_with_fewer_than_6_eligible": 0,
+      "binders_with_zero_eligible": 0,
+      "cellmap_ne_world": 0,
+      "displayed_formula_cells": 0,
+      "displayed_missing": 0,
+      "displayed_ne_world": 0,
+      "eligible": 3965,
+      "eligible_per_binder": {
+        "max": 438,
+        "mean": 396.5,
+        "min": 342
+      },
+      "formula_ne_world": 0,
+      "kept": 60,
+      "kept_any_check_failed": 0,
+      "kept_per_binder": {
+        "max": 6,
+        "mean": 6,
+        "min": 6
+      },
+      "operands_per_eligible_cell": {
+        "max": 5,
+        "mean": 5,
+        "min": 5
+      },
+      "operands_per_kept_cell": {
+        "max": 5,
+        "mean": 5,
+        "min": 5
+      },
+      "row_recoverable_eligible": 3020,
+      "row_recoverable_kept": 60
+    },
+    "manufacturing|COPY": {
+      "any_check_failed": 0,
+      "binders_with_fewer_than_6_eligible": 0,
+      "binders_with_zero_eligible": 0,
+      "cellmap_ne_world": 0,
+      "displayed_formula_cells": 0,
+      "displayed_missing": 0,
+      "displayed_ne_world": 0,
+      "eligible": 3965,
+      "eligible_per_binder": {
+        "max": 438,
+        "mean": 396.5,
+        "min": 342
+      },
+      "formula_ne_world": 0,
+      "kept": 60,
+      "kept_any_check_failed": 0,
+      "kept_per_binder": {
+        "max": 6,
+        "mean": 6,
+        "min": 6
+      },
+      "operands_per_eligible_cell": {
+        "max": 1,
+        "mean": 1,
+        "min": 1
+      },
+      "operands_per_kept_cell": {
+        "max": 1,
+        "mean": 1,
+        "min": 1
+      },
+      "row_recoverable_eligible": 3940,
+      "row_recoverable_kept": 60
+    },
+    "staffing_services|AGGREGATE": {
+      "any_check_failed": 0,
+      "binders_with_fewer_than_6_eligible": 0,
+      "binders_with_zero_eligible": 0,
+      "cellmap_ne_world": 0,
+      "displayed_formula_cells": 0,
+      "displayed_missing": 0,
+      "displayed_ne_world": 0,
+      "eligible": 2087,
+      "eligible_per_binder": {
+        "max": 310,
+        "mean": 208.7,
+        "min": 37
+      },
+      "formula_ne_world": 0,
+      "kept": 60,
+      "kept_any_check_failed": 0,
+      "kept_per_binder": {
+        "max": 6,
+        "mean": 6,
+        "min": 6
+      },
+      "operands_per_eligible_cell": {
+        "max": 6,
+        "mean": 3.533,
+        "min": 2
+      },
+      "operands_per_kept_cell": {
+        "max": 6,
+        "mean": 3.85,
+        "min": 2
+      },
+      "row_recoverable_eligible": 2087,
+      "row_recoverable_kept": 60
+    },
+    "staffing_services|ARITHMETIC": {
+      "any_check_failed": 0,
+      "binders_with_fewer_than_6_eligible": 0,
+      "binders_with_zero_eligible": 0,
+      "cellmap_ne_world": 0,
+      "displayed_formula_cells": 0,
+      "displayed_missing": 0,
+      "displayed_ne_world": 0,
+      "eligible": 3772,
+      "eligible_per_binder": {
+        "max": 432,
+        "mean": 377.2,
+        "min": 323
+      },
+      "formula_ne_world": 0,
+      "kept": 60,
+      "kept_any_check_failed": 0,
+      "kept_per_binder": {
+        "max": 6,
+        "mean": 6,
+        "min": 6
+      },
+      "operands_per_eligible_cell": {
+        "max": 5,
+        "mean": 5,
+        "min": 5
+      },
+      "operands_per_kept_cell": {
+        "max": 5,
+        "mean": 5,
+        "min": 5
+      },
+      "row_recoverable_eligible": 3772,
+      "row_recoverable_kept": 60
+    },
+    "staffing_services|COPY": {
+      "any_check_failed": 0,
+      "binders_with_fewer_than_6_eligible": 0,
+      "binders_with_zero_eligible": 0,
+      "cellmap_ne_world": 0,
+      "displayed_formula_cells": 0,
+      "displayed_missing": 0,
+      "displayed_ne_world": 0,
+      "eligible": 3772,
+      "eligible_per_binder": {
+        "max": 432,
+        "mean": 377.2,
+        "min": 323
+      },
+      "formula_ne_world": 0,
+      "kept": 60,
+      "kept_any_check_failed": 0,
+      "kept_per_binder": {
+        "max": 6,
+        "mean": 6,
+        "min": 6
+      },
+      "operands_per_eligible_cell": {
+        "max": 1,
+        "mean": 1,
+        "min": 1
+      },
+      "operands_per_kept_cell": {
+        "max": 1,
+        "mean": 1,
+        "min": 1
+      },
+      "row_recoverable_eligible": 3772,
+      "row_recoverable_kept": 60
+    }
+  }
+}
