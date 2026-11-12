@@ -1,0 +1,127 @@
+{
+  "runs": {
+    "PRIMARY": {
+      "families_at_or_above_bar": [
+        "AGGREGATE",
+        "COPY"
+      ],
+      "family_matches_excluding_degenerate": {
+        "AGGREGATE": 117,
+        "COPY": 60
+      },
+      "table": {
+        "manufacturing|AGGREGATE": {
+          "SOLVED_MATCH": 57,
+          "built": 57
+        },
+        "manufacturing|ARITHMETIC": {
+          "BUILDER_UNMAPPED": 60
+        },
+        "manufacturing|COPY": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        },
+        "staffing_services|AGGREGATE": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        },
+        "staffing_services|ARITHMETIC_DEGENERATE": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        },
+        "staffing_services|COPY": {
+          "BUILDER_UNMAPPED": 60
+        }
+      }
+    },
+    "SECONDARY_CONFIRM": {
+      "families_at_or_above_bar": [
+        "AGGREGATE",
+        "ARITHMETIC",
+        "COPY"
+      ],
+      "family_matches_excluding_degenerate": {
+        "AGGREGATE": 98,
+        "ARITHMETIC": 50,
+        "COPY": 99
+      },
+      "table": {
+        "manufacturing|AGGREGATE": {
+          "SOLVED_MATCH": 38,
+          "built": 38
+        },
+        "manufacturing|ARITHMETIC": {
+          "SOLVED_MATCH": 50,
+          "built": 50
+        },
+        "manufacturing|ARITHMETIC_DEGENERATE": {
+          "SOLVED_MATCH": 10,
+          "built": 10
+        },
+        "manufacturing|COPY": {
+          "AMBIGUOUS": 21,
+          "SOLVED_MATCH": 39,
+          "ambiguous_text_sourced": 21,
+          "built": 60
+        },
+        "staffing_services|AGGREGATE": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        },
+        "staffing_services|ARITHMETIC_DEGENERATE": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        },
+        "staffing_services|COPY": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        }
+      }
+    },
+    "SECONDARY_CR06": {
+      "families_at_or_above_bar": [
+        "AGGREGATE",
+        "ARITHMETIC",
+        "COPY"
+      ],
+      "family_matches_excluding_degenerate": {
+        "AGGREGATE": 117,
+        "ARITHMETIC": 48,
+        "COPY": 107
+      },
+      "table": {
+        "manufacturing|AGGREGATE": {
+          "SOLVED_MATCH": 57,
+          "built": 57
+        },
+        "manufacturing|ARITHMETIC": {
+          "SOLVED_MATCH": 48,
+          "built": 48
+        },
+        "manufacturing|ARITHMETIC_DEGENERATE": {
+          "SOLVED_MATCH": 12,
+          "built": 12
+        },
+        "manufacturing|COPY": {
+          "AMBIGUOUS": 13,
+          "SOLVED_MATCH": 47,
+          "ambiguous_text_sourced": 13,
+          "built": 60
+        },
+        "staffing_services|AGGREGATE": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        },
+        "staffing_services|ARITHMETIC_DEGENERATE": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        },
+        "staffing_services|COPY": {
+          "SOLVED_MATCH": 60,
+          "built": 60
+        }
+      }
+    }
+  },
+  "solver_sha256": "dbf1c88b97600f8ec2037a3531eaa2436f4c17d7fd6726d01b1986d67a46ad86"
+}
