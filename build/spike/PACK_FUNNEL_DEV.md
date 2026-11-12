@@ -16,16 +16,16 @@ Part B's kept cells (first six eligible per family per binder; not widened, not 
 
 ## Shortcut rate (CR-02): another delivered record with the same key shows the gold value exactly
 
-Scanned: every worksheet of every `.xlsx` file in the delivered binder. A record is a worksheet row holding the key (invoice number or SKU) in a text cell and the gold value in a numeric cell (exact `Decimal` equality). "Other" excludes the target row and the declared operand records; "incl. operand records" excludes only the target row (so it also counts masked cells in operand records, for example Invoice Total in the revenue-detail row). This is a finding about the redundancy of the delivered binder, not something the pack builder fixes.
+Scanned: every worksheet of every `.xlsx` file in the delivered binder. A record is a worksheet row holding the key (invoice number or SKU) in a text cell and the gold value in a numeric cell (exact `Decimal` equality). "Other" excludes the target row and the declared operand records; "incl. operand records" excludes only the target row (so it also counts masked cells in operand records, for example Invoice Total in the revenue-detail row). "Different document or sheet" excludes sibling rows of the same operand document (for example other time rows of the same invoice). This is a finding about the redundancy of the delivered binder, not something the pack builder fixes.
 
-| Industry | Family | Kept cells scanned | Shortcut: other record | rate | Shortcut: incl. operand records | rate |
-|---|---|---:|---:|---:|---:|---:|
-| manufacturing | COPY | 60 | 0 | 0.0% | 60 | 100.0% |
-| manufacturing | AGGREGATE | 57 | 1 | 1.8% | 1 | 1.8% |
-| manufacturing | ARITHMETIC | 60 | 7 | 11.7% | 7 | 11.7% |
-| staffing_services | COPY | 60 | 0 | 0.0% | 0 | 0.0% |
-| staffing_services | AGGREGATE | 60 | 60 | 100.0% | 60 | 100.0% |
-| staffing_services | ARITHMETIC | 60 | 11 | 18.3% | 60 | 100.0% |
+| Industry | Family | Kept cells scanned | Shortcut: other record | rate | of which in a different document or sheet | rate | Shortcut: incl. operand records | rate |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| manufacturing | COPY | 60 | 0 | 0.0% | 0 | 0.0% | 60 | 100.0% |
+| manufacturing | AGGREGATE | 57 | 1 | 1.8% | 1 | 1.8% | 1 | 1.8% |
+| manufacturing | ARITHMETIC | 60 | 7 | 11.7% | 7 | 11.7% | 7 | 11.7% |
+| staffing_services | COPY | 60 | 0 | 0.0% | 0 | 0.0% | 0 | 0.0% |
+| staffing_services | AGGREGATE | 60 | 60 | 100.0% | 60 | 100.0% | 60 | 100.0% |
+| staffing_services | ARITHMETIC | 60 | 11 | 18.3% | 11 | 18.3% | 60 | 100.0% |
 
 Where the "other record" shortcuts are (document | sheet, number of kept cells with a hit there):
 

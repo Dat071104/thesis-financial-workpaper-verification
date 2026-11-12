@@ -9,7 +9,8 @@ outside the three forbidden ranges (Study 2 TEST, Study 3 TRAIN/VAL, Study 3 TES
     _upstream\\fab\\.venv\\Scripts\\python.exe build\\spike\\check_fab_seeds.py [roots ...]
     exit code 0 = clean, 1 = violation, 2 = nothing found
 
-Default roots: ``spike_out`` and ``private`` under the repository root.
+Default roots: ``spike_out/dev`` (generated binders) and ``private`` under the repository root; pytest scratch
+directories are not scanned by default because the tests write fake manifests there on purpose.
 """
 
 from __future__ import annotations
@@ -71,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--allow-held-out", action="store_true")
     parser.add_argument("--out", type=Path, default=None, help="also write the result as JSON")
     args = parser.parse_args(argv)
-    roots = [r.resolve() for r in args.roots] or [repo_root / "spike_out", repo_root / "private"]
+    roots = [r.resolve() for r in args.roots] or [repo_root / "spike_out" / "dev", repo_root / "private"]
     result = check(roots, args.allow_held_out)
     text = json.dumps(result, indent=2, sort_keys=True)
     print(text)

@@ -36,7 +36,7 @@ def compute(repo_root: Path) -> dict[str, Any]:
                 "unmapped_reasons": {reason: 0 for reason in REASONS},
                 "formula_cells_shown": 0, "formula_operand_cells_shown": 0, "displayed_rounded": 0,
                 "true_records": Counter(), "same_key_rows_gt1": 0,
-                "scanned": 0, "shortcut_other": 0, "shortcut_including_operand_records": 0,
+                "scanned": 0, "shortcut_other": 0, "shortcut_other_document": 0, "shortcut_including_operand_records": 0,
                 "shortcut_sources": Counter(),
             }
     for row in kept_rows:
@@ -77,6 +77,8 @@ def compute(repo_root: Path) -> dict[str, Any]:
             found = index.hits(item["key"], item["gold_value"], target, operand)
             c["scanned"] += 1
             c["shortcut_other"] += bool(found["other"])
+            sources = {(doc, sheet) for doc, sheet, _ in operand} | {target[:2]}
+            c["shortcut_other_document"] += any(hit not in sources for hit in found["other"])
             c["shortcut_including_operand_records"] += bool(found["including_operand_records"])
             for source in {f"{doc} | {sheet}" for doc, sheet in found["other"]}:
                 c["shortcut_sources"][source] += 1
@@ -116,13 +118,15 @@ def render(result: dict[str, Any]) -> str:
               "(invoice number or SKU) in a text cell and the gold value in a numeric cell (exact `Decimal` equality). "
               "\"Other\" excludes the target row and the declared operand records; \"incl. operand records\" excludes only the target row "
               "(so it also counts masked cells in operand records, for example Invoice Total in the revenue-detail row). "
+              "\"Different document or sheet\" excludes sibling rows of the same operand document (for example other time rows of the same invoice). "
               "This is a finding about the redundancy of the delivered binder, not something the pack builder fixes.", "",
-              "| Industry | Family | Kept cells scanned | Shortcut: other record | rate | Shortcut: incl. operand records | rate |",
-              "|---|---|---:|---:|---:|---:|---:|"]
+              "| Industry | Family | Kept cells scanned | Shortcut: other record | rate | of which in a different document or sheet | rate | Shortcut: incl. operand records | rate |",
+              "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for key, c in result["cells"].items():
         industry, family = key.split("|")
         n = c["scanned"] or 1
         lines.append(f"| {industry} | {family} | {c['scanned']} | {c['shortcut_other']} | {100 * c['shortcut_other'] / n:.1f}% | "
+                     f"{c['shortcut_other_document']} | {100 * c['shortcut_other_document'] / n:.1f}% | "
                      f"{c['shortcut_including_operand_records']} | {100 * c['shortcut_including_operand_records'] / n:.1f}% |")
     lines += ["", "Where the \"other record\" shortcuts are (document | sheet, number of kept cells with a hit there):", ""]
     for key, c in result["cells"].items():

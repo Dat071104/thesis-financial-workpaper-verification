@@ -12,6 +12,7 @@
       "scanned": 57,
       "shortcut_including_operand_records": 1,
       "shortcut_other": 1,
+      "shortcut_other_document": 1,
       "shortcut_sources": {
         "pbc_package/inventory/Raw-material and purchased-component cost support.xlsx | Raw-material and": 1
       },
@@ -41,6 +42,7 @@
       "scanned": 60,
       "shortcut_including_operand_records": 7,
       "shortcut_other": 7,
+      "shortcut_other_document": 7,
       "shortcut_sources": {
         "pbc_package/accounts_receivable/Detailed AR aging.xlsx | AR Aging Detail": 7
       },
@@ -65,6 +67,7 @@
       "scanned": 60,
       "shortcut_including_operand_records": 60,
       "shortcut_other": 0,
+      "shortcut_other_document": 0,
       "shortcut_sources": {},
       "true_records_per_pack": {
         "1": 60
@@ -89,6 +92,7 @@
       "scanned": 60,
       "shortcut_including_operand_records": 60,
       "shortcut_other": 60,
+      "shortcut_other_document": 60,
       "shortcut_sources": {
         "pbc_package/documents/payroll/Approved Assignment Time and Billing Reconciliation.xlsx | Billing Reconciliation": 60,
         "pbc_package/revenue/Complete annual revenue detail.xlsx | Complete annual revenue detail": 60
@@ -120,6 +124,7 @@
       "scanned": 60,
       "shortcut_including_operand_records": 60,
       "shortcut_other": 11,
+      "shortcut_other_document": 11,
       "shortcut_sources": {
         "pbc_package/accounts_receivable/Detailed AR aging.xlsx | AR Aging Detail": 11
       },
@@ -146,6 +151,7 @@
       "scanned": 60,
       "shortcut_including_operand_records": 0,
       "shortcut_other": 0,
+      "shortcut_other_document": 0,
       "shortcut_sources": {},
       "true_records_per_pack": {},
       "unmapped": 60,

@@ -23,6 +23,7 @@ from d4s2.exact_answers import FAMILIES
 from d4s2.fileutil import write_text
 from d4s2.packs import BinderContext, Unmapped, make_plan
 from d4s2.part_a import INDUSTRIES, sha256_file
+from d4s2.shortcuts import BinderIndex
 
 
 def full_pool_candidates(repo_root: Path, industry: str, seed: int) -> list[dict[str, Any]]:
@@ -54,11 +55,13 @@ def analyse(repo_root: Path) -> dict[str, Any]:
         year = re.search(r"(\d{4})", ctx.tables["INV" if "INV" in ctx.tables else "ROLL"].period)
         fiscal_year = year.group(1) if year else ""
         binder_counts: Counter[str] = Counter()
+        index = BinderIndex(ctx.binder)
         for candidate in full_pool_candidates(repo_root, industry, seed):
             key = f"{industry}|{candidate['family']}"
             c = cells.setdefault(key, {
                 "eligible": 0, "mappable": 0, "mappable_not_degenerate": 0, "unmapped": 0,
-                "reasons": Counter(), "unmapped_outside_fiscal_year": 0, "unmapped_inside_fiscal_year": 0})
+                "reasons": Counter(), "unmapped_outside_fiscal_year": 0, "unmapped_inside_fiscal_year": 0,
+                "shortcut_other": 0, "shortcut_other_document": 0, "shortcut_including_operand_records": 0})
             c["eligible"] += 1
             try:
                 plan, _ = make_plan(ctx, candidate)
@@ -75,6 +78,16 @@ def analyse(repo_root: Path) -> dict[str, Any]:
             if plan.tag is None:
                 c["mappable_not_degenerate"] += 1
                 binder_counts[key] += 1
+                target_table = ctx.tables[plan.target_table]
+                found = index.hits(
+                    plan.key, candidate["gold_value"],
+                    (target_table.document, target_table.sheet, plan.target_row.number),
+                    {(ctx.tables[name].document, ctx.tables[name].sheet, row.number) for name, row in plan.true_rows})
+                c["shortcut_other"] += bool(found["other"])
+                sources = {(ctx.tables[name].document, ctx.tables[name].sheet) for name, _ in plan.true_rows}
+                sources.add((target_table.document, target_table.sheet))
+                c["shortcut_other_document"] += any(hit not in sources for hit in found["other"])
+                c["shortcut_including_operand_records"] += bool(found["including_operand_records"])
         for key in {f"{industry}|{family}" for family in FAMILIES}:
             per_binder[key].append(binder_counts[key])
             first_six[key] += min(6, binder_counts[key])
@@ -106,6 +119,14 @@ def render(result: dict[str, Any]) -> str:
         lines.append(f"| {industry} | {family} | {c['eligible']} | {c['mappable']} | {c['mappable_not_degenerate']} | {c['unmapped']} | "
                      f"{r.get('NO_OPERAND_RECORD', 0)} | {r.get('OPERAND_VALUE_MISMATCH', 0)} | {r.get('OPERAND_COUNT_MISMATCH', 0)} | "
                      f"{p['mean']} / {p['min']} / {p['max']} | {c['binders_with_fewer_than_6']} | {c['cells_if_first_six_mappable_per_binder']} |")
+    lines += ["", "Shortcut rate (CR-02 definition, see `PACK_FUNNEL_DEV.md`) over the mappable, not degenerate cells of the whole eligible pool:", "",
+              "| Industry | Family | Mappable, not degenerate | Shortcut: other record | rate | of which in a different document or sheet | rate | Shortcut: incl. operand records | rate |", "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for key, c in result.items():
+        industry, family = key.split("|")
+        n = c["mappable_not_degenerate"] or 1
+        lines.append(f"| {industry} | {family} | {c['mappable_not_degenerate']} | {c['shortcut_other']} | {100 * c['shortcut_other'] / n:.1f}% | "
+                     f"{c['shortcut_other_document']} | {100 * c['shortcut_other_document'] / n:.1f}% | "
+                     f"{c['shortcut_including_operand_records']} | {100 * c['shortcut_including_operand_records'] / n:.1f}% |")
     lines += ["", "Unmapped revenue cells by the fiscal year of their invoice date (the register of the year ended December 31, 2025 also lists "
               "invoices dated in the prior and the next year):", "",
               "| Industry | Family | Unmapped, invoice date outside the fiscal year | Unmapped, invoice date inside the fiscal year |", "|---|---|---:|---:|"]

@@ -11,6 +11,9 @@
       "min": 4
     },
     "reasons": {},
+    "shortcut_including_operand_records": 3,
+    "shortcut_other": 3,
+    "shortcut_other_document": 3,
     "unmapped": 0,
     "unmapped_inside_fiscal_year": 0,
     "unmapped_outside_fiscal_year": 0
@@ -29,6 +32,9 @@
     "reasons": {
       "NO_OPERAND_RECORD": 329
     },
+    "shortcut_including_operand_records": 3092,
+    "shortcut_other": 3092,
+    "shortcut_other_document": 3092,
     "unmapped": 329,
     "unmapped_inside_fiscal_year": 0,
     "unmapped_outside_fiscal_year": 329
@@ -45,6 +51,9 @@
       "min": 342
     },
     "reasons": {},
+    "shortcut_including_operand_records": 3965,
+    "shortcut_other": 3636,
+    "shortcut_other_document": 3636,
     "unmapped": 0,
     "unmapped_inside_fiscal_year": 0,
     "unmapped_outside_fiscal_year": 0
@@ -61,6 +70,9 @@
       "min": 37
     },
     "reasons": {},
+    "shortcut_including_operand_records": 2087,
+    "shortcut_other": 2087,
+    "shortcut_other_document": 2087,
     "unmapped": 0,
     "unmapped_inside_fiscal_year": 0,
     "unmapped_outside_fiscal_year": 0
@@ -77,6 +89,9 @@
       "min": 0
     },
     "reasons": {},
+    "shortcut_including_operand_records": 0,
+    "shortcut_other": 0,
+    "shortcut_other_document": 0,
     "unmapped": 0,
     "unmapped_inside_fiscal_year": 0,
     "unmapped_outside_fiscal_year": 0
@@ -95,6 +110,9 @@
     "reasons": {
       "NO_OPERAND_RECORD": 327
     },
+    "shortcut_including_operand_records": 3445,
+    "shortcut_other": 2487,
+    "shortcut_other_document": 0,
     "unmapped": 327,
     "unmapped_inside_fiscal_year": 0,
     "unmapped_outside_fiscal_year": 327

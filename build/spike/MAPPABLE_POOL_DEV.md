@@ -11,6 +11,17 @@ Information for the coordinator. Part B's kept set is unchanged. All structurall
 | staffing_services | ARITHMETIC | 3772 | 3772 | 0 | 0 | 0 | 0 | 0 | 0 / 0 / 0 | 10 | 0 |
 | staffing_services | AGGREGATE | 2087 | 2087 | 2087 | 0 | 0 | 0 | 0 | 208.7 / 37 / 310 | 0 | 60 |
 
+Shortcut rate (CR-02 definition, see `PACK_FUNNEL_DEV.md`) over the mappable, not degenerate cells of the whole eligible pool:
+
+| Industry | Family | Mappable, not degenerate | Shortcut: other record | rate | of which in a different document or sheet | rate | Shortcut: incl. operand records | rate |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| manufacturing | COPY | 3965 | 3636 | 91.7% | 3636 | 91.7% | 3965 | 100.0% |
+| manufacturing | ARITHMETIC | 3092 | 3092 | 100.0% | 3092 | 100.0% | 3092 | 100.0% |
+| manufacturing | AGGREGATE | 93 | 3 | 3.2% | 3 | 3.2% | 3 | 3.2% |
+| staffing_services | COPY | 3445 | 2487 | 72.2% | 0 | 0.0% | 3445 | 100.0% |
+| staffing_services | ARITHMETIC | 0 | 0 | 0.0% | 0 | 0.0% | 0 | 0.0% |
+| staffing_services | AGGREGATE | 2087 | 2087 | 100.0% | 2087 | 100.0% | 2087 | 100.0% |
+
 Unmapped revenue cells by the fiscal year of their invoice date (the register of the year ended December 31, 2025 also lists invoices dated in the prior and the next year):
 
 | Industry | Family | Unmapped, invoice date outside the fiscal year | Unmapped, invoice date inside the fiscal year |
