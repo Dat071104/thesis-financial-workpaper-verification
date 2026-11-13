@@ -71,7 +71,7 @@
   - limit the claim to these synthetic templates, with no transfer claim to real audits.
   - Under A1, an unseen-preparer test may remain if the data allow.
 
-### 1.2 Part D lock before any held-out seed exists (instruction for Pai)
+### 1.2 Part D lock before any held-out seed exists (Pai's work; sent in the 13 Nov update)
 
 Correction to my message of 13 Nov: COMPUTED cases are not ARITHMETIC-only. AGGREGATE targets are multi-operand sums, so they produce COMPUTED claims under either rule. ARITHMETIC adds mixed operations (×, −, +) and is the valuable extra.
 
@@ -167,10 +167,10 @@ Gate conditions (plan v4.1 §5.5 and §10; 15 Dec, or 1 Dec if the defence is in
 
 | When | What | Who |
 |---|---|---|
-| 13–15 Nov | §1 confirmed (13 Nov). Pai's instruction is `deliverables/team/PAI_SPIKE_INSTRUCTIONS_2026-11-13.md`. Addendum 38b draft is in `docs/plan/38b_STUDY1_BREAK_CONFIRMATION_DRAFT.md`. T0-R38 (T0 items in `HANDOFF.md` §0b) comes next | owner, Claude |
+| 13–15 Nov | §1 confirmed (13 Nov). Update sent to Pai: `deliverables/team/PAI_DECISIONS_AND_ROADMAP_UPDATE_2026-11-13.md` (the spike, Parts D, E, W6 and the C2 re-draw, is Pai's work; Pai tells Dat before any merge). Addendum 38b draft is in `docs/plan/38b_STUDY1_BREAK_CONFIRMATION_DRAFT.md`. T0-R38 (T0 items in `HANDOFF.md` §0b) comes next | owner, Claude |
 | by ~19 Nov (midterm meeting) | Supervisor questions (§2.2 item 5); professor progress report with the T0 results | owner, Claude drafts |
 | now → 13 Dec | Hours log weekly; student-written draft pages | both students |
-| by 22 Nov | Spike D, E, W6 report with `PART_D_LOCK.md`; C2 packet built | Pai (AI-assisted, disclosed) |
+| by 22 Nov | Spike D, E, W6 report with `PART_D_LOCK.md`; C2 packet built | Pai |
 | by 25 Nov | Addendum 38b registered (if chosen); P1 parity run ($0) | Claude, executor |
 | ~23–27 Nov | Preparer pilot, after owner GO | executor |
 | by 29 Nov | C2 human audit labelled, locked, reconciled | both students |

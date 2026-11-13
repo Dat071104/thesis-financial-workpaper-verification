@@ -4,6 +4,31 @@
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
+### CHECKPOINT, 13 Nov evening (newest; read first)
+
+**DECIDED by the owner on 13 Nov:**
+- A2: CR-06 for Studies 2/2b/3. The supervisor is told later; if they reject it, A1 applies automatically.
+- B1: keep the Git history. Credit wording: Pai did A/B; Dat and Pai did the rest with AI assistance.
+- C2: re-draw the 150-item audit.
+- Addendum 38b option (a): census of the judge-flagged breaks plus blinded controls; KR stays judge-based.
+- Preparer pilot: prepared only. The cost estimate against the Study 2 budget goes to the owner before any call.
+
+**Correction (owner, 13 Nov, later): the whole spike branch is Pai's work.** Parts D, E and W6, the C2 re-draw and the pilot package are Pai's. They are not run by Codex or by me. Today's decisions and the roadmap update go to Pai as `deliverables/team/PAI_DECISIONS_AND_ROADMAP_UPDATE_2026-11-13.md` (the owner sends it). When Pai sends the branch or asks to merge, the owner tells me, and I review it before any merge. The short-lived "prompt 42 for Codex" was renamed back to that file and never sent.
+
+**Git:**
+- `main` = `ab6f415` on GitHub.
+- The later local edits are uncommitted: HANDOFF, plan 39, and the Pai update (renamed from prompt 42). Claude Code's auto-mode classifier denied my commit+push; the owner commits or allows it.
+- The repo-local `user.email` is now the GitHub noreply address.
+- Left out of Git: 5 PDFs, plus the root `main.tex` and `tdtu_logo.png` (old IT-project cover template). Ask the owner.
+
+**Next actions:**
+1. Owner sends Pai the update. Pai works on the spike until 22 Nov. Owner tells me when Pai pushes or asks to merge, and I review on disk.
+2. I write **T0-R38** (T0 items listed below).
+3. Owner approves the **38b** draft (`docs/plan/38b_STUDY1_BREAK_CONFIRMATION_DRAFT.md`), then I freeze it. Then a prompt for P1 parity and the 38b packet; T0-side running work may go to Codex or the executor.
+4. When Pai's `PILOT_ESTIMATE.md` arrives: check it and send the owner a GO/NO-GO on the cost.
+5. Before about 19 Nov: the professor progress report with the T0 results, plus the supervisor question list (`39` §2.2 item 5). Present CR-06 there.
+6. Students: weekly hours log; ≥ 25 pages of their own draft by 13 Dec.
+
 **Decisions and the path to the 15 Dec gate:** `docs/plan/39_DECISIONS_AND_NEXT_STEPS_2026-11-13.md` (PROPOSED: A2 / B1 / C2 / D recorded; owner to confirm in chat).
 - It adopts the GPT cross-review corrections:
   - CR-06 rationale wording;
