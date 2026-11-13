@@ -167,7 +167,7 @@ Gate conditions (plan v4.1 §5.5 and §10; 15 Dec, or 1 Dec if the defence is in
 
 | When | What | Who |
 |---|---|---|
-| 13–15 Nov | §1 confirmed (13 Nov). Update sent to Pai: `deliverables/team/PAI_DECISIONS_AND_ROADMAP_UPDATE_2026-11-13.md` (the spike, Parts D, E, W6 and the C2 re-draw, is Pai's work; Pai tells Dat before any merge). Addendum 38b draft is in `docs/plan/38b_STUDY1_BREAK_CONFIRMATION_DRAFT.md`. T0-R38 (T0 items in `HANDOFF.md` §0b) comes next | owner, Claude |
+| 13–15 Nov | §1 confirmed (13 Nov). Update sent to Pai: `deliverables/team/PAI_DECISIONS_AND_ROADMAP_UPDATE_2026-11-13.md` (the spike, Parts D, E, W6 and the C2 re-draw, is Pai's work; Pai tells Dat before any merge). Addendum 38b draft is in `docs/plan/38b_STUDY1_BREAK_CONFIRMATION.md`. T0-R38 (T0 items in `HANDOFF.md` §0b) comes next | owner, Claude |
 | by ~19 Nov (midterm meeting) | Supervisor questions (§2.2 item 5); professor progress report with the T0 results | owner, Claude drafts |
 | now → 13 Dec | Hours log weekly; student-written draft pages | both students |
 | by 22 Nov | Spike D, E, W6 report with `PART_D_LOCK.md`; C2 packet built | Pai |

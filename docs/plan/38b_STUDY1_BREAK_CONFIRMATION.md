@@ -1,6 +1,6 @@
-# 38b. Study 1 addendum: human confirmation of judge-flagged breaks (DRAFT)
+# 38b. Study 1 addendum: human confirmation of judge-flagged breaks
 
-> **Status: DRAFT, not frozen.** It is frozen (file plus `.sha256` sidecar, then committed) only after the owner approves the text, and before any packet is built or any label exists.
+> **Status: FROZEN 13 Nov 2026** by the plan owner, on the owner's approval in chat ("38b nếu là phần của tôi thì làm"). The sidecar is `38b_STUDY1_BREAK_CONFIRMATION.sha256`. No packet has been built and no label exists at freeze time. Any change after this point is a dated amendment, never an edit.
 > **Authority:** owner decision of 13 Nov 2026 (`39` §2.2 item 2, option (a)).
 > **Relation to `38`:** this fills the gap named in `38` §3.3 M3. Nothing in `23` or `38` changes. KR stays judge-based.
 

@@ -24,7 +24,8 @@
 **Next actions:**
 1. Owner sends Pai the update. Pai works on the spike until 22 Nov. Owner tells me when Pai pushes or asks to merge, and I review on disk.
 2. I write **T0-R38** (T0 items listed below).
-3. Owner approves the **38b** draft (`docs/plan/38b_STUDY1_BREAK_CONFIRMATION_DRAFT.md`), then I freeze it. Then a prompt for P1 parity and the 38b packet; T0-side running work may go to Codex or the executor.
+3. **38b FROZEN 13 Nov** (`docs/plan/38b_STUDY1_BREAK_CONFIRMATION.md`, sidecar sha `746d0c93…`). Next: a prompt for P1 parity and the 38b packet; T0-side running work may go to Codex or the executor. The owner and Pai label later.
+3b. **Roadmap update 13 Nov:** `deliverables/team/THESIS_ROADMAP_2026-11-13.html`. A PDF exists locally and is not in Git. The owner shares it with Pai together with `PAI_DECISIONS_AND_ROADMAP_UPDATE_2026-11-13.md`. The owner's rule: keep everything saved, and wait until Pai finishes Step 3 (the spike) and the owner says so. Only work that affects Pai is done before that. Everything else is discussed at the next team meeting.
 4. When Pai's `PILOT_ESTIMATE.md` arrives: check it and send the owner a GO/NO-GO on the cost.
 5. Before about 19 Nov: the professor progress report with the T0 results, plus the supervisor question list (`39` §2.2 item 5). Present CR-06 there.
 6. Students: weekly hours log; ≥ 25 pages of their own draft by 13 Dec.
