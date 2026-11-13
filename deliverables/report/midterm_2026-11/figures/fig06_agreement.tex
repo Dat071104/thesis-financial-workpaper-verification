@@ -1,0 +1,29 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2.3 (round-2 agreement before reconciliation, values from the hash-locked label files); data/grading_agreement.dat (agreement_pct = 100 x matches / n, derived here)
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.86\textwidth, height=6.4cm,
+  bar width=24pt,
+  ymin=0, ymax=118,
+  ytick={0,20,40,60,80,100},
+  ylabel={Agreement of SV1 and SV2 (\%)},
+  symbolic x coords={G1C,G2w0,G2v1,G2v2,G2all},
+  xtick=data,
+  xticklabels={{G1C\\28/30},{G2 W0\\30/30},{G2 V1\\29/30},{G2 V2\\27/30},{G2 all\\86/90}},
+  x tick label style={align=center, font=\footnotesize},
+  enlarge x limits=0.14,
+  nodes near coords={$\kappa{=}\pgfplotspointmeta$},
+  point meta=explicit symbolic,
+  every node near coord/.append style={font=\scriptsize},
+  ymajorgrids,
+  grid style={black!12}
+]
+\addplot[fill=cbBlue!70, draw=cbBlue!90!black] table[x=stage, y=agreement_pct, meta=kappa] {data/grading_agreement.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{Agreement between the two independent blind graders in round 2, before reconciliation. Bars give the share of labels on which SV1 and SV2 gave the same label; tick labels give matches over n (Packet A, G1C: 30 items; Packet B, G2: 30 items times 3 views = 90 labels, shown per view W0, Version 1, Version 2 and pooled); the number above each bar is Cohen's $\kappa$. No UNSURE label was given. Source: the hash-locked round-2 label files, values as stated in the owner's brief of 12 November 2026; percentages are matches/n. These are agreement values between two humans, not agreement between the AI judge and the humans (panel (a) of Figure~\ref{fig:pending}).}
+\label{fig:agreement}
+\end{figure}

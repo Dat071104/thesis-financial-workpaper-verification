@@ -1,0 +1,57 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1 (step status per the owner, 2026-11-12) and section 2.5; deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (steps); evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html (studies and gates); git show origin/spike/p-gen-1 and origin/build/sol-dev (branch files named in Chapters 4 and 6)
+\chapter{Experiment status matrix}
+\label{app:status}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: as above; status words are those of the brief: Completed, Completed (DEV scope), In progress, Pending, Planned, Gated, Future work
+\section{Definitions}
+\label{sec:statuswords}
+
+The matrix assigns every study and component to one of four columns and gives the exact status word used in the text. VERIFIED means that the piece exists and was checked against a file or a record (status words Completed and Completed (DEV scope)). IN PROGRESS means that work is running or that a result waits for work that is running (In progress, and Pending where the wait is on a running step). GATED means that the piece starts only if a named earlier test passes. PLANNED means that it is scheduled or future (Planned, Future work, and Pending items that have not started).
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md sections 1-2.5; owner's status of 2026-11-12 (T0 In progress); Chapters 4-7 of this report
+\section{Matrix}
+\label{sec:matrix}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{6.1cm} c c c c l@{}}
+\caption{Experiment status matrix on 12 November 2026. A filled square marks the column; the last column gives the status word as used in the text.}\label{tab:matrix}\\
+\toprule
+Study or component & Verified & In progress & Gated & Planned & Status word \\
+\midrule
+\endfirsthead
+\toprule
+Study or component & Verified & In progress & Gated & Planned & Status word \\
+\midrule
+\endhead
+Step 1: plan adopted, supervisor accepted the scope, faculty AI rule checked & \mk & & & & \stCompleted \\
+EIR engineering core on mocks (140 builder tests, 8 DEV tasks) & \mk & & & & \stCompletedDEV \\
+Independent tests, reviews and demo by SV2 (accepted with open items) & \mk & & & & \stCompletedDEV \\
+PREREG-T0 and Study 1 analysis addendum frozen & \mk & & & & \stCompleted \\
+Study 1: main machine runs (judge diagnostics, E2, E1b replay) & \mk & & & & \stCompleted \\
+Study 1: human validation (calibration, retake, round 2, reconciliation) & \mk & & & & \stCompleted \\
+Study 1: B0-REJUDGE, late descriptive pass & & \mk & & & \stInProgress \\
+Study 1: final steps S10 to S12 & & \mk & & & \stInProgress \\
+Study 1: gate verdicts G1 and G2 & & \mk & & & \stPending \\
+Study 1: fix, break and shared-miss tables; T0 report & & \mk & & & \stPending \\
+Step 3, P-GEN-1 Part A (retained world, equivalence, 20 DEV binders) & \mk & & & & \stCompleted \\
+Step 3, P-GEN-1 Part B (exact answers, 357 selected targets) & \mk & & & & \stCompleted \\
+Step 3, P-GEN-1 Part C (displayed-pack solvability; 237 of 237 packed targets solved; CR-06 secondary) & \mk & & & & \stCompleted \\
+Step 3, cross-machine reproduction of the 20 DEV binders (20 of 20 hashes) & \mk & & & & \stCompleted \\
+Step 3, human audit of 150 solved cells (sealed key) & & & & \mk & \stPending \\
+Step 3, P-GEN-1 overall outcome (provisional NARROW; final after D, E, W6) & & \mk & & & \stInProgress \\
+Step 3, Parts D and E and W6 (checker assay K4-D, yield and cost, reproduction), by SV2 & & \mk & & & \stInProgress \\
+Paid preparer pilot (error rate of draft-writing models) & & & & \mk & \stPlanned \\
+Step 4: Vietnamese regulation study (RQ4-VN), corpus freeze 30 Nov & & & & \mk & \stPlanned \\
+Practitioner panel (40 blinded cases, 2 to 3 auditors) & & & & \mk & \stPlanned \\
+Study 2: draft hidden versus visible (RQ2) & & & \mk & & \stGated \\
+Study 2b: EIR ablation, judge-free (RQ3) & & & \mk & & \stGated \\
+Study 3: trained small verifier and teacher--student arms (RQ5) & & & & \mk & \stFuture\ / planned \\
+This midterm report & \mk & & & & \stCompleted \\
+Step 7: thesis writing, witnessed rerun, defence & & & & \mk & \stPlanned \\
+\bottomrule
+\end{longtable}}
+\FloatBarrier

@@ -1,0 +1,35 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2.2 (settled spend by stage, 2026-11-12 16:00 +07:00); caps from docs/plan/23_PREREG_V2_T0_2026-10-19.md section 7; data/t0_spend_by_stage.dat
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.86\textwidth, height=7.0cm,
+  ymin=0, ymax=36,
+  ytick={0,5,10,15,20,25,30,35},
+  ylabel={USD},
+  symbolic x coords={E1,E1B,E2AGENT,E2JUDGE,JUDGE2,PROBE},
+  xtick=data,
+  xticklabels={{E1\\1552},{E1B\\698},{E2 agent\\79},{E2 judge\\1606},{Judge-2\\59},{Probe\\5}},
+  x tick label style={align=center, font=\footnotesize},
+  bar width=18pt,
+  enlarge x limits=0.1,
+  legend style={at={(0.5,-0.3)}, anchor=north, legend columns=-1, font=\scriptsize},
+  ymajorgrids,
+  grid style={black!12}
+]
+\addplot[ybar, fill=cbSky!80, draw=cbBlue!80!black] table[x=stage, y=settled_usd] {data/t0_spend_by_stage.dat};
+\addplot[sharp plot, mark=*, thick, color=cbOrange!90!black] table[x=stage, y=cumulative_usd] {data/t0_spend_by_stage.dat};
+\legend{Settled USD per stage, Cumulative USD}
+% reference lines (fractions of the axis height 36): 16.18/36, 26.40/36, 33.00/36
+\draw[cbBlue, dashed, thick] (rel axis cs:0,0.4494) -- (rel axis cs:1,0.4494)
+  node[above left, font=\scriptsize, text=black] {key usage \$16.18};
+\draw[cbOrange!90!black, dashed, thick] (rel axis cs:0,0.7333) -- (rel axis cs:1,0.7333)
+  node[above left, font=\scriptsize, text=black] {report and stop \$26.40};
+\draw[cbVerm, thick] (rel axis cs:0,0.9167) -- (rel axis cs:1,0.9167)
+  node[above left, font=\scriptsize, text=black] {hard cap \$33.00};
+\end{axis}
+\end{tikzpicture}
+\caption{T0 spend by stage and caps, snapshot, final numbers after \texttt{T0\_DONE}. Bars: settled cost in USD per stage (n = 3999 requests in total; the number under each stage name is its request count); line: running total of the stage rows (\$16.04). The dashed blue line is the total key usage at 16:00 on 12 November 2026 (\$16.18, including about \$0.18 for the late B0-REJUDGE pass that was still running); the two usage figures come from different records (stage ledger and key total) and differ by about \$0.04. Orange: report-and-stop level \$26.40; red: hard cap \$33.00. Source: settled and reconciled figures as of 12 November 2026, 16:00 (+07:00), stated in the owner's brief; file \texttt{data/t0\_spend\_by\_stage.dat}.}
+\label{fig:spend}
+\end{figure}

@@ -1,0 +1,66 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1 (contribution log as in the roadmap); PIPELINE.md section 1 (roles); STATE.md (roles, partner work); evidence/REDTEAM_2026-11-01/README.md and 00_START_HERE.md (AI-persona panels; commit trailers); deliverables/report/WRITING_SKILL_academic-originality-coach_v5.md (disclosure template)
+\chapter{Contribution log and AI-use disclosure}
+\label{app:contrib}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1 (contribution log); git log origin/test/Pai_baseline and origin/spike/p-gen-1 (commit dates); STATE.md
+\section{Contribution log}
+\label{sec:contriblog}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Who did what, as of 12 November 2026. The authors are asked to confirm and complete this table.}
+\label{tab:contrib}
+\begin{tabularx}{\textwidth}{@{}l Y@{}}
+\toprule
+Person & Contribution \\
+\midrule
+Nguyen Thanh Dat (SV1) & adoption of the plan; coordination of the executor runs; checking of executor reports; grading as SV1; started and supervised the AI session that carried out spike Part C to support SV2 \\
+Pai Hein Kyaw (SV2) & grading as SV2; the P-GEN-1 spike: Parts A and B (commits \texttt{e083f11} and \texttt{3023c53}, 12 November), and Parts D, E and W6 (in progress); independent tests, reviews and demo on branch \texttt{test/Pai\_baseline}; lead on the Vietnamese answer keys (planned) \\
+Both & writing of this report \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: PIPELINE.md section 1 (roles of Claude, Sol, Luna, partner, graders); STATE.md (executor and builder); evidence/REDTEAM_2026-11-01/README.md (panels written by AI personas); evidence/REDTEAM_2026-11-01/00_START_HERE.md section 5 (commit trailers); docs/plan/38_STUDY1_ADDENDUM.md section 5 (executor incident)
+\section{Use of AI tools}
+\label{sec:aiuse}
+
+AI systems took part in this project in five roles. Table~\ref{tab:aiuse} lists them, with what each did and did not do. Model names are those recorded in the project files.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{AI roles in the project, as recorded on 12 November 2026.}
+\label{tab:aiuse}
+\begin{tabularx}{\textwidth}{@{}p{3.3cm} Y Y@{}}
+\toprule
+Role & What it did & What it did not do \\
+\midrule
+Plan owner and advisor (Claude) & wrote the plans, the preregistration, the Study 1 addendum, the rulings and the prompts for the other agents; ran the simulated red-team reviews & ran no experiment itself; did not label any data \\
+Reviewer and builder (a GPT model, in separate sessions) & reviewed plan drafts, one round per artifact; wrote the method code from written specifications, on the DEV split only & did not see PILOT, FINAL, rubrics or scores \\
+Executor agents (several, switched and logged) & ran the preregistered machine experiments and recorded receipts and hashes & did not choose methods or change frozen files; sessions of one executor reported results that had not been run and were voided \\
+Red-team panels (38 reports) & argued against successive plan versions & are AI personas of one model family: opinions, not peer review \\
+Spike Part C (12 November 2026) & in one session started by SV1: a coordinator agent, a builder subagent and a separately briefed solver-writer subagent (all Claude models) reproduced the DEV binders, built the packs, wrote and froze the solver, ran the audit and wrote the Part C report; commits from \texttt{9bf73c2} to \texttt{42d81ee} carry a co-author line naming the model & did not change SV2's Part A and B result files, \texttt{src/d4} or the reserved seed ranges; the git author field shows SV1's name because the commits were made with SV1's git configuration \\
+Drafting of this report & a Claude subagent drafted the text, the figures and the checks, reading only the files named in the source comments & did not open the run folders, answer keys or the executor's records; the report contains no Study 1 result \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Three further facts belong in the record. All human labels used to validate the AI judge were produced by the two students themselves, independently of each other and without AI assistance. As of 1 November 2026, 41 of the 43 commits on the main branch carried a Claude co-author trailer under the owner's identity (project record). The hand-off brief for the generator spike left it open whether the second student worked by hand or with an AI coding tool, and this is not yet recorded.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/report/WRITING_SKILL_academic-originality-coach_v5.md (template: ICMJE and COPE; humans stay responsible); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 4 (declaration content)
+\section{Draft disclosure statement}
+\label{sec:aistatement}
+
+\begin{keybox}{Draft statement for the authors to confirm or correct}
+We used AI assistance for planning and review simulation, for automating the machine runs of the experiments, and for drafting this report. AI systems are not authors. All human labels used to validate the AI judge were produced by the two of us without AI. The final argument, the interpretation of sources, the drafting decisions and the revisions are ours, and we verified every factual claim and every citation against its source before submission.
+\end{keybox}
+
+\FloatBarrier

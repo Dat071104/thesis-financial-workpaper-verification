@@ -1,0 +1,34 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: Chapters 1-7 of this report and the sources named there; deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (open question for the supervisor); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1
+\chapter{Conclusion of the midterm}
+\label{ch:conclusion}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: Chapters 4-6; git show origin/spike/p-gen-1:build/spike/PART_A_RESULT.md and COVERAGE.md; git show origin/build/sol-dev:build/READY_FOR_API.md; docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2
+\section{What is established}
+\label{sec:established}
+
+Four things exist at the midterm, and each is bounded. First, the measurement of Study~1 was designed and frozen before its data existed, its main machine runs have been paid for (\$16.18 of a \$33.00 cap), and its human labels are in: two students graded blind and independently and agreed on 28 of 30 items (Cohen's $\kappa=0.865$) and on 86 of 90 labels ($\kappa=0.910$) before the six disagreements were reconciled. This validates the labels, not yet the judge. Second, the method EIR exists as a deterministic, mock-tested build (140 builder tests), which shows that it can be executed and tested and says nothing about whether it works. Third, the generator spike has passed Parts~A and B and completed Part~C. The generator can be wrapped to keep its hidden ledger without changing the delivered binders, and the result reproduces on a second machine (20 of 20 hashes). The 357 selected targets on 20 development binders matched their retained-world field exactly, and an independent solver that saw only the displayed evidence solved all 237 targets that could be packed. Two of three families reach the bar, so the provisional label is NARROW. Fourth, the plan, its failure branches and its cut order are fixed in writing, with the supervisor's acceptance of the minimum scope (Step~1, \stCompleted).
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: Chapters 5-7; owner's status of 2026-11-12 (T0 In progress; Part C and the overall P-GEN-1 outcome Pending); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md sections 1 and 2.5
+\section{What is pending}
+\label{sec:pendingall}
+
+Everything that would answer the research questions is still open. Study~1 is \stInProgress: the late B0-REJUDGE unit and the final steps are running, the gates G1 and G2 and all fix, break and shared-miss figures are \stPending, and their charts are empty frames. The outcome of the generator spike is provisional (NARROW) until Parts~D and E and the final reproduction are done by SV2, and the human audit of 150 solved cells is \stPending; Studies~2 and 2b are \stGated on the final outcome. The Vietnamese regulation study is \stPlanned, the checker assay is \stPending, and Study~3 is \stFuture. We therefore do not yet know whether AI review fixes more than it breaks on FAB, and we have no evidence that EIR improves it.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (open question for the supervisor, defence date); evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html section 9; Chapter 7
+\section{What the supervisor is asked to confirm}
+\label{sec:asks}
+
+\begin{enumerate}
+\item That the minimum scope (Study~1, the checker assay and the Vietnamese study, with Studies~2 and 2b gated on the generator spike) is acceptable, together with the fallback of reduced claims if the spike ends in F-GOLD or F-GEN.
+\item Whether a trained model, and a teacher--student method, are required for the thesis; the answer decides whether Study~3 leaves the cut order.
+\item Whether the later studies may use the fiscal-year scope rule CR-06, which lifts the spike to PASS but was written after the first results were seen; without it, Studies~2 and 2b run on two families only (Section~\ref{sec:pgenC}).
+\item The midterm date and the defence date (May or March), which fix the calendar of Figure~\ref{fig:gantt}.
+\item The statement of AI use and the roles of the AI systems (Appendix~\ref{app:contrib}), and any further requirement of the faculty on disclosure.
+\item Whether a lecturer or practitioner can audit the Vietnamese answer keys before the corpus freeze on 30 November.
+\end{enumerate}
+
+The next progress report will contain the final outcome of the generator spike with Parts~D and E (due on 22 November 2026) and, once T0 is verified, the gate verdicts and the first filled charts of Study~1.

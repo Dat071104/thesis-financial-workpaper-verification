@@ -1,0 +1,31 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/COVERAGE.md (Part B counts, commit 3023c53); data/pgen1_partB_coverage.dat
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.86\textwidth, height=7.0cm,
+  ymode=log,
+  ymin=1, ymax=30000,
+  bar width=10pt,
+  symbolic x coords={MFGCOPY,MFGAGG,MFGARITH,STFCOPY,STFAGG,STFARITH},
+  xtick=data,
+  xticklabels={{Manuf.\\COPY},{Manuf.\\AGGREGATE},{Manuf.\\ARITHMETIC},{Staffing\\COPY},{Staffing\\AGGREGATE},{Staffing\\ARITHMETIC}},
+  x tick label style={align=center, font=\scriptsize},
+  enlarge x limits=0.1,
+  ylabel={Cells (log scale)},
+  nodes near coords={\pgfmathprintnumber[int detect]{\pgfplotspointmeta}},
+  every node near coord/.append style={font=\tiny},
+  legend style={at={(0.5,-0.3)}, anchor=north, legend columns=-1, font=\scriptsize},
+  ymajorgrids,
+  grid style={black!12}
+]
+\addplot[fill=cbSky!80, draw=cbBlue!80!black] table[x=label, y=eligible] {data/pgen1_partB_coverage.dat};
+\addplot[fill=cbGreen!70, draw=cbGreen!60!black] table[x=label, y=kept] {data/pgen1_partB_coverage.dat};
+\legend{Structurally eligible, Kept and exact}
+\end{axis}
+\end{tikzpicture}
+\caption{P-GEN-1 Part B: structurally eligible targets versus kept targets whose exact answer matched the retained world field, an independent formula and the displayed workbook cell (n = 20 development binders; unit: cells; logarithmic axis). Mismatches: 0 in all six groups. The kept count is capped by the fixed selection rule (the first 6 eligible targets per family and binder, so at most 60 per industry and family), so it measures the selection, not the maximum yield; manufacturing AGGREGATE kept 57, below that cap, with 93 eligible targets in total (so at least one binder had fewer than 6; our inference). Source: \texttt{COVERAGE.md} on branch \texttt{spike/p-gen-1} (commit 3023c53). Whether these targets can be solved from the displayed evidence is Part C (Figure~\ref{fig:pgen1partC}).}
+\label{fig:pgen1coverage}
+\end{figure}

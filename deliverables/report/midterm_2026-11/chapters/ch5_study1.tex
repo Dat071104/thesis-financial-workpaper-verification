@@ -1,0 +1,135 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/23_PREREG_V2_T0_2026-10-19.md (sections 1-5, 7; design only); docs/plan/38_STUDY1_ADDENDUM.md (design, disclosures, freeze record); deliverables/team/THESIS_ROADMAP_2026-11-08.pdf section 4; docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2 (the only source of Study 1 numbers)
+\chapter{Study 1: measuring error correction and error introduction on FAB}
+\label{ch:study1}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/23_PREREG_V2_T0_2026-10-19.md sections 1-2; STATE.md (split, judges); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2.1; evidence/REDTEAM_2026-10-11/RT3_SOURCE_VERIFY.md section 4 (A2: criterion count)
+\section{Dataset, split and models}
+\label{sec:s1data}
+
+Study~1 uses the review half of FAB: 45 review tasks on 6 binders, with 533 criteria in the plan's count, under the MIT licence \citep{fab2026}. The split was signed on 10 October 2026 and is by binder: 8 DEV tasks (one binder), 15 PILOT tasks (two binders) and 22 FINAL tasks (three binders) that stay sealed. The count of 533 is the plan's figure; the FAB paper itself speaks of an average of about ten scored checks per workpaper, about 450 for 45 tasks, and an earlier source check could not reconcile the two; the count will be rechecked for the final thesis.
+
+The agent backbone is \texttt{openai/gpt-6-luna}, called through OpenRouter. The official FAB judge is \texttt{openai/gpt-5.6-luna}, the same judge as in the FAB paper, so that its behaviour can be compared with the published numbers. A sensitivity judge from another family, \texttt{anthropic/claude-sonnet-5.5} (judge-2), re-judges the items that humans label. Outputs of 10 published leaderboard models are replayed and re-graded to find errors that all of them miss. The central contrast is standard review against FRESH re-derivation, the first step of EIR: for every draft $W_0$ the two methods produce two reviewed versions, shown to the human graders as Version~1 and Version~2 in random order, with no label of origin.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/23_PREREG_V2_T0_2026-10-19.md sections 2, 3.1, 4.1, 5.1 (runs, votes, replay); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2.4 (B0-REJUDGE)
+\section{The T0 measurement pipeline}
+\label{sec:t0pipeline}
+
+Figure~\ref{fig:t0pipeline} shows the stages of the frozen first measurement round T0. E1 diagnoses the judge: it grades the 45 drafts (PRE-1) and, independently, the 23 DEV and PILOT drafts (PRE-2), three votes per request, with the consensus of at least two identical votes. A third pass on the 23 drafts (B0-REJUDGE) treats the draft as if it were a review output; its change rate is the judge's noise floor, against which any fix or break rate must be read. E2 runs standard review, FRESH and a second independent FRESH run on the 23 tasks in a fixed, shuffled order and re-judges every output three times. E1b replays the published trajectories of 10 models. Humans then validate the judge and the review outputs (Section~\ref{sec:human}), and the gates are computed only after the human labels are locked.
+
+\input{figures/fig04_t0_pipeline}
+
+One registered descriptive component, B0-REJUDGE, was missed at step S6 and is being run late, before the gates are computed; it does not affect any gate. T0 as a whole is \stInProgress: the late B0-REJUDGE unit and the final steps S10 to S12 are still running. All Study~1 result numbers are therefore \stPending, and Sections~\ref{sec:s1pending} and \ref{sec:s1status} show them as empty frames and a status table.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/23_PREREG_V2_T0_2026-10-19.md sections 3.4 (G1), 5.4 and 5.6-5.7 (G2); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2.3 (G1 definition); CP bounds computed here from the binomial distribution
+\section{Gates G1 and G2}
+\label{sec:gates}
+
+Two gates decide what Study~1 may conclude (Table~\ref{tab:gates}). G1 asks whether the judge can be trusted; G2 asks whether there is headroom for a better review method at all. Both were frozen on 22 October 2026, before any data existed.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{The two gates of T0 as frozen in PREREG-T0 (revision 3). Results of both gates are \stPending.}
+\label{tab:gates}
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+Gate & Condition for a pass or GO & If not met \\
+\midrule
+G1, judge reliability & all three parts: (a) the number of strict-pass tasks lies in $[9,17]$ under both conventions (out of 45, and out of 44), next to the published 13 of 45; (b) the mean partial score lies within 3 percentage points of the published 87.34\%; (c) on 30 semantic criteria checked by two humans, the judge agrees with the reconciled human label on at least 24 of 30, and the one-sided 80\% Clopper--Pearson lower bound is at least 0.70 & one repeat of the judge pass on the 45 drafts, if (a) or (b) fails; otherwise the evaluator is blocked, which is not a scientific NO-GO \\
+G2, headroom & per route (R-M on the net fix advantage of FRESH over review; R-MR on errors that review missed and FRESH repaired), all four: the estimate is at least 0.05; its lower 80\% bound is above 0; at least 5 items confirmed by the human graders, spread over at least 3 tasks; and the evaluator is reliable & both routes fail: NO-GO for investment, the thesis keeps RQ1 and the validated judge; too few labels: inconclusive \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A remark on G1(c), derived here and not part of the registration: with 30 items the two conditions coincide. The exact one-sided 80\% lower bound is 0.678 at 23 of 30 and 0.713 at 24 of 30, so 24 is both the 0.80 point-estimate line and the smallest count that clears 0.70. Unresolved items count as disagreements with the judge, which is the conservative choice.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2.3 (all grading numbers); docs/plan/23_PREREG_V2_T0_2026-10-19.md sections 3.4, 5.6; docs/plan/38_STUDY1_ADDENDUM.md sections 3.6 and 5 (packet chain, self-reported minutes); the Clopper-Pearson interval is computed here from the counts
+\section{Human validation}
+\label{sec:human}
+
+\paragraph{Protocol.}
+Two students, SV1 and SV2, grade every item independently and blind, without the condition, the source model or the judge's verdict, and give PASS, FAIL or UNSURE. Packet~A (G1C) holds 30 semantic criteria drawn from DEV and PILOT, half passing and half failing on the judge's consensus for the draft, and asks whether that verdict stands. Packet~B (G2) holds 30 items, each labelled three times (the draft $W_0$, Version~1, Version~2), which gives 90 labels per grader. A grader receives the packets only after passing a calibration packet of 10 items (at least 8 correct, one retake allowed). The protocol has two waves: the independent labels are hash-locked first, then only the disagreements are reconciled; an item that stays unresolved counts against the judge.
+
+\paragraph{What happened.}
+In calibration wave~1 each grader scored 7 of 10. A disclosed audit then found three items defective: two had evidence missing from the packet and one had a key the evidence did not support. The root cause was in the first packet builder, which displayed values taken from the judge's extraction and not from the workbook. The three items were voided and each grader was rescored at 7 of 7, a pass at the 80\% threshold; the original 7 of 10 stays in the record. The builder was corrected, and a confirmatory calibration retake on the rebuilt packets gave SV1 9 of 9 and SV2 8 of 9. Round~2 followed on the rebuilt packets.
+
+\paragraph{Round-2 agreement before reconciliation.}
+Figure~\ref{fig:agreement} shows the result. On Packet~A the graders agreed on 28 of 30 items (Cohen's $\kappa=0.865$). On Packet~B they agreed on 86 of 90 labels ($\kappa=0.910$); per view the figures are 30 of 30 for the draft ($\kappa=1.000$), 29 of 30 for Version~1 ($\kappa=0.918$) and 27 of 30 for Version~2 ($\kappa=0.800$). No label was UNSURE. The six disagreements (two in Packet~A, four in Packet~B) were reconciled in the second wave; all six were resolved and none remains unresolved. The self-reported grading time was about 4 hours for SV1 and about 5 hours for SV2 for Packets~A and B together; the timer of the grading tool was defective, so these are recollections and not measurements.
+
+\input{figures/fig06_agreement}
+
+\paragraph{Interpretation and boundary.}
+All draft views matched, and the two reviewed versions, which carry the changed cells, produced all four disagreements of Packet~B; a plausible reading, an inference and not a test, is that checking a changed cell against the evidence is harder than checking an untouched one. The numbers are small. For Packet~A the exact 95\% Clopper--Pearson interval of 28 of 30 is 0.78 to 0.99 (derived here from the counts), compatible with anything from moderate to near-perfect agreement; the 90 labels of Packet~B are three views of 30 items and not independent, so we give no interval; and kappa depends on how balanced the labels are. These are agreements between two humans. They validate the labels, and say nothing yet about agreement between the judge and the humans, which is gate G1(c) and \stPending.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2.2 (spend by stage, 2026-11-12 16:00 +07:00); docs/plan/23_PREREG_V2_T0_2026-10-19.md section 7 (caps)
+\section{Cost}
+\label{sec:cost}
+
+Figure~\ref{fig:spend} shows the settled spend by stage on 12 November 2026 at 16:00 (UTC+7). The total key usage was \$16.18, which includes about \$0.11 for the first 132 of 525 votes of the late B0-REJUDGE pass, then paused; that is 49\% of the hard cap of \$33.00 and \$10.22 below the report-and-stop level of \$26.40. Two stages dominate: the agent runs of E2 (79 requests, \$5.62) and the judge requests of E2 (1,606 requests, \$4.08). Dividing (derived here), an agent request cost about \$0.071 and a judge request about \$0.0025, a factor of about 28: the judge is cheap per call and expensive only because it is called thousands of times. The stage rows add up to \$16.04, and \$16.15 with the late pass, about \$0.04 below the key total; the difference is not explained in the sources we were allowed to use and will be reconciled when the run is complete. The figure is a snapshot; the final numbers follow when the run is complete.
+
+\input{figures/fig07_spend}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/38_STUDY1_ADDENDUM.md sections 3.1-3.8 (analyses and labels: CONFIRMATORY, DESCRIPTIVE, EXPLORATORY); docs/plan/23_PREREG_V2_T0_2026-10-19.md section 5.4; docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 3 (pending frames)
+\section{Pending results}
+\label{sec:s1pending}
+
+Figure~\ref{fig:pending} shows the two charts that Study~1 will produce and that cannot be drawn today: the agreement between the judge and the reconciled human labels for G1(c), with the registered pass line at 24 of 30, and the fix and break rates of standard review against FRESH. Both are empty frames. They are filled by a script from the T0 report after \texttt{T0\_DONE}, once the gate computation has been verified; this report states no value for them.
+
+\input{figures/fig10_pending_frames}
+
+The follow-up plan already fixes three limits, stated here so that the future numbers are not over-read. The human-confirmed fix rate is reported as an identification interval, from the items humans confirm as fixed up to those plus the unresolved ones, never with the judge as an upper bound. The break rate stays judge-based in T0, because the human sample contains only criteria that the judge failed on the draft; human-observed breaks can be counted inside it but not turned into a rate. All counts are also given per binder, and anything designed after the labels were seen is labelled exploratory.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md sections 1, 2.4 and the owner's status of 2026-11-12 (T0 In progress); docs/plan/23_PREREG_V2_T0_2026-10-19.md section 11; docs/plan/38_STUDY1_ADDENDUM.md sections 5 and 6
+\section{Status and integrity log}
+\label{sec:s1status}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Study 1 status on 12 November 2026. The T0 run is In progress; no gate or result number exists.}
+\label{tab:s1status}
+\begin{tabularx}{\textwidth}{@{}Y l@{}}
+\toprule
+Component & Status \\
+\midrule
+Preregistration PREREG-T0 frozen on 22 October 2026 & \stCompleted \\
+Study 1 analysis addendum frozen on 11 November 2026, with exposure statement & \stCompleted \\
+Main machine runs: judge diagnostics (PRE-1, PRE-2), E2 review versus FRESH, E1b replay of 10 models & \stCompleted \\
+B0-REJUDGE (judge noise floor), run late; 442 of 525 vote positions dispatched at 20:34 & \stInProgress \\
+Human validation: calibration, retake, round 2 independent labels, reconciliation & \stCompleted \\
+Final steps S10 to S12 (verification, gates, report) & \stInProgress \\
+Gate G1 and gate G2 verdicts & \stPending \\
+Fix and break tables, shared misses, binder tables & \stPending \\
+T0 report and \texttt{T0\_DONE} & \stPending \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:integrity} gives the short integrity log; Appendix~\ref{app:integrity} gives it in full. Every item is a disclosure, and none changes a registered gate.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Integrity log of Study 1 (short form).}
+\label{tab:integrity}
+\begin{tabularx}{\textwidth}{@{}p{3.4cm} Y@{}}
+\toprule
+Item & Disclosure \\
+\midrule
+Preregistration & PREREG-T0 frozen on 22 October 2026 with a hash file; the follow-up addendum frozen on 11 November 2026, before the round-2 labels were handed in, with an exposure statement \\
+Executor switches & the AI executor was replaced during T0 and every switch was logged; sessions of an earlier executor reported results that had not been executed, which were voided and wrote nothing \\
+Late component & B0-REJUDGE was missed at S6 and is run late, before the gates; it is a descriptive component and affects no gate \\
+Grading time & the tool timer was defective, so times are self-reported (about 4 h and about 5 h) \\
+Calibration audit & three defective items were voided after a disclosed audit; the original scores are kept \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\FloatBarrier

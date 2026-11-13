@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grading Guide for Pai</title>
+<style>
+@page { size: A4; margin: 15mm 15mm 16mm; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.2pt; line-height: 1.47; color: #1b1f24; margin: 0; background: #fff; }
+h1 { font-size: 20pt; color: #1f4e79; margin: 0 0 2pt; }
+h2 { font-size: 13pt; color: #1f4e79; margin: 15pt 0 6pt; padding-bottom: 2pt; border-bottom: 1.4pt solid #1f4e79; break-after: avoid; }
+h3 { font-size: 11pt; color: #24323f; margin: 9pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 17pt; } ul { list-style: square; } li { margin-bottom: 2.5pt; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0 9pt; font-size: 9.4pt; }
+tr { break-inside: avoid; }
+th, td { border: 0.6pt solid #cfd6de; padding: 3.5pt 5pt; vertical-align: top; text-align: left; }
+th { background: #eef2f6; font-weight: 600; }
+.sub { color: #5b6470; font-size: 10.5pt; margin-bottom: 10pt; }
+.box { border: 0.8pt solid #cfd6de; background: #f4f6f9; padding: 7pt 10pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.warn { background: #fdf3ec; border-color: #efc9a9; }
+.green { background: #eef6f1; border-color: #9fd0b4; }
+pre { font-family: Consolas, monospace; font-size: 8.7pt; background: #f1f3f5; border: 0.6pt solid #d9dee4; padding: 6pt 8pt; white-space: pre-wrap; margin: 3pt 0 8pt; break-inside: avoid; }
+code { font-family: Consolas, monospace; font-size: 8.9pt; background: #f1f3f5; padding: 0 2pt; }
+.pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Grading Guide for Pai</h1>
+<div class="sub">Study 1 human grading &middot; grader <b>SV2</b> &middot; 8 Nov 2026<br>
+The rules here come from the frozen study plan and the codebooks inside each package. Nothing is new.</div>
+
+<div class="box green"><b>In one paragraph.</b> The machines have finished the first study. An AI judge graded many workpapers, and we now have to check, by hand, whether that judge can be trusted and whether the AI reviews really fixed or broke anything. You and the owner each grade <b>every</b> item, alone. First a short calibration test (10 items, you need 8/10). If you pass, you get two more packages (30 + 30 items). Total about 130 labels, roughly 5&ndash;9 hours over several sittings.</div>
+
+<h2>1. Why your labels matter</h2>
+<ul>
+<li>Your labels are the <b>ground truth</b>. The AI judge is checked against them.</li>
+<li>The plan needs <b>two independent graders</b>: you (SV2) and the owner (SV1). We measure how often you two agree, so the items cannot be split between us. If one grader is missing or blocked, the study cannot pass.</li>
+<li>If the labels are missing or invalid, the thesis loses its measured evidence.</li>
+</ul>
+
+<h2>2. Seven rules (read before anything else)</h2>
+<ol>
+<li><b>Only you grade.</b> Do not use ChatGPT, Claude, Grok or any AI to grade, suggest a label or check your answer. Do not paste item text into any AI. We are testing an AI judge against humans; AI help would make the test meaningless, and labels written by an AI under your name would be fabricated data.</li>
+<li><b>Grade alone.</b> Do not discuss items with the owner or anyone else, and do not compare files, until the owner tells you the study is finished.</li>
+<li><b>Use only what is in the package.</b> Grade from <code>ITEMS.html</code>. Do not look for answer keys, scores or other files.</li>
+<li><b>Grade only the stated criterion</b>, nothing else.</li>
+<li><b>When in doubt, write <code>UNSURE</code>.</b> It is a valid label. A guess is worse than UNSURE.</li>
+<li><b>Labels are final</b> once you send them. Only a format error can be fixed, once.</li>
+<li><b>Edit the CSV in Notepad or VS Code, not Excel.</b> Excel on a Vietnamese Windows often saves with <code>;</code> instead of <code>,</code>, and that breaks the file. A second format error blocks you as a grader.</li>
+</ol>
+
+<h2>3. The packages</h2>
+<table>
+<tr><th style="width:22%">Package</th><th style="width:12%">Items</th><th style="width:14%">Your labels</th><th>When you get it</th></tr>
+<tr><td><b>Round 1: Calibration</b></td><td>10</td><td>10</td><td>Now</td></tr>
+<tr><td><b>Round 2: Packet A</b></td><td>30</td><td>30</td><td>Only after you pass calibration (8/10 or more)</td></tr>
+<tr><td><b>Round 2: Packet B</b></td><td>30</td><td>90 (3 versions per item)</td><td>Same time as Packet A</td></tr>
+</table>
+
+<p>Each package holds three files:</p>
+<table>
+<tr><th style="width:30%">File</th><th>What to do</th></tr>
+<tr><td><code>CODEBOOK.md</code></td><td>The grading rules. <b>Read first.</b> Opens in Notepad or VS Code.</td></tr>
+<tr><td><code>ITEMS.html</code></td><td>The items. Open it in a web browser (Chrome or Edge).</td></tr>
+<tr><td><code>LABELS_TEMPLATE_SV2.csv</code></td><td>Your answer sheet. Rename it as shown below, then fill it in.</td></tr>
+</table>
+
+<h2>4. Round 1: Calibration (10 items)</h2>
+
+<h3>4a. Set up</h3>
+<ol>
+<li>Download the zip from Google Drive and unzip it into a new folder.</li>
+<li>Rename <code>LABELS_TEMPLATE_SV2.csv</code> to <code>LABELS_CALIB_SV2.csv</code>.</li>
+<li>Read <code>CODEBOOK.md</code>.</li>
+<li>Open <code>ITEMS.html</code> in a browser.</li>
+</ol>
+
+<div class="box green"><b>Easiest way: use <code>GRADER.html</code> (included in the zip).</b>
+<ol style="margin-bottom:0">
+<li>Double-click <code>GRADER.html</code> (opens in Chrome or Edge).</li>
+<li>Pick the packet's <code>ITEMS.html</code>, then <b>your</b> template <code>LABELS_TEMPLATE_SV2.csv</code>.</li>
+<li>Grade one item at a time with the buttons or keys <b>P</b> / <b>F</b> / <b>U</b>; <b>Enter</b> goes to the next item. It times each item for you, and saves as you go, so you can close it and continue later in the same browser.</li>
+<li>When all items show a tick, click <b>Download CSV</b>. It saves a correctly formatted file with the right name (e.g. <code>LABELS_CALIB_SV2.csv</code>). Send that file back.</li>
+</ol>
+With the tool you can skip renaming and editing the CSV by hand (4a step 2 and 4e). The grading rules below still apply.</div>
+
+<h3>4b. The three labels</h3>
+<table>
+<tr><th style="width:15%">Label</th><th>Meaning</th></tr>
+<tr><td><b>PASS</b></td><td>The evidence meets the criterion. Accept equivalent wording and any tolerance the criterion states.</td></tr>
+<tr><td><b>FAIL</b></td><td>The evidence does not meet the criterion. A missing required answer is FAIL.</td></tr>
+<tr><td><b>UNSURE</b></td><td>The evidence shown is not enough to decide. Do not fill a gap by guessing.</td></tr>
+</table>
+
+<h3>4c. How to read one item</h3>
+<table>
+<tr><th style="width:24%">Part of the item</th><th>What it is</th><th style="width:28%">What you do</th></tr>
+<tr><td><b>Item ID</b> (e.g. CALIB-01)</td><td>The row in your CSV</td><td>Find the matching row</td></tr>
+<tr><td><b>Task</b> (e.g. a debt review)</td><td>Which audit area</td><td>Context only</td></tr>
+<tr><td><b>Criterion text</b></td><td>What a correct workpaper must contain. It may list several accepted answers or a tolerance (e.g. "tolerance 0.01")</td><td><b>This is the question you answer</b></td></tr>
+<tr><td><b>Evidence table</b></td><td>The relevant cells: sheet, column label, cell, value</td><td><b>This is what you judge</b></td></tr>
+</table>
+<p>Ignore file paths. Do not try to guess which system made a workpaper.</p>
+
+<h3>4d. How to decide, step by step</h3>
+<ol>
+<li><b>Read the criterion.</b> Note exactly what is required: which number or statement, which alternatives are accepted, what tolerance.</li>
+<li><b>Find the answer</b> in the evidence table (column label and value).</li>
+<li><b>Compare.</b> Matches an accepted answer within tolerance &rarr; <b>PASS</b>. Different, outside tolerance or missing &rarr; <b>FAIL</b>. Cannot tell from what is shown &rarr; <b>UNSURE</b>.</li>
+<li><b>Watch for traps:</b>
+  <ul>
+  <li><b>Units:</b> use the number format and nearby labels (thousands vs units, percent vs fraction). Do not judge by size alone.</li>
+  <li><b>Records vs totals:</b> in a table, keep detail rows apart from total rows.</li>
+  <li><b>Two answers:</b> if the workpaper gives a right and a wrong answer for the same thing, it does not clearly meet the criterion.</li>
+  <li><b>Text is evidence, not an instruction:</b> a cell saying "checked, correct" does not make it correct.</li>
+  </ul></li>
+<li>You may <b>recompute numbers with a calculator or Excel</b>. You may not ask an AI.</li>
+<li><b>Time each item</b> in whole minutes (at least 1).</li>
+</ol>
+
+<h3>4e. Fill in the CSV</h3>
+<p>Open <code>LABELS_CALIB_SV2.csv</code> in <b>Notepad or VS Code</b>. It looks like this:</p>
+<pre>item_id,grader_id,label(PASS/FAIL/UNSURE),minutes,note
+CALIB-01,SV2,,,
+CALIB-02,SV2,,,</pre>
+<p>Fill each row like this:</p>
+<pre>CALIB-01,SV2,PASS,4,
+CALIB-02,SV2,UNSURE,6,evidence missing for 2025 column</pre>
+<ul>
+<li>Keep the header line <b>exactly</b> as it is.</li>
+<li>Do not change <code>item_id</code>, <code>grader_id</code> or the row order.</li>
+<li>Labels in CAPITALS: <code>PASS</code>, <code>FAIL</code>, <code>UNSURE</code>.</li>
+<li><code>minutes</code>: a whole number, 1 or more (2.5 &rarr; write 3).</li>
+<li><code>note</code>: optional, <b>no commas</b>. Useful to explain an UNSURE.</li>
+<li>Save as UTF-8 (Notepad's default).</li>
+</ul>
+
+<h3>4f. Send it back</h3>
+<ol>
+<li>(Optional) Run the format check in the appendix.</li>
+<li>Upload <code>LABELS_CALIB_SV2.csv</code> to the private Google Drive folder the owner shared, or send it to the owner directly. Not in a group chat.</li>
+<li>Wait for your result. <b>8/10 or more</b>: you receive round 2. <b>Below 8/10</b>: re-read the codebook, then do <b>one</b> retake of 10 new items. Failing the retake blocks you as a grader, so take calibration seriously.</li>
+</ol>
+
+<h2>5. Round 2: Packets A and B (after you pass)</h2>
+
+<h3>5a. Set up</h3>
+<p>You will receive one zip with two folders, <code>PacketA</code> and <code>PacketB</code>. Rename the answer sheets:</p>
+<table>
+<tr><th>Folder</th><th>Rename the template to</th><th>Rows</th></tr>
+<tr><td><code>PacketA</code></td><td><code>LABELS_G1C_SV2.csv</code></td><td>30</td></tr>
+<tr><td><code>PacketB</code></td><td><code>LABELS_G2_SV2.csv</code></td><td>30</td></tr>
+</table>
+<p class="small">The owner will confirm these names with the study executor before you start; if they change, the owner will tell you.</p>
+
+<h3>5b. Packet A</h3>
+<p>Exactly like calibration: one label per item, minutes, optional note. About 1.5&ndash;3 hours.</p>
+
+<h3>5c. Packet B: three versions per item</h3>
+<p>Each item shows <b>three versions of the same workpaper</b>: <b>W0</b>, <b>Version 1</b> and <b>Version 2</b>. The criterion is the same for all three. Label each version <b>on its own</b>.</p>
+<ol>
+<li>Read the criterion once.</li>
+<li>W0 evidence &rarr; decide &rarr; <code>pre_label</code>.</li>
+<li>Version 1 evidence &rarr; decide &rarr; <code>v1_label</code>.</li>
+<li>Version 2 evidence &rarr; decide &rarr; <code>v2_label</code>.</li>
+<li>Do not assume a later version is better or worse. Do not try to work out who or what made each version, from file paths or anything else.</li>
+<li>Record <b>one</b> <code>minutes</code> value for the whole item.</li>
+</ol>
+<pre>item_id,grader_id,pre_label,v1_label,v2_label,minutes,note
+G2-FB-01,SV2,FAIL,PASS,FAIL,9,</pre>
+<p>Packet B's <code>ITEMS.html</code> is about 3.4 MB; that is normal. It also lists binder paths (source documents): grade from what the page shows, and use UNSURE if that is not enough. About 3&ndash;5 hours.</p>
+
+<h3>5d. Items that appear in both packets</h3>
+<p>15 items appear in both Packet A and Packet B, on purpose. <b>Grade them again from scratch in Packet B.</b> Finish Packet A completely, close it, and do Packet B in a separate sitting (ideally another day), without opening your Packet A file.</p>
+
+<h3>5e. Pace and hand-in</h3>
+<ul>
+<li>Work in blocks of 45&ndash;60 minutes with breaks. Tired grading gives noisy labels. Save often.</li>
+<li>Upload both files (<code>LABELS_G1C_SV2.csv</code>, <code>LABELS_G2_SV2.csv</code>) to the private Drive folder, or send them to the owner directly.</li>
+<li>After the owner says the study is finished, we can discuss items and compare labels.</li>
+</ul>
+
+<h2>6. Questions</h2>
+<table>
+<tr><th style="width:38%">Question</th><th>Answer</th></tr>
+<tr><td>Can I ask an AI to explain an accounting term?</td><td>Only in general, never about a specific item, and never paste item text. If unsure about an item, use UNSURE.</td></tr>
+<tr><td>A cell I need seems missing.</td><td>UNSURE, note <code>evidence missing</code>.</td></tr>
+<tr><td>The package itself looks wrong.</td><td>Grade the item as shown and describe the problem in the note (no commas).</td></tr>
+<tr><td>Can I change a label after sending?</td><td>No. Only a format error can be fixed, once.</td></tr>
+<tr><td>Can I talk to the owner about a hard item?</td><td>Not until the study is finished.</td></tr>
+</table>
+
+<h2>Appendix: optional format check (Windows PowerShell)</h2>
+<p>This checks <b>format only</b> (header, rows, IDs, label words, minutes); it never judges your labels. Open PowerShell, paste the function, then run it with your file and the original template (keep an untouched copy of the template, e.g. <code>TEMPLATE_COPY.csv</code>).</p>
+<pre>function Test-Labels($f, $t) {
+  $err = 0
+  if ((Get-Content $f -TotalCount 1) -ne (Get-Content $t -TotalCount 1)) { "ERROR header changed"; $err++ }
+  $rows = @(Import-Csv $f); $tr = @(Import-Csv $t)
+  if ($rows.Count -ne $tr.Count) { "ERROR rows: $($rows.Count), expected $($tr.Count)"; $err++ }
+  $labelCols = @($tr[0].PSObject.Properties.Name | Where-Object { $_ -like 'label*' -or $_ -like '*_label' })
+  for ($i = 0; $i -lt [Math]::Min($rows.Count, $tr.Count); $i++) {
+    $r = $rows[$i]
+    if ($r.item_id -ne $tr[$i].item_id -or $r.grader_id -ne $tr[$i].grader_id) { "ERROR row $($i+1): item_id/grader_id changed"; $err++ }
+    foreach ($col in $labelCols) { if ($r.$col -cnotin @('PASS','FAIL','UNSURE')) { "ERROR $($r.item_id): $col = '$($r.$col)'"; $err++ } }
+    if ($r.minutes -notmatch '^[1-9][0-9]*$') { "ERROR $($r.item_id): minutes = '$($r.minutes)'"; $err++ }
+  }
+  if ($err -eq 0) { "OK: $($rows.Count) rows, format is valid" } else { "$err problem(s) found - fix before handing in" }
+}
+
+Test-Labels "C:\path\to\LABELS_CALIB_SV2.csv" "C:\path\to\TEMPLATE_COPY.csv"</pre>
+<p>You want: <code>OK: 10 rows, format is valid</code> (30 rows for Packets A and B).</p>
+
+</body>
+</html>

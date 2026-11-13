@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-01",
+  "timezone": "Asia/Bangkok",
+  "purpose": "Independent-family cross-review of v3 and a proposed advanced plan, not an execution ruling",
+  "root": "Codex session-selected model; requirements, independent verification, integration and final decision ownership",
+  "workers": [
+    {"task": "sol_measurement", "requested_model": "gpt-6.1-sol", "requested_effort": "max", "points": [2, 4, 5], "folder": "workers/measurement"},
+    {"task": "sol_causal_design", "requested_model": "gpt-6.1-sol", "requested_effort": "max", "points": [1, 3, 9, 12], "folder": "workers/causal_design"},
+    {"task": "sol_domain_rq4", "requested_model": "gpt-6.1-sol", "requested_effort": "max", "points": [6, 7], "folder": "workers/domain_rq4"},
+    {"task": "sol_delivery_integrity", "requested_model": "gpt-6.1-sol", "requested_effort": "max", "points": [8, 10, 11], "folder": "workers/delivery_integrity"}
+  ],
+  "context_policy": "Separate briefs, no inherited parent discussion, same mandatory source packet, disjoint output folders; no recursive agents",
+  "synthesis_policy": "Root integration after all four final reports; arguments and verified sources take precedence over vote counts",
+  "independence_limit": "Four workers share one GPT family and one source packet; this is not four independent empirical reviewers",
+  "scope_limits": ["No T0-state inspection or rulings", "No sealed FINAL, rubric or evaluation outcomes", "No secrets", "No paid provider calls, experiment runs or cloud provisioning", "No messages to external people", "No source implementation or frozen preregistration edits", "No commit or push"],
+  "external_reviews_not_performed": ["Open-weight-model execution", "Supervisor approval", "Practitioner validation"],
+  "skills_used": ["d4-workspace-rules", "d4-coordinator-verify", "d4-receipts-manifest", "d4-fab-harness-facts", "pdf:pdf (read-only primary-law page inspection)"],
+  "explicit_user_overrides": ["Sol workers instead of coordinator skill default Luna", "Proposed plan improvements allowed; implementation and scientific gates unchanged"],
+  "receipt_policy": "External per-file hashes and manifests avoid impossible self-referential report hashes"
+}

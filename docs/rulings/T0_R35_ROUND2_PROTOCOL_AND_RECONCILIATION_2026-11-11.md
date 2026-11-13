@@ -150,3 +150,18 @@ So whether the judge saw the values that v2 shows is **open**. It is settled onl
   Paths inside the zip use forward slashes.
 - The earlier round-2 zips (`PAI_ROUND2_PACKETS_A_B_V2.zip`, `PAI_ROUND2_SIMPLE.zip`) were never sent. They are moved, not deleted, to `_handoff\PAI_GRADING\_SUPERSEDED_V1_DO_NOT_SEND\ROUND2_PRE_R35\`. The simple zip had no codebook and used backslash paths.
 - SV1 grades from `HUMAN\OUT\G1C` and `HUMAN\OUT\G2`, under the same rules.
+
+## 10. Amendment 1 (2026-11-12): human time is not taken from the `minutes` column
+
+**Trigger.** Codex stopped resume 26 before writing anything. Prompt 39 §4 forbids reporting `minutes` as grading time, while §6 above required "minutes per item per grader". That stop was correct.
+
+**Finding (plan owner, from the GRADER code).** The GRADER timer runs only while the GRADER tab is visible and on that item. Time spent reading evidence in another tab or window, or with the browser minimised, is not counted. The `minutes` column is therefore a lower bound on on-screen time in the tool, not a measure of grading time. Round-2 totals are logged in `T0_STATE\DEVIATIONS.md` (2026-11-12 10:56).
+
+**Ruling.**
+1. The §6 bullet "Minutes per item per grader" is **replaced**:
+   - Human time is reported only as each grader's **self-reported total** for G1C + G2: SV1 about 4 h, SV2 about 5 h. It is labelled "self-reported"; the graders take responsibility for the figures.
+   - The `minutes` values are kept unchanged in the locked files, because they are hashed and are never edited. They are **not reported** in any table, text or package summary, and are not an input to any later study.
+2. Study 1 addendum analysis T1 (`38` §3.6) is "not computable as written" under its rule 5. This is reported as one deviation line, as above.
+3. Nothing else in this ruling changes. Every gate, threshold and label is unaffected, because time is not an input to any gate.
+4. Prompt 39 §4 is consistent with this amendment. Codex proceeds with resume 26 as written.
+5. The GRADER timer is fixed before any later human session (Study 2 auditor sessions included).

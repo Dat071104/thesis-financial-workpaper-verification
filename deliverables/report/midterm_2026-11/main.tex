@@ -1,0 +1,109 @@
+% main.tex -- Midterm progress report, graduation thesis (LV040), Ton Duc Thang University.
+% Compile on Overleaf: compiler pdfLaTeX, main document main.tex, run twice (BibTeX runs automatically).
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: form (covers, front-matter order, geometry) taken from the old IT-project report main.tex; content from the files named in each part.
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\graphicspath{{./}{figures/}}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{placeins}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,fit,calc,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{hyperref}
+
+\geometry{
+  a4paper,
+  left=3.5cm,
+  right=2cm,
+  top=3.5cm,
+  bottom=3cm,
+  headheight=14pt
+}
+
+\hypersetup{
+  hidelinks,
+  pdftitle={Measuring Error Correction and Error Introduction in LLM Review of AI-Prepared Financial Audit Workpapers - Midterm Report},
+  pdfauthor={Nguyen Thanh Dat; Pai Hein Kyaw}
+}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{noitemsep, topsep=0.4em}
+\setlist[enumerate]{noitemsep, topsep=0.4em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\captionsetup{font=small, labelfont=bf}
+\renewcommand{\bibname}{References}
+
+\input{macros}
+
+\begin{document}
+
+% ---------------------------------------------------------------------------
+% Covers (two pages, as in the old report) and front matter
+% ---------------------------------------------------------------------------
+\input{frontmatter/cover}
+
+\pagenumbering{Roman}
+
+\input{frontmatter/acknowledgements}
+\input{frontmatter/declaration}
+\input{frontmatter/abstract}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\input{frontmatter/abbreviations}
+
+\clearpage
+\pagenumbering{arabic}
+
+% ---------------------------------------------------------------------------
+% Main body (midterm scope)
+% ---------------------------------------------------------------------------
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_background}
+\input{chapters/ch3_process}
+\input{chapters/ch4_eir}
+\input{chapters/ch5_study1}
+\input{chapters/ch6_pgen1}
+\input{chapters/ch7_remaining}
+\input{chapters/ch8_conclusion}
+
+% ---------------------------------------------------------------------------
+% References and appendices
+% ---------------------------------------------------------------------------
+\clearpage
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{appendices/appA_artifacts}
+\input{appendices/appB_status_matrix}
+\input{appendices/appC_claim_ledger}
+\input{appendices/appD_contribution_ai_use}
+\input{appendices/appE_integrity_log}
+
+\end{document}

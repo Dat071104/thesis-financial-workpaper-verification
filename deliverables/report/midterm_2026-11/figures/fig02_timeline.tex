@@ -1,0 +1,71 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: STATE.md (session history 10/05-10/28); evidence/REDTEAM_2026-11-01/README.md, 00_START_HERE.md, 03_PANEL_INDEX.md; evidence/REDTEAM_2026-11-01/plans/06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md; docs/plan/38_STUDY1_ADDENDUM.md (freeze record); evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html section 9
+\begin{figure}[htbp]
+\centering
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}[
+  ev/.style={font=\footnotesize, anchor=west, text width=11.0cm, align=left},
+  dt/.style={font=\footnotesize\bfseries, anchor=east, text width=2.5cm, align=right},
+  mkA/.style={circle, draw=black!70, fill=cbBlue, minimum size=3mm, inner sep=0},
+  mkB/.style={circle, draw=black!70, fill=cbVerm, minimum size=3mm, inner sep=0},
+  mkC/.style={circle, draw=black!70, fill=cbGreen, minimum size=3mm, inner sep=0},
+  mkD/.style={circle, draw=black!70, fill=cbOrange, minimum size=3mm, inner sep=0}
+]
+  \draw[thick, black!45] (0.4,0.6) -- (0.4,-12.3);
+  \node[dt] at (0,0)      {date not recorded};
+  \node[mkA] at (0.4,0) {};
+  \node[ev] at (0.8,0)    {Professor's topic list; topic \#4, ``verification and risk control of LLM outputs in finance'', is chosen};
+
+  \node[dt] at (0,-1.05)  {5 Oct 2026};
+  \node[mkA] at (0.4,-1.05) {};
+  \node[ev] at (0.8,-1.05) {Feasibility gate (Gate -1) of direction \#4 on FinancialAuditBench (FAB): the ``verification blind spots'' idea};
+
+  \node[dt] at (0,-2.1)   {6--7 Oct};
+  \node[mkA] at (0.4,-2.1) {};
+  \node[ev] at (0.8,-2.1) {Infrastructure check closed; first proposals; the plan-owner and reviewer roles are fixed};
+
+  \node[dt] at (0,-3.15)  {8--10 Oct};
+  \node[mkB] at (0.4,-3.15) {};
+  \node[ev] at (0.8,-3.15) {Literature and evidence audit (PREP-1, PREP-1b); DEV, PILOT and FINAL split signed on 10 Oct};
+
+  \node[dt] at (0,-4.2)   {11 Oct};
+  \node[mkB] at (0.4,-4.2) {};
+  \node[ev] at (0.8,-4.2) {Novelty ``kill'' checks RT1--RT5 (novelty, power, sources, finance expert, committee); smoke test; report v3};
+
+  \node[dt] at (0,-5.25)  {19 Oct};
+  \node[mkA] at (0.4,-5.25) {};
+  \node[ev] at (0.8,-5.25) {Professor's go-ahead to implement and report results quickly; fast-track amendment; preregistration drafted};
+
+  \node[dt] at (0,-6.3)   {22 Oct};
+  \node[mkC] at (0.4,-6.3) {};
+  \node[ev] at (0.8,-6.3) {Preregistration PREREG-T0 (revision 3) frozen with a SHA-256 sidecar file};
+
+  \node[dt] at (0,-7.35)  {28--29 Oct};
+  \node[mkD] at (0.4,-7.35) {};
+  \node[ev] at (0.8,-7.35) {Partner verification of the engineering core accepted with open items; the T0 run folder is dated 29 Oct};
+
+  \node[dt] at (0,-8.4)   {1 Nov};
+  \node[mkB] at (0.4,-8.4) {};
+  \node[ev] at (0.8,-8.4) {Red-team rounds 1, 2 and 3 (8 + 17 + 13 = 38 AI-persona reports), outside cross-review and audit; master plan v4.2 frozen as planning baseline};
+
+  \node[dt] at (0,-9.45)  {6--8 Nov};
+  \node[mkD] at (0.4,-9.45) {};
+  \node[ev] at (0.8,-9.45) {Main T0 machine runs finished on 6 Nov; roadmap issued on 8 Nov; human grading starts};
+
+  \node[dt] at (0,-10.5)  {10 Nov};
+  \node[mkA] at (0.4,-10.5) {};
+  \node[ev] at (0.8,-10.5) {Protocol clarifications PC-4 to PC-7 and the Study 3 design note added; P-GEN-1 spike specified and handed to SV2, to run in parallel with grading};
+
+  \node[dt] at (0,-11.55) {11--12 Nov};
+  \node[mkC] at (0.4,-11.55) {};
+  \node[ev] at (0.8,-11.55) {Study 1 addendum frozen on 11 Nov; round-2 labels locked and reconciled; spike Parts A and B committed, Part C done (provisional NARROW) on 12 Nov};
+
+  % legend
+  \node[mkA, label={[font=\scriptsize]right:plan or decision}] at (0.8,-13.0) {};
+  \node[mkB, label={[font=\scriptsize]right:review or novelty check}] at (4.3,-13.0) {};
+  \node[mkC, label={[font=\scriptsize]right:freeze}] at (8.2,-13.0) {};
+  \node[mkD, label={[font=\scriptsize]right:execution}] at (10.4,-13.0) {};
+\end{tikzpicture}}
+\caption{How the research questions were reached, from the professor's topic list to the frozen plan and the first results. Twelve dated events; marker colours give the kind of event. Sources: STATE.md (session history), the red-team folder of 1 November 2026 (README, panel index), protocol clarifications PC-4 to PC-7 and the freeze record of the Study 1 addendum. The 38 panel reports were written by AI personas of one model family; they are opinions, not peer review. The order follows the files: the novelty checks (11 Oct) and the preregistration freeze (22 Oct) come before the three red-team rounds of 1 Nov.}
+\label{fig:timeline}
+\end{figure}

@@ -1,0 +1,46 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/report/WRITING_SKILL_academic-originality-coach_v5.md (claim ledger format); the sources named in each row below
+\chapter{Claim ledger}
+\label{app:claims}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/report/WRITING_SKILL_academic-originality-coach_v5.md ("Claim Ledger": Claim ID, Claim, Type, Evidence/source, Citation needed, Confidence, Risk)
+\section{Core claims of the report}
+\label{sec:ledger}
+
+The ledger lists the core claims of this report in the format of the writing standard. Type is fact, result, design or position. Confidence is H, M or L and refers to our trust in the claim as stated, not to its importance. The authors are asked to check every row against its source before submission.
+
+{\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.7cm} p{3.5cm} p{1.0cm} p{3.3cm} p{1.7cm} p{0.8cm} p{2.6cm}@{}}
+\caption{Claim ledger.}\label{tab:ledger}\\
+\toprule
+ID & Claim & Type & Evidence or source & Citation needed & Conf. & Risk \\
+\midrule
+\endfirsthead
+\toprule
+ID & Claim & Type & Evidence or source & Citation needed & Conf. & Risk \\
+\midrule
+\endhead
+C01 & FAB has 45 review tasks, 6 binders and 533 criteria under the MIT licence; the T0 split is 8 DEV, 15 PILOT, 22 sealed FINAL & fact & master plan v4.2 section 3; STATE.md verified facts; arXiv abstract page & yes: fab2026 & M & the criterion count is not reconciled with the paper's average of about ten checks per workpaper \\
+C02 & FAB is built from realistic synthetic audit binders, not real client workpapers & fact & arXiv abstract (six synthetic audit engagements, differentially private statistics) & yes: fab2026 & H & wording must stay ``realistic synthetic audit binders'' \\
+C03 & Aggregate scores hide transitions: review can lower individual workpapers while the aggregate rises & fact & FAB paper, section 6.5 as quoted in RT3 & yes: fab2026, reitich2026twoRate & H & quoted at abstract and section level; mechanism not measured here \\
+C04 & Independent re-derivation, two-rate arithmetic and evidence-based editing are not new & position & RT1 collision ledger rows 7 to 9, 13 to 17 & yes: several & H & the Li HCOMP paper was read at abstract level only \\
+C05 & The official judge and the agent backbone share a model family, so self-preference is a risk & fact & RT3 section 4 (A5); STATE.md & yes: panickssery2024selfpref & M & not yet measured; G1 and judge-2 address it \\
+C06 & Two blind graders agreed on 28/30 (kappa 0.865) and 86/90 (kappa 0.910) labels before reconciliation & result & hash-locked round-2 label files, values as stated by the owner & no & H & n is small; 90 labels are 3 views of 30 items; agreement is between humans, not judge and human \\
+C07 & Calibration: wave 1 scored 7/10 each; 3 items voided after a disclosed audit; rescored 7/7; retake 9/9 and 8/9 & result & Study 1 addendum section 5 and the owner's statement & no & H & depends on the audit being sound; original scores kept in the record \\
+C08 & T0 key usage was \$16.18 of a \$33.00 cap at 12 Nov 2026, 16:00 & result & settled and reconciled stage ledger as stated by the owner & no & M & stage rows plus late pass sum to \$16.15, about \$0.04 below the key total; snapshot only \\
+C09 & The EIR core runs deterministically on mocks: 140 tests pass, 415 artifacts byte-identical, 460/460 planted faults repaired & result & READY\_FOR\_API.md on build/sol-dev & no & H & no real-model efficacy; mock transport only \\
+C10 & P-GEN-1 Part A passed: wrapper equivalence on 3 seeds by 2 industries, repeatability, 20 DEV binders & result & PART\_A\_RESULT.md on spike/p-gen-1 & no & H & repeatability tested on one seed per industry \\
+C11 & P-GEN-1 Part B: 357 selected targets matched the world, an independent formula and the displayed cell, 0 mismatches & result & COVERAGE.md on spike/p-gen-1 & no & H & counts are capped by the selection rule; solvability (Part C) is not yet shown \\
+C12 & Studies 2, 2b and 3 depend on the P-GEN-1 outcome, which is provisional (NARROW) & position & plans 05 and 06; master plan v4.2; PHASE\_C\_REPORT.md & no & H & the outcome labels and consequences were fixed before the spike \\
+C16 & Under the original selection rule the frozen independent solver solved 237 of 237 packed targets; COPY (60) and AGGREGATE (117) reach the bar of 30, ARITHMETIC 0; provisional label NARROW & result & PHASE\_C\_REPORT.md, SOLVABILITY.md on spike/p-gen-1 (42d81ee) & no & H & packs contain the operands by construction; solver writer of the same model family; human audit pending \\
+C17 & Under the fiscal-year rule CR-06 all three families reach the bar on DEV and on 20 untouched confirmation binders & result (secondary) & PHASE\_C\_REPORT.md section 2 & no & M & rule written after the first funnel was seen; not the label \\
+C18 & In an open binder the answer to most targets is shown on another document (100\% for quantity, invoice total and hours) & result & PHASE\_C\_REPORT.md section 5.1 & no & H & 20 DEV binders, two industries; packs are not affected \\
+C19 & The 20 DEV binders reproduce on a second machine with equal hashes & result & CROSS\_MACHINE\_HASH\_COMPARISON.txt & no & H & two Windows machines as far as known; package versions of SV2's machine not recorded \\
+C13 & No Study 1 gate result, fix rate or break rate exists at the midterm & fact & owner's status of 12 Nov 2026 (T0 In progress) & no & H & may be outdated when the report is read; update after \texttt{T0\_DONE} \\
+C14 & Reperformance is the independent execution of procedures originally performed by company personnel; review of the work of team members is a supervision duty & fact & PCAOB AS 1105 .19-.20 and AS 1201 .05(c), text read in a booklet & yes: pcaob1105, pcaob1201 & M & US standards; version in force to be rechecked \\
+C15 & The planned timeline follows the May-defence track; the defence date is open & plan & roadmap of 8 Nov 2026; plan v4.1 calendar & no & L & faculty date unknown; March track exists \\
+\bottomrule
+\end{longtable}}
+\FloatBarrier

@@ -1,0 +1,62 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (steps, dates, cut order); evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html section 9; plans/04_ADVANCED_PLAN_v4.1_FINAL.md sections 9-10; plans/05_PLAN_v4.2_DELTA.md section 6; plans/06 (PC-4, PC-5); plans/07_STUDY3_DESIGN_NOTE_2026-11-10.md via the master plan
+\chapter{Remaining work, timeline and risks}
+\label{ch:remaining}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/team/THESIS_ROADMAP_2026-11-08.pdf section 3 (all steps in order); evidence/REDTEAM_2026-11-01/plans/04_ADVANCED_PLAN_v4.1_FINAL.md section 9 (calendar); plans/05_PLAN_v4.2_DELTA.md section 6 (March contingency); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1 (step status per the owner)
+\section{Plan and timeline}
+\label{sec:timeline}
+
+Figure~\ref{fig:gantt} shows Steps~1 to 7 on the May-defence track of the roadmap. It is a plan: bar starts are indicative where the plan gives only a deadline, and the defence date is to be confirmed with the supervisor. If the faculty date turns out to be in March, the plan has a shortened track in which the go or stop decision on Studies~2 and 2b moves to 1 December, the scope freeze to 10 January and the full draft to 10 February.
+
+\input{figures/fig05_gantt}
+
+The steps stand as follows. Step~1 (plan adopted, scope accepted, faculty AI rule checked) is \stCompleted; Step~2, Study~1, and Step~3, the generator spike, are \stInProgress (Chapters~\ref{ch:study1} and \ref{ch:pgen1}); Parts A to C of the spike are done with the provisional label NARROW, Parts D and E and the final spike report are due on 22 November, and a paid trial of about \$1 to \$3 on how often the draft-writing models err starts only on the owners' explicit go. Step~4, the Vietnamese regulation study, is \stPlanned and has not started: corpus freeze on 30 November, question freeze on 12 December, test run on 16 to 22 December; the second student leads the answer keys, the first student checks them, and a lecturer or practitioner audits them where possible. The practitioner panel (40 blinded cases, two or three auditors) is \stPlanned\ until the auditors confirm. Step~5, Studies~2 and 2b, is \stGated, with a go or stop decision on 15 December (Section~\ref{sec:risks}). Step~6, Study~3, is \stFuture\ (planned). Step~7, writing and defence, runs throughout, with the scope freeze on 15 February and the full student-written draft on 5 April. The midterm is planned around 19 November 2026 (to be confirmed, see the cover page).
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: D4_MASTER_PLAN_v4.2.html sections 4-5 (Studies 2, 2b, 3); plans/05 section 1; plans/06 (PC-5, PC-6); deliverables/team/THESIS_ROADMAP_2026-11-08.pdf section 5
+\section{Studies 2, 2b and 3: gated or future work}
+\label{sec:gated}
+
+Study~2 (\stGated) solves, for each of about 60 test binders, one wrong-draft target and one correct-draft target twice, with the draft hidden and visible, for two named reviewers and two draft-writing models, with exact answers and no judge. Before the test data are frozen, a headroom check on the 10 development binders keeps a reviewer only if its accuracy with the draft hidden lies between 50\% and 90\% (a proposal), and a reviewer is never chosen by the size of an effect. Study~2b (\stGated) adds the arms of Table~\ref{tab:baselines} on the same targets. The spike changes this design in two ways. If the provisional label NARROW stands, Studies~2 and 2b run on the COPY and AGGREGATE families only, and the held-out-template test of Study~3 is dropped and disclosed; if the fiscal-year rule CR-06 is adopted, all three families are available, with the disclosure that the rule was written after the first results were seen. In addition, because the answer to most targets is printed on another document of an open binder (Figure~\ref{fig:pgen1shortcut}), Study~2 must present targets as evidence packs, or control for that redundancy, so that a reviewer derives the value instead of copying it. Study~3 (\stFuture, planned) fine-tunes a small open model (Qwen3-1.7B for local tests; Qwen3-8B or Qwen3.5-9B for the main run) on exact-answer data with the arms BASE and GOLD-SFT as the required core, and with teacher--student arms only if the supervisor requires them. It uses no output of GPT or Claude models as training data, and its claim is limited to synthetic data plus a stated transfer test. Whether a trained model and a teacher--student method are required is an open question for the supervisor; if they are, the minimum of Study~3 becomes committed work.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: D4_MASTER_PLAN_v4.2.html sections 1 (PC-1 to PC-7), 7, 9; plans/04_ADVANCED_PLAN_v4.1_FINAL.md section 10 (hours rule); plans/05 section 6; plans/06 (PC-4, PC-5); evidence/REDTEAM_2026-11-01/00_START_HERE.md (panels are AI personas of one family)
+\section{Risk register}
+\label{sec:risks}
+
+Table~\ref{tab:risks} lists the main risks of the remaining work. The hours rule of 15 December requires three things for the LLM part of Study~2 to go ahead: a measured average of at least 11 hours per week per student over 2 November to 13 December, at least 25 pages of student-written draft in the version history, and Study~1 and the Vietnamese study on schedule. If any one fails, Study~2 stays at the checker assay and the freed hours go to writing.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Risk register for the remaining work.}
+\label{tab:risks}
+\begin{tabularx}{\textwidth}{@{}l Y Y Y@{}}
+\toprule
+\# & Risk & Consequence & Mitigation \\
+\midrule
+1 & The generator spike ends in F-GOLD or F-GEN (displayed evidence not solvable, or no equivalence); after Part C the provisional label is NARROW, so this risk has fallen, but Parts D and E are open & Studies~2, 2b and 3 close on this generator; contributions C3, C4 and C2+ stay unproven & outcomes and fallback fixed in advance; keep Study~1, the checker assay and RQ4-VN with narrower claims; take the reduced scope to the supervisor; no replacement generator \\
+2 & The judge fails gate G1 or there is no headroom (G2 NO-GO) & the evaluator is blocked, or no investment in the method & registered branches; second-family judge and human labels; the thesis keeps RQ1 and the validated judge \\
+3 & Study~2 finds no headroom: reviewers near ceiling or floor & no effect can be measured & headroom check on development binders using hidden-condition accuracy only; ``no headroom in this regime'' is reported as the finding \\
+4 & Student hours: writing is the bottleneck, not computing & the LLM layer of Study~2 cannot be afforded & hours rule on 15 December; the students write the English prose themselves; AI use is disclosed \\
+5 & Vietnamese answer keys are wrong or unaudited & the RQ4 test set is invalid & one student writes, the other checks; lecturer or practitioner audit where possible, otherwise a downgrade label; the legal sources are rechecked at the corpus freeze \\
+6 & The data are synthetic, so real audits may differ & limited external validity & claims restricted to synthetic staff-level workpapers; two or three practising auditors as an outside check \\
+7 & Shared model family: backbone and FAB judge are from one family, and the red-team panels were one family of AI personas & self-preference and shared blind spots go unseen & judge-2 from another family, blind human labels, an outside cross-review by another model family \\
+8 & The supervisor requires a trained model or a teacher--student method & the minimum of Study~3 becomes committed work & ask at the midterm; BASE and GOLD-SFT arms and the teacher arms are already designed \\
+9 & Money: new cash is capped at about \$100 for the core (expected \$10 to \$60), and the T0 key at \$33 & a stage may stop early & caps with report-and-stop levels; money follows evidence, a failed gate is never rescued by extra spending \\
+10 & The defence date is not yet known (May or March) & calendar pressure on Studies~2 and 2b & shortened March track prepared \\
+11 & Open binders show the answer to most targets on another document (spike finding) & a reviewer in Study~2 could copy instead of derive, so the visibility effect would be confounded & present targets as evidence packs, or measure and control the shortcut; decide before Study~2 is registered \\
+12 & The spike's builder, solver writer and coordinator were AI agents of one model family & a shared blind spot could make the packs look more solvable than they are & solver saw only the pack format; frozen before the audit; 150-item human audit with a sealed key (pending) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/team/THESIS_ROADMAP_2026-11-08.pdf section 3 ("if something fails, cut in this order"; "never cut"); D4_MASTER_PLAN_v4.2.html section 9
+\section{Cut order}
+\label{sec:cut}
+
+If anything fails, the work is cut in this fixed order, so that the decision does not have to be made under pressure: (1) the optional reinforcement stage of Study~3; (2) the Vietnamese variant of Study~3, already set aside on 10 November; (3) Study~3 as a whole, which then becomes the proposal of a master's thesis; (4) the extra diagnostics of Study~2; (5) Studies~2 and 2b, keeping the checker assay. Four things are never cut: valid exact answers, independent answer keys, honest labels, and the students' own writing and understanding of every decision.
+\FloatBarrier

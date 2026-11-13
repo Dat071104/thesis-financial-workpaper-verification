@@ -1,0 +1,92 @@
+% macros.tex -- shared macros, colours and TikZ styles for the midterm report.
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: layout conventions of main.tex (old IT-project report); status vocabulary from docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 0.3
+
+% ---------------------------------------------------------------------------
+% Colour-blind-safe palette (Okabe and Ito), one palette for the whole report
+% ---------------------------------------------------------------------------
+\definecolor{cbOrange}{HTML}{E69F00}
+\definecolor{cbSky}{HTML}{56B4E9}
+\definecolor{cbGreen}{HTML}{009E73}
+\definecolor{cbBlue}{HTML}{0072B2}
+\definecolor{cbVerm}{HTML}{D55E00}
+\definecolor{cbPurple}{HTML}{CC79A7}
+\definecolor{cbGrey}{HTML}{6E6E6E}
+
+% ---------------------------------------------------------------------------
+% Visible markers for unfinished places
+% ---------------------------------------------------------------------------
+\newif\ifshowauthortodos
+\showauthortodosfalse  % author notes are switched off in the submitted version
+
+% Note macros of the draft stage. The submitted version prints no notes: all four macros
+% swallow their argument, so a leftover call can never show up in the PDF.
+\DeclareRobustCommand{\inprocess}[1]{}
+\newcommand{\inprocessblock}[1]{}
+\DeclareRobustCommand{\pending}[1]{}
+\DeclareRobustCommand{\todoauthor}[1]{}
+
+% ---------------------------------------------------------------------------
+% Status words, exactly as required by the brief
+% ---------------------------------------------------------------------------
+\newcommand{\stCompleted}{\textbf{Completed}}
+\newcommand{\stCompletedDEV}{\textbf{Completed (DEV scope)}}
+\newcommand{\stInProgress}{\textbf{In progress}}
+\newcommand{\stPending}{\textbf{Pending}}
+\newcommand{\stPlanned}{\textbf{Planned}}
+\newcommand{\stGated}{\textbf{Gated}}
+\newcommand{\stFuture}{\textbf{Future work}}
+
+% ---------------------------------------------------------------------------
+% File names and paths (use forward slashes, no percent signs)
+% ---------------------------------------------------------------------------
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+% Two-part path that may break between the parts
+\newcommand{\fileb}[2]{\texttt{\detokenize{#1}}\allowbreak\texttt{\detokenize{#2}}}
+
+% ---------------------------------------------------------------------------
+% Boxed text (used for "what we do not claim" and similar notes)
+% ---------------------------------------------------------------------------
+\newsavebox{\keyboxsave}
+\newenvironment{keybox}[1]
+  {\par\medskip\begin{lrbox}{\keyboxsave}\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\small\textbf{#1}\par\smallskip}
+  {\end{minipage}\end{lrbox}\noindent\fbox{\usebox{\keyboxsave}}\par\medskip}
+
+% Small mark for the status matrix
+\newcommand{\mk}{\textbf{$\blacksquare$}}
+
+% ---------------------------------------------------------------------------
+% TikZ styles shared by the figures
+% ---------------------------------------------------------------------------
+\tikzset{
+  box/.style={draw=black!65, rounded corners=2pt, align=center, font=\footnotesize,
+              inner sep=3pt, minimum height=0.9cm, text width=3.9cm},
+  sCompleted/.style={fill=cbGreen!28, draw=cbGreen!70!black},
+  sCompletedDEV/.style={fill=cbBlue!22, draw=cbBlue},
+  sInProgress/.style={fill=cbOrange!35, draw=cbOrange!80!black},
+  sPending/.style={fill=cbVerm!18, draw=cbVerm},
+  sPlanned/.style={fill=cbSky!30, draw=cbSky!70!black},
+  sGated/.style={fill=cbPurple!30, draw=cbPurple!80!black},
+  sFuture/.style={fill=black!8, draw=black!50},
+  arr/.style={-{Stealth[length=2.3mm]}, thick, black!70},
+  arrd/.style={-{Stealth[length=2.3mm]}, thick, black!55, dashed}
+}
+
+% Legend of the seven status words (one row, used under figures F1 and F5)
+\newcommand{\statuslegend}{%
+  \par\smallskip\noindent\begin{center}\begin{tikzpicture}[font=\scriptsize]
+    \node[draw, sCompleted, minimum width=3.2mm, minimum height=3.2mm, inner sep=0] (l1) at (0,0) {};
+    \node[right=1mm of l1] (t1) {Completed};
+    \node[draw, sCompletedDEV, minimum width=3.2mm, minimum height=3.2mm, inner sep=0, right=3mm of t1] (l2) {};
+    \node[right=1mm of l2] (t2) {Completed (DEV scope)};
+    \node[draw, sInProgress, minimum width=3.2mm, minimum height=3.2mm, inner sep=0, right=3mm of t2] (l3) {};
+    \node[right=1mm of l3] (t3) {In progress};
+    \node[draw, sPending, minimum width=3.2mm, minimum height=3.2mm, inner sep=0, right=3mm of t3] (l4) {};
+    \node[right=1mm of l4] (t4) {Pending};
+    \node[draw, sPlanned, minimum width=3.2mm, minimum height=3.2mm, inner sep=0, below=2mm of l1] (l5) {};
+    \node[right=1mm of l5] (t5) {Planned};
+    \node[draw, sGated, minimum width=3.2mm, minimum height=3.2mm, inner sep=0, right=3mm of t5] (l6) {};
+    \node[right=1mm of l6] (t6) {Gated};
+    \node[draw, sFuture, minimum width=3.2mm, minimum height=3.2mm, inner sep=0, right=3mm of t6] (l7) {};
+    \node[right=1mm of l7] (t7) {Future work};
+  \end{tikzpicture}\end{center}\par}

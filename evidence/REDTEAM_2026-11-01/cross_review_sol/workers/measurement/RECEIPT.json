@@ -1,0 +1,35 @@
+{
+  "generated": "2026-11-01T13:35:35+07:00",
+  "author": "Independent measurement reviewer",
+  "model": "gpt-6.1-sol",
+  "scope": "RP-2, RP-4, RP-5 and material statistical flaws; proposals only",
+  "empirical_outputs_verified": false,
+  "arithmetic_status": "offline exact calculations on fixed hypothetical inputs; no experiments or evaluation-data reads",
+  "python_version": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "report_words_whitespace": 1618,
+  "files_sha256": {
+    "REVIEW.md": "24aaa2b9eb6dae9b8edd92858b0e70676f6bf34682eea483cddfc321ac040021",
+    "recompute.py": "debc2e67db358a0617cd34af2d544588814830817539c27af5d2e84ee89b61cb",
+    "NUMBERS.json": "7cf9195b21c92592f0593a05a9d4d0410ca78c7a1cf0ec9c3ed814049a949fa3"
+  },
+  "reviewed_inputs_sha256": {
+    "00_START_HERE.md": "b0cbc59bb717f6ae195dad7da5a150338c86ecfae6ae73210874e983f15039c0",
+    "02_REVIEW_POINTS.md": "801ffe52ffab80e99bb1c76a156e66f4ac725c7bd01ace1328c1eac95559c24e",
+    "01_DECISIONS_REGISTER.md": "eda712c737be0827afb57fef15e0e9ce6c9c001543942e11b81933bb976010ac",
+    "plans/03_MASTER_PLAN_v3_LEAN.md": "368f40ae44aac8df4317867aaa58f5d80c355af011239f734854e1f9a2d5eb82",
+    "round3/panel_r3_04_methodologist_lean.md": "c7d23e4e7c6e3f95ea9f2cb5695841c55ec2bfb44e12a608a4daee32ff97b9e8",
+    "round3/panel_r3_10_nlp_reviewer.md": "281fc908c24504564763f054d0cf4383d177de7f35d2035b44b36a14c473d3ab",
+    "round3/panel_r3_11_ai_ml_senior.md": "f192a02cc5dc88c7849f13650aa70748218bb14e5f2ac98cb996917466b49ec1"
+  },
+  "primary_statistical_sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/6871349/",
+    "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbici.htm",
+    "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm",
+    "https://arxiv.org/html/2110.01052v5",
+    "https://arxiv.org/abs/1810.08240"
+  ],
+  "receipt_hash_policy": "This external receipt omits its own hash. MANIFEST.sha256 includes this receipt and excludes the manifest itself.",
+  "requested_reasoning_effort": "max",
+  "effective_runtime_reasoning_effort": "not independently exposed",
+  "metadata_correction": "Corrected requested effort from ultra to max following root verification of the spawn request; methodological report unchanged."
+}

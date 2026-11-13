@@ -1,0 +1,106 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html (sections 1-4, 8); deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (RQ table, contributions, "what we will not claim"); evidence/REDTEAM_2026-11-01/00_START_HERE.md (professor's topic #4); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md sections 1-2
+\chapter{Introduction}
+\label{ch:intro}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/plans/06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md (fix, break, unresolved definitions); cited papers in references.bib
+\section{A motivating case}
+\label{sec:case}
+
+An AI agent has prepared a workpaper for the audit of a manufacturer, and a second AI model is asked to review it. Table~\ref{tab:case} shows five cells of that draft and what the reviewer does with them. The case is a \emph{constructed illustration}: every number is invented for exposition and comes from no dataset, no client and no experiment of this thesis.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Constructed illustration (invented numbers): five draft cells and what a reviewer does with them. The last column names the outcome class used throughout the report.}
+\label{tab:case}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm} r r r Y l@{}}
+\toprule
+Cell & Draft & Truth & Output & What happened & Class \\
+\midrule
+Allowance for credit losses & 125,000 & 125,000 & 187,500 & the reviewer picks a 3\% rate from an unrelated note and overwrites a correct cell & break \\
+Accrued payroll & 48,100 & 41,800 & 48,100 & two digits were transposed in the draft; the reviewer, anchored on the draft, confirms it & miss \\
+Inventory count extension & 2,340 & 2,430 & 2,430 & the reviewer recomputes from the count sheet and repairs the cell & fix \\
+Revenue, month 3 & 1,000,000 & 1,000,000 & 1,000,000 & the reviewer checks and leaves the cell alone & keep \\
+Warranty accrual & 9,900 & 9,500 & flagged & the evidence is ambiguous, so the reviewer escalates to a human & unresolved \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A benchmark that publishes only the final score would treat the first and the third row as cancelling each other. The arithmetic is general: the net change in correct items equals the items corrected minus the items corrupted \citep{reitich2026twoRate}, so two reviewers with the same net gain can differ completely in how many correct cells they destroy. The authors of FinancialAuditBench (FAB), the benchmark used here, themselves note that ``some individual workpapers received lower scores after review and correction'' while the aggregate score of the best reviewer rises \citep{fab2026}. The aggregate hides the transitions that decide whether an AI reviewer can be trusted with a signed-off document. Whether review repairs more than it corrupts, and under which conditions, is the question of this thesis. The case above illustrates it; it does not answer it.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html section 2 (the problem: input, output, constraint, metrics); deliverables/team/THESIS_ROADMAP_2026-11-08.pdf ("the problem, in simple terms")
+\section{Problem statement}
+\label{sec:problem}
+
+The reviewer receives a draft workpaper $W_0$ (an Excel file prepared by an AI agent or a person), an evidence package $D$ (statements, invoices, ledgers, contracts) and an audit procedure $P$. It returns a reviewed workpaper $W_1$, a list of findings $F$ with evidence citations, and one decision per item $a\in\{\text{REPAIR},\text{ACCEPT},\text{UNRESOLVED},\text{ESCALATE}\}$ (master plan v4.2, section 2). One rule is part of the problem and not of the method: \emph{the reviewer never sees the marking scheme} (the rubric or the gold answers). Without that rule a score would measure access to the key and not review quality.
+
+The quantities of interest are per item and are defined in Chapter~\ref{ch:process}: the fix rate (wrong items that become right), the break rate (right items that become wrong), the miss (wrong items that stay wrong, including errors that several models miss together), the unresolved rate, and cost. We deliberately do not collapse them into one accuracy figure.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (research questions table and status); evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html section 4 (studies); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1 (status words per the owner, 2026-11-12)
+\section{Objectives and research questions}
+\label{sec:rq}
+
+The registered topic of the thesis, set by the supervisor, is \emph{Research LLM and Agentic-RAG Techniques to Develop Agentic AI Systems for Financial Problems} (code LV040). Within it, the thesis follows research direction~4, verification and output-risk control of LLMs in finance. That direction concerns the reliability, verifiability and safety of agentic AI systems in the financial domain. It names techniques such as citation-aware generation, fact-checking against financial sources, self-verification, critique-and-revise, checks of numerical consistency and independent evaluator agents that detect unsupported answers. Its intended result is an evaluation framework that reduces the risk of false information, misread regulations and unsuitable financial recommendations. Our work maps onto it directly: standard LLM review is a critique-and-revise step; the method EIR combines independent re-derivation with evidence checking and numerical consistency checks; the validated LLM judge is an independent evaluator; and the Vietnamese study addresses the misreading of regulations. We study the direction through one concrete task, the review of an AI-prepared audit workpaper, because that task needs exactly what the registered topic names: retrieval of the right evidence, grounded re-computation, and control of the model's own output (Section~\ref{sec:agentic}). The objectives are:
+
+\begin{enumerate}
+\item to measure, on a public benchmark, what LLM review fixes, breaks and misses (Study~1);
+\item to build a source of tasks with exactly known answers, so that the next studies need no LLM judge (Step~3, the P-GEN-1 spike);
+\item to test, with exact answers, whether showing the draft to the reviewer helps or harms, and whether our method EIR beats standard review (Studies~2 and 2b);
+\item to extend evidence checking to the question ``which Vietnamese accounting rule applies on which date'' (RQ4-VN);
+\item to test whether a small open model trained on the exact-answer data can approach a frontier reviewer (Study~3).
+\end{enumerate}
+
+Table~\ref{tab:rq} maps the questions to studies and states the status of each on 12 November 2026. The status words are used exactly as defined in Appendix~\ref{app:status}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Research questions, studies, methods and status on 12 November 2026. Only RQ4 carries its number in the registered plan; the other numbers are given for readability (roadmap of 8 November 2026).}
+\label{tab:rq}
+\begin{tabularx}{\textwidth}{@{}l Y Y l@{}}
+\toprule
+RQ & Question & Study and method & Status \\
+\midrule
+RQ1 & How often does AI review fix errors, break correct work, or miss the same errors as other models, on realistic synthetic audit binders? & Study~1 on FAB (45 review tasks): LLM judge, validated against two independent human graders & \stInProgress \\
+RQ2 & Does showing the draft to the reviewer harm (copying its mistakes) or help (catching more)? & Study~2: the same targets solved with the draft hidden and visible; exact answers, no judge & \stGated \\
+RQ3 & Does EIR fix more and break less than standard review and fresh re-derivation, and which part matters? & Study~2b: review, fresh, EIR, EIR without checker, always-accept; fix and break judged together & \stGated \\
+RQ4 & Does a check of which rule applies on which date make answers on Vietnamese accounting regulations more reliable? & 46 hand-keyed dated cases; same model and same information for both arms & \stPlanned \\
+RQ5 & Can a small open model trained on exact-answer data cut its break rate and approach a frontier reviewer? & Study~3: fine-tuned open models, unseen binders and templates & \stFuture\ (planned) \\
+Support & Does an improved evidence checker reduce false support without rejecting genuine support? & K4-D: held-out suite of decoys and genuine support, three checker versions & \stPending \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (contributions; "what we will NOT claim"); evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html section 8; evidence/REDTEAM_2026-10-11/RT1_NOVELTY_KILL.md (verdict: EIR as a method is ``glue'')
+\section{Contributions and what we do not claim}
+\label{sec:contrib}
+
+The plan names four main contributions. They are \emph{planned}: Chapter~\ref{ch:conclusion} states which of them exist at the midterm.
+
+\begin{itemize}
+\item \textbf{C1, measurement of error correction and error introduction on FAB} (Study~1). A measurement of what review does to agent-made workpapers. Its value does not depend on whether EIR wins or loses. Status: \stInProgress.
+\item \textbf{C3, exact-answer environment.} FAB's generator, patched to keep its hidden ledger, turns a judge-graded benchmark into one with exact answers and unlimited fresh data. Status: \stInProgress\ (Parts A to C of the spike are done, with the provisional label NARROW; Parts D and E are in progress).
+\item \textbf{C4, symmetric visibility experiment} (Study~2): a causal answer to ``when should a reviewer see the draft?''. Status: \stGated.
+\item \textbf{C2+, judge-free test of EIR} (Study~2b), with ablations. Status: \stGated.
+\end{itemize}
+
+Supporting contributions are a stronger evidence checker, a Vietnamese regulation test set, an auditor panel, and a reproducibility package; a trained small verifier (Study~3) is the upside.
+
+\begin{keybox}{What we do not claim}
+We do not claim a general corruption rate for all AI systems, nor anything about real audit quality: FAB consists of realistic synthetic audit binders, not real client workpapers. We do not claim that EIR beats review on whole audit workpapers; Study~2b, if it runs, supports a claim about the tested cells only. We do not claim that a small trained model beats or equals frontier models in general. We do not claim that independent re-derivation, the correction/corruption arithmetic or evidence-based editing are new; they are reused and cited \citep{garza2023doubleentry,reitich2026twoRate,gao2023rarr}.
+\end{keybox}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html (sections 1, 3, 4, 9); deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (steps 1-7); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1
+\section{Scope and organization of the report}
+\label{sec:scope}
+
+The scope is the review of reperformable cells of synthetic, staff-level workpapers in English and US dollars. Figure~\ref{fig:studymap} shows the whole plan as a map of nine components, coloured by status. The report treats Step~1, the engineering core, Study~1 and the Step~3 spike in detail; the gated, planned and future components appear as plans only. Chapter~\ref{ch:background} states the literature and the gap, Chapter~\ref{ch:process} the origin of the questions, the definitions and the hypotheses, and Chapter~\ref{ch:eir} the method under test. Chapter~\ref{ch:study1} reports Study~1 as far as it exists, with empty frames where results are missing, and Chapter~\ref{ch:pgen1} the generator spike. Chapter~\ref{ch:remaining} gives the plan, risks and cut order, and Chapter~\ref{ch:conclusion} what is established and what the supervisor is asked to confirm. Appendices~\ref{app:artifacts} to \ref{app:integrity} hold the artifact index, status matrix, claim ledger, contribution and AI-use disclosure, and integrity log.
+
+\input{figures/fig01_study_map}
+\FloatBarrier

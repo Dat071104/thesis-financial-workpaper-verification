@@ -1,0 +1,17 @@
+appendices/appD_contribution_ai_use.tex:54	inprocess	SV2 to state how the spike code was written
+appendices/appE_integrity_log.tex:26	inprocess	SV2 personal confirmation to be attached
+appendices/appE_integrity_log.tex:29	inprocess	list of later executor switches from the ruling log
+appendices/appE_integrity_log.tex:33	inprocess	current status of SV2 confirmation
+appendices/appE_integrity_log.tex:37	inprocess	reconcile after T0_DONE
+appendices/appE_integrity_log.tex:38	inprocess	recount before submission
+chapters/ch2_background.tex:65	inprocess	confirm from full text
+chapters/ch3_process.tex:91	inprocess	citation to be added
+chapters/ch4_eir.tex:49	inprocess	status of the planned code fixes to be confirmed by the builder
+chapters/ch5_study1.tex:11	inprocess	criterion count to be recounted before submission
+chapters/ch5_study1.tex:74	inprocess	reconcile ledger and key total after T0_DONE
+chapters/ch6_pgen1.tex:67	inprocess	overall P-GEN-1 outcome (PASS, NARROW, F-GOLD or F-GEN) pending Part C
+chapters/ch7_remaining.tex:11	inprocess	to be confirmed with the supervisor
+chapters/ch7_remaining.tex:49	inprocess	defence date to be confirmed
+frontmatter/cover.tex:71	inprocess	midterm date to be confirmed (planned around 19 November 2026)
+frontmatter/cover.tex:73	inprocess	to be confirmed with the supervisor
+frontmatter/declaration.tex:14	inprocess	date of signature

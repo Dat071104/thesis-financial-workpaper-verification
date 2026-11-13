@@ -1,0 +1,70 @@
+{
+  "generated_at": "2026-11-01T13:50:35+07:00",
+  "deliverable_verdict": "PASS WITH ISSUES: completed advisory review; new scientific work not executed or approved",
+  "worker_checks": {
+    "causal_design": {
+      "report_sha256": "e134ea4ae66cc707c404ffad2c7d7edffd2e0a7f7313079ac81e36cee79f6efb",
+      "manifest_rows_verified": 2
+    },
+    "measurement": {
+      "report_sha256": "24aaa2b9eb6dae9b8edd92858b0e70676f6bf34682eea483cddfc321ac040021",
+      "manifest_rows_verified": 4
+    },
+    "domain_rq4": {
+      "report_sha256": "44a83648679205074008b26a86ba4884b2300dd2199babc3358bdb819a4f9713",
+      "manifest_rows_verified": 2
+    },
+    "delivery_integrity": {
+      "report_sha256": "27667ba4feb7ee4d3ebcb7f9606ec7334abe6f2c8c9f97362f85bb36d2e8ca72",
+      "manifest_rows_verified": 2
+    }
+  },
+  "worker_manifest_rows_verified": 10,
+  "root_report_word_count": 1905,
+  "root_plan_word_count": 4445,
+  "single_file_bundle_bytes": 154227,
+  "original_packet_and_zip_unchanged": true,
+  "files_sha256": {
+    "00_START_HERE.md": "2624edc23b446dc7064b0d06ea727133e0e2d3f0cbe5f21f8f51e21623571dfa",
+    "01_CROSS_REVIEW_SOL.md": "b19b10f037e315854fe25eccf8df543f78843e3f08afa412aab8ab9b327808c3",
+    "02_ADVANCED_PLAN_v4_PROPOSED.md": "3ce8d5ce1850fe76089c54d7ae758b2ff114500e2b283749258fc9c2900339b3",
+    "03_DECISION_DELTAS.md": "ed7d00b031ef5e162c765d37da3080fc03a4ecf4523aaf6a7ffc7c84bad00edd",
+    "04_VERIFICATION.md": "3114666ba354b8d5b973d53c116df98fc06fa3583a8b189166b4e40c0c7c509c",
+    "05_HUMAN_OPEN_WEIGHT_HANDOFF.md": "ca2d47edea01fdfce03e381d1f79ccae16c558a4429d816cb13448c21e4a2ee3",
+    "CROSS_REVIEW_SOL_BUNDLE.md": "f6a7446a09efac0d8b3a8ce44dcf169bb6dd565d7e402560ad89fe8c10eca5bc",
+    "finalize_handoff.py": "f5123f5e2c2f481c566b3cf71405b2b8f17f73f4cc2d9ba8032410dbe34cb610",
+    "INPUT_SNAPSHOT.json": "689d96a457a1b987e2621b1cdc06d48f5541031cb226d27ce7593add16b359d9",
+    "inputs/CROSS_REVIEW_BUNDLE_v3.md": "4639069026abc4a72b6e600fb60219f9aab22c1a978b1c10b4d78e4fdb9dc105",
+    "inputs/source_reports/panel_r3_02_study2_architect.md": "746b0d65314c0cdc25482b022eb38ba227b0886e6f61c1218e86012ac042736e",
+    "inputs/source_reports/panel_r3_04_methodologist_lean.md": "c7d23e4e7c6e3f95ea9f2cb5695841c55ec2bfb44e12a608a4daee32ff97b9e8",
+    "inputs/source_reports/panel_r3_05_critical_path.md": "901df12a357b211789e1ee5e4ad92eb9dfc694855632a5a54c441104b4345329",
+    "NUMBERS.json": "7cf9195b21c92592f0593a05a9d4d0410ca78c7a1cf0ec9c3ed814049a949fa3",
+    "ORCHESTRATION.json": "865808b22acff96ca4f3526bf0b8b38109e680697344c0572bb540b7addfdf8f",
+    "PRIMARY_SOURCE_CHECKS.md": "e8307aba225105ebe5b3704e6c702b3dc253297dfb50fe9bf6345e60d92b556b",
+    "recheck_tt108.py": "57cc591d195af82b513724fcf0ec7d451087f8e04ed166fe586168594c0218e5",
+    "VERIFICATION_NUMBERS.json": "c9fde13fc4b2f47c34c4e2ab389202e696b796a278e4003f1620fc68a8bada11",
+    "verify_packet.py": "003f52bfa003335689fd16ab40f59b5ad147de3c8cb59d098dd85048faa20dee",
+    "workers/causal_design/REVIEW.md": "e134ea4ae66cc707c404ffad2c7d7edffd2e0a7f7313079ac81e36cee79f6efb",
+    "workers/causal_design/REVIEW.sha256": "9f577424276aefeb5a0206de39b00445e81363a5f2055bb45fed823adfcb6a56",
+    "workers/delivery_integrity/REVIEW.md": "27667ba4feb7ee4d3ebcb7f9606ec7334abe6f2c8c9f97362f85bb36d2e8ca72",
+    "workers/delivery_integrity/REVIEW.md.sha256": "3443618c43d85d7598e51cde8e962929dc632782ab10c65c111d51623944a9e6",
+    "workers/domain_rq4/REVIEW.md": "44a83648679205074008b26a86ba4884b2300dd2199babc3358bdb819a4f9713",
+    "workers/domain_rq4/REVIEW.receipt.json": "ebf09618f5d47894b5d8bb590c84d3311451cacb9374908a614792076303b203",
+    "workers/measurement/NUMBERS.json": "7cf9195b21c92592f0593a05a9d4d0410ca78c7a1cf0ec9c3ed814049a949fa3",
+    "workers/measurement/RECEIPT.json": "84f1d70945ba7dc18316cbda141613193e20293cc3bcd8bb1f8ffd3085d7e934",
+    "workers/measurement/recompute.py": "debc2e67db358a0617cd34af2d544588814830817539c27af5d2e84ee89b61cb",
+    "workers/measurement/REVIEW.md": "24aaa2b9eb6dae9b8edd92858b0e70676f6bf34682eea483cddfc321ac040021"
+  },
+  "receipt_policy": "Self hash and root manifest omitted; manifest covers receipt and all files. Nested worker manifests separately verified.",
+  "not_performed": [
+    "experimental provider calls",
+    "cloud provisioning",
+    "human or open-weight review",
+    "T0 execution/rulings",
+    "sealed evaluation access",
+    "source/preregistration edits",
+    "external messages",
+    "commit",
+    "push"
+  ]
+}

@@ -1,0 +1,29 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/WORLD_MANIFEST_DEV.csv (columns seed, industry, seconds, artifact_count; commit 3023c53) and build/spike/PART_A_RESULT.md (means and ranges); data/pgen1_partA_times.dat and its two industry splits
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=0.86\textwidth, height=6.4cm,
+  bar width=6pt,
+  ymin=0, ymax=65,
+  xmin=0.4, xmax=10.6,
+  xtick={1,2,3,4,5,6,7,8,9,10},
+  xlabel={Binder index within industry (seeds 7100010 to 7100019)},
+  ylabel={Generation time (s)},
+  legend style={at={(0.5,-0.32)}, anchor=north, legend columns=-1, font=\scriptsize},
+  ymajorgrids,
+  grid style={black!12}
+]
+\addplot[fill=cbBlue!75, draw=cbBlue!90!black] table[x=idx, y=seconds] {data/pgen1_partA_times_mfg.dat};
+\addplot[fill=cbOrange!85, draw=cbOrange!80!black] table[x=idx, y=seconds] {data/pgen1_partA_times_stf.dat};
+\legend{Manufacturing (mean 36.464 s), Staffing services (mean 23.693 s)}
+% mean lines as fractions of the axis height 65: 36.464/65 and 23.693/65
+\draw[cbBlue!80!black, dashed] (rel axis cs:0,0.5610) -- (rel axis cs:1,0.5610);
+\draw[cbOrange!80!black, dashed] (rel axis cs:0,0.3645) -- (rel axis cs:1,0.3645);
+\end{axis}
+\end{tikzpicture}
+\caption{P-GEN-1 Part A: wall-clock time to generate one binder with the world-retaining wrapper, per binder and industry (n = 20 development binders, 10 per industry; unit: seconds). Dashed lines mark the industry means: manufacturing 36.464 s (range 25.964 to 58.823), staffing services 23.693 s (range 17.561 to 30.625). Source: \texttt{WORLD\_MANIFEST\_DEV.csv} and \texttt{PART\_A\_RESULT.md} on branch \texttt{spike/p-gen-1} (commit 3023c53); the retained-file hashes of the manifest are deliberately not reproduced.}
+\label{fig:pgen1times}
+\end{figure}

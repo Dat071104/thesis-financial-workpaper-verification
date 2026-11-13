@@ -1,0 +1,35 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html (studies, gates); deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (steps, RQ numbers); docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1 (step status per the owner)
+\begin{figure}[htbp]
+\centering
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}
+  % column 1: foundations
+  \node[box, sCompleted] (A) at (0,7.8) {\textbf{Step 1}\\plan adopted, supervisor accepted the scope, faculty AI rule checked\\[1pt]\textbf{Completed}};
+  \node[box, sCompletedDEV] (B) at (0,5.2) {\textbf{EIR engineering core}\\mocked pipelines, 140 builder tests, no real model call\\[1pt]\textbf{Completed (DEV scope)}};
+  \node[box, sInProgress] (C) at (0,2.6) {\textbf{Step 3: P-GEN-1 spike}\\exact-answer generator; Parts A--C done (provisional NARROW), D and E open\\[1pt]\textbf{In progress}};
+  \node[box, sPending] (H) at (0,0) {\textbf{Checker test (K4-D)}\\v1, v1.5, v2 on held-out cases (spike Part D)\\[1pt]\textbf{Pending}};
+  % column 2: studies on FAB and on exact-answer data
+  \node[box, sInProgress] (D) at (5,7.8) {\textbf{Study 1 (RQ1)}\\fix and break on FAB; main runs and grading done, late pass and gates outstanding\\[1pt]\textbf{In progress}};
+  \node[box, sGated] (E) at (5,5.2) {\textbf{Study 2 (RQ2)}\\draft hidden versus visible, exact answers\\[1pt]\textbf{Gated}};
+  \node[box, sGated] (F) at (5,2.6) {\textbf{Study 2b (RQ3)}\\EIR ablation on the same targets, judge-free\\[1pt]\textbf{Gated}};
+  % column 3
+  \node[box, sPlanned] (G) at (10,7.8) {\textbf{Step 4: RQ4-VN}\\Vietnamese regulation validity, 46 hand-keyed cases, corpus freeze 30 Nov\\[1pt]\textbf{Planned}};
+  \node[box, sFuture] (I) at (10,2.6) {\textbf{Study 3 (RQ5)}\\trained small verifier, teacher--student arms\\[1pt]\textbf{Future work / planned}};
+  % arrows
+  \draw[arr] (C.east) to[out=0,in=180] (E.west);
+  \draw[arr] (C.east) -- (F.west);
+  \draw[arr] (C.south) -- (H.north);
+  \draw[arr] (E.south) -- (F.north);
+  \draw[arr] (F.east) -- (I.west);
+  \draw[arrd] (D.south) -- (E.north);
+  % annotations
+  \node[font=\scriptsize, text=black, align=center] at (2.55,3.95) {gate};
+  \node[font=\scriptsize, text=black, align=center, anchor=west] at (5.15,6.55) {prevalence anchor (b)};
+  \node[font=\scriptsize, text=black, align=center] at (8.0,3.0) {core secured};
+  \node[font=\scriptsize, text=black, text width=3.9cm, align=center] at (10,5.2) {RQ4-VN does not depend on P-GEN-1};
+\end{tikzpicture}}
+\statuslegend
+\caption{Research framework and study map, colour-coded by status on 12 November 2026. Solid arrows are dependencies (the P-GEN-1 outcome gates Studies 2 and 2b; the core studies gate Study 3); the dashed arrow means that Study 1 supplies one of the two prevalence anchors (the FAIL rate of the FAB input drafts) at which Study 2 reads its curves. Nine components, no measured data; status words follow the owner's statement of 12 November 2026 and the master plan v4.2.}
+\label{fig:studymap}
+\end{figure}

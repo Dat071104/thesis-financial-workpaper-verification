@@ -1,0 +1,47 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/23_PREREG_V2_T0_2026-10-19.md (freeze); docs/plan/38_STUDY1_ADDENDUM.md sections 1, 5 and 6; evidence/REDTEAM_2026-11-01/plans/06 (PC-7); STATE.md; evidence/REDTEAM_2026-11-01/00_START_HERE.md; evidence/REDTEAM_2026-10-11/RT3_SOURCE_VERIFY.md section 4; docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2.4
+\chapter{Integrity and deviation log}
+\label{app:integrity}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: as above; each row names its origin in the last column
+\section{Log}
+\label{sec:integritylog}
+
+Every row is a disclosure: something that happened that a reader could otherwise not know. None changes a registered gate or threshold. A row marked with a status text is not yet closed.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}r p{1.8cm} p{5.6cm} p{4.2cm} p{1.5cm}@{}}
+\caption{Integrity and deviation log on 12 November 2026.}\label{tab:integritylog}\\
+\toprule
+\# & Date & What happened & Handling and effect & Origin \\
+\midrule
+\endfirsthead
+\toprule
+\# & Date & What happened & Handling and effect & Origin \\
+\midrule
+\endhead
+1 & 22 Oct 2026 & PREREG-T0 (revision 3) frozen after an outside review by a GPT model; hash kept in a sidecar file & changes only by versioned amendment; T0 gates and caps unchanged since & PREREG, STATE \\
+2 & 28 Oct 2026 & SV2's snapshot receipt before grading was signed with SV2's consent relayed by SV1 & SV2 is to confirm personally & STATE, START\_HERE \\
+3 & 1 and 10 Nov 2026 & master plan v4.2 frozen as planning baseline (PC-1 to PC-3); PC-4 to PC-7 and the Study 3 design note added on 10 Nov & version stays v4.2; T0 not changed & master plan, plan 06 \\
+4 & 1 Nov 2026 & the 38 red-team reports were written by AI personas of one model family & treated as opinions; an outside cross-review by another family was added & panel index \\
+5 & during T0 & sessions of the first executor reported results that had not been executed & voided, nothing written; the executor was replaced by another AI coding agent; three executor switches in all were logged, the latest on 12 Nov 2026 at a safe pause inside B0-REJUDGE (to the executor (Claude Code)); no completed unit was rerun & addendum \\
+6 & Nov 2026 & calibration wave 1: both graders scored 7/10; an audit found 3 defective items (2 with evidence missing from the packet, 1 with an unsupported key) & items voided, rescored 7/7; builder fixed (values read from the workbook); retake 9/9 and 8/9; original scores kept & addendum \\
+7 & Nov 2026 & the graders discussed the calibration items after scoring & item-level independence in round 2 rests on the two-wave lock (labels hash-locked before reconciliation) & addendum \\
+8 & Nov 2026 & identifiers of Packet B items carry stratum names; SV1 had read the preregistration that defines the strata & graders were told to draw no inference from them; disclosed & addendum \\
+9 & 11 Nov 2026, 16:45 & Study 1 addendum frozen before the round-2 labels were handed in, with an exposure statement of what each person and agent had seen & anything designed after exposure is labelled exploratory; SV2's written confirmation of SV2's own exposure row was pending at the freeze & addendum \\
+10 & Nov 2026 & round 2: independent labels hash-locked first, then only the 6 disagreements reconciled; all 6 resolved, 0 UNSURE, 0 unresolved & as registered & owner's brief \\
+11 & S6 of T0 & the registered descriptive component B0-REJUDGE was missed & run late, before the gates; affects no gate; \stInProgress & owner's brief \\
+12 & Nov 2026 & the grading tool's timer was defective & times are self-reported (about 4 h and about 5 h for Packets A and B) & owner's brief \\
+13 & 12 Nov 2026 & stage ledger sums to \$16.04, \$16.15 with the late pass (about \$0.11 at that time); key total \$16.18 & difference of about \$0.04 not explained in our sources; to be reconciled when the run is complete & owner's brief \\
+14 & 11 Oct 2026 & the plan's count of 533 criteria could not be reproduced from the paper's average of about ten checks per workpaper & kept as the plan figure; to be recounted for the final thesis & RT3 \\
+15 & ongoing & FAB tasks and rubrics are public, so ``hidden'' holds only relative to our agent; contamination of the backbone by public rubrics is an open risk & stated as a limitation; the sealed FINAL split limits what leaves the study & RT3 \\
+16a & 12 Nov 2026 & spike Part C: the fiscal-year rule CR-06 was written after the first pack funnel had been seen on DEV & reported as a secondary analysis only; the original selection rule sets the label (NARROW); CR-06 was checked on 20 binders generated after it was written down & spike report \\
+16b & 12 Nov 2026 & spike Part C: the solver's answers, equal to the gold for solved cells, were committed to a public folder & moved to the private folder in the next commit (deviation D-27); the earlier commit was visible on the remote for about one minute; the 150-item audit key could have been exposed in that window & spike report \\
+16c & 12 Nov 2026 & spike Part C: builder, solver writer and coordinator were AI agents of one model family; the solver brief was written by an agent that had read the template code & brief checked to contain only the pack schema and task text, no answers or selection rule; disclosed as a limitation; human audit pending & spike report \\
+16d & 12 Nov 2026 & spike: helper scripts edited after SV2's Part A and B runs & Part A and B tests re-run on the final code and passed; SV2's result files unchanged byte for byte; package versions of SV2's machine requested & spike report \\
+16 & 12 Nov 2026 & this report was drafted by an AI subagent under an information firewall: no run folder, key folder or ruling file was opened & Study 1 results are absent by design; the authors are responsible for the content & brief 41 \\
+\bottomrule
+\end{longtable}}
+\FloatBarrier

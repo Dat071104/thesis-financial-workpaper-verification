@@ -1,0 +1,61 @@
+Generated: 2026-11-01T13:30:59+07:00
+Author: Independent measurement reviewer (gpt-6.1-sol, requested effort max; effective runtime effort not independently exposed)
+Files produced:
+- REVIEW.md: final SHA-256 recorded externally in RECEIPT.json (avoids self-hashing).
+- recompute.py sha256=debc2e67db358a0617cd34af2d544588814830817539c27af5d2e84ee89b61cb
+- NUMBERS.json sha256=7cf9195b21c92592f0593a05a9d4d0410ca78c7a1cf0ec9c3ed814049a949fa3
+- RECEIPT.json and MANIFEST.sha256: external receipt and manifest.
+
+# Measurement review: MODIFY RP-2, RP-4 and RP-5
+
+**V** = inspected primary document or reproduced arithmetic; **R** = reported empirical/protocol fact not independently inspected; **I** = methodological inference. Paths below are relative to `evidence/REDTEAM_2026-11-01/`; **P** means `plans/03_MASTER_PLAN_v3_LEAN.md`. **R:** 23 tasks, 34 errors, 196 correct criteria and three binders are planning scenarios, not verified outputs. **V:** P:5 calls this a proposal. No T0 state, evaluation outputs, hidden material or production code was inspected; no protocol was changed. Persona arguments were assessed without treating their scores as evidence.
+
+## RP-2 — MODIFY; confidence H
+
+**I:** Study 1 can support a useful, narrow measurement contribution; its advertised identification needs correction. A complete human review of judge-flagged breaks identifies the confirmed count **among those flags**, and their confirmation fraction. It does not identify total corruption across all initially correct criteria. Confirmed breaks provide a cohort lower bound if human labels are accepted as correct. A cap of 25 also prevents calling the flag review a census when more than 25 exist (P:158,193). This is the established selective-verification problem, not something CP fixes. **V:** [Begg–Greenes, primary abstract](https://pubmed.ncbi.nlm.nih.gov/6871349/) explains why omitting unverified cases can bias accuracy estimates.
+
+**I:** The bracket `[human-confirmed, judge-flagged]` is not generally a bound on CR: a judge can miss real fixes. For a fully validated initial-error set of size E, let c be verified fixes and u unresolved/unverified transitions. The assumption-free cohort identification interval is `[c/E,(c+u)/E]`; known non-fixes are excluded from its upper endpoint. **V, hypothetical recomputation:** E=34, 17 flagged fixes, 15 confirmed and 17 unverified permits CR in [44.1%,94.1%]. Twenty real fixes would lie outside the proposed [15/34,17/34] bracket. If initial-error status is also unverified, even this fixed-denominator bound is unavailable.
+
+**I, concrete alternative:** Report verified transitions and unknown coverage, separately for initially correct and incorrect criteria; fully label the eligible deterministic cohort only if feasible. Otherwise retain conditional flag-confirmation counts plus honest identification bounds. Call shared misses a census **of the enumerated validated error set**, not all latent errors. A finite-cohort census has no sampling uncertainty; CP does not quantify human mislabelling. With only three reported binders, task bootstrap cannot establish reliable uncertainty across binders (P:190). Keep binder-specific counts; avoid population MAJORITY/MINORITY claims from criterion-level CP.
+
+**V:** Even under hypothetical independent random controls, zero missed breaks in 10 controls gives a one-sided 90% upper rate of **20.57%**; ten controls cannot establish low false-negative risk. The 17/34 two-sided 90% CP interval is [34.89%,65.11%], numerically correct under its binomial assumptions. **I:** Retain the break-even arithmetic as an equal-cost scenario, not an audit-risk finding. At CR=.4, KR* is 0.404/1.237/5.977 percentage points for π=1/3/13%. Lead with Study 2 if its valid causal design succeeds; Study 1 remains the descriptive agent anchor. No defensible grade prediction follows from these statistics.
+
+## RP-4 — MODIFY; confidence H
+
+**V:** The zero-harm arithmetic is correct: `U=1−δ^(1/n)` gives 9.937% at n=22 and 4.988% at n=45, for δ=.10. [NIST's exact-binomial definition](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbici.htm) supports the calculation. **I:** Validity requires a sampling and selection protocol, not merely “exchangeability over seeds” (RP:130). Exchangeable dependent Bernoulli outcomes need not have a binomial count: if all 22 equal one Bernoulli(.20) draw, zero harms occurs with probability .80 and produces the misleading 9.937% bound. Distinct seeds alone do not prove the required independence.
+
+**I, concrete alternative:** Freeze one gate and a generator/industry/template mixture. Draw independent binders and preselect one eligible target per binder without consulting its harm outcome. Define the bound precisely as `P(output wrong | REPAIR)` for that sampling procedure, with repair coverage beside it; this differs from newly corrupting an initially correct draft. Use a fixed binder sample and one terminal analysis. Conditioning on repair is legitimate for this prespecified procedure; choosing the safest repaired block after gold inspection is not.
+
+**I:** Uniformly choosing one repair from every binder with repairs instead targets a binder-weighted conditional risk, not the risk across all repairs. **V, counterexample:** one binder with 100 harmful repairs plus 99 binders with one safe repair each gives 1% binder-weighted harm versus **50.25%** repair-weighted harm. State the target rather than silently switching weights. Natural-error/discordance selection and industry quotas also restrict the target distribution.
+
+**I:** Freeze configuration choice before the final bound, or use valid simultaneous testing. Twelve configurations is no statistical prerequisite for LTT. **V:** [LTT §1.1–2.3](https://arxiv.org/html/2110.01052v5) requires iid calibration data and valid family-wise testing; a grid's size alone supplies neither. A single locked gate is the leanest option. Two hundred re-splits of the same sample are dependent diagnostics, not 200 independent validations of nominal coverage. Leave-template/industry-out results describe shift sensitivity.
+
+**I:** Do not repeatedly extend the sample until ordinary CP passes. **V, exact Bernoulli recursion, not simulation:** at true harm 10.01%, inspecting CP certification at n=22,38,52 yields a **17.26%** probability of certifying ≤10%, despite δ=10%; inspecting every n through 120 yields **25.10%**. Fix the stopping rule independently of observed harms; use a valid sequential procedure only if sequential certification is necessary ([Howard et al., primary paper](https://arxiv.org/abs/1810.08240)). The proposed fixed decoy suite and gold-audit cells likewise support observed counts; population CP requires a specified random challenge distribution and suitable independent units.
+
+**I:** This remains a real, limited in-distribution result after those repairs. A hierarchical model is unnecessary for the primary bound and would add assumptions. **V:** At a fixed n=52, certification allows at most two harms and succeeds with probability **85.92%** when true harm is 2.5%; the plan's “80%” is conservative, not a decisive defect.
+
+## RP-5 — (a) AGREE conditionally; (b) MODIFY; confidence H
+
+**R:** The packet says the official review rewrites a workbook without an ACCEPT action (P:163); I did not inspect PREREG 23. **I:** Under that stated action definition, T0 cannot measure the proposed acceptance-based FA. Use residual misses among validated initial errors. Define FA explicitly for Study 2/EIR, including the denominator and what ESCALATE means; an unchanged erroneous cell is not automatically an observed ACCEPT.
+
+**I:** A cheap second-family judge is useful triangulation, but agreement, cue stripping and κ are insufficient to validate either judge's accuracy. Comparing luna-judge false-PASS with another judge's false-PASS on luna outputs alone measures relative leniency/competence, not self-preference (P:168–170). Estimate the **judge × output-family interaction** against the same independently established truth. Matched-content, randomized-style probes isolate style sensitivity; they do not by themselves establish an effect of the true generating family.
+
+**I, concrete alternative within the existing audit budget:** Freeze a calibration/control set for choosing judge-2, then evaluate on separate items. Sample across reviewer family × original judge PASS/FAIL × criterion class, retaining sampling fractions. Two students independently assess baseline/post-review pairs, blinded to source family and judge verdicts; mix known correct and known erroneous controls, retain disagreements/UNRESOLVED, and seal labels before revealing machine verdicts. Controls should test both false-PASS and false-FAIL. Report per-judge truth-conditioned error tables and the paired interaction, with task/binder dependence disclosed; repeated judgements of one item do not create independent evidence.
+
+**I:** Oversampling judge-PASS/deterministic-FAIL items supports targeted diagnostics. Whole-cohort rates require stratum weights or an explicit conditional claim; removing IPW is acceptable only if the population-rate claim is also removed. κ-gating on agreement cannot establish truth accuracy. A >10-point observed gap with CI excluding zero is neither an equivalence test nor evidence of no bias when absent. Predefine a tolerable differential-error margin tied to the claim; if the interval is too wide, report uncertainty and retain descriptive within-cohort contrasts. No new paid sample is required merely to admit that limitation.
+
+## Five material findings
+
+BLOCKER means the specified statistical claim must be withheld; it does not block the thesis or authorize changing frozen T0.
+
+| ID | Severity | File:section | Issue | Fix | Consequence |
+|---|---|---|---|---|---|
+| MEAS-01 | BLOCKER | P:§3, L158–160,193 | **I:** Judge-selected confirmation does not identify total breaks; judge fixes are not an upper bound. | Conditional counts plus verified/unknown bounds, or complete eligible-cohort labels. | Claimed CR/KR identification can be false. |
+| MEAS-02 | MAJOR | P:§3, L160,190; §13, L646 | **I:** Census CP and task bootstrap conflate finite-cohort description with inference across three binders. | Exact cohort/binder counts; explicitly limited population inference. | Apparent precision and majority labels are unsupported. |
+| MEAS-03 | BLOCKER | P:§4.2, L243–246,288–293 | **I:** One repair per binder does not specify iid sampling, target weights, gate selection or stopping validity. | Locked target/gate, independent target sampling, terminal CP or valid simultaneous/sequential testing. | Nominal 90% confidence need not hold. |
+| MEAS-04 | MAJOR | P:§3, L165–170 | **I:** Judge agreement/leniency is substituted for truth-based differential-bias measurement; enriched sampling is unweighted. | Held-out truth controls, interaction and stratum-specific/weighted rates. | Shared error or difficulty imbalance can masquerade as validity or bias. |
+| MEAS-05 | MAJOR | P:§5, L357,371,374 | **I:** Twenty-four dated items come from 12 stems, while only bilingual pairing is explicitly clustered. | Use stem as dependence unit and recalculate power; paired stem-level randomization/sign analysis is a simple option. | Item-level exact McNemar may exaggerate evidence. Six concordant-direction discordant items from three perfectly dependent stem pairs give naïve p=.03125 versus stem-level p=.25 (hypothetical exact arithmetic). |
+
+## Independent operational checks
+
+Run `python evidence/REDTEAM_2026-11-01/cross_review_sol/workers/measurement/recompute.py` from the repo root. It reads no evaluation data, uses only standard-library arithmetic, and reproduces `NUMBERS.json` including the CP thresholds, selective-verification example, weighting counterexample and exact stopping calculation. Before adopting the proposal, root can check that its proposed registration names: verified denominators/unknowns, binder and stem dependency keys, sampling weights/conditional targets, gate-selection separation, stopping rule, and blinded human controls. These are review conditions, not changes made by this worker. Final file hashes are in the external receipt and manifest.

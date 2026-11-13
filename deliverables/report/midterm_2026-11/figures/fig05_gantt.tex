@@ -1,0 +1,68 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: deliverables/team/THESIS_ROADMAP_2026-11-08.pdf (steps and dates); evidence/REDTEAM_2026-11-01/plans/04_ADVANCED_PLAN_v4.1_FINAL.md section 9 (calendar); evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html section 9; docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 1
+% The x axis counts days from 1 Nov 2026 (0) to 31 May 2027 (211).
+\newcommand{\gbar}[4]{\fill[#4] (#1,-#3-0.22) rectangle (#2,-#3+0.22);}
+\newcommand{\gdia}[2]{\node[diamond, draw=black!80, fill=black!80, inner sep=1.3pt] at (#1,-#2) {};}
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=0.058cm, y=1cm, font=\footnotesize]
+  % month grid
+  \foreach \a/\b/\m in {0/30/Nov 2026, 30/61/Dec, 61/92/Jan 2027, 92/120/Feb, 120/151/Mar, 151/181/Apr, 181/212/May}{
+    \draw[black!15] (\a,0.6) -- (\a,-7.7);
+    \node[font=\scriptsize] at ({(\a+\b)/2},1.2) {\m};
+  }
+  \draw[black!15] (212,0.6) -- (212,-7.7);
+  % step labels
+  \node[anchor=east, text width=4.3cm, align=right] at (-6,0)  {Step 1: plan adopted, scope accepted};
+  \node[anchor=east, text width=4.3cm, align=right] at (-6,-1) {Step 2: Study 1 (T0), grading, gates, report};
+  \node[anchor=east, text width=4.3cm, align=right] at (-6,-2) {Step 3: P-GEN-1 spike};
+  \node[anchor=east, text width=4.3cm, align=right] at (-6,-3) {Step 4: Vietnamese regulation study};
+  \node[anchor=east, text width=4.3cm, align=right] at (-6,-4) {Practitioner panel};
+  \node[anchor=east, text width=4.3cm, align=right] at (-6,-5) {Step 5: Studies 2 and 2b};
+  \node[anchor=east, text width=4.3cm, align=right] at (-6,-6) {Step 6: Study 3};
+  \node[anchor=east, text width=4.3cm, align=right] at (-6,-7) {Step 7: write, rerun, defend};
+  % bars
+  \gbar{1}{7}{0}{cbGreen!65}
+  \gbar{-3}{11}{1}{cbGreen!65}
+  \draw[dashed, draw=cbOrange!80!black, fill=cbOrange!30] (11,-1.22) rectangle (21,-0.78);
+  \node[anchor=west, font=\scriptsize] at (23,-1) {end date of the T0 report to be confirmed};
+  \gbar{9}{11}{2}{cbGreen!65}
+  \gbar{11}{21}{2}{cbOrange!60}
+  \gdia{21}{2}
+  \node[anchor=west, font=\scriptsize] at (23,-2) {report due 22 Nov; paid preparer pilot only on the owner's go};
+  \gbar{19}{51}{3}{cbSky!70}
+  \gdia{29}{3}
+  \gdia{41}{3}
+  \node[anchor=west, font=\scriptsize] at (53,-3) {freezes 30 Nov and 12 Dec; test run 16--22 Dec};
+  \gbar{27}{42}{4}{cbSky!70}
+  \gdia{19}{4}
+  \node[anchor=west, font=\scriptsize] at (44,-4) {confirmations by 20 Nov; sittings 28 Nov--13 Dec};
+  \gbar{44}{80}{5}{cbPurple!60}
+  \gdia{44}{5}
+  \node[anchor=west, font=\scriptsize] at (82,-5) {GO or STOP on 15 Dec; analysis by 20 Jan};
+  \draw[dashed, thick, black!55, -{Stealth[length=2.3mm]}] (21,-6) -- (209,-6);
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (115,-6) {no dates fixed: preparation after Step 3; main run after the core studies are secured};
+  \gbar{11}{181}{7}{cbOrange!35}
+  \gdia{34}{7}
+  \gdia{106}{7}
+  \gdia{134}{7}
+  \gdia{155}{7}
+  \gdia{165}{7}
+  \node[font=\scriptsize, anchor=south] at (34,-6.7) {5 Dec rerun};
+  \node[font=\scriptsize, anchor=north] at (106,-7.3) {15 Feb scope freeze};
+  \node[font=\scriptsize, anchor=south] at (134,-6.7) {15 Mar chapters};
+  \node[font=\scriptsize, anchor=north] at (155,-7.3) {5 Apr full draft};
+  \node[font=\scriptsize, anchor=south] at (170,-6.7) {15 Apr freeze};
+  \draw[dashed, draw=black!60] (181,-7.22) rectangle (212,-6.78);
+  \node[font=\scriptsize, anchor=north] at (196,-7.3) {defence in May, date to be confirmed};
+  % markers: today and midterm
+  \draw[thick, black] (11,0.7) -- (11,-7.7);
+  \node[font=\scriptsize, anchor=south east] at (11,0.5) {12 Nov};
+  \draw[dashed, thick, cbVerm] (18,0.7) -- (18,-7.7);
+  \node[font=\scriptsize, anchor=south west, text=black] at (18,0.5) {midterm about 19 Nov};
+\end{tikzpicture}}
+\statuslegend
+\caption{Planned timeline of Steps 1 to 7, 1 November 2026 to 31 May 2027 (x axis in days, month grid). Bars: green is completed work, orange is work in progress (the dashed bar has no confirmed end date), sky is planned, purple is gated; diamonds are dated milestones. The timeline is planned and follows the May-defence track of the roadmap; the defence date is to be confirmed with the supervisor, and bar starts are indicative where the plan gives only a deadline. Sources: roadmap of 8 November 2026, plan v4.1 calendar, master plan v4.2.}
+\label{fig:gantt}
+\end{figure}

@@ -1,0 +1,71 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html (sections 2, 4); evidence/REDTEAM_2026-11-01/plans/05_PLAN_v4.2_DELTA.md; git show origin/build/sol-dev:build/READY_FOR_API.md and build/REPORT_READY_FOR_API_2026-10-22.md; STATE.md; evidence/REDTEAM_2026-11-01/00_START_HERE.md section 5
+\chapter{Proposed method: EIR}
+\label{ch:eir}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: D4_MASTER_PLAN_v4.2.html section 2 (method EIR); plans/05_PLAN_v4.2_DELTA.md section 1; docs/plan/23_PREREG_V2_T0_2026-10-19.md section 5.1 (FRESH condition); STATE.md (arms M and M_R)
+\section{Four steps}
+\label{sec:eirsteps}
+
+EIR (Evidence-first Independent Re-derivation) is the method under test. It is a protocol for a reviewer that must change a workpaper only when evidence supports the change. Figure~\ref{fig:eirpipeline} shows its four steps. \emph{Derive first}: re-derive the workpaper from the evidence $D$ and the procedure $P$ without seeing the draft; in the experiments this is the FRESH condition. \emph{Compare}: align the fresh workbook with the draft into blocks of cells and list the discrepancies. \emph{Adjudicate blind}: for each discrepancy a model chooses between the two candidate values shown without labels, in both orders, and a typed evidence checker verifies that the cited record supports the value (checks of type VALUE, COMPUTED and TEXT). \emph{Repair only with proof}: the draft is changed only where a checked candidate wins; every item ends as REPAIR, ACCEPT, UNRESOLVED or ESCALATE, and a human keeps the sign-off. Two arms exist in the build: M works on the draft $W_0$, and M\_R works on the workbook already reviewed by a standard review.
+
+\input{figures/fig03_eir_pipeline}
+
+The design choice that carries the hypothesis is the order. The draft enters only after an independent derivation exists, because a reviewer that sees the draft first may copy its mistakes \citep{dhuliawala2024cove,kapetanovic2026anchoring}. The price is that the fresh derivation is made by a model that may share the preparer's blind spots, so common-mode errors never create a discrepancy and cannot be repaired \citep{ron2026nversion,goel2025great}; the decision ACCEPT therefore is not a certificate of correctness, and the plan says so in its wording. Boundary: independent re-derivation is an old protocol (Section~\ref{sec:rederive}); what the thesis contributes is its instantiation on workbooks, the typed checker and the preservation policy, and, above all, an empirical test whose outcome we do not know.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: D4_MASTER_PLAN_v4.2.html section 4 (Study 2b arms); plans/05_PLAN_v4.2_DELTA.md section 1 (arms R, F, E, E-c); plans/06 (PC-6: arm N); docs/plan/23_PREREG_V2_T0_2026-10-19.md sections 0 and 5.1 (what T0 runs)
+\section{Baselines}
+\label{sec:baselines}
+
+Table~\ref{tab:baselines} lists the arms against which EIR is compared and where each one is measured. In the first study (T0) only two arms are run, standard review and FRESH; EIR itself is not run on FAB. The cell-level comparison of all arms belongs to Study~2b and is gated. The reference arm N, which always accepts, needs no model call; it is included because a reviewer that changes nothing breaks nothing, so a break rate can never be judged alone.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Baselines and where they are measured. R and F reuse the two calls that Study~2 already makes (visible and hidden); E needs only the extra adjudication calls where FRESH and the draft differ.}
+\label{tab:baselines}
+\begin{tabularx}{\textwidth}{@{}l Y Y l@{}}
+\toprule
+Arm & Definition & Where measured & Status \\
+\midrule
+Review (R; B1-NEW in T0) & the official FAB review task with its standard instruction, which asks to preserve correct work & Study~1 on FAB; Study~2b, visible call & \stInProgress\ (Study~1) \\
+FRESH (F) & the completion task from $D$ and $P$ with one added line asking for an independent reconstruction; the draft is not shown & Study~1 on FAB; Study~2b, hidden call & \stInProgress\ (Study~1) \\
+EIR (E) & FRESH, compare, blind A/B adjudication in both orders, typed checker, preservation policy & Study~2b, cell level & \stGated \\
+EIR without checker (E$-$c) & the same adjudication calls with the deterministic checker switched off & Study~2b & \stGated \\
+Always-accept (N) & no call; fix rate 0 and break rate 0 by construction & Study~2b, reference arm & \stGated \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/build/sol-dev:build/READY_FOR_API.md (140 tests, 415 artifacts, 460/460, 0.955, 32 safe escalations, 0 USD); STATE.md (148 independent tests, accepted with open items); evidence/REDTEAM_2026-11-01/00_START_HERE.md section 5 (defects found in code); git log origin/test/Pai_baseline
+\section{Implementation status}
+\label{sec:impl}
+
+The engineering core was built by an AI builder on a separate branch (\texttt{build/sol-dev}, commit \texttt{199f7e6}, 22 October 2026) from written specifications, on the DEV split only, with mocked model calls. The builder's own report states: 140 builder-written tests pass, including a real spreadsheet recalculation and rollback; all eight DEV tasks run through every arm and baseline on mocks; two full runs produced byte-identical files for 415 artifacts; the deterministic repair stage repaired 460 of 460 planted faults on synthetic workbooks; synthetic 95\% interval coverage was 0.955 over 2,000 simulations; all 32 malformed-response runs escalated safely; the API spend was \$0. It also lists what is \emph{not} done: no real-model efficacy, no cost table and no human audit of alignment or evidence. A second student built independent black-box tests, milestone reviews and a demo on branch \texttt{test/Pai\_baseline}; the project record reports 148 independent tests next to the 140 builder tests, all passing, accepted with open items.
+
+Reading the code, the plan owner found defects that matter for the claims. The evidence checker binds a label if it appears anywhere in the quote, row, header or title block; the number normaliser deletes commas, so a Vietnamese decimal such as ``1,5'' becomes 15; dates are parsed month first; and the adjudicator receives the whole evidence index in one prompt. Table~\ref{tab:impl} separates what exists from what is planned. The fixes are specified as checker versions v1.5 and v2 in the generator spike (Part D) and as a locale-safe normaliser and retrieval of a small evidence pack; they are not yet confirmed as done.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Implementation status of EIR on 12 November 2026. ``Mock'' means a deterministic stand-in replaces every model call.}
+\label{tab:impl}
+\begin{tabularx}{\textwidth}{@{}Y Y l@{}}
+\toprule
+Component & State and evidence & Status \\
+\midrule
+Alignment, evidence core, checker v1 (lexical), preservation arms M and M\_R, mocked baselines & implemented on mocks for the 8 DEV tasks; 140 builder tests; known defects listed above & \stCompletedDEV \\
+Real-model run of the full method, tuning, cost table & not run; waits for the headroom gate G2 & \stGated \\
+Checker v1.5 (field match) and v2 (typed, with recomputation) & specified; held-out comparison is spike Part D & \stPending \\
+Locale-safe normaliser; retrieved evidence pack & specified in the plan; no completion record & \stPlanned \\
+Cell-level test of the full method (Study~2b) & depends on the generator spike & \stGated \\
+Full-workbook EIR on FAB FINAL & optional extension, only if the core is secured & \stFuture \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Interpretation and boundary: the engineering core shows that the method can be executed deterministically and tested, not that it works. No statement about its efficacy is made in this report, and none can be made before Study~2b.
+\FloatBarrier

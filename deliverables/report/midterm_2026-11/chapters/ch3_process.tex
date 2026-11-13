@@ -1,0 +1,92 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: STATE.md (session history); evidence/REDTEAM_2026-11-01/README.md, 00_START_HERE.md, 01_DECISIONS_REGISTER.md, 03_PANEL_INDEX.md; evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html (sections 1, 4); plans/05, 06; docs/plan/23_PREREG_V2_T0_2026-10-19.md; docs/plan/38_STUDY1_ADDENDUM.md
+\chapter{Research process and problem formulation}
+\label{ch:process}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: STATE.md (session history 10/05-10/28; settled decisions); evidence/REDTEAM_2026-11-01/00_START_HERE.md sections 2 and 5; 01_DECISIONS_REGISTER.md (D01, D04, D05, D09); 03_PANEL_INDEX.md; evidence/REDTEAM_2026-10-11/RT1_NOVELTY_KILL.md (verdict, novelty score); D4_MASTER_PLAN_v4.2.html section 1
+\section{How the research questions were found}
+\label{sec:found}
+
+The topic came from the supervisor's list. Topic number 4, ``verification and risk control of LLM outputs in finance'', names citation-aware generation, fact-checking, self-verification, critique-and-revise, numeric consistency and an independent evaluator agent among its techniques. A feasibility gate on 5 October 2026 tested one concrete direction under that topic, ``verification blind spots'' of AI review, on FinancialAuditBench, and the topic search stopped there. Figure~\ref{fig:timeline} gives the sequence of twelve dated events that followed.
+
+\input{figures/fig02_timeline}
+
+Three episodes changed the questions. First, the novelty checks RT1 to RT5 of 11 October found no paper that kills the topic but concluded that EIR as a method is ``glue'' of old ideas (Section~\ref{sec:rederive}); RT1 rated the novelty of the then-current framing at 3 out of 10 and named the cheapest rescue, a headline measurement of shared errors between preparer and re-performer. Second, the supervisor's go-ahead of 19 October led to the preregistration of the first measurement round (T0), frozen on 22 October. Third, on 1 November the owners judged that ``nothing is ours'', and three rounds of red-team panels (8, 17 and 13 panels, 38 reports in all) reshaped the plan from a method on a borrowed benchmark into measurement, mechanism and control (decision D01 of the decision register). The result is master plan v4.2, whose studies are the rows of Table~\ref{tab:rq}. All 38 reports were written by AI personas of one model family; they are opinions, not peer review, and an outside cross-review by another model family was added for that reason. The preregistration of T0 predates the panels, so they could not change T0 itself; they changed the follow-up plan for Study~1 and everything around it.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/plans/05_PLAN_v4.2_DELTA.md sections 1-2; plans/06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md (PC-6); D4_MASTER_PLAN_v4.2.html section 2; docs/plan/23_PREREG_V2_T0_2026-10-19.md section 5.4
+\section{Definitions}
+\label{sec:defs}
+
+Let a draft $W_0$, an evidence package $D$ and a procedure $P$ be given (Section~\ref{sec:problem}). The unit of analysis $i$ is a cell of the workbook in the exact-answer studies and a rubric criterion in Study~1. Let $z_{0,i}\in\{0,1\}$ be 1 if the draft is correct at $i$, and $z_{1,i}$ the same after review. Table~\ref{tab:classes} defines the five outcome classes.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Outcome classes of one reviewed item. A decision of UNRESOLVED or ESCALATE leaves the draft unchanged and sends the item to a human; it is reported next to the other classes and never counted as a fix or a break.}
+\label{tab:classes}
+\begin{tabularx}{\textwidth}{@{}l l l Y@{}}
+\toprule
+Class & Draft $z_0$ & After review $z_1$ & Meaning \\
+\midrule
+fix & wrong (0) & right (1) & the review repairs an error \\
+break & right (1) & wrong (0) & the review corrupts correct work \\
+keep & right (1) & right (1) & correct work is preserved \\
+miss & wrong (0) & wrong (0) & a residual error; a \emph{shared miss} if several reviewers miss the same item \\
+unresolved & either & unchanged, flagged & the reviewer cannot decide and escalates \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The correction rate (fix rate) CR and the break rate KR are
+\begin{equation}
+\mathrm{CR}=\frac{\#\text{fix}}{\#\{z_0=0\}},\qquad
+\mathrm{KR}=\frac{\#\text{break}}{\#\{z_0=1\}},\qquad
+U(\pi)=\pi\,\mathrm{CR}-(1-\pi)\,\mathrm{KR},
+\label{eq:cr-kr-u}
+\end{equation}
+where $\pi$ is the share of wrong items in the draft and $U(\pi)$ is the expected change in the share of correct items per item reviewed. A policy that always accepts has CR $=$ KR $=0$ and $U=0$, which is why a low break rate alone cannot show that a reviewer is useful. Review pays only where $U(\pi)>0$, that is, for $\pi>\pi^{*}=\mathrm{KR}/(\mathrm{CR}+\mathrm{KR})$. The arithmetic is attributed to \citet{reitich2026twoRate}. The value of $\pi$ is not known for any real setting, so the plan evaluates $U$ at two prevalence anchors fixed before the test data exist (the observed error rate of the preparer models, and the share of failing criteria in the FAB input drafts) and plots the whole curve; these are scenarios, not a deployment rule.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/23_PREREG_V2_T0_2026-10-19.md sections 3.4 and 5.7 (G1, G2); evidence/REDTEAM_2026-11-01/plans/05_PLAN_v4.2_DELTA.md sections 1-2; plans/06 (PC-5, PC-6); D4_MASTER_PLAN_v4.2.html section 5 (Study 3 proposal)
+\section{Hypotheses and how each can fail}
+\label{sec:hyp}
+
+Table~\ref{tab:hyp} states each hypothesis with the result that would falsify it, or the result that is reported instead. The thresholds of G1 and G2 are frozen; the thresholds marked ``proposal'' become binding only when they are registered before the data they govern exist.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Hypotheses, falsification conditions and status on 12 November 2026.}
+\label{tab:hyp}
+\begin{tabularx}{\textwidth}{@{}l Y Y l@{}}
+\toprule
+ID & Hypothesis & Falsified, or reported instead, if & Status \\
+\midrule
+H1 & Headroom (gate G2): fresh re-derivation repairs at least 5 percentage points more of the wrong items than standard review, confirmed by humans & both routes fail: estimate below 0.05, lower 80\% bound not above 0, fewer than 5 human-confirmed items or fewer than 3 tasks, or an unreliable evaluator; then no investment in the method, and the thesis keeps RQ1 and the validated judge & \stPending \\
+H2 & Judge reliability (gate G1): the official judge agrees with the reconciled human label on at least 24 of 30 items, with a one-sided 80\% Clopper--Pearson lower bound of at least 0.70 & fewer than 24 of 30, or the other G1 parts fail; the evaluator is then blocked, which is not a scientific NO-GO & \stPending \\
+H3 & Showing the draft has a cost $H$ on wrong drafts and a benefit $B$ on correct drafts, so that review pays above $\pi^{*}=B/(B+H)$ & registered sign cases: $H>0,B\le 0$ means hiding is never worse; $H\le 0,B>0$ means showing is never worse; both negative means a reversed trade-off; an unstable sum means only the curve $\Delta(\pi)$ is reported & \stGated \\
+H4 & EIR is better than standard review at the cell level & the utility $U$ of EIR does not exceed that of review at both anchors with an interval excluding zero; the result is then reported as a trade-off with the range of $\pi$ where each arm leads & \stGated \\
+H5 & A deterministic check of the effective date of a rule raises supported task success over free self-critique (RQ4-VN) & the difference interval includes zero or is negative; refusals do not count as wins & \stPlanned \\
+H6 & A small open model trained on exact answers lowers its break rate against its untrained base and approaches a frontier reviewer (proposal: at least 90\% of the frontier supported success on the hardest split, break rate at most 5 points higher) & a wide interval gives the verdict ``inconclusive''; the easy split is not used for this claim & \stFuture \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A hypothesis that fails is a result. For H1 the plan fixes the consequence in advance: both routes failing ends investment in the method and leaves the validated measurement. This is the reason Study~1 is valuable whether EIR wins or loses.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/23_PREREG_V2_T0_2026-10-19.md sections 3.2, 8.1 and 11 (FINAL boundary, freeze); docs/plan/38_STUDY1_ADDENDUM.md sections 1, 4 and 6 (exposure statement, rules, freeze record); plans/06 (PC-7); STATE.md (split)
+\section{Information hygiene and preregistration}
+\label{sec:hygiene}
+
+Three rules protect the measurement. The reviewer never sees the rubric or the gold answers; the builder of the method saw only the DEV split; and the 22 FINAL tasks stay sealed, with only three aggregate figures allowed to leave them (the number of strict passes under two conventions, the mean partial score, and the pooled flip rate of the judge). Every gate, threshold, seed and split is frozen with a hash before the data it governs exist: the preregistration of T0 (PREREG-T0, revision 3) was frozen on 22 October 2026 with a SHA-256 sidecar file, and the Study~1 analysis addendum was frozen on 11 November 2026, before the round-2 human labels were handed in, together with an exposure statement that records what each person and agent had seen. Anything designed after exposure to outcomes is labelled exploratory. The human labels were hash-locked before any disagreement was reconciled (Section~\ref{sec:human}). The report applies the rule to itself: Study~1 numbers appear only where they come from the human-grading record or the spend ledger, and every other Study~1 result is an empty frame marked pending.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: STATE.md (verified facts: split = mfg_01 / mfg_03 + stf_01 / mfg_02 + stf_02 + stf_03); docs/plan/23_PREREG_V2_T0_2026-10-19.md section 5.5 (confidence intervals); docs/plan/38_STUDY1_ADDENDUM.md section 3.0 (binder tables); RT3_SOURCE_VERIFY.md item 17
+\section{Clustering}
+\label{sec:cluster}
+
+The 45 review tasks of FAB come from only six binders: the DEV split is one binder (8 tasks), PILOT is two (15 tasks) and FINAL is three (22 tasks). Criteria and cells inside one binder share a company, a ledger and a template, so they are not independent observations; treating them as such would overstate precision, which is the standard warning of the cluster-robust literature \citep{cameron2015cluster}. The design therefore uses the task as the cluster: the preregistered tests are sign-flips over tasks and the intervals are cluster bootstraps over tasks (10,000 resamples), every count table is also given per binder, and three binders support no claim about a population of binders. In the exact-answer studies the unit that is counted is the binder, not the cell. The cited work supports the principle of clustering; it does not cover the sign-flip test itself.
+\FloatBarrier

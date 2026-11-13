@@ -1,0 +1,65 @@
+{
+  "binder_uniform_vs_repair_uniform_counterexample": {
+    "binder_uniform_harm": 0.01,
+    "construction": "one binder has 100 harmful repairs; 99 binders have one safe repair each",
+    "repair_uniform_harm": 0.5025125628140703
+  },
+  "break_even_KR_at_CR_040": {
+    "0.01": 0.00404040404040404,
+    "0.03": 0.012371134020618558,
+    "0.13": 0.05977011494252874
+  },
+  "cp_17_of_34_two_sided_90": [
+    0.34893765802109655,
+    0.6510623419789034
+  ],
+  "cp_23_of_34_two_sided_90": [
+    0.5218096057845855,
+    0.8068052415473188
+  ],
+  "cp_zero_10_one_sided_95": 0.2588655508930523,
+  "cp_zero_150_one_sided_95": 0.019773438164508446,
+  "cp_zero_196_one_sided_95": 0.015168135514885524,
+  "cp_zero_harm_one_sided_90": {
+    "10": 0.20567176527571848,
+    "22": 0.09937197978872149,
+    "45": 0.04988149268185628
+  },
+  "exchangeable_identical_outcomes_counterexample": {
+    "cp_upper_if_all_zero": 0.09937197978872149,
+    "n": 22,
+    "probability_all_zero": 0.8,
+    "true_marginal_harm": 0.2
+  },
+  "fixed_52_at_true_harm_025": {
+    "certification_probability": 0.8591824993199813,
+    "max_allowed_harms": 2
+  },
+  "hypothetical_partial_verification_fix_bound": {
+    "human_confirmed_fixes": 15,
+    "initial_verified_errors": 34,
+    "judge_flagged_fixes": 17,
+    "remaining_unverified": 17,
+    "true_fixes_20_outside_naive_bracket": 0.5882352941176471,
+    "valid_cohort_identification_interval": [
+      0.4411764705882353,
+      0.9411764705882353
+    ]
+  },
+  "optional_cp_under_true_harm_1001": {
+    "check_at_22_38_52": 0.17264411646916628,
+    "check_at_every_n_to_120": 0.25098109699215476
+  },
+  "required_repairs_tolerance_10_delta_10": {
+    "0": 22,
+    "1": 38,
+    "2": 52
+  },
+  "required_zero_repairs_12_bonferroni_tolerance_10_delta_10": 46,
+  "required_zero_repairs_tolerance_05_delta_10": 45,
+  "status": "hypothetical arithmetic, not empirical findings",
+  "two_dates_per_stem_toy_exact_two_sided_sign_test": {
+    "six_discordant_items_from_three_stems_naive_p": 0.03125,
+    "three_independent_discordant_stems_p": 0.25
+  }
+}

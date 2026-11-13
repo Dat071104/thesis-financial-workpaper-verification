@@ -1,0 +1,6 @@
+stage matches n agreement_pct kappa
+G1C 28 30 93.3 0.865
+G2w0 30 30 100.0 1.000
+G2v1 29 30 96.7 0.918
+G2v2 27 30 90.0 0.800
+G2all 86 90 95.6 0.910

@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-11-01T13:47:43.094845+07:00",
+  "scope": "Packet identities, public plan arithmetic, and read-only source hashes only. No T0 results, labels, rubrics, or FINAL data read.",
+  "original_packet_files": 51,
+  "original_packet_and_zip_unchanged": true,
+  "rq4_item_sum": 52,
+  "rq4_v3_claimed_approximate_count": 46,
+  "rq4_independent_stems_in_stale_stratum": 12,
+  "v3_simultaneous_caps_including_vm": 128,
+  "v4_envelope": {
+    "judge": 8,
+    "study2": 40,
+    "rq4": 10,
+    "vm": 30,
+    "unreleased_reserve": 12
+  },
+  "v4_envelope_total": 100,
+  "v4_study2_stop_new_reservations_at": 32,
+  "v4_minimal_study2_calls": 1960,
+  "v4_rq4_cases": 46,
+  "v4_rq4_nominal_stem_groups": 34,
+  "v4_hours_per_student": 265,
+  "source_hours_through_week24": 218,
+  "source_hours_through_week28": 266,
+  "v3_preparer_calls_if_one_call_per_cell": 2880,
+  "v3_cei_calls_240_blocks_two_reviewers": 7680,
+  "v3_cei_calls_with_third_resample_control": 11520,
+  "minimal_pair_calls_80_binders_two_reviewers_two_visibility_two_orders": 640,
+  "cp_zero_harm_upper_90_one_sided_n22": 0.09937197978872153,
+  "cp_zero_harm_upper_90_one_sided_n45": 0.04988149268185632,
+  "cp_required_n_90_one_sided_risk_10pct": 22,
+  "cp_required_n_90_one_sided_risk_5pct": 45,
+  "cp_k17_n34_90_two_sided": [
+    0.34893765802109655,
+    0.6510623419789034
+  ],
+  "cp_k23_n34_90_two_sided": [
+    0.5218096057845855,
+    0.8068052415473188
+  ],
+  "cp_k11_n34_90_two_sided": [
+    0.1931947584526812,
+    0.47819039421541454
+  ],
+  "cp_n196_upper_95_one_sided": {
+    "0": 0.01516813551488555,
+    "3": 0.03908203515619141,
+    "6": 0.05952267138846573
+  },
+  "cp_n196_upper_90_one_sided": {
+    "0": 0.011679146183037836,
+    "3": 0.03376656696671115,
+    "6": 0.05311450888430941
+  },
+  "binomial_canary_20_if_agreement_95pct": {
+    "prob_at_least_two_disagreements": 0.2641604750561508,
+    "note": "Illustrative iid error probability, not evidence about any model."
+  },
+  "zero_harm_52_repairs_if_true_risk_2p5pct": 0.26806493978783413,
+  "prob_cp_risk10pct_pass_n52_true_risk2p5pct": 0.8591824993199813,
+  "break_even_kr_for_cr_0p4": {
+    "0.01": 0.00404040404040404,
+    "0.03": 0.012371134020618558,
+    "0.13": 0.05977011494252874
+  },
+  "source_hashes": {
+    "D:\\GRADUATION_THESIS\\d4-build\\src\\d4\\evidence\\checker.py": "a3e59250e237aca9713a06efc6b31e2eadc235904519d8a484e2457cbfb2eefd",
+    "D:\\GRADUATION_THESIS\\d4-build\\src\\d4\\extract\\normalize.py": "a1111c8c8a3f21ba6ae0ed7e157a56d687ded1459156d074ee7d0ce1bd457baa",
+    "D:\\GRADUATION_THESIS\\d4-build\\src\\d4\\arms\\eir.py": "51141d72ec9174bee767be9f7cc1d024e827a5cdbd345045cc5cd727a271e3b6",
+    "D:\\GRADUATION_THESIS\\FAB_GATE_M1_2026-10-05\\repo\\src\\financial_audit_bench\\synthetic_binders\\fsm.py": "28243df042a87cacd3a87e3ac600216cf60ff2af57d38ce545b673d34a8dafb0"
+  },
+  "arithmetic_assertions": {
+    "rq4_table_has_52_rows": true,
+    "v3_caps_exceed_100": true,
+    "v4_caps_total_100": true,
+    "cp_zero_harm_threshold_22": true,
+    "cp_zero_harm_threshold_45": true,
+    "input_identity_unchanged": true
+  }
+}

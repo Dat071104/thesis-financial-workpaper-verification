@@ -1,0 +1,65 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/PHASE_C_REPORT.md sections 1-2 (commit 42d81ee), SOLVABILITY.md and PACK_FUNNEL_DEV.md; data/pgen1_partC_funnel.dat and data/pgen1_partC_families.dat
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, point meta=x,
+  width=\linewidth, height=5.6cm,
+  y dir=reverse,
+  xmin=0, xmax=430,
+  ytick={1,2,3,4},
+  yticklabels={Kept by Part B, Pack built, SOLVED\_MATCH, Counting toward the bar},
+  yticklabel style={font=\scriptsize, align=right, text width=2.1cm},
+  xlabel={Target cells (PRIMARY)},
+  x tick label style={font=\scriptsize},
+  bar width=9pt,
+  enlarge y limits=0.18,
+  nodes near coords,
+  every node near coord/.append style={font=\scriptsize},
+  xmajorgrids,
+  grid style={black!12}
+]
+\addplot[fill=cbBlue!70, draw=cbBlue!90!black] table[x=count, y=stage] {data/pgen1_partC_funnel.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{PRIMARY funnel on 20 DEV binders.}
+\label{fig:pgen1funnel}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.5\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar,
+  width=\linewidth, height=5.6cm,
+  ymin=0, ymax=140,
+  bar width=7pt,
+  symbolic x coords={COPY,AGGREGATE,ARITHMETIC},
+  xtick=data,
+  x tick label style={font=\scriptsize},
+  y tick label style={font=\scriptsize},
+  enlarge x limits=0.25,
+  ylabel={Counting SOLVED\_MATCH cells},
+  ylabel style={font=\scriptsize},
+  nodes near coords,
+  every node near coord/.append style={font=\tiny},
+  legend style={at={(0.5,-0.2)}, anchor=north, legend columns=1, font=\scriptsize},
+  ymajorgrids,
+  grid style={black!12}
+]
+\addplot[fill=cbBlue!75, draw=cbBlue!90!black] table[x=family, y=primary] {data/pgen1_partC_families.dat};
+\addplot[fill=cbOrange!70, draw=cbOrange!80!black] table[x=family, y=cr06] {data/pgen1_partC_families.dat};
+\addplot[fill=cbGreen!55, draw=cbGreen!60!black] table[x=family, y=confirm] {data/pgen1_partC_families.dat};
+\legend{PRIMARY (original rule; sets the label), CR-06 on DEV (secondary), CR-06 on untouched CONFIRM seeds (secondary)}
+% bar of the PASS outcome: 30 cells per family, as a fraction of the axis height 140
+\draw[cbVerm, dashed, thick] (rel axis cs:0,0.2143) -- (rel axis cs:1,0.2143) node[pos=0.98, above left, font=\tiny, text=black] {bar: 30};
+\end{axis}
+\end{tikzpicture}
+\caption{Counting cells per family, three runs.}
+\label{fig:pgen1families}
+\end{subfigure}
+\caption{P-GEN-1 Part C, displayed-pack solvability (frozen independent solver; unit: target cells). (a) Under the original selection rule of Part B, 237 of the 357 kept cells could be given an eight-record pack and all 237 were solved to the exact answer (0 mismatches, 0 ambiguous, 0 no-fit); 60 of them are staffing ARITHMETIC cells whose non-gross components are all zero, which do not count toward the family bar, leaving 177. (b) Counting cells per family against the bar of 30: under the original rule only COPY (60, manufacturing only) and AGGREGATE (117) clear it, so the provisional label is NARROW; under the secondary fiscal-year rule CR-06, which was written after the first funnel was seen, all three families clear it on the DEV binders and on 20 untouched confirmation binders (13 and 21 manufacturing COPY packs were AMBIGUOUS there). Source: \texttt{PHASE\_C\_REPORT.md}, \texttt{SOLVABILITY.md} and \texttt{PACK\_FUNNEL\_DEV.md} on branch \texttt{spike/p-gen-1} (commit 42d81ee).}
+\label{fig:pgen1partC}
+\end{figure}

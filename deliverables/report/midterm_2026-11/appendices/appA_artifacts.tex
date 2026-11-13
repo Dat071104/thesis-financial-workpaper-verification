@@ -1,0 +1,100 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git log -1 --format=%h and %ci for main, origin/main, origin/build/sol-dev, origin/spike/p-gen-1, origin/test/Pai_baseline (run on 2026-11-12); git ls-tree of origin/spike/p-gen-1; README.md and PIPELINE.md (repository layout); data/ folder of this report
+\chapter{Artifact and reproducibility index}
+\label{app:artifacts}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git log -1 --format='%h %ci' on each branch (read-only; nothing was checked out, committed or pushed)
+\section{Branches and latest commits}
+\label{sec:branches}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Branches of the project repository and their latest commit on 12 November 2026 (\texttt{git log -1 --format=\%h}). The local branch \texttt{main} is ahead of \texttt{origin/main}.}
+\label{tab:branches}
+\begin{tabularx}{\textwidth}{@{}l l l Y@{}}
+\toprule
+Branch & Latest commit & Date & Content \\
+\midrule
+\texttt{main} (local) & \texttt{1f2f16b} & 11 Nov 2026 & plans, preregistration, Study 1 addendum, rulings, prompts, deliverables \\
+\texttt{origin/main} & \texttt{6ee6b1f} & 28 Oct 2026 & the same, as last pushed \\
+\texttt{origin/build/sol-dev} & \texttt{199f7e6} & 22 Oct 2026 & method code (EIR core on mocks), READY\_FOR\_API report and runbook \\
+\texttt{origin/spike/p-gen-1} & \texttt{42d81ee} & 12 Nov 2026 & generator spike: Parts A and B (SV2, up to \texttt{3023c53}), Part C and hand-off section for SV2 (\texttt{9bf73c2} to \texttt{42d81ee}) \\
+\texttt{origin/test/Pai\_baseline} & \texttt{737ab15} & 28 Oct 2026 & independent tests, milestone reviews, demo (SV2) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: README.md (file index); paths checked on disk on 2026-11-12; git ls-tree origin/spike/p-gen-1 and origin/build/sol-dev
+\section{Key files}
+\label{sec:keyfiles}
+
+{\footnotesize
+\begin{longtable}{@{}p{9.4cm} p{5.9cm}@{}}
+\caption{Key source files of the project (repository paths; files on branches are read with \texttt{git show <branch>:<path>}).}\label{tab:keyfiles}\\
+\toprule
+Path & What it is \\
+\midrule
+\endfirsthead
+\toprule
+Path & What it is \\
+\midrule
+\endhead
+\fileb{docs/plan/}{23_PREREG_V2_T0_2026-10-19.md} & PREREG-T0, revision 3, frozen 22 October 2026 (Vietnamese); hash in the sidecar \texttt{.sha256} \\
+\fileb{docs/plan/}{38_STUDY1_ADDENDUM.md} & Study 1 follow-up analysis plan, frozen 11 November 2026, with exposure statement \\
+\fileb{evidence/REDTEAM_2026-11-01/}{D4_MASTER_PLAN_v4.2.html} & master plan v4.2 (also as PDF), baseline frozen 1 November 2026 \\
+\fileb{evidence/REDTEAM_2026-11-01/plans/}{06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md} & protocol clarifications PC-4 to PC-7 \\
+\fileb{evidence/REDTEAM_2026-11-01/plans/}{07_STUDY3_DESIGN_NOTE_2026-11-10.md} & Study 3 design note \\
+\fileb{evidence/REDTEAM_2026-11-01/}{03_PANEL_INDEX.md} & one line per red-team report (38 reports) \\
+\fileb{evidence/REDTEAM_2026-10-11/}{RT3_SOURCE_VERIFY.md} & source verification of the citations \\
+\fileb{evidence/REDTEAM_2026-10-11/}{RT1_NOVELTY_KILL.md} & novelty check and collision ledger \\
+\fileb{deliverables/team/}{THESIS_ROADMAP_2026-11-08.pdf} & roadmap with steps, research questions and cut order \\
+\fileb{docs/prompts/}{37_PROMPT_OPUS_SPIKE_P_GEN_1.md} & specification of the generator spike and its outcome labels \\
+\fileb{build/spike/}{PART_A_RESULT.md} (on \texttt{spike/p-gen-1}) & Part A result \\
+\fileb{build/spike/}{COVERAGE.md} (on \texttt{spike/p-gen-1}) & Part B counts and lineage inventory \\
+\fileb{build/spike/}{WORLD_MANIFEST_DEV.csv} (on \texttt{spike/p-gen-1}) & per-binder seeds, industries and generation times \\
+\fileb{build/spike/}{PHASE_C_REPORT.md} (on \texttt{spike/p-gen-1}) & Part C report: provisional label, PRIMARY and CR-06 runs, findings, integrity \\
+\fileb{build/spike/}{SOLVABILITY.md}, \fileb{build/spike/}{PACK_FUNNEL_DEV.md} & solvability audit and pack funnel per family \\
+\fileb{build/spike/}{SOLVER_PROVENANCE.md}, \fileb{build/spike/}{DEVIATIONS.md} & who wrote the solver and what it saw; rulings CR-01 to CR-07, deviations D-01 to D-27 \\
+\fileb{build/spike/}{CROSS_MACHINE_HASH_COMPARISON.txt} & regeneration of the 20 DEV binders on a second machine, 20 of 20 hashes equal \\
+\fileb{handoff_spike/}{README_PAI.md} (last section) & hand-off of Parts D, E and W6 to SV2, with the commit table and the held-out rule \\
+\fileb{build/}{READY_FOR_API.md} (on \texttt{build/sol-dev}) & builder's statement of what is and is not done \\
+\bottomrule
+\end{longtable}}
+
+The T0 run folders, the human-grading folders and their answer keys were deliberately not opened for this report, and no figure in it is read from them.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: data/*.dat and figures/*.tex of this report; git show origin/spike/p-gen-1:build/spike/WORLD_MANIFEST_DEV.csv
+\section{How to regenerate each chart}
+\label{sec:regen}
+
+All pgfplots charts read their numbers from the \texttt{data/} folder at compile time, so a chart is regenerated by editing the data file and recompiling; the TikZ diagrams have no data. Table~\ref{tab:regen} gives the source of each file and what is typed by hand in the figure source and must be updated together with the data.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Charts and their data. ``Typed by hand'' marks values written into the figure source.}
+\label{tab:regen}
+\begin{tabularx}{\textwidth}{@{}l l Y@{}}
+\toprule
+Figure & Data file & Origin and what is typed by hand \\
+\midrule
+Fig.~\ref{fig:agreement} & \texttt{grading\_agreement.dat} & counts and kappa from the round-2 hash-locked label files as stated by the owner; percentage is matches over n; tick labels typed by hand \\
+Fig.~\ref{fig:spend} & \texttt{t0\_spend\_by\_stage.dat} & settled spend by stage, snapshot of 12 Nov 2026, 16:00 (+07:00); cumulative column is a running sum; the three reference lines and the stage labels are typed by hand; replace after \texttt{T0\_DONE} \\
+Fig.~\ref{fig:pgen1times} & \texttt{pgen1\_partA\_times\_mfg.dat}, \texttt{pgen1\_partA\_times\_stf.dat} (union: \texttt{pgen1\_partA\_times.dat}) & columns seed, industry, seconds, artifact\_count of the manifest; the index column is added; mean lines and the legend means are typed by hand \\
+Fig.~\ref{fig:pgen1coverage} & \texttt{pgen1\_partB\_coverage.dat} & counts table of \texttt{COVERAGE.md}; axis limits typed by hand \\
+Fig.~\ref{fig:pending} & none & empty frames; a data file is added after \texttt{T0\_DONE} \\
+Figs.~\ref{fig:studymap} to \ref{fig:gantt} & none & TikZ diagrams; edit the figure source \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The generation times of Figure~\ref{fig:pgen1times} are extracted from the manifest on the spike branch without its hash columns:
+\begin{verbatim}
+git show origin/spike/p-gen-1:build/spike/WORLD_MANIFEST_DEV.csv \
+  | cut -d, -f1,2,8,9 | tr ',' ' '
+\end{verbatim}
+\FloatBarrier

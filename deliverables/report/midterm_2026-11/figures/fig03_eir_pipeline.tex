@@ -1,0 +1,38 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.html section 2; evidence/REDTEAM_2026-11-01/plans/05_PLAN_v4.2_DELTA.md section 1; git show origin/build/sol-dev:build/READY_FOR_API.md; docs/plan/23_PREREG_V2_T0_2026-10-19.md section 5.1
+\begin{figure}[htbp]
+\centering
+\resizebox{0.97\textwidth}{!}{%
+\begin{tikzpicture}[
+  inbox/.style={draw=black!60, fill=white, rounded corners=2pt, font=\footnotesize, align=center, minimum height=0.8cm, text width=2.7cm},
+  step/.style={box, text width=5.6cm}
+]
+  % inputs
+  \node[inbox] (D) at (0,8.2) {\textbf{D}\\evidence package};
+  \node[inbox] (P) at (0,6.6) {\textbf{P}\\audit procedure};
+  \node[inbox, draw=cbVerm, text=black] (W0) at (13.2,6.2) {\textbf{W0}\\draft workpaper (hidden in step 1)};
+  % steps
+  \node[step, sCompleted] (S1) at (5.5,7.4) {\textbf{1. Derive first (FRESH)}\\re-derive the workpaper from D and P; the draft is not shown};
+  \node[step, sCompletedDEV] (S2) at (5.5,5.0) {\textbf{2. Compare}\\align fresh and draft cell blocks; list the discrepancies};
+  \node[step, sCompletedDEV] (S3) at (5.5,2.6) {\textbf{3. Adjudicate blind}\\A/B in both orders, plus a typed evidence checker (VALUE, COMPUTED, TEXT)};
+  \node[step, sCompletedDEV] (S4) at (5.5,0.2) {\textbf{4. Repair only with proof}\\REPAIR, ACCEPT, UNRESOLVED or ESCALATE per item};
+  \node[inbox, text width=5.6cm, fill=black!5] (OUT) at (5.5,-1.8) {\textbf{W1}, findings \textbf{F}, per-item decision \textbf{a}\\a human keeps the sign-off};
+  % arrows
+  \draw[arr] (D.east) -- ++(0.9,0) |- (S1.west);
+  \draw[arr] (P.east) -- ++(0.9,0) |- (S1.west);
+  \draw[arr] (S1.south) -- node[right, font=\scriptsize] {W\_fresh} (S2.north);
+  \draw[arr] (W0.west) -- ++(-1.0,0) |- (S2.east);
+  \draw[arr] (S2.south) -- node[right, font=\scriptsize] {discrepancies} (S3.north);
+  \draw[arr] (S3.south) -- node[right, font=\scriptsize] {checked candidates} (S4.north);
+  \draw[arr] (S4.south) -- (OUT.north);
+  \draw[arrd] (W0.south) -- ++(0,-5.6) |- (S4.east);
+  % status tags (right side)
+  \node[font=\scriptsize, text width=3.3cm, align=left, anchor=west] at (9.2,7.55) {{\textbf{Completed}}: FRESH condition run on FAB in T0 (machine part); human check done, results pending};
+  \node[font=\scriptsize, text width=3.3cm, align=left, anchor=west] at (9.2,3.4) {{\textbf{Completed (DEV scope)}}: implemented on mocks; no real-model efficacy measured};
+  \node[font=\scriptsize, text width=3.3cm, align=left, anchor=west] at (9.2,1.0) {{\textbf{Gated}}: cell-level test of the full method is Study 2b};
+  % left note
+  \node[font=\scriptsize, text width=2.8cm, align=left, anchor=north west, text=black] at (-1.4,5.2) {The reviewer never sees the marking scheme (rubric or gold answers).};
+\end{tikzpicture}}
+\caption{The EIR pipeline: derive first, compare, adjudicate blind with a typed evidence checker, repair only with proof. Colours show implementation status on 12 November 2026: step 1 has been run on the FAB tasks in T0 (the FRESH condition); steps 2 to 4 exist as a mocked, DEV-only build (140 builder tests, 8 DEV tasks, no model call); the dashed arrow shows that the draft stays in force unless evidence supports a repair. No measured result is shown. Sources: master plan v4.2, plan v4.2 delta, \texttt{READY\_FOR\_API} of branch \texttt{build/sol-dev}.}
+\label{fig:eirpipeline}
+\end{figure}

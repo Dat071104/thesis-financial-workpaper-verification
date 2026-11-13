@@ -1,8 +1,178 @@
 # HANDOFF: entry point for the next session (Claude / advisor)
 
-**Updated:** 2026-10-28, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
+**Updated:** 2026-11-13, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
 
-## 0a. Current state, 2026-11-10 evening (read this first; it supersedes §0 where they differ)
+## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
+
+**Decisions and the path to the 15 Dec gate:** `docs/plan/39_DECISIONS_AND_NEXT_STEPS_2026-11-13.md` (PROPOSED: A2 / B1 / C2 / D recorded; owner to confirm in chat).
+- It adopts the GPT cross-review corrections:
+  - CR-06 rationale wording;
+  - COMPUTED cases also come from AGGREGATE;
+  - the COPY+AGG view is a robustness check, not a reproduction of the original sample;
+  - "human-confirmed breaks" is dropped from the Study 1 claims.
+- Highest gate risk: the hours rule. No hours log was found in the repo, and 25 student-written pages are needed by 13 Dec.
+
+**Midterm report: submitted by the owner.**
+- The owner's copy is `D:\GRADUATION_THESIS\Midterm\midterm_2026-11-12` (PDF `523K0078_722I0004_MidtermReport_GraduationThesis.pdf`). It shows T0 as In progress (442/525 at 20:34) and P-GEN-1 Part C as provisional NARROW. Nothing more to do on it.
+- `deliverables/report/midterm_2026-11/` is the base for the final thesis.
+
+### T0 is DONE and verified on disk
+
+T0 finished at resume 28 (12 Nov, 15:50 UTC). I checked it on disk on 13 Nov.
+
+**What I verified:**
+- The zip `runs/FAB_D4_T0_2026-10-29/_handoff/FAB_D4_T0_2026-10-29.zip` has sha256 `74f206c6…` and 430 entries.
+- `T0_REPORT.md` has sha256 `60ca45be…`, the same in the zip and on disk.
+- I recomputed the ledger from its 12,162 rows:
+  - S = 27.305626420, exactly equal to report §3.1. The 15 `SETTLED_CEILING` rows sum to 10.6701975. Real settled cost is 16.63542892. Key usage is 16.67445055, which leaves a residual of 0.03902163.
+  - 0 open reservations; `stopped = false`.
+  - The agent attempts sum to the E2_AGENT total. B0R cost: 0.59956209 + 0.0253005 = 0.62486259.
+- G1(c): I recomputed the one-sided 80% Clopper–Pearson lower bound for 29/30 and got ≈ 0.9035.
+- All marginal totals add up: by binder, by criterion class and by split for the 10 models. The replay tiers sum to 230 (75 + 93 + 16 + 46).
+- The package has no `minutes` column, and `SEALED_FINAL` contributes only `AGGREGATES.json`.
+- The memory dir matches its baseline (22 files, same sizes and mtimes).
+- Git shows no change under `src/`.
+
+**Results.** All numbers are DEV/PILOT; FINAL appears only through the three permitted aggregates.
+
+*Gates:*
+- **G1: PASS.**
+  - (a) 14/45 and 14/44, inside the range 9–17 (the paper reports 13/45).
+  - (b) 87.41 against 87.34.
+  - (c) 29/30, LB80 0.9035.
+- **G2: census route, GO.**
+  - R-M: H_CR 12/26 = 0.4615, LB80 0.2727.
+  - R-MR: G_R 13/26 = 0.5000, LB80 0.4074.
+  - Judge-sensitivity flag OFF; FSRM 13 on 8 tasks.
+
+*RQ1a, symmetric k = 3.* CR is the fix rate on the 33 error-cohort criteria; KR is the break rate on the 234 correct-cohort criteria.
+
+| Condition | CR | KR |
+|---|---|---|
+| B1-NEW (review) | 12/33 = 0.364 | 2/234 = 0.009 |
+| FRESH (redo) | 24/33 = 0.727 | 10/234 = 0.043 |
+| B0-REJUDGE (judge-noise floor) | 1/33 = 0.030 | 0/234 = 0 |
+
+*Other results:*
+- **RQ1b:** FRESH repeats the same error on 9/33 criteria (0.273).
+- **10-model RQ1a (gated, k = 1):**
+  - Only gemini-3.8-flash and kimi-k3 pass the 50% `REPLAY_OK_FULL` cut.
+  - On G (10 tasks, 17 error criteria): CR 0.118–0.176, KR 0.000.
+  - luna B1-NEW on G: 0.294 / 0.019.
+- **Cost:** key usage $16.67 of $33.
+
+**What this means for the thesis** (my reading; interpretation is INFERENCE):
+- **Gates.** The evaluator is valid (G1) and there is real headroom for repair (G2 GO), so the Study 1 conditions for Study 2 are met.
+- **Fix and break trade off.** This is the headline pair; report both together.
+  - Reviewing the draft (B1-NEW) repairs about a third of the errors and breaks almost nothing.
+  - Redoing from scratch (FRESH) repairs about three quarters but breaks about 5× as often (4.3% vs 0.9%).
+- **Judge noise is low** (CR 3%, KR 0%), so the B1-NEW and FRESH rates are not judge artefacts. Still disclose that part of any KR can be judge noise (T0-R36 §2.4).
+- **FRESH keeps 27% of the errors** (the same criterion fails again): some errors persist even with a fresh preparer. This is diagnostic only.
+- **The cross-model RQ1a is thin.** Replay fidelity left 2 of 10 models, and with only 17 error criteria the CIs are wide. Treat it as descriptive.
+
+**Open T0 decisions, with my recommendations.** These go into ruling T0-R38 when the owner says go.
+1. **RQ1a headline** (issue T0-RQ1A-LABEL, MAJOR).
+   - PREREG 23 §4.1 L221 drops the range only if tasks < 8 AND error criteria < 40. G has 10 tasks, so the main table and the range are registered.
+   - Headline: the G table, "2 of 10 models qualified", CR 0.118–0.176, KR 0.000, gated k = 1, descriptive, no ranking (the CIs overlap).
+   - R-EVAL's "per-model tables only" is not a registered rule; do not use it.
+   - Before the thesis uses this, have a fresh R-VERIFY recompute table 4.3 and the range line offline ($0). They were not in the S11 list.
+2. **Cost residual of $0.039:** accept it as UNVERIFIED and disclose it.
+3. **CHECKPOINT S8:** set it to done. It is stale.
+4. **gpt-5.6-terra was not graded.**
+   - It has no DEV `REPLAY_OK_FULL` workbook, so there is no DEV mean for the T0-R33 §1 cost projection. The executor skipped terra only and continued with the next model.
+   - Ratify this: T0-R33 did not cover the "no mean" case. There is no effect, because terra is LOW_FIDELITY.
+5. **Report errata.** Record these in the ruling; do not rewrite the report.
+   - §4 deviation count: the real count is 2 MAJOR (T0-S1-002 uv cache, accepted by T0-R1; the late B0R run), 1 BLOCKER (resolved), 1 FINDING and about 36 MINOR lines. The report says 1 MAJOR and 21 MINOR.
+   - The `T0_REPORT_WRITTEN` receipt hash `266735c5…` is from before the last edit. The final hash is `60ca45be…` (zip and CHECKPOINT).
+   - The B0R block in CHECKPOINT has stale fields.
+   - The same-family disclosure should also cover R-EVAL and R-VERIFY (both Sonnet 5.5, same family as JUDGE-2).
+6. **Remaining after-T0 work:**
+   - write the ruling-35 record;
+   - run the addendum 38 analyses, P1 parity first (report §5: none was run);
+   - restore Codex `config.toml` from `config.toml.pre-T0-20261110`;
+   - write the professor progress report;
+   - fix the GRADER timer before any further human session;
+   - explain T0-R20-UNREADABLE.
+
+### Step 3: P-GEN-1 spike
+
+Branch `spike/p-gen-1`, HEAD `42d81ee`. Fetched on 13 Nov: Pai has made no commit since.
+
+**Done so far:**
+- Parts A and B: Pai (`e083f11`, `3023c53`).
+- Part C: done in an AI session.
+  - **Provisional label: NARROW**, under the original selection.
+  - Counting cells: COPY 60 (manufacturing only), AGGREGATE 117, ARITHMETIC 0.
+  - Why ARITHMETIC has 0: the 60 manufacturing cells are prior-year invoices with no displayed operand record, and the 60 staffing cells are degenerate.
+  - 237/237 packs are SOLVED_MATCH.
+- CR-06 secondary analysis: **PASS**.
+  - DEV: 344/357 SOLVED_MATCH, 13 AMBIGUOUS; families 107/117/48.
+  - CONFIRM: 317/338, 21 AMBIGUOUS; families 99/98/50.
+
+**Findings:**
+- Open-binder shortcut (the target's value is printed on another document):
+
+  | Industry, family | Shortcut rate |
+  |---|---|
+  | manufacturing COPY | 100% |
+  | manufacturing ARITHMETIC | 100% |
+  | staffing AGGREGATE | 100% |
+  | staffing COPY | 72.2% (sibling rows only) |
+  | manufacturing AGGREGATE | 3.2% |
+
+- The stock generator failed 2 of 54 runs (3.7%).
+- Cross-machine regeneration: 20/20 hashes match.
+- 91 tests pass; `src/d4` is unchanged.
+
+**Still with Pai (due 22 Nov):**
+- Part D: checker assay.
+- Part E: yield, timing and the pilot package.
+- W6: reproduction and the final report.
+- The 150-item human audit (by the students) is pending.
+
+**Correction to the Phase C hand-back (D-27).**
+- The three solver-answer files were added in `c69090e` and deleted in `e8f5f1a`. They are gold-equivalent for SOLVED_MATCH cells: PRIMARY 237, SECONDARY_CR06 357 and SECONDARY_CONFIRM 338 lines.
+- Both commits are ancestors of HEAD, so the answers stay readable in the branch history (`git show c69090e:build/spike/solver_answers/…`). "About one minute" was true only of the working tree.
+- The repo is private, so this is not a public leak. The cost is that the sealed key of the 150-item human audit is recoverable by anyone with repo access.
+- Study 2, Study 3 and the held-out ranges are not affected: they were never generated.
+
+**Open spike decisions** (owner decides; my recommendations follow each):
+
+**A. Should later studies use CR-06?**
+- Options:
+  - A1. Keep NARROW. Studies 2/2b run on COPY + AGGREGATE only, and the Study 3 held-out-template test is dropped (prompt 37 §5).
+  - A2. Adopt CR-06 prospectively for Studies 2/2b/3, registered before their data exist.
+    - The spike label stays NARROW in the record.
+    - Disclose that the rule was written after the first funnel.
+    - Add a pre-registered sensitivity analysis on COPY + AGGREGATE only.
+  - A3. Ask the supervisor first. The question is already in midterm ch8.
+- **Recommendation: A2, after the supervisor answers.**
+- Decide before Pai freezes the Part D checkers. The held-out suite runs only once, and non-degenerate COMPUTED cases come only from manufacturing ARITHMETIC, which exists only under CR-06.
+- Interim advice for Pai: tag every Part D case with the selection rule that produced it (original or CR-06) and report both.
+- Under every option, Study 2 must use evidence packs because of the shortcut. CR-06 does not fix the shortcut.
+
+**B. Commit authorship.** Commits from `9bf73c2` on show the owner's git name. The AI is named in `Co-Authored-By`, `README_PAI`, `SOLVER_PROVENANCE` and midterm AppD.
+- Options:
+  - B1. Keep the history and the disclosure.
+  - B2. Rewrite the history and force-push.
+- **Recommendation: B1.** From now on, AI-made commits use a distinct author name, and Pai commits under Pai's own identity.
+- Why not B2:
+  - It changes hashes cited in the submitted midterm and in receipts (`2817d50`, `f4a6b7c`, `00542c1`, `42d81ee`).
+  - GitHub can still serve old commits by SHA.
+
+**C. What to do about D-27.**
+- Options:
+  - C1. Accept it, with an attestation that no auditor opens the history.
+  - C2. Re-draw the 150-item audit from fresh DEV-range seeds whose answers were never committed ($0).
+  - C3. Rewrite the history (same costs as B2).
+- **Recommendation: C2.** C1 is the fallback, with disclosure.
+
+**D. Facts to collect from Pai:**
+- Python and package versions on Pai's machine;
+- whether Parts A and B used an AI coding tool;
+- SV2's personal confirmation of the exposure row.
+
+## 0a. Current state, 2026-11-10 evening (history; superseded by §0b where they differ)
 
 **Position:** plan v4.2, Step 2 (T0 human grading), stage 2.4 done → stage 2.5 (round 2) waits for the packet audit (step E). Step 3 (generator spike, prompt `37`) is not launched yet.
 
@@ -44,7 +214,35 @@
   - The T0-R35 §8 wording was corrected: whether the judge saw the v2 values is open until parity check P1. FAB `workbook.py` keeps unrecalculated formula cells as `None` and judge-skips when no answer cell has a value.
   - Open item for later: human-confirmed breaks are not estimable from round 2 (G2 frame = error cohort). A break-confirmation packet would need its own prior registration.
 - [x] **Addendum FROZEN 11 Nov 16:45** (owner approved): `docs/plan/38_STUDY1_ADDENDUM.md` + `38_STUDY1_ADDENDUM.sha256`, committed with T0-R34/R35, the grading tool and the round-2 instructions (no PDFs, no push). The tool hashes are in the addendum §6.
-- [ ] **Pai's written confirmation of the addendum §1 row:** collect it before wave 2a and record the date and form here and in ruling 35. **Owner exposure statement (11 Nov): "none"**, meaning no judge verdict, replay result, review output or T0 aggregate seen beyond cost and progress. Step 3 (spike) is confirmed to run in parallel; Pai runs it. Planned contents: error-type table from the note codes; a count-only evidence-parity check between judge input and the human packet (the FAB harness recalculates with LibreOffice, so the v1 defect is not shown to be a judge defect); agreement robustness measures.
+- [x] **Pai's written confirmation of the addendum §1 row:** received before wave 2a, as reported by the owner in chat on 12 Nov (channel not recorded). Record it in ruling 35. The owner also stated that SV2's CSVs were never opened and no item was discussed before the lock. SV2's G1C file reached `HUMAN\IN` at 23:27 on 11 Nov, before SV1 finished G2 at 00:38 on 12 Nov.
+- [x] **Wave 2a LOCKED 12 Nov 10:46** (receipt `ROUND2_INDEPENDENT_LOCKED`).
+  - G1C: 28/30 agree, κ 0.865.
+  - G2: 86/90 agree, κ 0.910.
+  - 0 UNSURE from either grader.
+  - 6 disagreement rows to reconcile (2 G1C, 4 G2).
+  - **Timer deviation** (logged in `T0_STATE/DEVIATIONS.md`, 12 Nov): GRADER counts only while its tab is visible, so the `minutes` column does not measure grading time. Addendum T1 is "not computable as written". The minutes stay unchanged in the locked files and are never reported. Self-reported totals replace them: SV1 about 4 h, SV2 about 5 h (G1C + G2), with the graders responsible for the figures. Put this in ruling 35. Fix the GRADER timer before any later human session.
+- [x] **Reconciled and finalized 12 Nov 11:26** (receipt `ROUND2_RECONCILED`).
+  - 6 disagreements, all resolved; 0 UNRESOLVED; `changed_by` SV1 4, SV2 2.
+  - The graders dictated the decisions to the owner, the plan owner typed them, and the owner confirmed SV2's agreement.
+  - `RECONCILED_G1C.csv` sha `2bf9afcb…`, `RECONCILED_G2.csv` sha `359c5e9d…`. The flag is raised.
+- [x] 12 Nov: resume 26 passed S9 (50 checks, committed), then stopped at S11 because B0-REJUDGE records were missing. Ruling **T0-R36**: B0-REJUDGE was recorded NOT_RUN at S6 on 5 Nov and missed then. No gate uses it. S10–S12 proceed with `NOT_RUN (T0-R36)`, plus a MAJOR deviation line. A late run is optional and needs the owner's GO for paid calls. Free generation-metadata lookups are allowed.
+- [ ] 12 Nov evening: the owner paused both jobs to go home.
+  - **Executor (Claude Code):** PAUSED_SAFE via PAUSE.flag. B0R is at 271/525 positions (270 scored; 1 UNSCORED, pos 210 L00011212, settled at the $0.0253 ceiling). B0R has cost $0.26; key usage is $16.31; 0 open rows. S10–S12 still to do.
+    - **On resume:** the owner types RESUME in the same executor session. If that session is gone, use a new session with prompt 40 (resume 28).
+    - **Pending item:** pos 210 had only one attempt. PREREG 23 §2 allows 2 HTTP attempts per position, so it keeps its registered retry. Tell the executor to dispatch attempt 2 at the end of the pass.
+  - **Midterm report writer** (Sonnet subagent, prompt 41): stopped on purpose part-way. Already written: macros, main, bib, front matter, figures 01–10, data. Still missing: chapters ch1–ch7, appendices A–E, README_COMPILE, static check, zip.
+    - **On resume:** start a new writer with prompt 41 plus "continue; keep existing files, verify them, write the missing ones". Then I review.
+- [ ] 12 Nov night: **midterm report DONE.** The writer resumed after the rate limit. My review fixed the B0R spend at 16:00 ($0.18 → $0.11), removed the executor model name from AppE, and made `\inprocess` breakable.
+  - Zip: `deliverables/report/MIDTERM_REPORT_2026-11-12.zip`, sha `59d1f810…8d720d51`. Static check: 0 errors. NOT committed.
+  - **Next for the report:** the owner is running P-GEN-1 Parts C–E in another session (helping Pai). When those finish, update ch6, the abstract, the figures, AppB, AppC and README with the Part C–E results (no private answer values). T0 stays IN PROCESS unless T0_DONE is verified. Re-run the static check and rebuild the zip.
+  - **Done later the same night (owner: "write it now"):** I edited the .tex directly with Part C from `spike/p-gen-1` @ `42d81ee` (`PHASE_C_REPORT.md`).
+    - Content: provisional NARROW (237/237 solved; COPY 60, AGG 117, ARITH 0); CR-06 secondary → PASS; shortcut finding; 3.7% stock failures; D-27; cross-machine 20/20.
+    - New figures fig11 and fig12. Edits in ch1/5/6/7/8, abstract, fig01/02/09 and AppA–E. CR-06 is added as a supervisor question.
+    - `main.tex` now falls back if vntex is missing. README rewritten for **TeXPage**; the owner zips the folder themselves.
+    - Static check: 0 errors. Body is about 30 pages (estimate). The old zip `MIDTERM_REPORT_2026-11-12.zip` is outdated; the owner zips the folder.
+    - Parts D/E/W6 (Pai) and T0 stay IN PROCESS.
+- [ ] 12 Nov 14:0x: T0-R36 §3 Amendment 1 (owner GO), so B0R (the late B0-REJUDGE) runs inside resume 26 before S10. It started 13:41 local: 23 W0 all cache hits, 525 vote positions, separate namespace (`EVAL/RESUME26_R36/B0R/judge_cache`), no Docker. Reservation total $12.43 for first attempts and $24.87 with every retry. This is worst-case admission; my $1–3 was a spend estimate. The key had $16.93 left before B0R. The owner had to reset the machine, so a safe PAUSE was requested from Codex. **Paused safely at 14:07: 132/525 DONE, B0R $0.105, key usage $16.18, 0 HELD.** The owner then chose to switch executor: **T0-R37** (Claude Code, Sonnet 5.5 xhigh, subagents `sonnet-gate-xhigh`, auto memory off via `D:\GRADUATION_THESIS\_t0_exec\claude_settings_t0.json` + env), with **prompt 40** pasted into a fresh CLI session. After T0_DONE, check that the executor did not touch the memory dir (file list and timestamps only). The older restart text that follows is superseded by T0-R37 and prompt 40. **On restart (old):** open a new Codex session, re-anchor as resume 27 (prompt 25 §7.6), and continue prompt 39 from §1b B0R. Votes that are already done must hit the B0R cache, never be resent. Check that the ledger has no orphan HELD row first. Then do S10–S12.
+- [ ] **Executor resume 26 (continue from S10):** `docs/prompts/39_PROMPT_CODEX_T0_RESUME26_S9_S12.md` (S9 wave-2 check → S10 → S11 → S12, $0, no Docker). The Codex config is still hardened (memories off, MCPs off). Then verify `T0_DONE`, write ruling 35, run addendum P1, and restore the Codex config. **Owner exposure statement (11 Nov): "none"**, meaning no judge verdict, replay result, review output or T0 aggregate seen beyond cost and progress. Step 3 (spike) is confirmed to run in parallel; Pai runs it. Planned contents: error-type table from the note codes; a count-only evidence-parity check between judge input and the human packet (the FAB harness recalculates with LibreOffice, so the v1 defect is not shown to be a judge defect); agreement robustness measures.
 - [ ] Round 2: each grader labels G1C 30 + G2 30 × 3, blind and alone → `SUBMIT_LABELS.bat` → `lock` → reconcile → `finalize` → Claude gives the executor command (S9 schema check reads `RECONCILED_*`, then S10–S12, `T0_DONE`).
 - [ ] After `T0_DONE`: write ruling `35` (G1/G2), the professor report, and restore the Codex config.
 - [ ] Midterm report (due 12 Nov): T0 machine done; CALIB passed (7/7 on valid items, footnote on the 3 voided); round 2 pending. Round 2 is not rushed for the midterm.

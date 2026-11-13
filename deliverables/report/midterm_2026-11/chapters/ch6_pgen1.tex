@@ -1,0 +1,147 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/PART_A_RESULT.md, build/spike/COVERAGE.md, build/spike/WORLD_MANIFEST_DEV.csv, handoff_spike/README_PAI.md (commit 3023c53); docs/prompts/37_PROMPT_OPUS_SPIKE_P_GEN_1.md; evidence/REDTEAM_2026-11-01/plans/06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md (PC-4)
+\chapter{Step 3: exact-answer environment, P-GEN-1}
+\label{ch:pgen1}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-11-01/00_START_HERE.md sections 2 and 5 (generator facts, fsm.py lines 73 and 110-116, two business types); D4_MASTER_PLAN_v4.2.html (PC-1, studies 2, 2b, 3); plans/06 (PC-4)
+\section{Why an exact-answer environment is needed}
+\label{sec:pgenwhy}
+
+Study~1 is graded by an LLM judge, so each of its numbers inherits the judge's errors, and humans can validate the judge only on a few dozen items. Studies~2, 2b and 3 ask causal questions and need many units, which is possible only if the correct answer to each unit is known exactly. FAB's generator offers a route: it first samples a hidden ``world'' (the company's true ledger) and then renders the files an auditor would receive, so the world is a source of gold answers for every derived cell, and new seeds give unlimited fresh binders disjoint from the published ones. The obstacle is that the stock generator deletes the world after each successful run (\texttt{synthetic\_binders/fsm.py}, line 73, and the cleanup near lines 110 to 116) and supports only two business types, manufacturing and staffing services. The patch P-GEN-1 keeps the world. The judge-free claim is limited accordingly: only Studies~2, 2b and 3 are judge-free, and only after this spike and its solvability audit pass.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/PART_A_RESULT.md and build/spike/COVERAGE.md; handoff_spike/README_PAI.md (parts A to E, outcome labels); docs/prompts/37_PROMPT_OPUS_SPIKE_P_GEN_1.md sections 3-5
+\section{Design}
+\label{sec:pgendesign}
+
+The spike costs nothing, calls no model and needs no key; it runs in its own worktree, in parallel with the human grading, and was handed to the second student (SV2) as five parts. \emph{Part~A} wraps the generator (\texttt{gen\_keep.py}) so that it runs the same six pinned stages and moves the world, the validation folder and the planning inputs to a private folder instead of deleting them; no FAB source file and no file of the method code was edited. \emph{Part~B} builds exact answers: a target cell counts only if its answer can be computed in two independent ways that agree, the world field and a small template function over source records. Three families are implemented with at most six operands each: COPY (the target equals one source record), AGGREGATE (a sum or count over a defined set of records) and ARITHMETIC (a fixed formula). The comparison is exact \texttt{Decimal} equality with no tolerance. The fixed selection rule takes, on each of the 20 development binders, the first six structurally eligible targets per family and never replaces a failing target. \emph{Part~C} builds a displayed pack of eight records per target (two to six true operands plus similar-looking wrong records) and runs an independently written solver that sees only the pack; each target is classed SOLVED\_MATCH, SOLVED\_MISMATCH, AMBIGUOUS or UNMAPPED, and only SOLVED\_MATCH targets stay. This audit is a hard gate and is never weakened to reach a count. \emph{Parts~D and E} compare three versions of the evidence checker on a held-out suite and measure yield and cost. Seed ranges are fixed in advance and kept apart modulo 100,000, because the generator rerolls with the seed plus 100,000 times the attempt number.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/prompts/37_PROMPT_OPUS_SPIKE_P_GEN_1.md section 5 (outcome table, written before the spike); evidence/REDTEAM_2026-11-01/plans/06 (PC-4: hard gates, fallback)
+\section{Gates and the four outcomes}
+\label{sec:pgenoutcomes}
+
+The hard gates are stock-versus-wrapper equivalence, determinism per seed, exact gold on 100\% of included cells, and displayed-pack solvability. The four outcomes were written by the plan owner before the spike began (Table~\ref{tab:outcomes}). If the evidence lies between two labels, the lower one is reported. A failure is not the end of the thesis, but it is not equivalent to the full plan: Study~1, the checker assay and the Vietnamese study continue under narrower claims, and the students take that reduced scope to the supervisor.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Outcomes of the P-GEN-1 spike, fixed before the spike. Overall outcome on 12 November 2026: NARROW, provisional until Parts D, E and W6 are done (Section~\ref{sec:pgenC}).}
+\label{tab:outcomes}
+\begin{tabularx}{\textwidth}{@{}l Y Y@{}}
+\toprule
+Label & Condition & Consequence \\
+\midrule
+PASS & equivalence and determinism pass; at least 3 families with at least 30 exact cells each; every included cell is SOLVED\_MATCH & Studies~2, 2b and 3 proceed to registration \\
+NARROW & as above, but only 1 or 2 families meet the bar & Study~2 and 2b proceed on those families; the held-out template test of Study~3 is dropped and disclosed \\
+F-GOLD & equivalence passes, but no family has exact, solvable gold & Studies~2, 2b and 3 close on this generator; the thesis keeps Study~1, the checker assay and RQ4-VN \\
+F-GEN & neither the wrapper nor the guarded fallback reaches equivalence or determinism & same as F-GOLD \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/PART_A_RESULT.md (7 tests in 461.43 s; repeatability; means and ranges) and build/spike/WORLD_MANIFEST_DEV.csv (seed, industry, seconds, artifact_count; hashes not copied); data/pgen1_partA_times.dat
+\section{Part A: the world is retained (Completed)}
+\label{sec:pgenA}
+
+Part~A passed. Stock and wrapper runs were compared on 3 seeds in each of the 2 industries: the delivered file lists, the manifest fields and every supported visible artifact value matched, and no private file was left in a delivered binder (7 tests passed in 461.43\,s). Cell values were compared, not workbook bytes, because workbook files embed timestamps. Generating seed 7100000 twice gave the same SHA-256 of the sampled world in both industries. Twenty development binders, ten per industry, were then generated. Figure~\ref{fig:pgen1times} shows their generation times: the mean was 36.464\,s for manufacturing (range 25.964 to 58.823\,s) and 23.693\,s for staffing services (range 17.561 to 30.625\,s). At the mean of the two industries (30.1\,s, derived here), the 60 binders planned for Study~2 take about half an hour of generation on the machine used. Boundary: repeatability was tested on one seed per industry, and equivalence covers the artifacts that the tests support; it shows that the wrapper does not change what is delivered, not that every seed behaves alike.
+
+\input{figures/fig08_pgen1_times}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/COVERAGE.md (counts, selection rule, lineage inventory); data/pgen1_partB_coverage.dat
+\section{Part B: exact answers (Completed for the selected targets)}
+\label{sec:pgenB}
+
+In Part~B every selected target matched its retained-world field, its independent formula and the displayed workbook cell, with 0 mismatches. Figure~\ref{fig:pgen1coverage} gives the counts per industry and family: 357 targets were kept in all (60, 57, 60 in manufacturing and 60, 60, 60 in staffing services, for COPY, AGGREGATE and ARITHMETIC), out of 93 to 3,965 structurally eligible cells per group. Taken alone, the quantity bar of the PASS outcome (three families with at least 30 exact cells each) is met with a wide margin. The reading is limited in four ways. The kept counts are capped by the selection rule at 60 per industry and family, so they measure the rule and not the yield; manufacturing AGGREGATE kept 57 of 93 eligible, so at least one binder had fewer than six eligible targets (inference from the counts). The COPY and ARITHMETIC groups of an industry have the same number of eligible cells because both draw on the same invoice lines. Of 1,326 file-map entries across the 20 binders, 350 (24 distinct paths) have neither a cell map nor a line map and cannot yield exact targets, so the method covers some artifacts and not others. Finally, exactness of the answer is not solvability from the displayed evidence: that is Part~C.
+
+\input{figures/fig09_pgen1_coverage}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/PHASE_C_REPORT.md sections 1, 2, 6 and 7 (commit 42d81ee); SOLVABILITY.md; SOLVABILITY_RULES.md (committed 3d8f687 before any solver existed); SOLVER_PROVENANCE.md (2817d50, efe5196); CROSS_MACHINE_HASH_COMPARISON.txt; DEVIATIONS.md (CR-01 to CR-07, D-27); docs/prompts/37_PROMPT_OPUS_SPIKE_P_GEN_1.md section 5 (outcome table)
+\section{Part C: displayed-pack solvability (Completed, provisional label NARROW)}
+\label{sec:pgenC}
+
+\paragraph{How Part C was run.}
+Part~C was carried out on 12 November 2026 in a separate session that SV1 started to support SV2 after Parts~A and B. Parts~D and E were handed back to SV2 (Section~\ref{sec:pgenDE}; Appendix~\ref{app:contrib} gives who did what). Before any new step, the 20 development binders were generated again on a second machine, into a new folder, and compared with SV2's manifest. Every hash column matched, 20 of 20, so for these seeds the generation reproduces across the two machines. For each kept target a builder assembled a pack of eight displayed records:
+\begin{itemize}
+\item the target row, with every non-operand number masked;
+\item the two to six operand records;
+\item look-alike distractors that never share the target's key.
+\end{itemize}
+The solvability rules were committed before any solver existed. The solver was written by a fresh agent that saw only the pack format, the fixed task text and twelve example packs. It never saw the template code, the retained world or the answers. It was frozen (commit \texttt{2817d50}) and run unedited. The harness, not the solver, assigned the classes SOLVED\_MATCH, SOLVED\_MISMATCH, AMBIGUOUS and UNMAPPED. The owner fixed one more rule in advance: the original selection of Part~B alone sets the outcome label, and any other selection rule is a secondary analysis.
+
+\paragraph{Result under the original rule.}
+Figure~\ref{fig:pgen1partC} gives the result. Of the 357 kept cells, 237 could be given a pack. The frozen solver reproduced the exact answer for all 237, with 0 mismatches, 0 ambiguous cases and no crash. The other 120 cells got no pack, for two data reasons:
+\begin{itemize}
+\item The 60 manufacturing ARITHMETIC targets are the six lowest invoice numbers of each binder. These are prior-year invoices that the fiscal-year register lists but the revenue detail does not, so their operands have no displayed record.
+\item The 60 staffing COPY targets had no operand on a different displayed record.
+\end{itemize}
+Among the 237 solved cells, 60 staffing ARITHMETIC cells are degenerate: discount, freight, rebate and tax are zero on all 3,772 eligible staffing rows, so the formula reduces to quantity times price. A ruling made before the audit keeps these cells off the family bar. Two families are left above the bar of 30 cells: COPY with 60 (manufacturing only) and AGGREGATE with 117. ARITHMETIC has 0. By the outcome table fixed before the spike (Table~\ref{tab:outcomes}), this is \textbf{NARROW}. It is not a borderline case, since two families clear the bar by a wide margin and the third has no counting cell.
+
+\input{figures/fig11_pgen1_partC}
+
+\paragraph{Secondary analysis CR-06.}
+After the first funnel had been seen, the session's coordinator proposed a fiscal-year scope rule, CR-06: a target is eligible only if its invoice date (for inventory, its register period) lies inside the audited fiscal year shown on the register. The rule reads only the displayed date and period label, and when switched off it reproduces the original selection exactly.
+\begin{itemize}
+\item \emph{DEV binders under CR-06:} all 357 cells received a pack; 344 were solved exactly and 13 were AMBIGUOUS. All three families cleared the bar: COPY 107, AGGREGATE 117 and ARITHMETIC 48 non-degenerate cells.
+\item \emph{20 confirmation binders}, generated only after the criterion was written down: 317 of 338 cells were solved exactly and 21 were AMBIGUOUS (COPY 99, AGGREGATE 98, ARITHMETIC 50).
+\end{itemize}
+Every AMBIGUOUS cell is a manufacturing COPY target whose shipment record carries partial-shipment quantities inside a text cell; the solver reads these as a second candidate. Nothing was reclassified, and neither the solver nor the pack profile was changed after the results. We read CR-06 as an answer to ``what would raise the label to PASS'', not as the result. It was written after the problem was seen on DEV, so it is reported as secondary. Whether later studies adopt it is an open decision (Section~\ref{sec:asks}).
+
+\paragraph{Interpretation and boundary.}
+Part~C shows that, under the original rule, two families of exact targets can be solved from the displayed evidence alone by a program that never saw the answers. Three limits apply:
+\begin{itemize}
+\item \emph{The packs are easy by construction.} Each contains exactly the operand records, so a program that matches labels is expected to succeed. No language model has yet been asked to solve them; how hard the targets are for a model is a question for Study~2.
+\item \emph{The label depends on the selection rule as much as on the generator.} The same data give NARROW under the original rule and PASS under CR-06.
+\item \emph{The solver's independence rests on what its writer was shown, not on a different author.} The builder, the solver writer and the coordinator were all AI agents of the same model family.
+\end{itemize}
+A 150-item packet of solved cells has been exported, with a sealed key, for a human audit. That audit is the only check without AI, and it is \stPending.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/PHASE_C_REPORT.md sections 5.1, 5.2, 5.3 and 5.4 (commit 42d81ee); GENERATION_LOG.csv; STOCK_FAILURE_STAFFING_7100101.txt; PACK_FUNNEL_DEV.md; MAPPABLE_POOL_DEV.md
+\section{Findings that matter for the next studies}
+\label{sec:pgenfindings}
+
+\paragraph{Answer redundancy in open binders.}
+In an open binder the answer to a target is very often printed on another document (Figure~\ref{fig:pgen1shortcut}). The invoice quantity, the invoice total and the staffing hours appear on another delivered record for 100\% of the in-scope mappable cells; manufacturing gross inventory does so for only 3.2\%. The Part~C packs exclude such records, so the solvability result above is not affected. A study that gives a reviewer the whole binder would be, because the reviewer could copy the value instead of deriving it. Study~2 must therefore either use packs or account for this redundancy in its design. We did not know about this constraint before the spike.
+
+\input{figures/fig12_pgen1_shortcut}
+
+\paragraph{Validation failures of the stock generator.}
+Of 54 distinct generations, 2 failed inside the unmodified generator (one per industry, 3.7\%). Both failed at the same validation request, an accounts-receivable confirmation, and both failures were reproduced with independent stock runs. They were not retried, patched or silently replaced; the next unused seed was taken and logged. With only 54 attempts, this rate is a rough input for the yield calculation of Part~E, not an estimate to rely on.
+
+\paragraph{Other observations.}
+\begin{itemize}
+\item The displayed invoice row obeys total = quantity $\times$ price. Masking the target cell alone would therefore leave it recoverable from its own row, which is why every non-operand number on rows that share the target's key is masked.
+\item The fiscal-year register lists prior-year and next-year invoices that lack displayed operand records in several documents. This is the root of the ARITHMETIC gap above.
+\item A design note from the third red-team round about the generator was checked against the pinned code. Most of its pointers were right. Two proposed gold sources, planning materiality and the gross receivables total, cannot give exact answers under the six-operand cap, and some line references were off.
+\end{itemize}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: git show origin/spike/p-gen-1:build/spike/PHASE_C_REPORT.md sections 6, 8 and 9 (commit 42d81ee); handoff_spike/README_PAI.md (last section, hand-off to SV2); build/spike/DEVIATIONS.md (D-27); docs/prompts/37_PROMPT_OPUS_SPIKE_P_GEN_1.md (Part D held-out rule, W6)
+\section{Integrity of the spike, and what remains (Parts D, E and W6)}
+\label{sec:pgenDE}
+
+Five integrity checks were run on the final code of Part~C (commit \texttt{42d81ee} on branch \texttt{spike/p-gen-1}):
+\begin{itemize}
+\item SV2's result files of Parts~A and B are unchanged byte for byte.
+\item The builder had later edited three helper scripts: a seed guard and two output options, with default behaviour kept. The Part~A and Part~B tests were therefore re-run on the final code and passed: equivalence and repeatability (7 tests) and exact answers on all 20 binders (1 test). The whole spike suite also passed (91 tests).
+\item The method code \texttt{src/d4} is byte-identical to its snapshot from before the spike.
+\item The held-out seed range of Part~D and the seed ranges of Studies~2 and 3 were never generated.
+\item Python and package versions are recorded for the second machine. Those of SV2's machine were not recorded and have been requested.
+\end{itemize}
+One deviation was found and corrected before the work was handed over. The solver's answers, which equal the gold for solved cells, had been committed to a public folder. They were moved to the private folder in the next commit and recorded as deviation D-27. The earlier commit was visible on the remote repository for about one minute.
+
+Three parts of the spike remain, and SV2 carries them out:
+\begin{itemize}
+\item \emph{Part~D} compares evidence checker v1 with v1.5 and v2 on about 200 development cases and freezes the checkers. Only then are they run, once, on a held-out suite generated from a reserved seed range. No checker may change after that run.
+\item \emph{Part~E} measures the seconds per binder, the yield of usable targets and the number of binders that Study~2 needs.
+\item \emph{W6} rebuilds everything with one command, twice, with equal hashes, and writes the final spike report.
+\end{itemize}
+All three are \stInProgress\ (SV2), and their results do not exist yet; the final P-GEN-1 report is due on 22 November 2026.
+
+The overall outcome of P-GEN-1 is therefore \textbf{NARROW (provisional)}. If it stands, the outcome table (Table~\ref{tab:outcomes}) lets Studies~2 and 2b proceed on the COPY and AGGREGATE families, and the held-out-template test of Study~3 is dropped and disclosed. If the supervisor and the authors adopt CR-06 for the later studies, the same table gives PASS, with the disclosure that the rule was written after the first funnel was seen. Private answer values and world links stay in a private folder and are not reproduced in this report.
+\FloatBarrier

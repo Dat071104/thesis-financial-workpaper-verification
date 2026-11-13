@@ -1,0 +1,7 @@
+label industry family eligible kept mismatches
+MFGCOPY manufacturing COPY 3965 60 0
+MFGAGG manufacturing AGGREGATE 93 57 0
+MFGARITH manufacturing ARITHMETIC 3965 60 0
+STFCOPY staffing COPY 3772 60 0
+STFAGG staffing AGGREGATE 2087 60 0
+STFARITH staffing ARITHMETIC 3772 60 0

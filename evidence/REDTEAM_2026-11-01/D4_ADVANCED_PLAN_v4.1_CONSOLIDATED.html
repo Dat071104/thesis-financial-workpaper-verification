@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fix or Break? Advanced Thesis Plan v4.1</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 17mm 18mm 17mm;
+    @bottom-center { content: "Fix or Break? Advanced plan v4.1 · page " counter(page) " of " counter(pages); font: 8pt "Segoe UI", sans-serif; color: #777; }
+  }
+  @page :first { @bottom-center { content: none; } }
+  :root { --ink:#1b1f24; --muted:#5b6470; --accent:#1f4e79; --accent2:#2e7d5b; --warn:#9a3412; --line:#cfd6de; --soft:#f2f5f8; --soft2:#eef6f1; --softw:#fdf3ec; }
+  html { background:#fff; }
+  body { font-family: Cambria, Georgia, "Times New Roman", serif; font-size: 10.4pt; line-height: 1.42; color: var(--ink); margin:0; background:#fff; }
+  h1,h2,h3,h4 { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: var(--accent); line-height:1.2; }
+  h1 { font-size: 20pt; margin: 0 0 6pt; }
+  h2 { font-size: 14.5pt; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5pt solid var(--accent); break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+  h4 { font-size: 10.4pt; margin: 9pt 0 3pt; color:#333; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+  li { margin: 0 0 2pt; }
+  ul { list-style: none; padding-left: 13pt; }
+  ul > li { position: relative; }
+  ul > li::before { content: "•"; position: absolute; left: -10pt; top: 0; color: #1f4e79; font-family: Arial, sans-serif; font-weight: 700; }
+  ul ul > li::before { content: "–"; font-weight: 400; }
+  ol li::marker { font-family: "Segoe UI", Arial, sans-serif; color: #1f4e79; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 9pt; font-size: 9pt; line-height: 1.32; break-inside: auto; }
+  tr { break-inside: avoid; }
+  th, td { border: 0.6pt solid var(--line); padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: var(--soft); font-family: "Segoe UI", Calibri, sans-serif; font-weight: 600; color:#24323f; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; }
+  .page-break { break-before: page; }
+  .box { border: 0.8pt solid var(--line); background: var(--soft); padding: 7pt 9pt; margin: 6pt 0 9pt; break-inside: avoid; }
+  .box.green { background: var(--soft2); border-color:#b9dcc8; }
+  .box.warn { background: var(--softw); border-color:#efc9a9; }
+  .box h4 { margin-top: 0; }
+  .label { font-family:"Segoe UI",sans-serif; font-size:7.6pt; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color: var(--muted); }
+  .tag { display:inline-block; font-family:"Segoe UI",sans-serif; font-size:7.6pt; font-weight:600; padding:0 4pt; border-radius:3pt; border:0.6pt solid; }
+  .tag.c { color:#1f4e79; border-color:#1f4e79; }
+  .tag.g { color:#8a5a00; border-color:#b07a10; }
+  .tag.x { color:#888; border-color:#aaa; }
+  .small { font-size: 8.8pt; color: var(--muted); }
+  .eq { font-family: Cambria Math, Cambria, serif; background:#fafbfc; border-left: 2.5pt solid var(--accent); padding: 4pt 8pt; margin: 4pt 0 7pt; break-inside: avoid; }
+  figure { margin: 6pt 0 10pt; break-inside: avoid; }
+  figcaption { font-size: 8.8pt; color: var(--muted); margin-top: 3pt; }
+  /* cover */
+  .cover { height: 255mm; display:flex; flex-direction:column; justify-content:space-between; }
+  .cover .top { border-top: 5pt solid var(--accent); padding-top: 18pt; }
+  .cover .kicker { font-family:"Segoe UI",sans-serif; color: var(--muted); font-size: 10pt; letter-spacing:.06em; text-transform: uppercase; }
+  .cover h1 { font-size: 30pt; margin: 10pt 0 6pt; }
+  .cover .sub { font-family:"Segoe UI",sans-serif; font-size: 13pt; color:#33414f; margin-bottom: 18pt; }
+  .meta td { border:none; padding: 2pt 8pt 2pt 0; font-size: 10pt; }
+  .meta td:first-child { color: var(--muted); font-family:"Segoe UI",sans-serif; width: 32mm; }
+  .toc { columns: 2; column-gap: 12mm; font-size: 9.6pt; }
+  .toc div { break-inside: avoid; margin-bottom: 2pt; }
+  .kpi { display:grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; margin: 6pt 0 10pt; }
+  .kpi div { border:0.8pt solid var(--line); padding:6pt; background:#fff; }
+  .kpi b { display:block; font-family:"Segoe UI",sans-serif; font-size: 14pt; color: var(--accent); }
+  .kpi span { font-size: 8.4pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <div class="top">
+    <div class="kicker">Graduation thesis D4 · Topic #4: Verification and risk control of LLM outputs in finance</div>
+    <h1>Fix or Break?</h1>
+    <div class="sub">Measuring when LLM review repairs or corrupts financial workpapers, and which verification controls decide it<br><br><b>Advanced thesis plan v4.1: consolidated record</b><br>The professor's six proposal items, the final plan, the review process and the current evidence status</div>
+    <table class="meta">
+      <tr><td>Students</td><td>SV1 (owner) and SV2 (partner)</td></tr>
+      <tr><td>Supervisor</td><td>The supervising professor (topic #4)</td></tr>
+      <tr><td>Version</td><td>v4.1, 1 November 2026</td></tr>
+      <tr><td>Status</td><td>The plan owner's final recommendation. It becomes the adopted thesis plan only after both students' adoption record (D1) and the supervisor's written response.</td></tr>
+      <tr><td>Prepared by</td><td>Claude Opus 5.5 (AI plan owner), from 38 Claude Sonnet 5.5 panel reports and one GPT-6.1 Sol cross-review (4 workers + root). <b>AI-authored advisory material; not student-written thesis prose.</b></td></tr>
+    </table>
+  </div>
+  <div>
+    <div class="label" style="margin-bottom:5pt">Contents</div>
+    <div class="toc">
+      <div>1. Executive summary</div>
+      <div>2. What is ours: contributions and upgrades</div>
+      <div>3. Proposal item 1: the computer-science problem</div>
+      <div>4. Proposal item 2: research questions, objectives, scope, gap</div>
+      <div>5. Proposal item 3: problem formulation</div>
+      <div>6. Proposal item 4: related work and positioning</div>
+      <div>7. Proposal item 5: datasets, baselines, evaluation criteria</div>
+      <div>8. Proposal item 6: method and experimental plan</div>
+      <div>9. Budget, student hours, calendar</div>
+      <div>10. Risks, cut order, completion evidence</div>
+      <div>11. How the plan was made: review process and results</div>
+      <div>12. Evidence status: what is verified, what is not</div>
+      <div>13. Decisions the humans own; outstanding reviews</div>
+      <div>Appendix: glossary, notation, sources, file map</div>
+    </div>
+    <p class="small" style="margin-top:10pt">Labels used throughout: <b>V</b> = checked in a primary source, code or file; <b>R</b> = reported (secondary source or another reviewer); <b>I</b> = inference or plan estimate. <span class="tag c">COMMITTED</span> <span class="tag g">GATED</span> <span class="tag x">CUT</span> mark scope tiers. Nothing in this document changes the frozen T0 preregistration (PREREG 23), prompt 25, or any T0 gate, cap, pin or seed.</p>
+  </div>
+</section>
+
+<!-- ============ 1. EXECUTIVE SUMMARY ============ -->
+<h2 class="page-break">1. Executive summary</h2>
+
+<p><b>The question.</b> When an LLM reviewer re-checks a financial workpaper, it can <i>fix</i> errors (wrong → right), <i>break</i> correct work (right → wrong), or miss errors. Most evaluations report only a final score, which hides this trade-off. The thesis measures fix and break, tests causally what drives them, and builds verification controls that shift the balance toward fixing.</p>
+
+<div class="kpi">
+  <div><b>3 + 1</b><span>Study 1 (FAB measurement), Study 2 (causal, exact gold, gated), K4-D (checker assay), RQ4-VN (regulatory validity)</span></div>
+  <div><b>≤ $100</b><span>new cash, VM included; expected about $10–55; GPU $0</span></div>
+  <div><b>39 reviews</b><span>38 Claude persona panels + 1 GPT cross-family review; open-weight and human review still pending</span></div>
+  <div><b>~19 Nov</b><span>midterm; final submission and defence in May 2027 (faculty date to confirm)</span></div>
+</div>
+
+<h3>Final decisions (v4.1)</h3>
+<ol>
+  <li><b>One thesis spine.</b> The students' method, EIR, rests on one design choice: <i>derive the answer independently from evidence before looking at the draft</i>. Each part of the thesis tests a piece of that idea:
+    <ul>
+      <li>Study 1 measures fix and break, including EIR's FRESH re-derivation, on the public FinancialAuditBench (FAB);</li>
+      <li>Study 2 tests causally whether seeing the draft first helps or harms;</li>
+      <li>K4-D tests EIR's typed evidence checker;</li>
+      <li>RQ4-VN extends evidence checking to <i>which Vietnamese rule applies when</i>.</li>
+    </ul></li>
+  <li><b>Study 2 is symmetric.</b> Each synthetic binder gets one wrong-draft target and one correct-draft target, each shown hidden and visible. It yields three numbers:
+    <ul>
+      <li><b>H</b>: the harm of showing a wrong draft;</li>
+      <li><b>B</b>: the benefit of showing a correct draft;</li>
+      <li><b>π*</b>: the break-even error prevalence above which hiding the draft is safer.</li>
+    </ul>
+    Answers are free-form, so no candidate value leaks into the hidden condition.</li>
+  <li><b>Statistics are honest about unknowns.</b>
+    <ul>
+      <li>Fix rates are reported as identification intervals, never as judge-bounded brackets.</li>
+      <li>A Clopper–Pearson "no-harm" bound is an optional appendix, used only for one fixed policy, one fixed sample and one terminal analysis.</li>
+      <li>No "certified" wording.</li>
+    </ul></li>
+  <li><b>RQ4-VN rewards useful answers, not refusal.</b> The primary outcome is supported task success across all 46 Vietnamese cases. Answer keys are clause-level and dated, including the 24 July 2026 repeal by Circular 108/2026.</li>
+  <li><b>The binding constraint is student time, not money.</b>
+    <ul>
+      <li>Writing is budgeted at 110 hours per student, for 90–110 main pages plus appendices.</li>
+      <li>Study 2's LLM layer runs only if measured hours and writing throughput pass a rule on 15 December.</li>
+    </ul></li>
+  <li><b>Authorship is protected.</b> Students make and record the decisions (D1–D6), write every chapter, and pass witnessed competence checks. All AI roles are disclosed in full.</li>
+</ol>
+
+<div class="box warn">
+  <h4>What this document is not</h4>
+  <ul>
+    <li><b>Not a set of experimental results.</b> None of the upgraded studies has run yet. T0 is in progress under a separate session.</li>
+    <li><b>Not a grade prediction.</b> Persona scores appear in §11 as historical AI opinion only.</li>
+    <li><b>Not an approval.</b> The supervisor, the faculty, practitioners and both students still have to decide.</li>
+  </ul>
+</div>
+
+<figure>
+<svg viewBox="0 0 762 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="11">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f4e79"/></marker></defs>
+  <rect x="2" y="80" width="118" height="70" rx="5" fill="#eef2f6" stroke="#1f4e79"/>
+  <text x="61" y="100" text-anchor="middle" font-weight="600">Inputs</text>
+  <text x="61" y="115" text-anchor="middle" font-size="10">W0 draft workpaper</text>
+  <text x="61" y="128" text-anchor="middle" font-size="10">D evidence</text>
+  <text x="61" y="141" text-anchor="middle" font-size="10">P procedure</text>
+  <rect x="135" y="20" width="135" height="55" rx="5" fill="#fff" stroke="#1f4e79"/>
+  <text x="202" y="42" text-anchor="middle" font-weight="600">1. FRESH re-derivation</text>
+  <text x="202" y="58" text-anchor="middle">from D and P, draft hidden</text>
+  <rect x="135" y="155" width="135" height="55" rx="5" fill="#fff" stroke="#1f4e79"/>
+  <text x="202" y="177" text-anchor="middle" font-weight="600">Draft W0</text>
+  <text x="202" y="193" text-anchor="middle">(kept unseen until step 2)</text>
+  <rect x="295" y="88" width="120" height="55" rx="5" fill="#fff" stroke="#1f4e79"/>
+  <text x="355" y="110" text-anchor="middle" font-weight="600">2. Align blocks</text>
+  <text x="355" y="126" text-anchor="middle">find discrepancies</text>
+  <rect x="440" y="88" width="135" height="55" rx="5" fill="#fff" stroke="#1f4e79"/>
+  <text x="507" y="106" text-anchor="middle" font-weight="600">3. Blind A/B adjudication</text>
+  <text x="507" y="121" text-anchor="middle">both orders, + typed</text>
+  <text x="507" y="135" text-anchor="middle">evidence checker</text>
+  <rect x="600" y="80" width="155" height="70" rx="5" fill="#eef6f1" stroke="#2e7d5b"/>
+  <text x="677" y="100" text-anchor="middle" font-weight="600">4. Preservation policy</text>
+  <text x="677" y="116" text-anchor="middle">REPAIR / ACCEPT /</text>
+  <text x="677" y="130" text-anchor="middle">UNRESOLVED / ESCALATE</text>
+  <text x="677" y="144" text-anchor="middle">→ W1, findings F, action a</text>
+  <line x1="120" y1="105" x2="133" y2="50" stroke="#1f4e79" marker-end="url(#ar)"/>
+  <line x1="120" y1="125" x2="133" y2="180" stroke="#1f4e79" marker-end="url(#ar)"/>
+  <line x1="270" y1="50" x2="293" y2="105" stroke="#1f4e79" marker-end="url(#ar)"/>
+  <line x1="270" y1="180" x2="293" y2="125" stroke="#1f4e79" marker-end="url(#ar)"/>
+  <line x1="415" y1="115" x2="438" y2="115" stroke="#1f4e79" marker-end="url(#ar)"/>
+  <line x1="575" y1="115" x2="598" y2="115" stroke="#1f4e79" marker-end="url(#ar)"/>
+  <!-- study tags -->
+  <rect x="122" y="0" width="166" height="16" rx="3" fill="#8a5a00"/><text x="205" y="12" text-anchor="middle" fill="#fff" font-size="9.5">Study 2: hidden vs visible (causal)</text>
+  <rect x="440" y="150" width="135" height="16" rx="3" fill="#1f4e79"/><text x="507" y="162" text-anchor="middle" fill="#fff" font-size="9.5">K4-D: checker v1 vs v2</text>
+  <rect x="592" y="155" width="168" height="16" rx="3" fill="#1f4e79"/><text x="676" y="167" text-anchor="middle" fill="#fff" font-size="9.5">Study 1: fix / break / miss on FAB</text>
+  <rect x="215" y="215" width="440" height="30" rx="5" fill="#fdf3ec" stroke="#9a3412"/>
+  <text x="435" y="234" text-anchor="middle">RQ4-VN: same checking idea on Vietnamese regulations (which rule applies when)</text>
+</svg>
+<figcaption>Figure 1. The thesis spine. EIR (Evidence-first Independent Re-derivation) and where each study tests it.</figcaption>
+</figure>
+
+<!-- ============ 2. WHAT IS OURS ============ -->
+<h2>2. What is ours: contributions and upgrades</h2>
+
+<p>The owner's concern on 1 November was that D4 was "just API models plus an existing benchmark: nothing is ours." The table below lists what the students build, decide and defend. Each claim is scoped to what the evidence can support. A contribution only counts as "ours" if the students can explain and defend it without AI help (§10).</p>
+
+<table>
+  <tr><th style="width:21%">Contribution</th><th style="width:30%">What the students produce</th><th style="width:25%">Why it is new or non-trivial</th><th style="width:24%">Claim limit</th></tr>
+  <tr><td><b>C1. Fix/break measurement framework for agent-made workpapers</b></td><td>Criterion-level transition accounting (fix, break, shared miss) on FAB, with identification intervals and binder-level tables. Judge-bias diagnostics are conditioned on truth, by judge × output model.</td><td>FAB reports aggregate scores only. Applying correction/corruption accounting to multi-document financial workpapers, with selective-verification-aware statistics, has not been done.</td><td>Covered cohort only. Not a general corruption rate. The two-rate arithmetic is cited to prior work (2604.18245).</td></tr>
+  <tr><td><b>C2. EIR method design</b></td><td>The protocol in Figure 1: FRESH re-derivation, block alignment, blind A/B adjudication in both orders, a typed VALUE/COMPUTED/TEXT checker, and a preservation policy.</td><td>The protocol form has precedents (double data entry, N-version programming, CoVe, RARR). Our novelty is the workbook implementation plus a test of its founding assumption.</td><td>We do not claim the protocol is new. Full end-to-end EIR on sealed FINAL is a conditional extension (§8.6).</td></tr>
+  <tr><td><b>C3. Exact-gold environment from the FAB generator</b></td><td>A world-retention wrapper (P-GEN-1) for FAB's synthetic binder generator, which normally deletes its hidden ledger. It comes with equivalence tests, independently computed gold templates and a displayed-pack solvability audit.</td><td>It turns a judge-graded benchmark into one with exact numeric gold for derived cells, so no LLM judge is needed for Study 2.</td><td>An oracle-assisted component assay, not a retrieval benchmark. Synthetic only.</td></tr>
+  <tr><td><b>C4. Symmetric draft-visibility experiment (Study 2)</b></td><td>A paired hidden/visible design on natural preparer errors and correct drafts, giving H, B and the break-even prevalence π*.</td><td>It tests causally the design choice behind EIR and connects it to the deployment question of when to show reviewers the draft. Prior work is mostly in maths or QA and asymmetric.</td><td>Two named reviewers on selected synthetic tasks. No family or psychology claims.</td></tr>
+  <tr><td><b>C5. Checker v2 and a held-out adversarial suite (K4-D)</b></td><td>A field-bound evidence checker that replaces lexical label matching. It is tested on held-out decoys (wrong account, period, column, adjacent number) and on genuine support.</td><td>It fixes a defect we found in our own code (V: <code>checker.py</code> L84–112) and measures both false support and false rejection.</td><td>A bounded robustness test. No formal soundness.</td></tr>
+  <tr><td><b>C6. Vietnamese regulatory-validity corpus and gate (RQ4-VN)</b></td><td>46 dated cases keyed clause by clause from primary sources (Circulars 200 → 99, 108/2026, 133/46). The keys record effective interval, fiscal-year start, entity class and elected regime. A deterministic temporal-validity checking policy is compared with matched self-critique.</td><td>It is the first such corpus for the Vietnamese accounting-regime change that we know of (I). It directly addresses the topic's "misread regulations" risk.</td><td>A constructed corpus. Not general legal reasoning or advice.</td></tr>
+  <tr><td><b>C7. External human validation protocol</b></td><td>40 blinded packets for 2–3 practising auditors, with sealed first-pass labels and exact downgrade labels.</td><td>It gives domain disagreement and face validity rather than AI-only evaluation.</td><td>Exploratory agreement on balanced synthetic cases.</td></tr>
+  <tr><td><b>C8. Reproducibility package</b></td><td>Sanitized request/response cassettes, pinned identities, offline regeneration of headline table cells, and a witnessed rerun.</td><td>Any reader can check a headline number without API access.</td><td>Offline replay reproduces recorded analysis, not future API behaviour.</td></tr>
+</table>
+
+<h3>Upgrade path: from the 19 October plan to v4.1</h3>
+<table>
+  <tr><th>Dimension</th><th>Original plan (19 Oct)</th><th>v4.1 (1 Nov)</th></tr>
+  <tr><td>Evidence of a method effect</td><td>Correlational comparisons on FAB, judged by an LLM</td><td>Adds a randomized paired experiment with exact gold (Study 2), and checker results without a judge (K4-D)</td></tr>
+  <tr><td>Ground truth</td><td>LLM judge plus rubrics</td><td>Exact gold from retained generator worlds; human-confirmed transitions; independent legal keys</td></tr>
+  <tr><td>Topic fit (numeric consistency, fact-checking, regulations)</td><td>Numeric and evidence checking only</td><td>Adds regulatory validity (RQ4-VN) and an independent-evaluator structure</td></tr>
+  <tr><td>Vietnamese angle</td><td>None</td><td>Circular 200 → 99 regime change, Circular 108/2026 repeal; Vietnamese number/date handling fixed in code</td></tr>
+  <tr><td>External validation</td><td>None</td><td>Practising-auditor panel with downgrade labels; supervisor loop</td></tr>
+  <tr><td>Statistics</td><td>Task bootstrap; FA metric</td><td>Identification intervals; binder-level inference; FA dropped on T0 (undefined); optional fixed-policy CP</td></tr>
+  <tr><td>Integrity</td><td>Disclosure only</td><td>Decision records, personal confirmations, witnessed competence checks, AI-free grading, faculty rule obtained</td></tr>
+  <tr><td>New cash</td><td>$125–260 (FAB chain)</td><td>≤ $100 including VM; expected about $10–55</td></tr>
+</table>
+
+<!-- ============ 3. ITEM 1 ============ -->
+<h2>3. Proposal item 1: the computer-science problem</h2>
+
+<h3>3.1 Problem statement</h3>
+<p>Given a financial work product generated by an LLM or agent (an audit workpaper), its source documents and the applicable procedure, a verifier must:</p>
+<ul>
+  <li><b>detect</b> wrong content;</li>
+  <li><b>repair</b> it where evidence supports a correction;</li>
+  <li><b>preserve</b> content that was already correct;</li>
+  <li><b>escalate</b> to a human where evidence is insufficient.</li>
+</ul>
+<p>It must do this without access to the grading rubric or gold answers. For regulatory questions, it must also determine <i>which version of a rule applies</i> to a given entity, fiscal year and event date.</p>
+
+<h3>3.2 Input and output</h3>
+<table>
+  <tr><th style="width:18%"></th><th>Definition</th><th style="width:30%">Concrete instance</th></tr>
+  <tr><td><b>Input</b> x = (W0, D, P)</td><td><b>W0</b>: the artifact to review (numbers, formulas, notes, conclusions). <b>D</b>: source evidence (bank statements, confirmations, contracts, invoices, ledgers, planning memos). <b>P</b>: the procedure or instruction.</td><td>FAB: an <code>.xlsx</code> workpaper plus a binder of PDFs and spreadsheets. RQ4-VN: a dated question, entity facts and a corpus of circulars.</td></tr>
+  <tr><td><b>Output</b> (F, W1, a)</td><td><b>F</b>: findings. Each has a location, a verdict ∈ {SUPPORTED, CONTRADICTED, UNVERIFIABLE}, an evidence citation, a proposed value and a confidence. <b>W1</b>: the reviewed artifact. <b>a</b> ∈ {REPAIR, ACCEPT, UNRESOLVED, ESCALATE}.</td><td>A corrected workbook plus a findings log. For RQ4: an answer with a cited applicable clause, or a justified abstention.</td></tr>
+  <tr><td><b>Constraint</b></td><td>Information firewall: the verifier never sees rubrics, gold or evaluator outputs. Grading material is used only for evaluation.</td><td>Enforced by split guards and access rules (PREREG 23 §8).</td></tr>
+</table>
+
+<h3>3.3 Why it is a scientific problem</h3>
+<p>Review is not a binary "detect right or wrong" task. It is a <b>state transformation with two opposing risks</b>: correction (FAIL → PASS) and corruption (PASS → FAIL). The general literature shows that the two must be measured separately (Correction &amp; Corruption, 2604.18245). It also shows that LLM judges and reviewers anchor on content they are given (anchoring in LLM-as-judge; self-preference).</p>
+<p>On FAB, the paper's own table (R) shows a pattern: the strongest models score <i>the same or lower</i> when reviewing a pre-filled workpaper than when completing it from scratch, while weak models gain. This is correlational, but it points to a mechanism: <b>a pre-filled draft can pull a capable reviewer away from its own correct answer.</b> Whether hiding the draft helps, by how much, and at what error prevalence is an open, testable, causal question (Study 2).</p>
+
+<h3>3.4 Practical significance, domain and users</h3>
+<ul>
+  <li><b>Audit standards</b> require sufficient appropriate evidence. They separate recalculation (PCAOB AS 1105.19) from <i>reperformance</i>, the independent re-execution of a procedure (AS 1105.20). EIR's FRESH step is an automated reperformance.</li>
+  <li><b>Deployment pressure.</b> Firms are deploying LLM assistants (PCAOB staff spotlight on GenAI, 2024). A verification layer that does not break correct work is needed before outputs reach users.</li>
+  <li><b>Vietnamese relevance.</b> Circular 99/2025 replaces Circular 200/2014 for fiscal years starting on or after 1 January 2026 (V, Sol). Circular 108/2026 repeals the remaining equitization guidance in Circular 200 from 24 July 2026 (V, Sol; R, press). Models trained on older text risk answering under a repealed regime.</li>
+  <li><b>Users:</b> auditors and reviewers, accountants, financial staff and managers, and the builders of financial LLM assistants.</li>
+</ul>
+
+<!-- ============ 4. ITEM 2 ============ -->
+<h2>4. Proposal item 2: research questions, objectives, scope, gap</h2>
+
+<h3>4.1 Research questions</h3>
+<table>
+  <tr><th style="width:9%">RQ</th><th style="width:44%">Question</th><th style="width:15%">Study</th><th>Primary estimand</th></tr>
+  <tr><td><b>RQ1</b></td><td>When an LLM reviews an agent-made financial workpaper, which criteria does it fix and which correct criteria does it break? Which errors do the drafting agent and an independent re-derivation miss <i>together</i>? Is there headroom for independent re-derivation over standard review?</td><td>Study 1 (FAB, T0) <span class="tag c">COMMITTED</span></td><td>Confirmed breaks among reviewed flags; fix identification interval [c/E, (c+u)/E]; shared misses on validated errors; G2 headroom</td></tr>
+  <tr><td><b>RQ2</b></td><td>Does showing the preparer's draft before the reviewer derives the answer change correctness? Does it harm when the draft is wrong and help when it is right, and at what error prevalence do the two balance?</td><td>Study 2 (exact gold) <span class="tag g">GATED</span></td><td><b>H</b> (primary); B and π* (key secondary)</td></tr>
+  <tr><td><b>RQ3</b></td><td>Does a field-bound evidence checker reduce false support relative to lexical binding, without rejecting genuine support?</td><td>K4-D <span class="tag c">COMMITTED</span> (spike)</td><td>False-support and false-reject counts, v1 vs v2, on a held-out suite</td></tr>
+  <tr><td><b>RQ4</b></td><td>Does a deterministic temporal-validity checking policy improve supported task success on Vietnamese regulatory questions, compared with matched self-critique?</td><td>RQ4-VN <span class="tag c">COMMITTED</span></td><td>A3 − A2b supported task success across all 46 cases</td></tr>
+</table>
+
+<h3>4.2 Objectives</h3>
+<table>
+  <tr><th>ID</th><th>Objective</th><th>Tier</th></tr>
+  <tr><td>O1</td><td>A criterion-level fix/break/miss evaluation framework, with a judge-validity protocol (E1/G1) and honest-unknown statistics</td><td><span class="tag c">COMMITTED</span></td></tr>
+  <tr><td>O2</td><td>Empirical answer to RQ1 on FAB, using the frozen T0 design plus a supplemental Study 1 addendum</td><td><span class="tag c">COMMITTED</span></td></tr>
+  <tr><td>O3</td><td>An exact-gold environment (P-GEN-1) and a checker v2 assay (RQ3)</td><td><span class="tag c">COMMITTED</span> (spike); results if the spike passes</td></tr>
+  <tr><td>O4</td><td>Causal estimate of draft visibility (RQ2)</td><td><span class="tag g">GATED</span> on 15 Dec</td></tr>
+  <tr><td>O5</td><td>A Vietnamese regulatory-validity corpus and gate evaluation (RQ4)</td><td><span class="tag c">COMMITTED</span></td></tr>
+  <tr><td>O6</td><td>A reproducible offline demo (one evidence-to-decision case, one failure, one regenerated table cell) and a release package</td><td><span class="tag c">COMMITTED</span></td></tr>
+</table>
+
+<h3>4.3 Scope</h3>
+<table>
+  <tr><th style="width:50%">In scope</th><th>Out of scope</th></tr>
+  <tr><td>
+    <ul>
+      <li>FAB: 45 review tasks over 6 synthetic binders (manufacturing and staffing services), US GAAP / PCAOB, English</li>
+      <li>FAB generator worlds for exact gold (2 business types)</li>
+      <li>A constructed Vietnamese regulatory corpus</li>
+      <li>API LLMs (backbone gpt-6-luna) and cheap open models as preparers and reviewers</li>
+      <li>Practising-auditor validation of 40 synthetic packets</li>
+    </ul></td>
+  <td>
+    <ul>
+      <li>Real client workpapers</li>
+      <li>Model training or fine-tuning (kept as a master's-proposal page)</li>
+      <li>Paid GPU</li>
+      <li>General retrieval quality</li>
+      <li>Advice suitability</li>
+      <li>Security and permissions</li>
+      <li>Full agent grids</li>
+      <li>TEXT-type gold</li>
+      <li>Press and dissemination</li>
+    </ul></td></tr>
+</table>
+
+<h3>4.4 Research gap</h3>
+<table>
+  <tr><th style="width:50%">Already known</th><th>Not yet known (our gap)</th></tr>
+  <tr><td>
+    <ul>
+      <li>Agents can complete and review audit workpapers, but FAB reports aggregate scores (FAB, 2609.32835).</li>
+      <li>Error detection on financial documents exists without agent artifacts or repair (FinED-Bench). XBRL verification exists without workpaper review (AUDITFLOW).</li>
+      <li>Correction and corruption rates have been formalised for maths and code (2604.18245).</li>
+      <li>"Solve independently before seeing the answer" exists in QA and judging (CoVe; reference-guided judges). Reviewer capability governs rejection targeting in a maths pilot (2609.04270).</li>
+      <li>Different vendors alone do not add fault detection (2610.28667). Evidence diversity and common-mode faults have been studied (VP-CONTROL, 2609.10969).</li>
+    </ul></td>
+  <td>
+    <ol type="i">
+      <li><b>Evaluation gap:</b> how LLM review transforms a professional multi-document financial workpaper at criterion level (what it fixes, breaks and misses together), with statistics that respect selective verification.</li>
+      <li><b>Mechanism gap:</b> whether, and how much, a visible draft harms or helps reviewer correctness on <i>natural</i> errors with <i>exact</i> gold, and the break-even prevalence that should govern deployment.</li>
+      <li><b>Control gap:</b> whether typed, field-bound evidence checks and temporal-validity checks improve <i>supported</i> success rather than just refusing more, especially across a real regulatory regime change (Vietnam 2026).</li>
+    </ol></td></tr>
+</table>
+
+<!-- ============ 5. ITEM 3 ============ -->
+<h2>5. Proposal item 3: problem formulation</h2>
+
+<h3>5.1 Tasks, grading and verifier</h3>
+<div class="eq">Task i: x<sub>i</sub> = (W<sub>i</sub><sup>0</sup>, D<sub>i</sub>, P<sub>i</sub>). Hidden grader G<sub>i</sub> = {g<sub>ik</sub>}, k = 1..m<sub>i</sub>, g<sub>ik</sub>(W) ∈ {0, 1}. Verifier V<sub>θ</sub>(W<sup>0</sup>, D, P) → (F, W<sup>1</sup>, a), with backbone f, tools T and budget B; firewall V<sub>θ</sub> ∌ G.</div>
+<p>State before and after review: z<sup>0</sup><sub>ik</sub> = g<sub>ik</sub>(W<sup>0</sup><sub>i</sub>) and z<sup>1</sup><sub>ik</sub> = g<sub>ik</sub>(W<sup>1</sup><sub>i</sub>). Only criteria with stable PRE grading (3/3 majority) enter the analysis.</p>
+<div class="eq">Correction rate CR = Σ 1[z<sup>0</sup>=0, z<sup>1</sup>=1] / Σ 1[z<sup>0</sup>=0] &nbsp;&nbsp;·&nbsp;&nbsp; Corruption rate KR = Σ 1[z<sup>0</sup>=1, z<sup>1</sup>=0] / Σ 1[z<sup>0</sup>=1] &nbsp;&nbsp;·&nbsp;&nbsp; Residual = 1 − CR</div>
+<p>The design target is a non-inferiority-constrained optimisation, reported as a CR–KR frontier and a quality–cost frontier:</p>
+<div class="eq">max<sub>θ</sub> CR(V<sub>θ</sub>) &nbsp; subject to &nbsp; KR(V<sub>θ</sub>) ≤ KR(B1) + δ, &nbsp; Cost(V<sub>θ</sub>) ≤ B</div>
+
+<h3>5.2 Study 1: identification under selective verification</h3>
+<p>Humans verify only part of the transitions, so judge labels cannot bound truth. Let:</p>
+<ul>
+  <li>E = the validated initial-error set;</li>
+  <li>c = verified fixes;</li>
+  <li>u = unresolved or unverified transitions.</li>
+</ul>
+<div class="eq">Fix identification interval: [ c / |E| , (c + u) / |E| ]. Breaks are reported as confirmed b<sub>c</sub> among reviewed flags b<sub>r</sub> of all flags b<sub>j</sub>, with the counts shown.</div>
+<p>Shared miss is the number of validated errors left wrong by both the standard reviewer (B1-NEW) and FRESH, conditional on E. No i.i.d. population interval is attached to a finite census.</p>
+<p>The break-even scenario uses the published correction/corruption arithmetic: at error prevalence π, a review step improves expected correctness iff π·CR &gt; (1 − π)·KR.</p>
+
+<h3>5.3 Study 2: draft-visibility estimands</h3>
+<p>Each binder b has a wrong-draft target w<sub>b</sub> and a correct-draft target r<sub>b</sub>. For reviewer j, let Y<sub>bj</sub>(t, s) ∈ {0, 1} be exact-gold correctness on target t in state s ∈ {hidden, visible}. ABSTAIN counts as 0 and is reported separately.</p>
+<div class="eq">
+H = mean<sub>b</sub> mean<sub>j</sub> [ Y<sub>bj</sub>(w<sub>b</sub>, hidden) − Y<sub>bj</sub>(w<sub>b</sub>, visible) ] &nbsp; (harm of a visible wrong draft; <b>primary</b>)<br>
+B = mean<sub>b</sub> mean<sub>j</sub> [ Y<sub>bj</sub>(r<sub>b</sub>, visible) − Y<sub>bj</sub>(r<sub>b</sub>, hidden) ] &nbsp; (benefit of a visible correct draft)<br>
+Net at prevalence π: Δ(π) = (1 − π)·B − π·H &nbsp;&nbsp;·&nbsp;&nbsp; Break-even π* = B / (B + H)
+</div>
+<p>Below π*, showing the draft helps on average; above it, hiding the draft (EIR's FRESH-first design) is safer. Inference is at binder level under the generator sampling model. Calls and repeats do not add independent units.</p>
+
+<h3>5.4 RQ3 and RQ4 outcomes</h3>
+<ul>
+  <li><b>RQ3:</b> on a held-out suite, count false-support (checker accepts a citation that does not support the value) and false-reject (checker rejects genuine support), for v1 and v2 separately on matched cases.</li>
+  <li><b>RQ4:</b> case q succeeds iff:
+    <ul>
+      <li>the answer is correct <i>and</i> is entailed by an applicable clause (right instrument, version, interval, entity class, fiscal-year start); or</li>
+      <li>the case is frozen as unanswerable <i>and</i> the system abstains with a justification.</li>
+    </ul>
+    Abstaining on an answerable case fails. Primary: Succ(A3) − Succ(A2b) over all 46 cases, with paired transitions and stem/clause-family dependence.</li>
+</ul>
+
+<h3>5.5 Optional risk bound (appendix only)</h3>
+<p>For one policy, sample and terminal analysis frozen in advance, with one target per binder chosen before its harm is known, report a one-sided 90% Clopper–Pearson upper bound on harm among REPAIR outputs (V: zero harms give 9.94% at n = 22 and 4.99% at n = 45). This is not used if the assumptions fail: no repair-seeking extension, no post-hoc policy selection, no "certified" label.</p>
+
+<!-- ============ 6. ITEM 4 ============ -->
+<h2>6. Proposal item 4: related work and positioning</h2>
+<p class="small">Sources were checked to the level noted in the project's verification records. Students must open every primary source before citing it in the thesis.</p>
+<table>
+  <tr><th style="width:30%">Work</th><th style="width:36%">What it does</th><th>Difference / how we use it</th></tr>
+  <tr><td colspan="3"><b>A. Financial data and verification</b></td></tr>
+  <tr><td>FinancialAuditBench (arXiv 2609.32835, 2026, MIT)</td><td>90 tasks (45 completion + 45 review) on 6 synthetic binders; best review strict 28.89% → 62.22%</td><td>Our benchmark. It reports aggregate scores only, with no criterion-level fix/break analysis.</td></tr>
+  <tr><td>From Answers to Audit Opinions (ACM HCOMP 2026)</td><td>Audit certificates for agent financial artifacts, with 4 opinion labels</td><td>Certifies trust. We transform artifacts under preservation and measure fix/break.</td></tr>
+  <tr><td>FinED-Bench (Findings ACL 2026); FinVerBench (2026)</td><td>Error detection on financial documents; numeric consistency, with high false-positive rates on clean reports</td><td>Detection only. Their false positives motivate measuring KR.</td></tr>
+  <tr><td>AUDITFLOW (2026); FinAuditing (SIGIR 2026)</td><td>Multi-agent XBRL verification with deterministic checks; a multi-document audit benchmark</td><td>Supports deterministic gates. No workpaper review.</td></tr>
+  <tr><td colspan="3"><b>B. Spreadsheet agents and repair</b></td></tr>
+  <tr><td>SheetCopilot (NeurIPS 2023); SpreadsheetBench 1/2</td><td>Spreadsheet manipulation; repair of injected errors under all-cell matching</td><td>No source evidence, audit procedure or transition metrics.</td></tr>
+  <tr><td>VeriFin (2026); DELEGATE-52 (2026)</td><td>Solver-based claim checking with targeted repair; corruption across long edit chains</td><td>Motivates the edit-footprint and preservation metrics.</td></tr>
+  <tr><td colspan="3"><b>C. Self-correction and evidence-based revision</b></td></tr>
+  <tr><td>Self-Refine (NeurIPS 2023); Huang et al. (ICLR 2024); Kamoi et al. (TACL 2024); Tyen et al. (ACL Findings 2024)</td><td>Self-critique loops; self-correction fails without external feedback; LLMs find errors poorly but fix them well once located</td><td>Basis for the evidence-first design and the self-critique baseline (A2b).</td></tr>
+  <tr><td>RARR (ACL 2023); CRITIC (ICLR 2024); Verify-and-Edit (ACL 2023)</td><td>Retrieve evidence → edit unsupported spans → keep the rest</td><td>The closest method family. Our local-verification baseline imitates it under the same gate.</td></tr>
+  <tr><td colspan="3"><b>D. Independence, anchoring and judges</b></td></tr>
+  <tr><td>Chain-of-Verification (ACL Findings 2024); SelfCheckGPT (EMNLP 2023)</td><td>Answer verification questions without seeing the draft; resampling consistency</td><td>The "independent" idea is already taken. We add workbooks, preservation and a symmetric causal test.</td></tr>
+  <tr><td>Reviewer Capability Governs Rejection Targeting (2609.04270)</td><td>A controlled maths pilot on reviewer capability</td><td>Motivates testing named model pairs. No general cross-family claim.</td></tr>
+  <tr><td>Who Verifies the Builder? (2610.28667); VP-CONTROL (2609.10969)</td><td>Another vendor did not add fault detection; evidence and model diversity versus common-mode faults</td><td>Different vendors are not independent assurance. Our claims stay narrow.</td></tr>
+  <tr><td>Anchoring bias in LLM-as-judge (CIKM 2026); self-preference (NeurIPS 2024); MT-Bench judge (NeurIPS 2023)</td><td>Judges anchor on given scores and favour their own family</td><td>Reason for a second-family judge with truth-conditioned diagnostics (Study 1).</td></tr>
+  <tr><td>Double data entry with adjudication; N-version programming (Knight &amp; Leveson 1986); correlated LLM errors (ICML 2025)</td><td>Independent versions with arbitration; common errors limit the benefit</td><td>The protocol ancestry of EIR (no protocol claim). Shared misses measured in RQ1.</td></tr>
+  <tr><td colspan="3"><b>E. Measurement and statistics</b></td></tr>
+  <tr><td>Correction and Corruption (2604.18245)</td><td>Two-rate accounting for one protocol step; break-even</td><td>Origin of CR/KR arithmetic. Cited, not claimed.</td></tr>
+  <tr><td>Begg &amp; Greenes (1983), selective verification</td><td>Bias when only some cases are verified</td><td>Why judge flags are not bounds; identification intervals.</td></tr>
+  <tr><td>Clopper–Pearson; Learn-then-Test (2110.01052); Geifman &amp; El-Yaniv (NeurIPS 2017)</td><td>Exact binomial limits; risk control by testing; selective classification</td><td>Optional fixed-policy bound; risk–coverage framing.</td></tr>
+  <tr><td colspan="3"><b>F. Standards and regulation</b></td></tr>
+  <tr><td>PCAOB AS 1105.19–.20, AS 1215; ISA 230; PCAOB GenAI spotlight (2024)</td><td>Recalculation versus reperformance; audit documentation; GenAI in audit</td><td>Domain grounding for EIR and the human protocol.</td></tr>
+  <tr><td>Circulars 200/2014, 99/2025, 108/2026, 133/2016 and 46/2025 (Vietnam MoF)</td><td>Enterprise accounting regimes and their changes</td><td>Primary sources for the RQ4-VN keys.</td></tr>
+</table>
+<div class="box"><b>Positioning.</b> We do <i>not</i> claim that independent re-derivation, two-rate accounting or evidence-based editing are new. We claim three things:
+<ol>
+  <li>A selective-verification-aware fix/break measurement of agent-made financial workpapers.</li>
+  <li>A symmetric causal estimate of draft visibility with exact gold, linked to a deployment break-even.</li>
+  <li>Typed and temporal verification controls evaluated on supported success, including a Vietnamese regime-change corpus.</li>
+</ol></div>
+
+<!-- ============ 7. ITEM 5 ============ -->
+<h2>7. Proposal item 5: datasets, baselines, evaluation criteria</h2>
+
+<h3>7.1 Data</h3>
+<table>
+  <tr><th style="width:20%">Dataset</th><th>Content</th><th style="width:30%">Split and use</th></tr>
+  <tr><td><b>FAB review set</b></td><td>
+    <ul>
+      <li>45 review tasks over 6 binders: 3 manufacturing × 8 tasks and 3 staffing × 7 tasks.</li>
+      <li>533 grading criteria by internal count: 346 LLM-judged and 187 deterministic.</li>
+      <li>Input drafts W0 score strict 28.89% (13/45) and partial 87.34% before review.</li>
+      <li>Official judge gpt-5.6-luna; rubrics drafted by AI and edited by CPAs; MIT licence.</li>
+    </ul></td><td>By binder, frozen: DEV 1 binder (8 tasks), PILOT 2 (15), <b>FINAL 3 (22), sealed</b>. Study 1.</td></tr>
+  <tr><td><b>FAB generator worlds</b></td><td>The hidden sampled ledger behind each synthetic binder, retained by the P-GEN-1 wrapper (the stock CLI deletes it, V: <code>fsm.py</code> L73, L110–116). Two business types.</td><td>New seeds only, disjoint from FAB: DEV 10 binders, TEST at most 120 candidates → target 60. Study 2 and K4-D.</td></tr>
+  <tr><td><b>Checker suite</b></td><td>Programmatic citations covering wrong account, period, column, adjacent number, distant label, bare operand and genuine support</td><td>DEV suite for building; a held-out suite with fresh seeds or templates. RQ3.</td></tr>
+  <tr><td><b>RQ4-VN corpus</b></td><td>46 Vietnamese cases:
+    <ul>
+      <li>24 dated (12 stems × 2 periods);</li>
+      <li>6 near-miss / eligibility;</li>
+      <li>4 opening-balance conversion;</li>
+      <li>6 unanswerable;</li>
+      <li>6 stable.</li>
+    </ul>
+    Optional 6 English twins, used as language views only.</td><td>A separate 12-case DEV pilot from other stems. TEST frozen on 12 Dec. RQ4.</td></tr>
+  <tr><td><b>Human packets</b></td><td>40 unique packets (32 judgement + 8 objective controls) + 5 practice packets</td><td>2–3 practising auditors; sittings 28 Nov–13 Dec.</td></tr>
+</table>
+
+<h3>7.2 Systems and baselines</h3>
+<table>
+  <tr><th style="width:18%">Study</th><th>Compared systems</th><th style="width:34%">Role</th></tr>
+  <tr><td>Study 1 (T0)</td><td>
+    <ul>
+      <li><b>B1-NEW</b>: FAB's standard review, run by gpt-6-luna.</li>
+      <li><b>FRESH</b>: independent re-derivation without the draft.</li>
+      <li>10 published FAB review models, rebuilt by replay (E1b).</li>
+      <li>Second-family judge diagnostics.</li>
+    </ul></td><td>Headroom (G2): does FRESH fix what review misses? Fix/break and shared misses by arm.</td></tr>
+  <tr><td>Study 2</td><td>Hidden vs visible draft, for 2 named reviewers × 2 named preparers. Diagnostics: silent and decoy evidence, same-prompt repeats.</td><td>Paired within target; the reviewer is its own control.</td></tr>
+  <tr><td>K4-D</td><td>Checker v1 (lexical) vs checker v2 (field-bound)</td><td>Matched cases; both error types reported.</td></tr>
+  <tr><td>RQ4-VN</td><td><b>A1</b> static RAG (descriptive); <b>A2b</b> self-critique; <b>A3</b> deterministic temporal-validity policy. A2b and A3 are matched on model, corpus, evidence, citation format, tools and budgets.</td><td>A3 − A2b is the causal contrast. Only the checking policy differs.</td></tr>
+</table>
+
+<h3>7.3 Evaluation criteria</h3>
+<table>
+  <tr><th style="width:18%">Study</th><th>Primary</th><th>Secondary and diagnostics</th></tr>
+  <tr><td>Study 1</td><td>Confirmed breaks among reviewed flags (with flag coverage); fix identification interval; shared misses on E</td><td>
+    <ul>
+      <li>Binder-level tables;</li>
+      <li>judge false-PASS / false-FAIL by judge × output model × criterion stratum;</li>
+      <li>break-even scenarios;</li>
+      <li>residual miss rate (FA is undefined on T0's interface, which has no explicit ACCEPT).</li>
+    </ul></td></tr>
+  <tr><td>Study 2</td><td><b>H</b></td><td>
+    <ul>
+      <li>B and π*;</li>
+      <li>abstention rates;</li>
+      <li>silent/decoy unsupported acceptance;</li>
+      <li>repeat disagreement;</li>
+      <li>per-reviewer differences and raw paired counts.</li>
+    </ul></td></tr>
+  <tr><td>K4-D</td><td>False support and false reject, v1 vs v2</td><td>Published counterexamples and legitimate cases</td></tr>
+  <tr><td>RQ4-VN</td><td>A3 − A2b supported task success (all 46 cases)</td><td>
+    <ul>
+      <li>Answer coverage;</li>
+      <li>wrong substantive answers;</li>
+      <li>errors among answered cases;</li>
+      <li>unsupported citations;</li>
+      <li>correct → wrong and correct → abstain transitions.</li>
+    </ul></td></tr>
+  <tr><td>Humans</td><td>Expert–expert agreement before adjudication</td><td>System versus a separately formed expert reference; control performance; disagreements</td></tr>
+</table>
+
+<!-- ============ 8. ITEM 6 ============ -->
+<h2>8. Proposal item 6: method and experimental plan</h2>
+
+<h3>8.1 Method: EIR</h3>
+<p>Evidence-first Independent Re-derivation (Figure 1) has four steps:</p>
+<ol>
+  <li><b>FRESH re-derivation:</b> rebuild the workpaper from D and P without seeing W0.</li>
+  <li><b>Alignment:</b> deterministic template-based alignment into blocks, to find discrepancies.</li>
+  <li><b>Blind adjudication:</b> blind A/B adjudication of each discrepancy in both presentation orders, combined with the typed evidence checker (VALUE: cited cell equals the value; COMPUTED: operands cited and the recomputation matches; TEXT: entailment).</li>
+  <li><b>Preservation policy:</b> REPAIR only with checked support; ACCEPT when the draft is supported; UNRESOLVED or ESCALATE otherwise.</li>
+</ol>
+<p>Code fixes required before any new paid run (V, found in our code):</p>
+<ul>
+  <li>field-bound label binding (<code>checker.py</code> L84–112);</li>
+  <li>Vietnamese number and date normalisation (<code>normalize.py</code> L30, L54: "1,5" became 15; dates parsed month-first);</li>
+  <li>a per-call evidence budget instead of the whole index (<code>eir.py</code> L63–64).</li>
+</ul>
+
+<h3>8.2 Study 1: transition audit on FAB (T0 and addendum)</h3>
+<ul>
+  <li><b>T0 (frozen PREREG 23, separate session):</b>
+    <ul>
+      <li><b>E1</b> calibrates the judge (gate G1: stability, human agreement with a Clopper–Pearson lower bound ≥ 0.70);</li>
+      <li><b>E1b</b> takes early descriptive measurements: replay of 10 published review models, and shared misses between the drafting agent and FRESH;</li>
+      <li><b>E2</b> measures headroom: B1-NEW vs FRESH on the error cohort, with gate G2 at a pre-set threshold (Ĥ<sub>CR</sub> or Ĝ<sub>R</sub> ≥ 0.05, FSRM ≥ 5 on ≥ 3 tasks).</li>
+    </ul>
+    Backbone gpt-6-luna, pinned provider. Two student graders, calibrated on DEV (≥ 8/10).</li>
+  <li><b>Addendum (PREREG-L)</b>, timestamped by 13 Nov only if its data-lock statement is true:
+    <ul>
+      <li>the identification-interval reporting of §5.2;</li>
+      <li>binder-level tables;</li>
+      <li>a second judge chosen on DEV controls and then frozen;</li>
+      <li>truth-conditioned diagnostics.</li>
+    </ul>
+    Denominators come only from the authorized T0 handoff, and each analyst's first exposure to outcomes is recorded.</li>
+</ul>
+
+<h3>8.3 Study 2: symmetric draft-visibility experiment</h3>
+<figure>
+<svg viewBox="0 0 760 175" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" font-size="10.5">
+  <defs><marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f4e79"/></marker></defs>
+  <rect x="2" y="55" width="140" height="65" rx="5" fill="#eef2f6" stroke="#1f4e79"/>
+  <text x="72" y="76" text-anchor="middle" font-weight="600">TEST binder b</text>
+  <text x="72" y="92" text-anchor="middle" font-size="10">retained world = exact gold</text>
+  <text x="72" y="107" text-anchor="middle" font-size="10">2 preparers fill cells</text>
+  <rect x="165" y="15" width="150" height="50" rx="5" fill="#fdf3ec" stroke="#9a3412"/>
+  <text x="240" y="36" text-anchor="middle" font-weight="600">Wrong-draft target w_b</text>
+  <text x="240" y="52" text-anchor="middle">natural preparer error</text>
+  <rect x="165" y="110" width="150" height="50" rx="5" fill="#eef6f1" stroke="#2e7d5b"/>
+  <text x="240" y="131" text-anchor="middle" font-weight="600">Correct-draft target r_b</text>
+  <text x="240" y="147" text-anchor="middle">fixed random rule</text>
+  <rect x="345" y="5" width="190" height="32" rx="4" fill="#fff" stroke="#1f4e79"/><text x="440" y="25" text-anchor="middle" font-size="10">Hidden: evidence only → value / ABSTAIN</text>
+  <rect x="345" y="43" width="190" height="32" rx="4" fill="#fff" stroke="#1f4e79"/><text x="440" y="63" text-anchor="middle">Visible: + wrong proposal</text>
+  <rect x="345" y="100" width="190" height="32" rx="4" fill="#fff" stroke="#1f4e79"/><text x="440" y="120" text-anchor="middle" font-size="10">Hidden: evidence only → value / ABSTAIN</text>
+  <rect x="345" y="138" width="190" height="32" rx="4" fill="#fff" stroke="#1f4e79"/><text x="440" y="158" text-anchor="middle">Visible: + correct proposal</text>
+  <rect x="555" y="22" width="200" height="40" rx="5" fill="#fff" stroke="#9a3412"/><text x="655" y="40" text-anchor="middle" font-weight="600">H = hidden − visible</text><text x="655" y="55" text-anchor="middle">harm (primary)</text>
+  <rect x="555" y="117" width="200" height="40" rx="5" fill="#fff" stroke="#2e7d5b"/><text x="655" y="135" text-anchor="middle" font-weight="600">B = visible − hidden</text><text x="655" y="150" text-anchor="middle">benefit</text>
+  <text x="655" y="92" text-anchor="middle" font-weight="600" fill="#1f4e79">π* = B / (B + H)</text>
+  <line x1="142" y1="80" x2="163" y2="42" stroke="#1f4e79" marker-end="url(#a2)"/>
+  <line x1="142" y1="95" x2="163" y2="133" stroke="#1f4e79" marker-end="url(#a2)"/>
+  <line x1="315" y1="35" x2="343" y2="21" stroke="#1f4e79" marker-end="url(#a2)"/>
+  <line x1="315" y1="45" x2="343" y2="59" stroke="#1f4e79" marker-end="url(#a2)"/>
+  <line x1="315" y1="130" x2="343" y2="116" stroke="#1f4e79" marker-end="url(#a2)"/>
+  <line x1="315" y1="140" x2="343" y2="154" stroke="#1f4e79" marker-end="url(#a2)"/>
+  <line x1="535" y1="40" x2="553" y2="42" stroke="#1f4e79" marker-end="url(#a2)"/>
+  <line x1="535" y1="137" x2="553" y2="137" stroke="#1f4e79" marker-end="url(#a2)"/>
+</svg>
+<figcaption>Figure 2. Study 2 design. Evidence is unchanged and complete. Calls are isolated, randomized and interleaved. Each target appears in both states, for each of 2 named reviewers.</figcaption>
+</figure>
+<table>
+  <tr><th>Stage</th><th>What must exist</th><th>Date</th></tr>
+  <tr><td>Spike (deterministic, $0–3)</td><td>
+    <ul>
+      <li>World-retention wrapper with hashes and stock-versus-patched equivalence;</li>
+      <li>independent COPY / AGGREGATE / ARITHMETIC gold templates;</li>
+      <li>displayed-pack solvability audit;</li>
+      <li>DEV and held-out checker suites;</li>
+      <li><b>generation wall time per binder</b>;</li>
+      <li><b>DEV preparer error rate</b>, with a projection of eligible targets (&lt; 40 → plan K4-D only).</li>
+    </ul></td><td>22 Nov</td></tr>
+  <tr><td>Freeze</td><td>Candidate pool, eligibility, target selection (one wrong + one correct per binder), models and versions, tolerance, parsing, refusal and infrastructure handling, all frozen before any TEST reviewer call</td><td>before TEST</td></tr>
+  <tr><td>GO/STOP</td><td>Spike validity passed; ≥ 40 projected targets; cost fits the first $8 tranche; hours rule (§9.2) met</td><td>15 Dec</td></tr>
+  <tr><td>Run and analysis</td><td>60 TEST binders (or the achieved cohort, reported). Nulls, floors and ceilings are reported, never dropped.</td><td>20 Jan</td></tr>
+</table>
+<table>
+  <tr><th>Calls</th><th class="num">Max</th></tr>
+  <tr><td>Candidate preparation: (120 TEST + 10 DEV) × 6 cells × 2 preparers</td><td class="num">1,560</td></tr>
+  <tr><td>DEV pilot: 10 × 2 reviewers × 2 states × 2 targets</td><td class="num">80</td></tr>
+  <tr><td>Wrong-draft primary: 60 × 2 × 2</td><td class="num">240</td></tr>
+  <tr><td>Correct-draft secondary: 60 × 2 × 2</td><td class="num">240</td></tr>
+  <tr><td>Diagnostics: silent/decoy 20 × 2 × 2, plus repeats 10 × 2 × 2</td><td class="num">120</td></tr>
+  <tr><td><b>Total before a 20% retry/canary allowance</b> (expected cost about $3–10, I)</td><td class="num"><b>2,240</b></td></tr>
+</table>
+
+<h3>8.4 K4-D: checker assay</h3>
+<p>Compare unchanged v1 with v2 on matched DEV cases while building, then on the held-out suite once. Report false support and false reject separately, and publish counterexamples and legitimate cases. If a gold or pack check fails, fix it on DEV or drop the template before the TEST freeze. TEST is never relabelled after outcomes are seen.</p>
+
+<h3>8.5 RQ4-VN</h3>
+<ul>
+  <li><b>Keys:</b> clause-level validity records from official sources (hashed PDFs, article references, effective and applicable intervals, fiscal-year start, entity class, elected regime, event date). One student writes each key and the other checks it. A lecturer audits a bounded subset if available; otherwise the gap is disclosed.</li>
+  <li><b>Known instruments:</b>
+    <ul>
+      <li>Circular 99/2025 Art. 31: applies to fiscal years starting on or after 1 Jan 2026;</li>
+      <li>Circular 108/2026 Art. 17: repeals Circular 200's equitization guidance from 24 Jul 2026;</li>
+      <li>Circular 46/2025 Art. 3: amends Circular 133 Art. 10;</li>
+      <li>Circular 99 Art. 11: allows conditional chart modification, so "not in the chart" ≠ prohibited.</li>
+    </ul></li>
+  <li><b>Freezes:</b> corpus 30 Nov; questions and policy 12 Dec; run 16–22 Dec. Models and difficulty are chosen on DEV only.</li>
+</ul>
+
+<h3>8.6 Conditional extensions (not funded in the core)</h3>
+<p>The full EIR chain on FAB FINAL (B1 → E3 → E4) needs G2 = GO, its own scientific authorization and separate funding. Model training is kept as a one-page master's proposal. The human-reader arm and the FinQA bridge are cut.</p>
+
+<h3>8.7 External humans, software and reproducibility</h3>
+<ul>
+  <li><b>Practitioners:</b> recruit up to 4 to keep 2–3. Confirmations by 20 Nov, otherwise a lecturer fallback via the supervisor. At most 4 hours per person. Raters are blind to source, arm and judge. First-pass labels are sealed, with clear / raise note / cannot conclude retained. Expert–expert agreement is reported first; the system is then compared with a separately formed reference.</li>
+  <li><b>Software priority:</b> source and gold correctness → locale and evidence binding → split firewall → transport and cost handling → sanitized cassettes. Then claim-critical tests, a source-to-number trace, locked dependencies and an offline replay of one headline cell.</li>
+  <li><b>Demo:</b> one genuine evidence-to-decision replay, one deliberate failure and one regenerated table cell, all offline and clearly labelled.</li>
+</ul>
+
+<!-- ============ 9. BUDGET HOURS CALENDAR ============ -->
+<h2>9. Budget, student hours, calendar</h2>
+
+<h3>9.1 Money: one global ledger, maximum $100 of new cash</h3>
+<table>
+  <tr><th>Line</th><th class="num">Max USD</th><th class="num">Expected (I)</th><th>Control</th></tr>
+  <tr><td>Study 1 judge diagnostics</td><td class="num">8</td><td class="num">2–6</td><td>Stop new reservations at 80%</td></tr>
+  <tr><td>Study 2 LLM layer (gated)</td><td class="num">40</td><td class="num">3–12</td><td>Stop at 32; released in measured tranches</td></tr>
+  <tr><td>RQ4-VN</td><td class="num">10</td><td class="num">3–8</td><td>Stop at 8</td></tr>
+  <tr><td>Builder isolation (VM or rental)</td><td class="num">30</td><td class="num">0–30</td><td>Prefer a WSL distro with no keys or automount ($0), or GCP free credit if eligible; otherwise prepaid or a budget-triggered shutdown (alerts alone do not cap spend)</td></tr>
+  <tr><td>Unreleased contingency</td><td class="num">12</td><td class="num">0</td><td>Written reallocation only</td></tr>
+  <tr><td><b>Total</b></td><td class="num"><b>100</b></td><td class="num"><b>≈ 10–55</b></td><td>No key rotation, multi-account use or provider substitution to get around caps. T0 and BUILD balances stay separate.</td></tr>
+</table>
+
+<h3>9.2 Student hours (per student, to mid-May; I, to be replaced by measured hours)</h3>
+<table>
+  <tr><th>Work</th><th class="num">Hours</th><th>Work</th><th class="num">Hours</th></tr>
+  <tr><td>Integrity, supervisor records, recruitment</td><td class="num">15</td><td>Assurance, replay, demo</td><td class="num">12</td></tr>
+  <tr><td>Methods learning, competence practice</td><td class="num">20</td><td><b>Student-written English prose, references, revision</b></td><td class="num"><b>110</b></td></tr>
+  <tr><td>Registration and decision records</td><td class="num">10</td><td>Release and defence</td><td class="num">15</td></tr>
+  <tr><td>Study 1</td><td class="num">30</td><td><b>Committed</b></td><td class="num"><b>238</b></td></tr>
+  <tr><td>K4-D spike review, checker tests</td><td class="num">8</td><td>Gated Study 2 LLM layer</td><td class="num">30</td></tr>
+  <tr><td>RQ4 sources, keys, analysis</td><td class="num">18</td><td>Contingency</td><td class="num">20</td></tr>
+</table>
+<p>The previous weekly pattern supplies about 266 hours per student to mid-May (V, Sol), so committed work + Study 2 + contingency (288 h) does not fit unless the measured pace is higher.</p>
+<div class="box"><b>Hours rule on 15 Dec.</b> All three are required for Study 2 LLM GO:
+<ol>
+  <li>A measured average of ≥ 11 h/week per student over 2 Nov–13 Dec.</li>
+  <li>At least 25 pages of student-written draft in version history.</li>
+  <li>RQ4 frozen, and Study 1 labels at least half done (or blocked only by T0).</li>
+</ol>
+If any one fails, the 30 hours go to writing and contingency, and Study 2 stays at K4-D.</div>
+
+<h3>9.3 Calendar</h3>
+<table>
+  <tr><th style="width:18%">Date</th><th>Deliverable or decision</th></tr>
+  <tr><td>2–5 Nov</td><td>Students write the D1 adoption record. Claim card and topic-fit map. Full AI-role disclosure. Request the faculty AI and assessment rule. SV2 confirms personally.</td></tr>
+  <tr><td>6–8 Nov</td><td>Supervisor meeting on the minimum scope and AI roles. <b>Progress report #1 (8 Nov).</b> Start logging hours and writing.</td></tr>
+  <tr><td>9–13 Nov</td><td>PREREG-L timestamp with a truthful exposure statement. PREREG-G stub. Builder isolation. Spike starts. RQ4 source collection. Practitioner outreach.</td></tr>
+  <tr><td><b>~19 Nov</b></td><td><b>Midterm</b>, with eight items:
+    <ol>
+      <li>problem and spine;</li>
+      <li>T0 status as reported by its session;</li>
+      <li>Study 1 specification;</li>
+      <li>Study 2 design and spike progress;</li>
+      <li>RQ4 corpus skeleton with the Circular 108 example;</li>
+      <li>code defects found, with failing tests;</li>
+      <li>roles and AI-use statement;</li>
+      <li>risks and cut order.</li>
+    </ol></td></tr>
+  <tr><td>20–22 Nov</td><td>Practitioner confirmation or fallback. Spike report.</td></tr>
+  <tr><td>28 Nov–13 Dec</td><td>Human sittings. <b>Witnessed rerun by 5 Dec.</b> RQ4 corpus freeze 30 Nov; questions and policy 12 Dec.</td></tr>
+  <tr><td><b>15 Dec</b></td><td>Study 2 GO/STOP. Writing-throughput check.</td></tr>
+  <tr><td>16–22 Dec</td><td>RQ4 TEST run (after a truthful freeze).</td></tr>
+  <tr><td>20 Jan</td><td>Study 2 analysis, or the narrowed K4-D result with a gate record.</td></tr>
+  <tr><td>15 Feb · 15 Mar</td><td>Scope freeze · chapters and source-to-table trace to the supervisor; independent offline reproduction.</td></tr>
+  <tr><td>5 Apr · 15 Apr</td><td>Full student-written draft · substantive freeze.</td></tr>
+  <tr><td>May 2027</td><td>Submission and individual defence (faculty date to be confirmed).</td></tr>
+</table>
+
+<!-- ============ 10. RISKS ============ -->
+<h2>10. Risks, cut order, completion evidence</h2>
+<table>
+  <tr><th style="width:30%">Risk</th><th>Mitigation</th></tr>
+  <tr><td>Authorship challenged ("what did <i>you</i> do?")</td><td>
+    <ul>
+      <li>Decision records D1–D6 in the students' words;</li>
+      <li>personal confirmations;</li>
+      <li>full AI-role disclosure with corrected history;</li>
+      <li>witnessed competence tasks (derive a metric, trace a decision through code, explain a patch, say what a test does not show);</li>
+      <li>AI-free grading;</li>
+      <li>chapters written by the students.</li>
+    </ul></td></tr>
+  <tr><td>T0 gates fail (G1 or G2)</td><td>Study 1 stays descriptive and is still reportable. A NO-GO is a result. Studies 2 and RQ4 do not depend on T0.</td></tr>
+  <tr><td>Error supply or gold validity fails in the spike</td><td>Decide early (22 Nov). Narrow to K4-D. Never inject errors and call them "natural".</td></tr>
+  <tr><td>Practitioners unavailable</td><td>Exact downgrade labels: a lecturer gives face validity; with nobody, the evaluation is internally double-keyed.</td></tr>
+  <tr><td>Legal keys wrong</td><td>Primary-source clause records; second-student check; re-verify currency at freeze.</td></tr>
+  <tr><td>Hours or English throughput too low</td><td>The 15 Dec rule; the cut order below; protected writing time.</td></tr>
+  <tr><td>Model drift or unpinned APIs</td><td>Cassettes, interleaving, canary disposition frozen on DEV; offline replay versus fresh replication kept distinct.</td></tr>
+</table>
+<p><b>Cut order:</b></p>
+<ol>
+  <li>unfunded K10, training, reader arm, bridge;</li>
+  <li>model ladder and repeat analyses;</li>
+  <li>extra demo screens and assurance breadth;</li>
+  <li>optional contrasts (silent/decoy first, then B only if forced);</li>
+  <li>the Study 2 LLM layer (keep K4-D).</li>
+</ol>
+<p><b>Never cut:</b> source and gold correctness, independent keys, honest labels, truthful registration, student writing, individual competence checks.</p>
+<p><b>Completion requires:</b></p>
+<ul>
+  <li>real contribution and permission records;</li>
+  <li>exact denominator and unknown tables;</li>
+  <li>immutable source, protocol and model identities, plus deviations;</li>
+  <li>held-out checks;</li>
+  <li>an offline regeneration of a headline number;</li>
+  <li>student-written chapters;</li>
+  <li>separate unaided demonstrations by both students.</li>
+</ul>
+
+<!-- ============ 11. PROCESS ============ -->
+<h2>11. How the plan was made: review process and results</h2>
+<table>
+  <tr><th>Stage</th><th>Reviewers</th><th>Reviewed</th><th>Outcome</th></tr>
+  <tr><td>Round 1</td><td>8 Claude Sonnet 5.5 personas (max effort)</td><td>Original plan</td><td>Mean 4.9 → 7.1 forecast with upgrades. Authorship flagged as the top risk.</td></tr>
+  <tr><td>Round 2</td><td>17 personas (max effort)</td><td>v1 "Do No Harm"</td><td>Mean 5.7. Scope too large; new 2026 papers; authorship FATAL → v2 "Fix or Break?" (about $700)</td></tr>
+  <tr><td>Owner decision</td><td>—</td><td>v2</td><td>Budget too high → lean target ≤ $100</td></tr>
+  <tr><td>Round 3</td><td>13 personas (high/xhigh): 7 lean optimisers + 6 role reviewers</td><td>Lean candidate</td><td>About 7.3 as written → about 8.0 with fixes → v3. Found that the generator deletes the world and that re-render is not consistent.</td></tr>
+  <tr><td>Cross-family</td><td>GPT-6.1 Sol: 4 workers + root, with primary-source checks</td><td>v3 + 40-decision register</td><td><b>MODIFY</b>. 3 blockers and 2 majors, all verified and accepted → v4</td></tr>
+  <tr><td>Final synthesis</td><td>Claude Opus 5.5 (plan owner)</td><td>v4</td><td>v4.1: amendments A1–A8</td></tr>
+</table>
+<p class="small">Persona scores are historical AI opinion. All 38 panels share one model family (worth roughly 1–2 independent reviewers); Sol adds a second family. None of this is human peer review, and no grade forecast is part of the plan.</p>
+
+<h3>11.1 Perspectives covered</h3>
+<table>
+  <tr><th>Lens</th><th>Personas</th></tr>
+  <tr><td>Examination committee</td><td>Committee chair (R1–R3); Vietnamese committee-grade optimiser using the real UIT/UFM rubrics</td></tr>
+  <tr><td>Lecturers</td><td>Supervising professor (R1–R3); reviewer-lecturers in NLP, accounting, SE/IS, trustworthy AI, FinTech/RegTech</td></tr>
+  <tr><td>Accounting and audit practice</td><td>Practising auditor; Vietnamese auditor/data; Big4 innovation lead; domain validity</td></tr>
+  <tr><td>AI/ML research</td><td>Area chair; lab PI; competing lab; senior AI/ML; ML engineer; red team</td></tr>
+  <tr><td>Method and integrity</td><td>Methodologist (R1–R3); integrity / AI-use officer</td></tr>
+  <tr><td>Feasibility</td><td>Cost engineer; Study 2 architect; critical-path planner</td></tr>
+  <tr><td>Cross-family</td><td>GPT-6.1 Sol: causal design, measurement, domain/legal, delivery</td></tr>
+</table>
+
+<h3>11.2 Key corrections the process produced (all verified)</h3>
+<table>
+  <tr><th style="width:36%">Earlier claim or design</th><th>Correction</th><th style="width:15%">Found by</th></tr>
+  <tr><td>"Re-render edited evidence keeps the world consistent"</td><td>Refuted (stage-6 validation passes vacuously). Use Record-level edits, now removed from the primary.</td><td>R3-02</td></tr>
+  <tr><td>Generator worlds available for gold</td><td>The stock CLI deletes them; patch P-GEN-1 needed (<code>fsm.py</code> L73, L110–116)</td><td>R3-07, R3-02</td></tr>
+  <tr><td>False-acceptance (FA) co-primary on T0</td><td>Undefined (no explicit ACCEPT); use the residual miss rate</td><td>R3-04</td></tr>
+  <tr><td>Fix rate bracketed by [human, judge]</td><td>Invalid under selective verification; use the identification interval</td><td>Sol</td></tr>
+  <tr><td>Study 2 "hidden" condition with A/B candidates</td><td>Leaks the draft value; use free response</td><td>Sol (V: R3-02 §5.5)</td></tr>
+  <tr><td>"About 34 errors" presented as T0 data</td><td>A projection from an assumed rate; observed denominators only from the T0 handoff</td><td>Sol (V: R3-04 §5a)</td></tr>
+  <tr><td>Collect repairs until the certificate passes</td><td>Optional stopping (17.3% false certification at nominal 10%); fixed terminal analysis</td><td>Sol</td></tr>
+  <tr><td>RQ4 "about 46 items"; primary reduces stale answers</td><td>The table summed to 52; the primary could reward refusal → 46 cases, supported-success primary</td><td>Sol</td></tr>
+  <tr><td>Legal corpus as of v3</td><td>Missed Circular 108/2026 (24 Jul 2026 repeal) and Circular 46/2025</td><td>Sol (V: signed PDFs)</td></tr>
+  <tr><td>Caps "within $100"</td><td>Summed to $128 with the VM; one global envelope</td><td>Sol</td></tr>
+  <tr><td>75 writing hours for 110–130 pages</td><td>Unrealistic; 110 h and 90–110 pages</td><td>Claude (A2)</td></tr>
+  <tr><td>Study 2 measures only harm</td><td>Symmetric design: H, B, π*</td><td>Claude (A1)</td></tr>
+</table>
+
+<!-- ============ 12. EVIDENCE STATUS ============ -->
+<h2>12. Evidence status: what is verified, what is not (1 Nov 2026)</h2>
+<table>
+  <tr><th style="width:44%">Item</th><th style="width:12%">Status</th><th>Source</th></tr>
+  <tr><td>FAB generator deletes <code>sampled_world/</code> and <code>validation/</code> after each run</td><td>V</td><td><code>fsm.py</code> L65–74, L110–116</td></tr>
+  <tr><td>Generator supports two business types</td><td>V</td><td><code>models.py</code> L7</td></tr>
+  <tr><td>EIR checker binds labels lexically</td><td>V</td><td><code>checker.py</code> L84–112</td></tr>
+  <tr><td>Number normaliser deletes commas; dates parsed month-first</td><td>V</td><td><code>normalize.py</code> L18–59</td></tr>
+  <tr><td>EIR adjudicator receives the whole evidence index</td><td>V</td><td><code>eir.py</code> L39–64</td></tr>
+  <tr><td>Measured T0 judge cost about $0.00084 per request</td><td>V (R3-01)</td><td>T0 checkpoint logs</td></tr>
+  <tr><td>Zero-harm CP bounds 9.94% (n = 22) and 4.99% (n = 45); stopping counterexample 17.26%</td><td>V</td><td>Root arithmetic (Sol), reproduced</td></tr>
+  <tr><td>Circular 108/2026 Art. 17: effective 24 Jul 2026, repeals Circular 200 equitization guidance</td><td>V (Sol PDF) + R (press)</td><td>Official record; LuatVietnam; Thư viện pháp luật</td></tr>
+  <tr><td>Circular 99/2025 Art. 31, Art. 11; Circular 46/2025 Art. 3</td><td>V (Sol)</td><td>Official gazette PDFs</td></tr>
+  <tr><td>Circular 49/2026 Art. 10 (AI in higher education) addresses competence and disclosure; no blanket permission or ban</td><td>V (Sol)</td><td>Official metadata and full text</td></tr>
+  <tr><td>T0 progress</td><td>R</td><td>In progress under a separate session (about $1.30 of a $33 key, as reported in the 1 Nov packet)</td></tr>
+  <tr><td>Study 1 addendum, Study 2, K4-D, RQ4-VN, human panel results</td><td><b>Not yet run</b></td><td>—</td></tr>
+  <tr><td>Supervisor acceptance, faculty AI rule, practitioner participation, current API prices</td><td><b>Not obtained</b></td><td>Human actions required</td></tr>
+  <tr><td>Open-weight cross-review; human review</td><td><b>Not done</b></td><td>Handoff brief prepared</td></tr>
+</table>
+
+<!-- ============ 13. HUMAN DECISIONS ============ -->
+<h2>13. Decisions the humans own; outstanding reviews</h2>
+<table>
+  <tr><th>Record</th><th>Who</th><th>By</th><th>Content</th></tr>
+  <tr><td><b>D1 Adoption</b></td><td>both</td><td>5 Nov</td><td>Adopt or object to v4.1 point by point, in the students' own words. Objections become v4.2.</td></tr>
+  <tr><td>D2 Capacity</td><td>both</td><td>8 Nov; re-checked 15 Dec</td><td>Real weekly hours, credit load, page target</td></tr>
+  <tr><td>D3 Study 1 addendum</td><td>SV1</td><td>13 Nov</td><td>Estimands, exposure status, judge-2 rule</td></tr>
+  <tr><td>D4 Study 2 GO/STOP</td><td>SV1</td><td>15 Dec</td><td>Gate record with measured numbers</td></tr>
+  <tr><td>D5 RQ4 freeze</td><td>SV2</td><td>30 Nov / 12 Dec</td><td>Corpus, keys, exclusions, the A2b vs A3 policy difference</td></tr>
+  <tr><td>D6 External humans</td><td>both</td><td>20 Nov</td><td>Who confirmed; which downgrade label applies</td></tr>
+</table>
+
+<p><b>Questions for the supervisor:</b></p>
+<ol>
+  <li>Does the minimum package meet the topic and individual-assessment requirements: Study 1, K4-D, RQ4-VN, assurance, replay and truthful provenance?</li>
+  <li>Are the disclosed AI roles acceptable under the faculty rule?</li>
+  <li>Is an honest inconclusive or null result acceptable?</li>
+  <li>What are the real midterm and final dates?</li>
+</ol>
+
+<p><b>For the next cross-reviewers</b> (open-weight model, humans), the five questions from the handoff brief:</p>
+<ol>
+  <li>Does the minimum package fit the faculty requirements?</li>
+  <li>Does the free-response hidden/visible pair isolate the visibility effect?</li>
+  <li>Are unknowns, fixed-policy sampling and dependent legal cases handled honestly?</li>
+  <li>Are the legal keys clause-, time- and entity-specific?</li>
+  <li>Do the hours fit?</li>
+</ol>
+
+<!-- ============ APPENDIX ============ -->
+<h2 class="page-break">Appendix A. Glossary and notation</h2>
+<table>
+  <tr><th style="width:22%">Term</th><th>Meaning</th></tr>
+  <tr><td>FAB</td><td>FinancialAuditBench (arXiv 2609.32835): audit workpaper completion and review tasks on synthetic binders</td></tr>
+  <tr><td>Binder</td><td>One synthetic audit engagement: a set of source documents plus workpapers</td></tr>
+  <tr><td>W0, W1</td><td>The workpaper before and after review</td></tr>
+  <tr><td>EIR</td><td>Evidence-first Independent Re-derivation, the students' method (§8.1)</td></tr>
+  <tr><td>FRESH</td><td>Independent re-derivation from evidence without seeing the draft</td></tr>
+  <tr><td>B1-NEW</td><td>FAB's standard review protocol, run by the thesis backbone</td></tr>
+  <tr><td>CR, KR</td><td>Correction rate (fix), corruption rate (break)</td></tr>
+  <tr><td>H, B, π*</td><td>Harm of a visible wrong draft, benefit of a visible correct draft, break-even error prevalence</td></tr>
+  <tr><td>T0, PREREG 23</td><td>The frozen preregistered measurement on FAB: E1 judge calibration (G1), E1b early measurement, E2 headroom (G2)</td></tr>
+  <tr><td>PREREG-L, PREREG-G</td><td>The new Study 1 addendum and Study 2 registration</td></tr>
+  <tr><td>P-GEN-1</td><td>The patch or wrapper that keeps FAB's generated world (exact gold)</td></tr>
+  <tr><td>K4-D / K4-L</td><td>Study 2's deterministic layer / LLM layer</td></tr>
+  <tr><td>A1, A2b, A3</td><td>RQ4 systems: static RAG, matched self-critique, deterministic temporal-validity policy</td></tr>
+  <tr><td>CP</td><td>Clopper–Pearson exact binomial bound</td></tr>
+  <tr><td>D1–D6</td><td>The students' decision records</td></tr>
+</table>
+
+<h2>Appendix B. Source file map (repository)</h2>
+<table>
+  <tr><th style="width:52%">Path (under <code>evidence/REDTEAM_2026-11-01/</code>)</th><th>Content</th></tr>
+  <tr><td><code>plans/04_ADVANCED_PLAN_v4.1_FINAL.md</code></td><td>The final recommendation (this document's source)</td></tr>
+  <tr><td><code>cross_review_sol/</code></td><td>GPT-6.1 Sol review, v4 proposal, decision deltas, primary-source checks, verification scripts</td></tr>
+  <tr><td><code>plans/00–03</code></td><td>v0 → v3 history</td></tr>
+  <tr><td><code>01_DECISIONS_REGISTER.md</code>, <code>02_REVIEW_POINTS.md</code></td><td>40 v3 decisions; 12 review points</td></tr>
+  <tr><td><code>round1/</code>, <code>round2/</code>, <code>round3/</code>, <code>03_PANEL_INDEX.md</code></td><td>38 persona reports and their index</td></tr>
+  <tr><td><code>docs/plan/23_PREREG_V2_T0_2026-10-19.md</code> (repository root)</td><td>Frozen T0 preregistration</td></tr>
+</table>
+
+<h2>Appendix C. Selected sources</h2>
+<ul class="small">
+  <li>FinancialAuditBench, arXiv 2609.32835 · Correction and Corruption, arXiv 2604.18245 · Reviewer Capability Governs Rejection Targeting, arXiv 2609.04270 · Who Verifies the Builder?, arXiv 2610.28667 · VP-CONTROL, arXiv 2609.10969 · Learn then Test, arXiv 2110.01052</li>
+  <li>Begg &amp; Greenes, selective verification (PubMed 6871349) · NIST exact binomial limits (Dataplot reference)</li>
+  <li>Circular 99/2025/TT-BTC (official gazette) · Circular 108/2026/TT-BTC (official record, Vĩnh Long Department of Finance; LuatVietnam legal update; Thư viện pháp luật) · Circular 46/2025/TT-BTC (chinhphu.vn) · Circular 49/2026/TT-BGDĐT (vanban.chinhphu.vn)</li>
+  <li>PCAOB AS 1105, AS 1215; ISA 230; PCAOB Staff Spotlight on GenAI (2024)</li>
+  <li>Google Cloud Billing: budgets and alerts (alerts do not cap spending) · OpenRouter provider-selection documentation</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-11-01T13:38:27+07:00",
+  "author": {
+    "role": "Independent domain/evaluation reviewer",
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "max"
+  },
+  "scope": [
+    "RP-6",
+    "RP-7"
+  ],
+  "outputs": [
+    {
+      "path": "REVIEW.md",
+      "sha256": "44a83648679205074008b26a86ba4884b2300dd2199babc3358bdb819a4f9713",
+      "bytes": 12936,
+      "whitespace_word_count": 1686
+    }
+  ],
+  "verification": {
+    "word_limit": 2000,
+    "material_findings": 5,
+    "primary_legal_check_date": "2026-11-01",
+    "source_access_limitations_recorded": true,
+    "hidden_evaluation_material_accessed": false,
+    "paid_calls_or_experiments_run": false,
+    "protocol_or_code_changed": false
+  },
+  "hash_note": "Report hash stored externally to avoid an impossible literal self-hash; MANIFEST.sha256 covers report and this receipt."
+}

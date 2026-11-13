@@ -1,0 +1,76 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-10-11/RT3_SOURCE_VERIFY.md (verified references, quotes); evidence/REDTEAM_2026-10-11/RT1_NOVELTY_KILL.md (collision ledger, verdict); evidence/REDTEAM_2026-11-01/cross_review_sol/PRIMARY_SOURCE_CHECKS.md; references.bib (verified-in line per entry)
+\chapter{Background and related work}
+\label{ch:background}
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-10-11/RT3_SOURCE_VERIFY.md items 16 and M6 (PCAOB AS 1105 paragraphs .04, .19, .20 and AS 1201 paragraph .05(c), text read in the PCAOB-published standards booklet)
+\section{Audit workpaper review and reperformance}
+\label{sec:audit}
+
+In audit practice the review of a colleague's workpaper is a supervision duty with three tests: the work was performed and documented, its objectives were achieved, and its results support the conclusions reached \citep{pcaob1201}. Two evidence-gathering procedures matter for what follows: recalculation, which checks the mathematical accuracy of records, and reperformance, which is the independent execution of procedures originally performed by company personnel \citep{pcaob1105}. An AI reviewer that re-derives a cell from the evidence performs a reperformance of the preparer's computation; one that only reads the draft and agrees with it performs a plausibility check. The distinction is the root of the method in Chapter~\ref{ch:eir}. Boundary: both standards are US auditing standards, and the text was read in a standards booklet, not on the publisher's web page; the version in force must be rechecked before submission. The thesis claims nothing about compliance with any standard.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-10-11/RT3_SOURCE_VERIFY.md items 13, 14, M3, M4; RT1_NOVELTY_KILL.md rows 16, 23
+\section{LLM self-correction and its limits}
+\label{sec:selfcorrect}
+
+Large language models that revise their own answers without outside feedback do not reliably improve them: on reasoning tasks accuracy often stays flat or drops after self-correction \citep{huang2024selfcorrect}. A critical survey concludes that self-correction works mainly when reliable external feedback is available \citep{kamoi2024survey}, and a controlled study finds that the bottleneck is locating the error, not repairing it once its location is known \citep{tyen2024locate}. Iterative self-feedback \citep{madaan2023selfrefine} and tool-interactive critiquing \citep{gou2024critic} are the standard designs against which a review baseline should be read. The consequence for the thesis is a split that is easy to state and rarely measured: detection and correction are different abilities, and a reviewer can do well at one while destroying value through the other. The bookkeeping of the split is the two-rate view of \citet{reitich2026twoRate}; in model-update studies the break rate is the negative flip rate \citep{xie2021regression}; and work on delegated editing reports that frontier models silently corrupt a substantial share of document content over long workflows \citep{laban2026delegate}. Boundary: these studies concern reasoning, question answering, code and generic documents; none measures review of a multi-document audit workbook, and none predicts what we will find.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: evidence/REDTEAM_2026-10-11/RT3_SOURCE_VERIFY.md items 7, 8, M2 and section 4 (A4, A5); STATE.md (judge and backbone)
+\section{LLM-as-a-judge reliability}
+\label{sec:judge}
+
+Grading in FAB is done by an LLM judge against rubrics, so every FAB number is a number about the judge as much as about the reviewer. Strong judges agree with human preferences more than 80\% of the time in general-purpose chat settings, but show position, verbosity and self-enhancement biases \citep{zheng2023judge}; models also recognise and favour their own generations \citep{panickssery2024selfpref}; and exposure to a prior verdict can block error corrections and flip correct judgments \citep{kapetanovic2026anchoring}. The last result comes from prior scores supplied as metadata on one industry dataset, so it motivates our concern without proving that an old workpaper anchors a reviewer. Two facts of our setting sharpen the concern. The official FAB judge and our agent backbone belong to the same model family, and the FAB paper reports no inter-annotator agreement for its rubrics, which were drafted with an AI model and then revised by CPAs. The design answers with a gate on judge reliability (G1, Section~\ref{sec:gates}), a second judge from another family, and blind human labels.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: RT3_SOURCE_VERIFY.md items 6, 10, 11, 15a, 15b, 9; RT1_NOVELTY_KILL.md rows 7, 9, 10, 21 (verdict: EIR is glue)
+\section{Independent re-derivation and verification}
+\label{sec:rederive}
+
+The idea of EIR is old, and RT1, our novelty check of 11 October 2026, found no paper that kills the topic but none that makes the protocol itself new. Double data entry with a third adjudicator is the classic form; a systematic review reports a lower error rate for it than for single entry \citep{garza2023doubleentry}. N-version programming with coding agents reports substantial common-mode failure \citep{ron2026nversion}. Chain-of-Verification shows that independence is a property of the variant in which the draft is excluded from the answering context, whereas the variant that keeps the draft tends to repeat its errors \citep{dhuliawala2024cove}. A study of reference-free judges reports that committing to one's own solution first sharply reduces false acceptance \citep{zhou2026convincing}. Evidence-based editing, which post-edits only what the evidence contradicts, appears in RARR and Verify-and-Edit \citep{gao2023rarr,zhao2023verifyedit}. The qualification that matters for us is correlation: errors of different models are correlated and become more alike as models improve \citep{kim2025correlated,goel2025great}. A fresh derivation by the same backbone is therefore not independent of the preparer, and we measure the shared misses instead of assuming them away.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: RT3_SOURCE_VERIFY.md items 1-5, 18b, M1, M5, section 4 (A4); RT1_NOVELTY_KILL.md rows 6, 28; arXiv abstract page 2609.32835 (opened 2026-11-12)
+\section{Financial and agentic benchmarks}
+\label{sec:bench}
+
+FinancialAuditBench (FAB) consists of 90 tasks, completion and review, on six synthetic audit engagements generated from differentially private aggregate statistics of historical audits \citep{fab2026}. We therefore call the binders ``realistic synthetic audit binders'' and never ``real client workpapers''. The rubric of a task contains on average about ten scored checks, and the data, rubrics and code are public under the MIT licence. FinED-Bench evaluates error detection on more than 900 financial documents in nine scenarios \citep{he2026fined}; AUDITFLOW separates adaptive search from deterministic verification on structured filings \citep{wang2026auditflow}; FinAuditing covers taxonomy-structured multi-document auditing \citep{wang2026finauditing}. FinVerBench reports that nine of fourteen complete LLM runs produce 95 to 100\% false positives on clean statements \citep{panda2026finverbench}, a direct warning that a checker must be scored on what it wrongly rejects as well as on what it finds; VeriFin pairs verification with targeted repair and counts the correct claims it rejects \citep{hall2026verifin}. SpreadsheetBench tests workbook manipulation from instructions, not review of a pre-filled artifact \citep{ma2024spreadsheetbench}. An HCOMP 2026 paper certifies agent-made financial artifacts with provenance, expert adjudication and blind re-audit \citep{li2026audit}; we read it at abstract level only.
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: references.bib (lewis2020rag, singh2025agenticrag: arXiv abstract pages opened 2026-11-12); RT3 items 15b, 9; evidence/REDTEAM_2026-11-01/00_START_HERE.md section 5 (adjudicator receives the whole evidence index in one prompt); round1/panel_03_professor.md via 03_PANEL_INDEX.md
+\section{Agentic-RAG context}
+\label{sec:agentic}
+
+Retrieval-augmented generation couples a generator with retrieval from an external memory \citep{lewis2020rag}; agentic RAG embeds autonomous agents, with reflection, planning, tool use and multi-agent collaboration, in that pipeline \citep{singh2025agenticrag}. A review of a workpaper is an agentic retrieval problem in miniature: the evidence package is the corpus, a re-derivation retrieves the records that support a figure and computes from them, and the evidence checker decides whether a cited record supports a claim, which is the grounding problem studied for citation-based generation \citep{gao2023alce}. This is how the registered topic enters the thesis. Boundary: the current adjudicator receives the whole evidence index in one prompt, and the spike packs eight records per target, so we study grounding on small corpora and claim no new retrieval method; a Vietnamese regulation corpus, where retrieval must also respect effective dates, is only planned (RQ4-VN).
+
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: RT1_NOVELTY_KILL.md (collision ledger and verdict); RT3_SOURCE_VERIFY.md items 1, 2; evidence/REDTEAM_2026-11-01/plans/05_PLAN_v4.2_DELTA.md section 3
+\section{Closest work and the gap}
+\label{sec:gap}
+
+Table~\ref{tab:closest} lists the closest works, what we take from them, and what remains ours. The delta is deliberately narrow, because the novelty check concluded that no single paper covers the whole chain (agent-made workpaper, blind reconstruction, difference list, evidence-gated adjudication, selective repair, correction and corruption accounting) but that every link exists separately.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Closest work: what exists, what we reuse and cite, and what is our delta. Status of each source check is in the verified-in line of the corresponding entry of the bibliography.}
+\label{tab:closest}
+\begin{tabularx}{\textwidth}{@{}p{2.6cm} Y Y Y@{}}
+\toprule
+Work & What exists & What we reuse & Our delta \\
+\midrule
+FAB \citep{fab2026} & 90 completion and review tasks on six synthetic engagements; LLM-judge grading; aggregate scores before and after review; notes that some workpapers get worse & the tasks, the split, the official judge as a baseline & criterion-level fix, break and shared-miss accounting; human validation of the judge; exact answers from the generator \\
+Certified financial artifacts \citep{li2026audit} & audit certificates, provenance, expert adjudication, blind re-audit; a 400-case checker diagnostic (abstract level) & the closest prior work for the evidence checker & we transform and repair a workpaper, not only certify it \\
+Two-rate view \citep{reitich2026twoRate} & correction and corruption rates account exactly for net change; not finance & the arithmetic, with attribution & workpaper cells, human-confirmed labels, utility at fixed prevalence anchors \\
+VeriFin \citep{hall2026verifin} & verification with targeted repair; counts correct claims it rejects & false-reject accounting & preservation policy and comparison of review modes on workbooks \\
+Independent re-derivation \citep{dhuliawala2024cove,garza2023doubleentry,ron2026nversion} & draft-free verification, double entry with adjudication, N-version voting & the protocol shape & an empirical test on an existing workbook with a typed checker; claim limited to tested cells \\
+Self-correction \citep{huang2024selfcorrect,kamoi2024survey,tyen2024locate} & self-correction fails without external feedback; error location is the bottleneck & the detection versus correction split & financial workbooks; evidence as the external feedback; fix and break measured jointly \\
+Judge reliability \citep{zheng2023judge,panickssery2024selfpref,kapetanovic2026anchoring} & judge biases, self-preference, anchoring & the bias checklist & a registered gate on judge reliability with blind human labels and a second-family judge \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The gap statement separates four things that are often mixed. \emph{Verification} checks a claim against evidence and returns a verdict. \emph{Self-review} is the same model re-reading its own output with the draft visible. \emph{Evidence-grounded repair} changes an artifact only where evidence contradicts it. \emph{Model-based evaluation} scores outputs with another model. Existing work covers each of them in other domains. What we could not find is a criterion-level account of what review fixes, breaks and misses on agent-made, multi-document audit workpapers, together with a judge-free cell-level test of review, fresh re-derivation and their combination under one joint fix and break criterion. This is a statement about our search on 11 October 2026, not about the literature as a whole, and a benchmark team could publish the first half from public data. The thesis therefore presents Study~1 as a measurement contribution and keeps its novelty claim for the exact-answer environment and the joint test, both \stGated\ on the generator spike.
+\FloatBarrier

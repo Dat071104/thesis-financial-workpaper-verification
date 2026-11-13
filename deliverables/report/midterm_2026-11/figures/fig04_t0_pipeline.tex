@@ -1,0 +1,31 @@
+% DRAFT (AI-assisted, to be rewritten by the authors)
+% SOURCES: docs/plan/23_PREREG_V2_T0_2026-10-19.md sections 2-5 (design, frozen 2026-10-22); deliverables/team/THESIS_ROADMAP_2026-11-08.pdf section 4; docs/prompts/41_PROMPT_SONNET_MIDTERM_REPORT_LATEX.md section 2 (status and spend)
+\begin{figure}[htbp]
+\centering
+\resizebox{0.9\textwidth}{!}{%
+\begin{tikzpicture}[
+  wide/.style={box, text width=13.6cm}
+]
+  \node[wide, sCompleted] (REG) at (5,8.2) {\textbf{PREREG-T0 frozen 22 Oct 2026}: split DEV 8 / PILOT 15 / FINAL 22 (sealed); gates G1 and G2; backbone \texttt{gpt-6-luna}; caps \$26.40 (report and stop) and \$33.00 (hard)\\[1pt]\textbf{Completed}};
+  \node[box, sInProgress] (E1) at (0,5.4) {\textbf{E1 judge diagnostics}\\official judge \texttt{gpt-5.6-luna} on the 45 drafts (PRE-1) and 23 DEV and PILOT drafts (PRE-2); late pass B0-REJUDGE (judge noise floor)\\[1pt]\textbf{In progress}: B0-REJUDGE still running};
+  \node[box, sCompleted] (E2) at (5,5.4) {\textbf{E2 review versus FRESH}\\agent runs: standard Review (B1-NEW), FRESH, FRESH-s2; each output re-judged 3 times\\[1pt]\textbf{Completed}};
+  \node[box, sCompleted] (E1B) at (10,5.4) {\textbf{E1b replay}\\outputs of 10 published leaderboard models re-graded; shared misses\\[1pt]\textbf{Completed}};
+  \node[wide, sCompleted] (HUM) at (5,2.6) {\textbf{Human validation, two blind graders (SV1, SV2)}: CALIB 10 items, retake CALIB-R, Packet A (G1C, 30 items), Packet B (G2, 30 items $\times$ 3 views); independent labels hash-locked first, then only the disagreements reconciled\\[1pt]\textbf{Completed}};
+  \node[box, sPending] (G1) at (2.5,0) {\textbf{G1}: judge reliability\\passes only if (a), (b) and (c) hold; (c): agreement $\ge$ 24/30, CP bound $\ge$ 0.70\\[1pt]\textbf{Pending}};
+  \node[box, sPending] (G2) at (7.5,0) {\textbf{G2}: headroom\\two routes R-M and R-MR; GO only if all four conditions hold\\[1pt]\textbf{Pending}};
+  \node[wide, sPending] (REP) at (5,-2.9) {\textbf{T0 report and \texttt{T0\_DONE}}: gate verdicts, fix and break tables, shared misses, final costs; numbers appear in Chapter~\ref{ch:study1} only after this point\\[1pt]\textbf{Pending}};
+  % arrows (straight vertical connectors)
+  \draw[arr] (E1.north |- REG.south) -- (E1.north);
+  \draw[arr] (E2.north |- REG.south) -- (E2.north);
+  \draw[arr] (E1B.north |- REG.south) -- (E1B.north);
+  \draw[arr] (E1.south) -- (E1.south |- HUM.north);
+  \draw[arr] (E2.south) -- (E2.south |- HUM.north);
+  \draw[arr] (E1B.south) -- (E1B.south |- HUM.north);
+  \draw[arr] (G1.north |- HUM.south) -- (G1.north);
+  \draw[arr] (G2.north |- HUM.south) -- (G2.north);
+  \draw[arr] (G1.south) -- (G1.south |- REP.north);
+  \draw[arr] (G2.south) -- (G2.south |- REP.north);
+\end{tikzpicture}}
+\caption{The T0 measurement pipeline for Study 1 and its status on 12 November 2026. The stages are those of the frozen preregistration; colours give the status word of each stage. T0 as a whole is In progress: the late B0-REJUDGE unit and the final steps (S10 to S12) are still running, so the gates and the report are Pending. The main machine runs were reported finished on 6 November 2026 in the roadmap. The cost of each stage is shown in Figure~\ref{fig:spend}. Sources: PREREG-T0 sections 2 to 5, the roadmap of 8 November 2026 and the owner's status statement.}
+\label{fig:t0pipeline}
+\end{figure}

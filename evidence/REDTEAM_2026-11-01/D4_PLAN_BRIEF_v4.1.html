@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D4 Plan Brief v4.1</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 16mm 16mm;
+    @bottom-center { content: "D4 plan brief v4.1 · " counter(page) " / " counter(pages); font: 8pt "Segoe UI", sans-serif; color: #777; } }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10pt; line-height: 1.42; color: #1b1f24; margin: 0; background: #fff; }
+  h1 { font-size: 20pt; color: #1f4e79; margin: 0 0 2pt; }
+  h2 { font-size: 13pt; color: #1f4e79; margin: 14pt 0 5pt; padding-bottom: 2pt; border-bottom: 1.4pt solid #1f4e79; break-after: avoid; }
+  h3 { font-size: 10.6pt; color: #24323f; margin: 9pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 5pt; }
+  ul, ol { margin: 0 0 5pt; padding-left: 15pt; }
+  ul { list-style: none; padding-left: 13pt; }
+  ul > li { position: relative; margin-bottom: 2pt; }
+  ul > li::before { content: "•"; position: absolute; left: -10pt; color: #1f4e79; font-weight: 700; }
+  ol li { margin-bottom: 2pt; }
+  ol li::marker { color: #1f4e79; font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; margin: 3pt 0 8pt; font-size: 9pt; line-height: 1.32; }
+  tr { break-inside: avoid; }
+  th, td { border: 0.6pt solid #cfd6de; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #f2f5f8; font-weight: 600; }
+  td.n { text-align: right; white-space: nowrap; }
+  .sub { color: #5b6470; font-size: 10.5pt; margin-bottom: 8pt; }
+  .box { border: 0.8pt solid #cfd6de; background: #f2f5f8; padding: 6pt 9pt; margin: 5pt 0 8pt; break-inside: avoid; }
+  .green { background: #eef6f1; border-color: #b9dcc8; }
+  .warn { background: #fdf3ec; border-color: #efc9a9; }
+  .now { font-weight: 700; color: #9a3412; }
+  .done { color: #2e7d5b; font-weight: 600; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; }
+  .small { font-size: 8.6pt; color: #5b6470; }
+</style>
+</head>
+<body>
+
+<h1>D4 Plan Brief: where we are and what comes next</h1>
+<div class="sub"><b>Fix or Break?</b> Measuring when LLM review repairs or corrupts financial workpapers · Topic #4 · v4.1, 1 Nov 2026<br>
+Short version of the 19-page consolidated plan. AI-prepared advisory summary for SV1 and SV2; the students decide.</div>
+
+<div class="box green"><b>In one sentence.</b> When an AI re-checks a financial workpaper, it can <b>fix</b> mistakes or <b>break</b> correct work. We measure both on a public audit benchmark. We test causally <i>why</i> it happens (does seeing the draft first mislead the reviewer?). And we build checks, including one for Vietnamese regulations, that push the balance toward fixing.</div>
+
+<h2>1. Where we are now: T0 (hard cap $33)</h2>
+<p>T0 is the frozen, preregistered first measurement on FinancialAuditBench (FAB). A separate Claude session supervises it, and an AI executor (Grok) runs it.</p>
+<table>
+  <tr><th style="width:14%">Step</th><th>What it does</th><th style="width:22%">Status (log, 1 Nov 14:37)</th></tr>
+  <tr><td>S0–S2</td><td>Setup, toolchain, firewall check (no hidden answers visible to the AI)</td><td class="done">Done</td></tr>
+  <tr><td>S4 (E1)</td><td>Judge calibration: grade drafts repeatedly to check that the LLM judge is stable (gate <b>G1</b>). Second pass PRE-2.</td><td class="now">Running; paused on question Q010</td></tr>
+  <tr><td>S5 (E2)</td><td>Headroom: standard review vs independent re-derivation (FRESH) on the same tasks (gate <b>G2</b>)</td><td class="now">Waiting on question Q009</td></tr>
+  <tr><td>S7 (E1b)</td><td>Replay of 10 published FAB review models: who fixes what, who breaks what</td><td class="now">Running (95 replays done, $0)</td></tr>
+  <tr><td>Later</td><td>Your human labels (calibration 10 DEV items, then G1/G2 packets), verification, final T0 report</td><td>Not started</td></tr>
+</table>
+<p><b>Money:</b> <b>$1.31 spent</b> and <b>$23.70 reserved</b> (holds for planned calls) of the <b>$33</b> key. Measured judge cost is about $0.00084 per request, far below forecast, so T0 should finish well under the cap.</p>
+<p class="small">Questions Q009 and Q010 are for the T0 session to answer. This brief does not change T0.</p>
+
+<h2>2. The proposal in plain terms</h2>
+<table>
+  <tr><th style="width:17%">Item</th><th>Answer</th></tr>
+  <tr><td><b>Problem</b></td><td>An AI reviewer gets an audit workpaper made by another AI. It must fix wrong cells, <b>keep correct cells unchanged</b>, and escalate when evidence is missing. It never sees the answer key.</td></tr>
+  <tr><td><b>Input</b></td><td><b>W0</b> = draft workpaper (Excel) · <b>D</b> = evidence documents (bank statements, invoices, ledgers, contracts) · <b>P</b> = procedure</td></tr>
+  <tr><td><b>Output</b></td><td><b>W1</b> = reviewed workpaper · <b>F</b> = findings with evidence citations · <b>a</b> = REPAIR / ACCEPT / UNRESOLVED / ESCALATE</td></tr>
+  <tr><td><b>Our method (EIR)</b></td><td>
+    <ol>
+      <li>Re-derive the answer from the evidence <i>without looking at the draft</i>.</li>
+      <li>Compare with the draft.</li>
+      <li>Judge each disagreement blind, in both orders, with an evidence checker.</li>
+      <li>Repair only when the evidence supports it.</li>
+    </ol></td></tr>
+  <tr><td><b>Main metrics</b></td><td><b>Fix rate</b> (wrong → right) and <b>break rate</b> (right → wrong), plus errors that every system misses.</td></tr>
+</table>
+
+<h3>Datasets</h3>
+<table>
+  <tr><th style="width:20%">Dataset</th><th>What it is</th><th style="width:22%">Used for</th></tr>
+  <tr><td><b>FAB</b> (public, MIT, arXiv 2609.32835)</td><td>
+    <ul>
+      <li>45 review tasks on 6 synthetic audit binders (manufacturing and staffing companies).</li>
+      <li>533 grading criteria.</li>
+      <li>Drafts start at 28.9% fully correct; the best published reviewer reaches 62.2%.</li>
+      <li>Split by binder: DEV 8 / PILOT 15 / FINAL 22 tasks (sealed).</li>
+    </ul></td><td>Study 1 (T0)</td></tr>
+  <tr><td><b>FAB generator, our extension</b></td><td>FAB's generator builds a hidden "true ledger" for each company, then deletes it. We patch it to <b>keep</b> the ledger, so every derived number has an <b>exact answer key</b>, with unlimited new companies and no LLM judge needed.</td><td>Study 2, checker test, (optional) training data</td></tr>
+  <tr><td><b>Vietnamese regulation set (RQ4-VN), built by us</b></td><td>46 dated questions on Vietnam's accounting-regime change: Circular 200 → 99 (from FY2026), Circular 108/2026 (repeals equitization rules from 24 Jul 2026), Circular 133/46. Every answer key is tied to a specific clause, effective dates, company type and fiscal year.</td><td>RQ4 (regulation checking)</td></tr>
+</table>
+
+<h2>3. Research gap: old plan vs new plan</h2>
+<table>
+  <tr><th style="width:18%"></th><th style="width:38%">Old plan (19 Oct)</th><th>New plan v4.1</th></tr>
+  <tr><td><b>Gap claimed</b></td><td>"Nobody measured fix vs break on FAB, and EIR may beat standard review."</td><td>
+    <ol>
+      <li><b>Evaluation gap:</b> fix/break/miss of AI review on professional financial workpapers, with honest statistics.</li>
+      <li><b>Mechanism gap:</b> <i>does seeing a draft help or hurt the reviewer, and at what error rate does it flip?</i> Tested causally, with exact answers.</li>
+      <li><b>Control gap:</b> do evidence and regulation-date checks raise <i>correct, supported</i> answers, not just refusals? Includes Vietnam's 2026 regime change.</li>
+    </ol></td></tr>
+  <tr><td><b>Ground truth</b></td><td>LLM judge only</td><td>Exact answer keys (generator), human-checked labels, clause-level legal keys</td></tr>
+  <tr><td><b>Evidence type</b></td><td>Correlational comparisons</td><td>A randomized experiment (Study 2) plus judge-free checker tests</td></tr>
+  <tr><td><b>Vietnamese angle</b></td><td>None</td><td>Our own VN regulation dataset; VN number/date bugs fixed</td></tr>
+  <tr><td><b>Outside validation</b></td><td>None</td><td>2–3 practising auditors rate 40 cases</td></tr>
+  <tr><td><b>What is ours</b></td><td>Method on someone else's benchmark</td><td>The exact-gold environment, the visibility experiment, the VN dataset, checker v2, the human protocol, a reproducible package</td></tr>
+</table>
+<div class="box warn"><b>Not claimed as new:</b> "solve independently first" (CoVe, double data entry) and the fix/break formulas (Correction &amp; Corruption, 2604.18245). We cite them. Our novelty is the domain, the causal test, the exact-gold setup and the Vietnamese corpus.</div>
+
+<h2>4. The studies</h2>
+<table>
+  <tr><th style="width:17%">Study</th><th>Idea</th><th style="width:22%">Status</th></tr>
+  <tr><td><b>Study 1</b>: measure on FAB</td><td>Use T0 results to count fixes, breaks and shared misses. Humans confirm every "break". Unknowns are reported as unknown.</td><td>Committed (depends on T0)</td></tr>
+  <tr><td><b>Study 2</b>: does the draft mislead?</td><td>For each synthetic company, take one cell where a cheap AI preparer was <b>wrong</b> and one where it was <b>right</b>. A reviewer solves each cell twice: <b>without</b> the draft and <b>with</b> it. We get:
+    <ul>
+      <li><b>H</b> = accuracy lost when a wrong draft is shown;</li>
+      <li><b>B</b> = accuracy gained when a right draft is shown;</li>
+      <li><b>π* = B/(B+H)</b> = the error rate above which reviewers should <i>not</i> see drafts.</li>
+    </ul>
+    60 companies × 2 reviewers.</td><td>Gated: spike 22 Nov, GO/STOP 15 Dec</td></tr>
+  <tr><td><b>K4-D</b>: checker test</td><td>Our current checker accepts a citation if the label appears anywhere nearby (a bug). Checker v2 binds the exact field. Both are tested on tricky held-out cases: wrong account, wrong year, adjacent number.</td><td>Committed, $0</td></tr>
+  <tr><td><b>RQ4-VN</b>: regulation check</td><td>Same AI, same documents; only the checking policy differs. Self-critique (A2b) vs a <b>date/validity check</b> (A3): "is this clause in force for this company and fiscal year?" Score = correct <i>supported</i> answers; refusing everything does not win.</td><td>Committed; run 16–22 Dec</td></tr>
+</table>
+
+<h2>5. Training our own model</h2>
+<div class="box"><b>Recommendation: not in the thesis core; an optional, $0 pilot only if Study 2 succeeds and time allows.</b> The thesis grade depends on clear measurement and authorship, not on a trained model. Panels rated training "mostly a trap" for two non-coders before May.</div>
+<p>If you still want it, this is the version that is honest and cheap:</p>
+<table>
+  <tr><th style="width:18%">Item</th><th>Plan</th></tr>
+  <tr><td><b>What to train</b></td><td>A small <b>verifier</b>: given evidence and a draft cell, output SUPPORTED / WRONG (+ the corrected value).</td></tr>
+  <tr><td><b>Model</b></td><td>Open-weight, 1.5–7B (Qwen class), LoRA / QLoRA</td></tr>
+  <tr><td><b>Training data</b></td><td>Generated by our FAB-generator extension: inputs are evidence plus drafts from <b>open</b> models (DeepSeek / Qwen); labels are <b>exact gold</b> from the kept ledger. <b>No GPT or Claude outputs in the training data</b> (terms of service).</td></tr>
+  <tr><td><b>Hardware and cost</b></td><td>Kaggle free GPU (weekly quota, R), about $0. The local RTX 3050 4 GB fits only about 1.5B QLoRA.</td></tr>
+  <tr><td><b>When</b></td><td>After 20 Jan, only if Study 2 passed and the hours rule passed. At most about 10 days. Report as an appendix pilot or as the <b>master's research proposal</b>.</td></tr>
+  <tr><td><b>Claim</b></td><td>"A small open verifier trained on exact-gold synthetic data reaches X on held-out companies." No claim of beating frontier models.</td></tr>
+</table>
+
+<h2>6. Money (new cash ≤ $100, on top of the $33 T0 key)</h2>
+<table>
+  <tr><th>Line</th><th class="n">Max</th><th class="n">Expected</th><th>Note</th></tr>
+  <tr><td>Study 1 extra judge checks</td><td class="n">$8</td><td class="n">$2–6</td><td>Second-family judge</td></tr>
+  <tr><td>Study 2 (only if GO)</td><td class="n">$40</td><td class="n">$3–12</td><td>About 2,240 cheap calls; stop new spending at $32</td></tr>
+  <tr><td>RQ4-VN</td><td class="n">$10</td><td class="n">$3–8</td><td></td></tr>
+  <tr><td><b>Builder VM: Vietnamese provider (your choice)</b></td><td class="n">$30</td><td class="n">$10–30</td><td>Prepaid, fixed monthly price. See the rules below.</td></tr>
+  <tr><td>Training pilot</td><td class="n">$0</td><td class="n">$0</td><td>Kaggle free GPU</td></tr>
+  <tr><td>Reserve</td><td class="n">$12</td><td class="n">$0</td><td>Only by written decision</td></tr>
+  <tr><td><b>Total</b></td><td class="n"><b>$100</b></td><td class="n"><b>≈ $20–60</b></td><td>Single ledger; no key rotation or multiple accounts</td></tr>
+</table>
+<p><b>Rules for the VM (fine to rent in Vietnam):</b></p>
+<ul>
+  <li><b>Specs:</b> about 8 vCPU / 16–32 GB RAM, Linux, prepaid.</li>
+  <li><b>Data:</b> synthetic and DEV data only.</li>
+  <li><b>Secrets:</b> <b>no T0 keys</b>, no sealed FINAL data, no rubrics.</li>
+  <li><b>Access:</b> SSH key login; snapshot before each builder session.</li>
+</ul>
+
+<h2>7. What happens next</h2>
+<table>
+  <tr><th style="width:17%">When</th><th>Action</th><th style="width:14%">Who</th></tr>
+  <tr><td><b>This week (by 5 Nov)</b></td><td>
+    <ul>
+      <li>Read the plan.</li>
+      <li>Write the <b>D1 record</b> (agree / object point by point, in your words).</li>
+      <li>Write the AI-role disclosure.</li>
+      <li>Ask the faculty for its AI rule.</li>
+      <li>Rent the VM.</li>
+    </ul></td><td>SV1 + SV2</td></tr>
+  <tr><td>By 8 Nov</td><td>Meet the professor; send progress report #1; start logging hours and writing</td><td>both</td></tr>
+  <tr><td>By 13 Nov</td><td>Register the Study 1 addendum; start the Study 2 spike (generator patch); start collecting VN sources; contact auditors</td><td>SV1 / SV2 + builder</td></tr>
+  <tr><td><b>~19 Nov</b></td><td><b>Midterm:</b> problem, T0 status, Study 1 spec, Study 2 design, VN corpus skeleton, bugs found, roles, risks</td><td>both</td></tr>
+  <tr><td>22 Nov</td><td>Spike report: does the exact-gold setup work, and are there enough natural errors?</td><td>builder → SV1</td></tr>
+  <tr><td>28 Nov–13 Dec</td><td>Auditor sessions; witnessed rerun (5 Dec); VN corpus freeze (30 Nov)</td><td>both</td></tr>
+  <tr><td><b>15 Dec</b></td><td><b>Study 2 GO/STOP</b>: needs ≥ 11 h/week each, ≥ 25 pages drafted, RQ4 frozen</td><td>SV1</td></tr>
+  <tr><td>16–22 Dec</td><td>Run RQ4-VN</td><td>SV2</td></tr>
+  <tr><td>20 Jan</td><td>Study 2 results (or checker-only result); training pilot decision</td><td>SV1</td></tr>
+  <tr><td>Feb–Apr</td><td>Write: scope freeze 15 Feb, full draft 5 Apr (90–110 pages, English, written by you)</td><td>both</td></tr>
+  <tr><td>May 2027</td><td>Submit and defend</td><td>both</td></tr>
+</table>
+
+<div class="box warn"><b>Three things decide the grade more than money:</b>
+<ol>
+  <li>You can explain every decision and number yourselves (authorship).</li>
+  <li>Outside humans check the work (professor, auditors).</li>
+  <li>Results are reported honestly, including nulls.</li>
+</ol>
+The full detail is in <code>D4_ADVANCED_PLAN_v4.1_CONSOLIDATED.pdf</code>.</div>
+
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thesis Roadmap</title>
+<style>
+@page { size: A4; margin: 15mm 15mm 16mm; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1b1f24; margin: 0; background: #fff; }
+h1 { font-size: 21pt; color: #1f4e79; margin: 0 0 2pt; }
+h2 { font-size: 13.5pt; color: #1f4e79; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 1.4pt solid #1f4e79; break-after: avoid; }
+h3 { font-size: 11pt; color: #24323f; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0 9pt; font-size: 9.2pt; line-height: 1.35; }
+tr { break-inside: avoid; }
+th, td { border: 0.6pt solid #cfd6de; padding: 3.5pt 5pt; vertical-align: top; text-align: left; }
+th { background: #eef2f6; font-weight: 600; }
+.sub { color: #5b6470; font-size: 10.5pt; margin-bottom: 10pt; }
+.box { border: 0.8pt solid #cfd6de; background: #f4f6f9; padding: 7pt 10pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.green { background: #eef6f1; border-color: #9fd0b4; }
+.warn { background: #fdf3ec; border-color: #efc9a9; }
+.here { background: #fff8d6; border: 1.6pt solid #d4a600; }
+.tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 0 5pt; border-radius: 3pt; border: 0.7pt solid; white-space: nowrap; }
+.done { color: #1e7a45; } .now { color: #9a6b00; background: #fff3c4; } .next { color: #1f4e79; } .later { color: #6b7380; } .check { color: #a33c1a; }
+.small { font-size: 8.6pt; color: #5b6470; }
+code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f1f3f5; padding: 0 2pt; }
+.flow { display: flex; gap: 4pt; margin: 6pt 0 10pt; }
+.flow div { flex: 1; border: 0.8pt solid #cfd6de; border-radius: 4pt; padding: 5pt; font-size: 8.4pt; text-align: center; background: #f7f9fb; }
+.flow div b { display: block; font-size: 9pt; color: #1f4e79; }
+.flow .cur { background: #fff3c4; border: 1.6pt solid #d4a600; }
+.flow .ok { background: #e7f4ec; border-color: #9fd0b4; }
+.pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Thesis Roadmap</h1>
+<div class="sub"><b>Fix or Break?</b> Measuring when LLM review repairs or corrupts financial workpapers, and which verification controls decide it.<br>
+Plain-language summary of master plan v4.2 (frozen 1 Nov 2026), with the current position. Prepared 8 Nov 2026 for the two students (the owner and Pai); <b>updated 10 Nov 2026</b> with four added safeguards and the Study 3 design note. Sources: <code>evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.pdf</code> and <code>plans/06</code>, <code>plans/07</code> in the same folder. The plan version is still v4.2.</div>
+
+<div class="box here">
+<b>WHERE WE ARE NOW (10 Nov 2026): Step 2, human grading, with Step 3 starting in parallel.</b><br>
+All machine work for the first study is finished (about $16 of the $33 budget used; no paid call open). The Study 1 results wait for the two of us to grade by hand.<br>
+The generator test (Step 3) no longer waits for the grading. It costs nothing, touches no Study 1 file, and decides whether Studies 2, 2b and 3 can exist at all, so it starts now.<br>
+<b>Your job now:</b> both graders grade the calibration packet (10 items), then the two main packets (30 + 30 items). Details in Part 4 and in the separate grading guide. The owner also starts the generator test with the ready prompt (Part 3, Step 3).
+</div>
+
+<div class="flow">
+  <div class="ok"><b>Step 1</b>Plan adopted, supervisor</div>
+  <div class="cur"><b>Step 2 &#9664; NOW</b>Study 1: machine done, human grading</div>
+  <div class="cur"><b>Step 3 &#9664; IN PARALLEL</b>Generator test</div>
+  <div><b>Step 4</b>Vietnamese regulation study</div>
+  <div><b>Step 5</b>Studies 2 and 2b</div>
+  <div><b>Step 6</b>Train our own verifier</div>
+  <div><b>Step 7</b>Write and defend</div>
+</div>
+
+<h2>1. The final picture: what the thesis will show</h2>
+
+<h3>The thesis in three sentences</h3>
+<ol>
+<li>When an AI re-checks a financial workpaper, it can <b>fix</b> errors or <b>break</b> correct work. We measure both.</li>
+<li>We test, with cause and effect, whether showing the draft to the AI reviewer helps or harms, and whether <b>our method, EIR</b>, beats standard review.</li>
+<li>We extend the checking to <b>Vietnamese accounting regulations</b>, and train a <b>small open-source verifier</b> that can run inside an audit firm.</li>
+</ol>
+
+<h3>The problem, in simple terms</h3>
+<table>
+<tr><th style="width:22%">Part</th><th>What it is</th></tr>
+<tr><td><b>Input</b></td><td>A draft workpaper (an Excel file an AI or a person prepared), the evidence (statements, invoices, ledgers, contracts) and the audit procedure to follow.</td></tr>
+<tr><td><b>Output</b></td><td>A reviewed workpaper, a list of findings with evidence citations, and one decision per item: <b>repair</b>, <b>accept</b>, <b>unresolved</b> or <b>escalate</b> to a human.</td></tr>
+<tr><td><b>Rule</b></td><td>The reviewer never sees the marking scheme or the right answers.</td></tr>
+<tr><td><b>What we count</b></td><td><b>Fix rate</b> (wrong became right), <b>break rate</b> (right became wrong), <b>shared misses</b> (errors every model misses), unresolved rate, and cost.</td></tr>
+</table>
+
+<h3>Our method: EIR (Evidence-First Independent Reperformance)</h3>
+<ol>
+<li><b>Derive first:</b> work out the answer from the evidence, <i>without</i> looking at the draft.</li>
+<li><b>Compare:</b> line up the fresh answer with the draft and find the differences.</li>
+<li><b>Judge fairly:</b> decide each difference in a blind A/B comparison, both orders, plus an automatic evidence checker.</li>
+<li><b>Repair only with proof:</b> change the draft only where the evidence supports the change. Otherwise keep it.</li>
+</ol>
+
+<h3>Research questions</h3>
+<p class="small">Only RQ4 carries this number in the plan; the other numbers are given here for readability. "Core" parts are what the thesis needs; "gated" parts open only if an earlier test passes.</p>
+<table>
+<tr><th style="width:8%">RQ</th><th style="width:33%">Question</th><th style="width:17%">Study</th><th style="width:22%">How it is answered</th><th>Status</th></tr>
+<tr><td><b>RQ1</b></td><td>How often does AI review fix errors, break correct work, or miss the same errors as other models, on real professional financial workpapers?</td><td>Study 1 (public benchmark FAB, 45 tasks)</td><td>LLM judge, checked by our human labels</td><td><span class="tag core now">CORE &middot; NOW</span> machine work done; grading in progress</td></tr>
+<tr><td><b>RQ2</b></td><td>Does showing the draft to the reviewer <b>harm</b> (copying its mistakes) or <b>help</b> (catching more)? When should a reviewer see the draft?</td><td>Study 2 (our exact-answer data)</td><td>Same targets solved with the draft hidden vs visible; exact answers, no judge. A small trial run first checks that the reviewers are neither always right nor always wrong</td><td><span class="tag later">GATED</span> opens on 15 Dec if the generator test passes</td></tr>
+<tr><td><b>RQ3</b></td><td>Does our method EIR fix more and break less than standard review and fresh re-derivation, and which part of it matters?</td><td>Study 2b</td><td>Review vs fresh vs EIR vs EIR without the checker vs "accept everything", on the same targets. Fix and break are judged together</td><td><span class="tag later">GATED</span> same gate as Study 2</td></tr>
+<tr><td><b>RQ4</b></td><td>Does a check of <i>which rule applies on which date</i> make AI answers on Vietnamese regulations more reliable?</td><td>Vietnamese regulation study</td><td>46 hand-keyed dated cases (TT200 &rarr; TT99, TT108/2026, TT133); same model and same information for both arms</td><td><span class="tag next">CORE</span> source collection can start now, in parallel with grading</td></tr>
+<tr><td><b>RQ5</b></td><td>Can a small open model trained on our exact-answer data cut its break rate and approach a frontier reviewer?</td><td>Study 3</td><td>Fine-tune a 1.7B then an 8&ndash;9B open model on exact answers; test on unseen binders, an unseen formula family and an unseen draft-writing model (Part 5)</td><td><span class="tag later">GATED</span> data building can start once the generator test passes; the main training run waits until the core studies are secured</td></tr>
+<tr><td>Support</td><td>Does our improved evidence checker reduce false support without rejecting genuine support?</td><td>Checker test</td><td>Held-out decoy suite (wrong account, period, column, number)</td><td><span class="tag next">CORE</span></td></tr>
+</table>
+
+<h3>What we will contribute</h3>
+<table>
+<tr><th style="width:30%">Contribution</th><th>Why it is ours</th><th style="width:12%">Strength</th></tr>
+<tr><td>Fix/break measurement on FAB (Study 1)</td><td>A new measurement of AI-made financial workpapers; valid whether EIR wins or loses</td><td>Foundation</td></tr>
+<tr><td>Exact-answer environment</td><td>We turn a judge-graded benchmark into one with exact answers and unlimited new data</td><td>Strong</td></tr>
+<tr><td>Show-or-hide-the-draft experiment (Study 2)</td><td>A cause-and-effect answer to "when should a reviewer see the draft?"</td><td>Strongest</td></tr>
+<tr><td>EIR tested with exact answers (Study 2b)</td><td>Our method, tested without a judge, with parts removed one at a time</td><td>Strong</td></tr>
+<tr><td>Small on-premise verifier (Study 3)</td><td>A trained model on our own data; audit firms often cannot send client data to outside APIs</td><td>Upside</td></tr>
+<tr><td>Vietnamese regulation datasets</td><td>To our knowledge, the first clause-level corpus on the 2026 Vietnamese regime change</td><td>Supporting</td></tr>
+<tr><td>Improved evidence checker; auditor panel; reproducibility</td><td>A defect found and fixed; human credibility; anyone can regenerate the numbers</td><td>Supporting</td></tr>
+</table>
+
+<div class="box warn"><b>What we will NOT claim.</b> A general corruption rate for all AI; real audit quality; that EIR beats review on whole audit workpapers (Study 2b supports a claim about the <b>tested cells only</b>); that our small model beats, or is close to, frontier models in general ("close to frontier" is only ever claimed for the defined review task, Part 5). Ideas we reuse and cite, not claim: independent re-derivation, the fix/break arithmetic, evidence-based editing.</div>
+
+<div class="box green"><b>Three safeguards frozen with the plan.</b>
+<ol style="margin-bottom:0">
+<li><b>Judge-free only where earned.</b> Only Studies 2, 2b and 3 use exact answers without a judge, and only after the generator test passes. Study 1 stays judge-graded, checked by humans.</li>
+<li><b>Cell-level claim for EIR.</b> Study 2b supports "EIR beats the baselines on the tested targets", not "on whole workpapers".</li>
+<li><b>No overfitting in Study 3.</b> Split train/test by binder and template family before training; count binders, not just cells; check that cited evidence really supports each answer; report unseen binders, an unseen template family and transfer to FAB separately.</li>
+</ol></div>
+
+<div class="box green"><b>Four safeguards added on 10 Nov</b> (details in <code>plans/06</code>).
+<ol start="4" style="margin-bottom:0">
+<li><b>The generator test runs now, with its pass/fail rules written first.</b> Its four possible outcomes and what each one means for the thesis are fixed before it starts. If it fails, the thesis keeps Study 1, the checker test and the Vietnamese study, with smaller claims, and we take that reduced scope to the supervisor.</li>
+<li><b>Study 2 checks for room to move before the real run.</b> On 10 trial binders we check that each reviewer, working without the draft, is right between about half and nine-tenths of the time. We never pick a reviewer because it shows a big effect. If every strong reviewer is nearly always right, that is reported as the finding.</li>
+<li><b>Study 2b judges fixing and breaking together.</b> A reviewer that changes nothing breaks nothing, so "breaks less" alone proves little. We add an "accept everything" baseline and compare methods on fix rate and break rate jointly, at two fixed assumptions about how many draft cells are wrong.</li>
+<li><b>The Study 1 follow-up plan states honestly who had seen what.</b> It is frozen before the round-2 labels are handed in, with a statement of which results each of us had already seen. Anything designed after seeing results is labelled exploratory.</li>
+</ol></div>
+
+<h2>2. The data</h2>
+<table>
+<tr><th style="width:24%">Dataset</th><th>What it holds</th><th style="width:24%">Used in</th></tr>
+<tr><td><b>FAB</b> (public, MIT licence)</td><td>45 review tasks, 6 binders, 533 criteria. Split: 8 development, 15 pilot, 22 sealed final tasks</td><td>Study 1; transfer test for Study 3</td></tr>
+<tr><td><b>Exact-answer binders</b> (ours)</td><td>FAB's generator, patched so it keeps its hidden "true ledger". Every derived cell has an exact answer. A solvability check is a hard gate</td><td>Studies 2, 2b, 3; checker test</td></tr>
+<tr><td><b>Checker suite</b> (ours)</td><td>Decoys (wrong account, period, column, nearby number) and genuine support</td><td>Checker test</td></tr>
+<tr><td><b>Vietnamese test set</b> (ours, hand-keyed)</td><td>46 dated cases; answer keys written by one student and checked by the other; test only, never trained on</td><td>RQ4</td></tr>
+<tr><td><b>Vietnamese training set</b> (ours, generated)</td><td>Questions generated from the same clause records; labels computed, not written by an AI</td><td><b>Not built for now</b> (10 Nov): Study 3 has no Vietnamese training (Part 5)</td></tr>
+<tr><td><b>Auditor packets</b></td><td>40 blinded cases (32 judgement + 8 controls) for 2&ndash;3 practising auditors</td><td>External validation</td></tr>
+</table>
+
+<h2>3. All steps, in order</h2>
+
+<table>
+<tr><th style="width:9%">Step</th><th style="width:31%">What happens</th><th style="width:20%">Who</th><th style="width:22%">Gate to the next step</th><th>Status / date</th></tr>
+<tr><td><b>Step 1</b></td><td>Students read and adopt the plan in writing; write the AI-use disclosure; check the faculty AI rule; meet the supervisor; first progress report</td><td>Owner and Pai</td><td>Supervisor accepts the minimum scope; defence date known (May or March)</td><td><span class="tag check">OWNER TO CONFIRM</span> plan said 2&ndash;8 Nov; must be done before the midterm (~19 Nov)</td></tr>
+<tr style="background:#fffbe8"><td><b>Step 2</b></td><td><b>Study 1 measurement</b> on FAB: (a) check the AI judge against humans; (b) replay 10 published models and find errors they all miss; (c) compare standard review against fresh re-derivation. Then human grading, then the report</td><td>Executor (machine part), <b>owner and Pai (grading)</b>, Claude (ruling)</td><td>Study 1 report; the judge is trusted or not</td><td><span class="tag done">MACHINE DONE</span> 6 Nov<br><span class="tag now">GRADING NOW</span></td></tr>
+<tr><td><b>Step 3</b></td><td><b>Generator test</b>: patch the FAB generator to keep its true ledger; build exact-answer templates; check solvability; build checker suites; measure generation time and the size of the evidence packs. $0, no AI model called, own work folder, synthetic data only. Prompt: <code>docs/prompts/37</code>. <b>Afterwards</b>, a small paid trial (about $1&ndash;3, owner's GO) measures how often the draft-writing models make errors</td><td>Builder agent (Opus); Claude reviews</td><td>Outcome PASS or NARROW (valid exact answers), then at least 40 usable targets projected from the paid trial</td><td><span class="tag now">START NOW</span> in parallel with grading; report by 22 Nov</td></tr>
+<tr><td><b>Step 4</b></td><td><b>Vietnamese regulation study</b>: build clause validity records; hand-write and freeze the 46 test keys; run the comparison</td><td>Pai leads keys; owner checks</td><td>Keys checked and frozen before the test run</td><td>Corpus freeze 30 Nov; question freeze 12 Dec; run 16&ndash;22 Dec</td></tr>
+<tr><td><b>Step 5</b></td><td><b>Studies 2 and 2b</b> (show vs hide the draft; EIR vs review): trial run on 10 binders to check room to move, freeze, then the real run; checker test on held-out cases; auditor sessions</td><td>Executor runs; students analyse</td><td>Analysis done</td><td>GO/STOP 15 Dec; analysis by 20 Jan</td></tr>
+<tr><td><b>Step 6a</b></td><td><b>Study 3, preparation</b>: freeze the Study 3 rules; build training data; test the pipeline on a 1.7B model on the local machine; run the shortcut checks. $0</td><td>Builder agent; students check</td><td>Generator test passed; Study 3 rules frozen</td><td>Can start right after Step 3; does not wait for Step 5</td></tr>
+<tr><td><b>Step 6b</b></td><td><b>Study 3, main run</b>: fine-tune the 8&ndash;9B model &rarr; optional teacher and reinforcement stages &rarr; held-out tests against the base model and a frontier reviewer</td><td>Students, with GPU time</td><td>At least 2,000 labelled cells; core studies secured</td><td>Gated. <span class="tag check">OWNER TO CONFIRM</span> with the supervisor whether a trained model is required (see cut order)</td></tr>
+<tr><td><b>Step 7</b></td><td><b>Write the thesis</b> in English (90&ndash;110 pages + appendices); witnessed rerun; defence</td><td>Owner and Pai</td><td>&mdash;</td><td>Scope freeze 15 Feb; chapters 15 Mar; full draft 5 Apr; freeze 15 Apr; defence May</td></tr>
+</table>
+
+<p class="small">If the defence is in <b>March</b>, the plan has a shortened timeline: Study 2 GO/STOP moves to 1 Dec, scope freeze to 10 Jan, full draft to 10 Feb.</p>
+
+<h3>If something fails, cut in this order</h3>
+<ol>
+<li>The optional reinforcement stage of Study 3</li>
+<li>The Vietnamese variant of Study 3 (already set aside on 10 Nov)</li>
+<li>Study 3 as a whole (it becomes a master's proposal)</li>
+<li>Study 2 extra diagnostics</li>
+<li>Studies 2 and 2b (keep the checker test)</li>
+</ol>
+<div class="box warn"><b>Open question for the supervisor.</b> The owner reported on 10 Nov that the supervisor wants a trained model, built with a teacher model. If a trained model is <b>required</b>, item 3 above no longer holds: the minimum of Study 3 (base model vs model trained on exact answers) becomes committed work. If a teacher&ndash;student method is required, the two teacher arms in Part 5 become official. Please confirm the supervisor's exact wording.</div>
+<p><b>Never cut:</b> valid exact answers, independent answer keys, honest labels, and the students' own writing and understanding.</p>
+
+<h2>4. Step 2 in detail: the Study 1 measurement</h2>
+
+<h3>What the machines did (finished 6 Nov)</h3>
+<table>
+<tr><th style="width:28%">Part</th><th>What it does</th><th style="width:20%">State</th></tr>
+<tr><td>Judge check</td><td>The AI judge (gpt-5.6-luna) graded workpapers twice, so we can see whether it agrees with itself and with the published FAB numbers</td><td><span class="tag done">DONE</span> waits for human check</td></tr>
+<tr><td>Replay of 10 published models</td><td>Re-grades the outputs of 10 models from the FAB leaderboard to find errors that all of them miss</td><td><span class="tag done">DONE</span></td></tr>
+<tr><td>Review vs fresh re-derivation</td><td>Standard AI review of drafts against EIR's "derive first" step; produces Version 1 and Version 2 of each workpaper</td><td><span class="tag done">DONE</span> waits for human check</td></tr>
+<tr><td>Money</td><td>About $16.07 of the $33 key used; no paid call open</td><td>Under budget</td></tr>
+</table>
+
+<h3>What the humans must do now, and why</h3>
+<table>
+<tr><th style="width:16%">Packet</th><th style="width:11%">Folder</th><th style="width:10%">Items</th><th style="width:10%">Labels per grader</th><th>What it answers</th></tr>
+<tr><td><b>Calibration</b></td><td><code>CALIB</code></td><td>10</td><td>10</td><td>Are you a reliable grader? You need at least 8/10 to continue; one retake of 10 new items is allowed. A grader who fails twice is blocked, and then the study cannot pass, because two graders are required.</td></tr>
+<tr><td><b>Packet A</b></td><td><code>G1C</code></td><td>30</td><td>30</td><td><b>Can we trust the AI judge?</b> The judge passes if it agrees with the humans on at least 24 of 30 items.</td></tr>
+<tr><td><b>Packet B</b></td><td><code>G2</code></td><td>30</td><td>90 (3 versions each)</td><td><b>Did the reviews really fix or break work?</b> Humans confirm the changes between the draft (W0) and the two reviewed versions.</td></tr>
+<tr><td colspan="3"><b>Total per grader</b></td><td><b>130</b></td><td>Estimated 5&ndash;9 hours each, in several sittings</td></tr>
+</table>
+
+<div class="box warn"><b>Who grades what: both graders grade everything.</b> The plan requires two independent, blind labels on every item, so the work cannot be split. The study measures the agreement between the two of you (Cohen's kappa) and resolves disagreements afterwards. If we split the items, every item would have one label, and the human checks could not pass.<br>
+The owner uses the files marked <code>SV1</code>; Pai uses the files marked <code>SV2</code>.</div>
+
+<h3>Grading sequence</h3>
+<table>
+<tr><th style="width:9%">Stage</th><th>What</th><th style="width:22%">Who</th><th style="width:16%">Status</th></tr>
+<tr><td>2.1</td><td>Owner uploads Pai's calibration package to Google Drive (private share)</td><td>Owner</td><td><span class="tag now">NOW</span></td></tr>
+<tr><td>2.2</td><td>Both grade the 10 calibration items alone</td><td>Owner and Pai, separately</td><td><span class="tag now">NOW</span></td></tr>
+<tr><td>2.3</td><td>Pai sends the label file back; owner puts both files in <code>HUMAN\IN\</code>, creates <code>LABELS_READY.flag</code>, opens the executor and types <code>LABELS READY</code>. The executor is not watching any more, so it will not notice the flag on its own</td><td>Owner</td><td>after 2.2</td></tr>
+<tr><td>2.4</td><td>Executor scores calibration (8/10 or more passes)</td><td>Executor</td><td>after 2.3</td></tr>
+<tr><td>2.5</td><td>Each grader who passed receives Packets A and B; grades A, then B in a separate sitting</td><td>Owner and Pai, separately</td><td>after 2.4</td></tr>
+<tr><td>2.6</td><td>Hand in round 2 the same way; executor computes the checks, verifies everything, writes the report and <code>T0_DONE</code></td><td>Owner, then executor</td><td>after 2.5</td></tr>
+<tr><td>2.6a</td><td>Claude drafts and freezes the Study 1 follow-up analysis plan, with a statement of who had seen which results. This must happen <b>before</b> the round-2 hand-in in 2.6</td><td>Claude; owner states what they have seen</td><td>during 2.5</td></tr>
+<tr><td>2.7</td><td>Claude issues the ruling and writes the progress report for the supervisor</td><td>Claude</td><td>after 2.6</td></tr>
+</table>
+
+<h3>Golden rules for grading</h3>
+<ol>
+<li><b>Only humans grade.</b> No AI may grade, suggest a label or check your answer. We are testing an AI judge against humans; AI labels would make that circular, and labels written by AI under our names would be fabricated data.</li>
+<li><b>Grade alone.</b> No discussion of items until the study is finished.</li>
+<li><b>Never open an answer key</b> (the <code>_key</code> folder) and never open result files.</li>
+<li><b>Grade from <code>ITEMS.html</code> only.</b> Both graders then see the same information.</li>
+<li><b>When in doubt, UNSURE.</b> A guess is worse than UNSURE.</li>
+<li><b>Labels are final</b> once handed in; only a format error can be fixed, once.</li>
+<li><b>Edit the CSV in Notepad or VS Code, not Excel</b> (Excel on a Vietnamese Windows may save with <code>;</code> and break the format).</li>
+</ol>
+
+<h2 class="pb">5. Study 3 in detail: training our own verifier</h2>
+<p class="small">From the design note of 10 Nov (<code>plans/07</code>). It is a design, not yet a frozen registration. Study 3 is the only part of the thesis where we train a model; every other study uses API models, rules and human checks.</p>
+
+<h3>The question</h3>
+<p>Can a small open model learn to <b>fix when the evidence supports it, keep what is correct, and abstain when the evidence is not enough</b>, better than the same model untrained, and how close does it get to a frontier reviewer on this task?</p>
+
+<h3>What one training example looks like</h3>
+<table>
+<tr><th style="width:18%">Part</th><th>Content</th></tr>
+<tr><td>Input</td><td>The task, the evidence records, and the draft value (for example: draft closing balance 125,000)</td></tr>
+<tr><td>Target</td><td>A verdict (<b>supported</b>, <b>wrong</b> or <b>unresolved</b>), the corrected value (120,000), and the evidence records that prove it</td></tr>
+<tr><td>Where the target comes from</td><td>The generator's hidden true ledger. <b>Never from an AI model.</b> This is why the teacher model cannot replace the answer key: we already have exact answers for free</td></tr>
+<tr><td>Three kinds of example</td><td>Wrong drafts, correct drafts, and cases where the evidence is not enough. Without the last two the model learns to "correct" everything</td></tr>
+</table>
+
+<h3>What we train and compare</h3>
+<table>
+<tr><th style="width:17%">Arm</th><th style="width:30%">Trained on</th><th>Why</th><th style="width:16%">Priority</th></tr>
+<tr><td><b>Base</b></td><td>Nothing</td><td>What the model can already do</td><td>Required</td></tr>
+<tr><td><b>Gold-trained</b></td><td>Exact answers from the generator</td><td>The main result of Study 3</td><td>Required</td></tr>
+<tr><td>Teacher, unfiltered</td><td>A teacher model's answers as they come</td><td>Shows how much of the teacher's mistakes the student copies</td><td>Only if the supervisor requires teacher&ndash;student</td></tr>
+<tr><td>Teacher, verified</td><td>Teacher explanations kept only when the answer, the cited evidence and the arithmetic all check out</td><td>Shows whether verified explanations add anything over exact answers</td><td>Only if the supervisor requires teacher&ndash;student</td></tr>
+</table>
+<p class="small">Reference rows without training: "accept everything", a frontier reviewer, EIR, and the teacher itself. Cases the teacher gets wrong are not thrown away (they are the hardest ones); they are kept with the exact answer.</p>
+
+<h3>Models and permissions</h3>
+<ul>
+<li><b>Student:</b> Qwen3-1.7B for the local pipeline test; Qwen3-8B or Qwen3.5-9B for the main run (both Apache-2.0 on the official model cards). The choice is made on validation data only.</li>
+<li><b>Teacher and draft writers:</b> open models only (DeepSeek, Qwen). DeepSeek's platform terms allow using its API outputs to train other models; we save a dated copy of those terms.</li>
+<li><b>No GPT or Claude output in any training data.</b> Frontier API models are used for evaluation only.</li>
+<li>A teacher does not make training faster. Training time depends on the model size and the amount of text.</li>
+</ul>
+
+<h3>How we test, and what each test lets us say</h3>
+<table>
+<tr><th style="width:34%">Test</th><th>What it shows</th><th style="width:26%">Allowed claim</th></tr>
+<tr><td>New binders, formula families seen in training</td><td>Works on new companies</td><td>Synthetic, same kind of task</td></tr>
+<tr><td>A formula family never seen in training</td><td>Did not just memorise the formulas</td><td>Synthetic, new structure</td></tr>
+<tr><td>Drafts written by a model never seen in training</td><td>Did not just learn one model's typical mistakes</td><td>Synthetic, new draft writer</td></tr>
+<tr><td>FAB development tasks (8)</td><td>A first look at the original benchmark</td><td>Exploratory only; too few for a general claim</td></tr>
+</table>
+<p><b>Shortcut checks:</b> a model that sees only the draft, without evidence; the same evidence with a swapped draft value; the evidence of a different case. These show whether the model reads the evidence or guesses from the draft.</p>
+
+<div class="box"><b>"Close to frontier": how it is decided (proposal).</b> On the hardest synthetic test, the trained model must reach at least 90% of the frontier reviewer's rate of correct, evidence-supported answers, and must not break more than a margin fixed in advance (proposed: 5 percentage points). We always show the gap and its uncertainty; if the uncertainty is too wide, the answer is "inconclusive". The easy test is not used for this claim, because both models may be near 100% there. A clear gain over the base model without more breaking is a valid result even if this target is missed.</div>
+
+<p><b>No Vietnamese training.</b> With the validity records in view, the Vietnamese task is a date comparison that a simple rule already solves. The Vietnamese test set stays the test of RQ4; the trained model may be run on it only as a side check.</p>
+
+<h2>6. Money</h2>
+<table>
+<tr><th>Item</th><th style="width:16%">Maximum</th><th style="width:16%">Expected</th></tr>
+<tr><td>Study 1 machine run (already spent from the $33 key)</td><td>$33</td><td>$16.07 used</td></tr>
+<tr><td>Study 1 extra judge checks</td><td>$8</td><td>$2&ndash;6</td></tr>
+<tr><td>Studies 2 and 2b (about 2,700 cheap calls; includes the $1&ndash;3 draft-writer trial after Step 3)</td><td>$40</td><td>$4&ndash;15</td></tr>
+<tr><td>Vietnamese regulation study</td><td>$10</td><td>$3&ndash;8</td></tr>
+<tr><td>Builder machine (only if the local machine is not enough)</td><td>$30</td><td>$0&ndash;30</td></tr>
+<tr><td>Reserve (written decision only)</td><td>$12</td><td>$0</td></tr>
+<tr><td><b>Core total (new money)</b></td><td><b>$100</b></td><td><b>$10&ndash;60</b></td></tr>
+<tr><td>Study 3: drafts from open models + GPU hours</td><td>$65</td><td>$3&ndash;50</td></tr>
+<tr><td><b>Total with training</b></td><td><b>$165</b></td><td><b>about $15&ndash;110</b></td></tr>
+</table>
+
+<h2>7. What AI cannot do for us</h2>
+<p>Human labels, the auditors' time, our English writing, and our ability to explain every decision in our own words. These decide the grade, and the committee will ask.</p>
+
+<h2>8. Files to know</h2>
+<table>
+<tr><th style="width:45%">File</th><th>What</th></tr>
+<tr><td><code>evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.pdf</code></td><td>The full master plan (the source of this summary)</td></tr>
+<tr><td><code>evidence/REDTEAM_2026-11-01/plans/06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md</code></td><td>The four safeguards added on 10 Nov, and the decisions on the outside review</td></tr>
+<tr><td><code>evidence/REDTEAM_2026-11-01/plans/07_STUDY3_DESIGN_NOTE_2026-11-10.md</code></td><td>Study 3 design note (the source of Part 5)</td></tr>
+<tr><td><code>docs/prompts/37_PROMPT_OPUS_SPIKE_P_GEN_1.md</code></td><td>The ready prompt for the generator test (Step 3)</td></tr>
+<tr><td><code>deliverables/team/T0_HUMAN_GRADING_GUIDE_2026-11-07.md</code></td><td>Owner's full grading guide (commands, file checks)</td></tr>
+<tr><td><code>_handoff/PAI_GRADING/</code></td><td>Pai's packages for Google Drive (round 1 now; round 2 only after Pai passes)</td></tr>
+<tr><td><code>runs/FAB_D4_T0_2026-10-29/HUMAN/OUT/</code></td><td>The grading packets (never open <code>_key</code>)</td></tr>
+<tr><td><code>runs/FAB_D4_T0_2026-10-29/HUMAN/IN/</code></td><td>Where finished label files go</td></tr>
+</table>
+
+</body>
+</html>
