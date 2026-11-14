@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-11-14T07:08:33.141868+00:00",
+  "code_commit": "ca72f50fa3a3d97dab8723ab62536725fad0342d",
+  "files": {
+    "v1": {
+      "path": "src/d4/evidence/checker.py",
+      "sha256": "a3e59250e237aca9713a06efc6b31e2eadc235904519d8a484e2457cbfb2eefd"
+    },
+    "v1.5": {
+      "path": "src/d4s2/checker_part_d.py",
+      "sha256": "1a7a951c0f4e208a8bef934be25474a65e553fc9f0b51b3c371e3f9548e6e4ab"
+    },
+    "v2": {
+      "path": "src/d4s2/checker_part_d.py",
+      "sha256": "1a7a951c0f4e208a8bef934be25474a65e553fc9f0b51b3c371e3f9548e6e4ab"
+    },
+    "case_builder": {
+      "path": "src/d4s2/checker_cases.py",
+      "sha256": "b216283071a7391e43afbed0857d6fb26864b267bfa4454ded596822a8c6d328"
+    },
+    "assay": {
+      "path": "src/d4s2/checker_assay.py",
+      "sha256": "4ba80617fae87df056218317e0cd44b6c16443830d5ca2b3736ac0a1918d2f35"
+    }
+  },
+  "dev_report_sha256": "df5d21bf13dddac3a789d8911aaa0d6343119c6ca084525d88b1c851e406ece4"
+}
