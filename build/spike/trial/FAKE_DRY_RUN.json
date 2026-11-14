@@ -1,0 +1,65 @@
+{
+  "by_model_and_stratum": {
+    "preparer_a": {
+      "ABSTAIN": 100,
+      "CORRECT_VALUE_AND_CITATION": 0,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_a|manufacturing|AGGREGATE": {
+      "ABSTAIN": 33,
+      "CORRECT_VALUE_AND_CITATION": 0,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_a|manufacturing|COPY": {
+      "ABSTAIN": 34,
+      "CORRECT_VALUE_AND_CITATION": 0,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_a|staffing_services|AGGREGATE": {
+      "ABSTAIN": 33,
+      "CORRECT_VALUE_AND_CITATION": 0,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_b": {
+      "ABSTAIN": 100,
+      "CORRECT_VALUE_AND_CITATION": 0,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_b|manufacturing|AGGREGATE": {
+      "ABSTAIN": 33,
+      "CORRECT_VALUE_AND_CITATION": 0,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_b|manufacturing|COPY": {
+      "ABSTAIN": 34,
+      "CORRECT_VALUE_AND_CITATION": 0,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_b|staffing_services|AGGREGATE": {
+      "ABSTAIN": 33,
+      "CORRECT_VALUE_AND_CITATION": 0,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    }
+  },
+  "completed_calls": 200,
+  "interpretation": "plumbing only; not a preparer error estimate",
+  "mode": "fake",
+  "planned_calls": 200,
+  "response_sha256": "74d390763e0f1cebf9c9dff7dda807a8b3c9306dbd94602916d03f993ad57c82"
+}

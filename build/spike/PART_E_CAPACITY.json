@@ -1,0 +1,699 @@
+{
+  "forecast": {
+    "test_60_binders_six_cells_each": {
+      "manufacturing": {
+        "estimated_generation_attempts": 32,
+        "observed_six_cell_fraction": "10/10",
+        "required_eligible_binders": 30
+      },
+      "staffing_services": {
+        "estimated_generation_attempts": 32,
+        "observed_six_cell_fraction": "10/10",
+        "required_eligible_binders": 30
+      }
+    },
+    "training_2000_cells": {
+      "manufacturing": {
+        "estimated_generation_attempts": 92,
+        "estimated_successful_binders": 86,
+        "mean_usable_per_successful_binder": 11.7,
+        "target_cells": 1000
+      },
+      "staffing_services": {
+        "estimated_generation_attempts": 178,
+        "estimated_successful_binders": 167,
+        "mean_usable_per_successful_binder": 6,
+        "target_cells": 1000
+      }
+    }
+  },
+  "generation_outcomes": {
+    "manufacturing": {
+      "attempts": 33,
+      "failures": 2,
+      "observed_success_fraction": "31/33",
+      "successes": 31
+    },
+    "staffing_services": {
+      "attempts": 33,
+      "failures": 2,
+      "observed_success_fraction": "31/33",
+      "successes": 31
+    }
+  },
+  "input_sha256": {
+    "cr06_audit": "ad5d06eda9948819a7c42b65d22b6ab5cbf4d77b917b1998720a5a6fa7cecd41",
+    "dev_manifest": "87ba1cadda55d7870996fdac8db1ea9ae174d9f89a3b77f9361fec461d421edf",
+    "generation_log": "7761abea28c15c396e95ea34151737bdbed5d138b64c5c450679154f47b3e924",
+    "heldout_generation_log": "e2cf9224db788f71249cc7b502847181902a37c8b1c35abcf1dd740fa5367293",
+    "primary_audit": "f00a8e56efb6934de1cfc71451431aea4634afcfd71f7eade76e81bd76070e84",
+    "warm_manifest": "0c35d6a14faeb343a09fd2ce489146df395122a4bcda492ed1e68804305c6938"
+  },
+  "method": "primary observed nondegenerate SOLVED_MATCH cells; equal industry allocation; mean-yield projection, not a guarantee",
+  "primary": {
+    "per_binder": [
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100010,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100011,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 5,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100012,
+        "usable_total": 11
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100013,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100014,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100015,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100016,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 4,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100017,
+        "usable_total": 10
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100018,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100019,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100010,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100011,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100012,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100013,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100014,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100015,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100016,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100017,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100018,
+        "usable_total": 6
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 0
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100019,
+        "usable_total": 6
+      }
+    ],
+    "summary": {
+      "manufacturing": {
+        "binders": 10,
+        "family": {
+          "AGGREGATE": {
+            "max": 6,
+            "mean_per_binder": 5.7,
+            "min": 4,
+            "total": 57
+          },
+          "ARITHMETIC": {
+            "max": 0,
+            "mean_per_binder": 0,
+            "min": 0,
+            "total": 0
+          },
+          "COPY": {
+            "max": 6,
+            "mean_per_binder": 6,
+            "min": 6,
+            "total": 60
+          }
+        },
+        "max_usable_per_binder": 12,
+        "mean_usable_per_binder": 11.7,
+        "min_usable_per_binder": 10,
+        "six_cell_binders": 10,
+        "total_usable": 117
+      },
+      "staffing_services": {
+        "binders": 10,
+        "family": {
+          "AGGREGATE": {
+            "max": 6,
+            "mean_per_binder": 6,
+            "min": 6,
+            "total": 60
+          },
+          "ARITHMETIC": {
+            "max": 0,
+            "mean_per_binder": 0,
+            "min": 0,
+            "total": 0
+          },
+          "COPY": {
+            "max": 0,
+            "mean_per_binder": 0,
+            "min": 0,
+            "total": 0
+          }
+        },
+        "max_usable_per_binder": 6,
+        "mean_usable_per_binder": 6,
+        "min_usable_per_binder": 6,
+        "six_cell_binders": 10,
+        "total_usable": 60
+      }
+    }
+  },
+  "secondary_cr06": {
+    "per_binder": [
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 5,
+          "COPY": 4
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100010,
+        "usable_total": 15
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 3,
+          "COPY": 3
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100011,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 5,
+          "ARITHMETIC": 5,
+          "COPY": 5
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100012,
+        "usable_total": 15
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 5,
+          "COPY": 4
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100013,
+        "usable_total": 15
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 6,
+          "COPY": 5
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100014,
+        "usable_total": 17
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 5,
+          "COPY": 5
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100015,
+        "usable_total": 16
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 3,
+          "COPY": 4
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100016,
+        "usable_total": 13
+      },
+      {
+        "family": {
+          "AGGREGATE": 4,
+          "ARITHMETIC": 6,
+          "COPY": 5
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100017,
+        "usable_total": 15
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 5,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100018,
+        "usable_total": 17
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 5,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "manufacturing",
+        "seed": 7100019,
+        "usable_total": 17
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100010,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100011,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100012,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100013,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100014,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100015,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100016,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100017,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100018,
+        "usable_total": 12
+      },
+      {
+        "family": {
+          "AGGREGATE": 6,
+          "ARITHMETIC": 0,
+          "COPY": 6
+        },
+        "has_six": true,
+        "industry": "staffing_services",
+        "seed": 7100019,
+        "usable_total": 12
+      }
+    ],
+    "summary": {
+      "manufacturing": {
+        "binders": 10,
+        "family": {
+          "AGGREGATE": {
+            "max": 6,
+            "mean_per_binder": 5.7,
+            "min": 4,
+            "total": 57
+          },
+          "ARITHMETIC": {
+            "max": 6,
+            "mean_per_binder": 4.8,
+            "min": 3,
+            "total": 48
+          },
+          "COPY": {
+            "max": 6,
+            "mean_per_binder": 4.7,
+            "min": 3,
+            "total": 47
+          }
+        },
+        "max_usable_per_binder": 17,
+        "mean_usable_per_binder": 15.2,
+        "min_usable_per_binder": 12,
+        "six_cell_binders": 10,
+        "total_usable": 152
+      },
+      "staffing_services": {
+        "binders": 10,
+        "family": {
+          "AGGREGATE": {
+            "max": 6,
+            "mean_per_binder": 6,
+            "min": 6,
+            "total": 60
+          },
+          "ARITHMETIC": {
+            "max": 0,
+            "mean_per_binder": 0,
+            "min": 0,
+            "total": 0
+          },
+          "COPY": {
+            "max": 6,
+            "mean_per_binder": 6,
+            "min": 6,
+            "total": 60
+          }
+        },
+        "max_usable_per_binder": 12,
+        "mean_usable_per_binder": 12,
+        "min_usable_per_binder": 12,
+        "six_cell_binders": 10,
+        "total_usable": 120
+      }
+    }
+  },
+  "timing": {
+    "original_first_run": {
+      "manufacturing": {
+        "binders": 10,
+        "max_seconds": 58.823,
+        "mean_seconds": 36.464,
+        "median_seconds": 35.722,
+        "min_seconds": 25.964,
+        "per_binder_seconds": [
+          25.964,
+          31.145,
+          31.164,
+          31.743,
+          35.264,
+          36.181,
+          37.243,
+          38.21,
+          38.899,
+          58.823
+        ]
+      },
+      "staffing_services": {
+        "binders": 10,
+        "max_seconds": 30.625,
+        "mean_seconds": 23.693,
+        "median_seconds": 23.23,
+        "min_seconds": 17.561,
+        "per_binder_seconds": [
+          17.561,
+          20.227,
+          20.743,
+          20.794,
+          22.467,
+          23.994,
+          26.561,
+          26.88,
+          27.079,
+          30.625
+        ]
+      }
+    },
+    "warm_rerun": {
+      "manufacturing": {
+        "binders": 10,
+        "max_seconds": 22.096,
+        "mean_seconds": 15.952,
+        "median_seconds": 15.389,
+        "min_seconds": 11.677,
+        "per_binder_seconds": [
+          11.677,
+          13.294,
+          13.842,
+          14.86,
+          15.083,
+          15.696,
+          15.838,
+          16.607,
+          20.529,
+          22.096
+        ]
+      },
+      "staffing_services": {
+        "binders": 10,
+        "max_seconds": 15.666,
+        "mean_seconds": 11.998,
+        "median_seconds": 11.749,
+        "min_seconds": 9.271,
+        "per_binder_seconds": [
+          9.271,
+          9.339,
+          10.885,
+          11.537,
+          11.743,
+          11.755,
+          12.356,
+          12.662,
+          14.771,
+          15.666
+        ]
+      }
+    }
+  }
+}
