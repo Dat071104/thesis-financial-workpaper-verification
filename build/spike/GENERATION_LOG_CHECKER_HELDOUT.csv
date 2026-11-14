@@ -1,0 +1,13 @@
+industry,seed,outcome,reason,replaced_by_seed
+manufacturing,7100200,ok,,
+manufacturing,7100201,ok,,
+manufacturing,7100202,failed,VALIDATE_PBCS DOC-AR-CONFIRMATION-1 ar_confirmed_balance_1,7100205
+manufacturing,7100203,ok,,
+manufacturing,7100204,ok,,
+manufacturing,7100205,ok,,
+staffing_services,7100206,ok,,
+staffing_services,7100207,failed,VALIDATE_PBCS DOC-AR-CONFIRMATION-1 ar_confirmed_balance_1,7100211
+staffing_services,7100208,ok,,
+staffing_services,7100209,ok,,
+staffing_services,7100210,ok,,
+staffing_services,7100211,ok,,

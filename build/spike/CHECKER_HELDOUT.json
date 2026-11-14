@@ -1,0 +1,262 @@
+{
+  "binder_count": 10,
+  "by_case_type": {
+    "v1": {
+      "far_label": {
+        "cases": 109,
+        "error_rate": 1.0,
+        "false_reject": 0,
+        "false_support": 109,
+        "truth": false
+      },
+      "nearby_number": {
+        "cases": 109,
+        "error_rate": 1.0,
+        "false_reject": 0,
+        "false_support": 109,
+        "truth": false
+      },
+      "real_operand": {
+        "cases": 49,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "real_support": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "single_input": {
+        "cases": 49,
+        "error_rate": 1.0,
+        "false_reject": 0,
+        "false_support": 49,
+        "truth": false
+      },
+      "wrong_account": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_column": {
+        "cases": 109,
+        "error_rate": 1.0,
+        "false_reject": 0,
+        "false_support": 109,
+        "truth": false
+      },
+      "wrong_period": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      }
+    },
+    "v1.5": {
+      "far_label": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "nearby_number": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "real_operand": {
+        "cases": 49,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "real_support": {
+        "cases": 109,
+        "error_rate": 0.449541,
+        "false_reject": 49,
+        "false_support": 0,
+        "truth": true
+      },
+      "single_input": {
+        "cases": 49,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_account": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_column": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_period": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      }
+    },
+    "v2": {
+      "far_label": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "nearby_number": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "real_operand": {
+        "cases": 49,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "real_support": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "single_input": {
+        "cases": 49,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_account": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_column": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_period": {
+        "cases": 109,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      }
+    }
+  },
+  "case_count": 752,
+  "case_types": {
+    "far_label": 109,
+    "nearby_number": 109,
+    "real_operand": 49,
+    "real_support": 109,
+    "single_input": 49,
+    "wrong_account": 109,
+    "wrong_column": 109,
+    "wrong_period": 109
+  },
+  "freeze_code_commit": "ca72f50fa3a3d97dab8723ab62536725fad0342d",
+  "label": "HELD-OUT CR-06",
+  "local_cases_sha256": "098e44f7894230421e16b9e23f739b82d1e5257dd5827a35e1f501550832d504",
+  "local_decisions_sha256": "a77e028b693e11eb0378503d099ebf2d87515f37ed4d6a7c8d337523e35fb27f",
+  "seeds": [
+    {
+      "industry": "manufacturing",
+      "seed": 7100200
+    },
+    {
+      "industry": "manufacturing",
+      "seed": 7100201
+    },
+    {
+      "industry": "manufacturing",
+      "seed": 7100203
+    },
+    {
+      "industry": "manufacturing",
+      "seed": 7100204
+    },
+    {
+      "industry": "manufacturing",
+      "seed": 7100205
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100206
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100208
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100209
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100210
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100211
+    }
+  ],
+  "summary": {
+    "v1": {
+      "false_reject": 0,
+      "false_reject_rate": 0.0,
+      "false_support": 376,
+      "false_support_rate": 0.632997,
+      "genuine_cases": 158,
+      "wrong_cases": 594
+    },
+    "v1.5": {
+      "false_reject": 49,
+      "false_reject_rate": 0.310127,
+      "false_support": 0,
+      "false_support_rate": 0.0,
+      "genuine_cases": 158,
+      "wrong_cases": 594
+    },
+    "v2": {
+      "false_reject": 0,
+      "false_reject_rate": 0.0,
+      "false_support": 0,
+      "false_support_rate": 0.0,
+      "genuine_cases": 158,
+      "wrong_cases": 594
+    }
+  }
+}
