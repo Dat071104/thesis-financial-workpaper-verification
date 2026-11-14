@@ -1,0 +1,13 @@
+{
+  "artifact_count": 1185,
+  "exclusions": [
+    "xlsx bytes (ZIP metadata)",
+    "binder generation seconds",
+    "held-out seeds"
+  ],
+  "matching_sha256": "f02c0ccf3b5584c77f1089a57684fdb20e984f261df760e6a7971c70aaaef5f6",
+  "run1_manifest_sha256": "d8fcabac9fdee897e822db775abf1851aa9740dc5d787f8c19a26293fe935f1c",
+  "run2_manifest_sha256": "d8fcabac9fdee897e822db775abf1851aa9740dc5d787f8c19a26293fe935f1c",
+  "runs": 2,
+  "status": "PASS"
+}

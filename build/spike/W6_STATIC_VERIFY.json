@@ -1,0 +1,9 @@
+{
+  "frozen_code_files": 5,
+  "heldout_binders": 10,
+  "heldout_cases": 752,
+  "heldout_cases_sha256": "098e44f7894230421e16b9e23f739b82d1e5257dd5827a35e1f501550832d504",
+  "heldout_decisions_sha256": "a77e028b693e11eb0378503d099ebf2d87515f37ed4d6a7c8d337523e35fb27f",
+  "src_d4_files": 39,
+  "status": "PASS"
+}
