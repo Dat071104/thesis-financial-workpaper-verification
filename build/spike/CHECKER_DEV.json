@@ -1,0 +1,218 @@
+{
+  "by_case_type": {
+    "v1": {
+      "far_label": {
+        "cases": 237,
+        "error_rate": 1.0,
+        "false_reject": 0,
+        "false_support": 237,
+        "truth": false
+      },
+      "nearby_number": {
+        "cases": 237,
+        "error_rate": 1.0,
+        "false_reject": 0,
+        "false_support": 237,
+        "truth": false
+      },
+      "real_operand": {
+        "cases": 117,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "real_support": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "single_input": {
+        "cases": 117,
+        "error_rate": 1.0,
+        "false_reject": 0,
+        "false_support": 117,
+        "truth": false
+      },
+      "wrong_account": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_column": {
+        "cases": 237,
+        "error_rate": 1.0,
+        "false_reject": 0,
+        "false_support": 237,
+        "truth": false
+      },
+      "wrong_period": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      }
+    },
+    "v1.5": {
+      "far_label": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "nearby_number": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "real_operand": {
+        "cases": 117,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "real_support": {
+        "cases": 237,
+        "error_rate": 0.493671,
+        "false_reject": 117,
+        "false_support": 0,
+        "truth": true
+      },
+      "single_input": {
+        "cases": 117,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_account": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_column": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_period": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      }
+    },
+    "v2": {
+      "far_label": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "nearby_number": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "real_operand": {
+        "cases": 117,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "real_support": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": true
+      },
+      "single_input": {
+        "cases": 117,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_account": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_column": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      },
+      "wrong_period": {
+        "cases": 237,
+        "error_rate": 0.0,
+        "false_reject": 0,
+        "false_support": 0,
+        "truth": false
+      }
+    }
+  },
+  "case_count": 1656,
+  "case_types": {
+    "far_label": 237,
+    "nearby_number": 237,
+    "real_operand": 117,
+    "real_support": 237,
+    "single_input": 117,
+    "wrong_account": 237,
+    "wrong_column": 237,
+    "wrong_period": 237
+  },
+  "label": "DEV CR-06",
+  "local_cases_sha256": "3ef993d3dcf06051c2a8e2de603b4556db7d38748980405514d246586fac97c0",
+  "local_decisions_sha256": "b27b50d97137e026c702353dd814874a893e213100ed38e991d0f8b69fc2f49d",
+  "summary": {
+    "v1": {
+      "false_reject": 0,
+      "false_reject_rate": 0.0,
+      "false_support": 828,
+      "false_support_rate": 0.635945,
+      "genuine_cases": 354,
+      "wrong_cases": 1302
+    },
+    "v1.5": {
+      "false_reject": 117,
+      "false_reject_rate": 0.330508,
+      "false_support": 0,
+      "false_support_rate": 0.0,
+      "genuine_cases": 354,
+      "wrong_cases": 1302
+    },
+    "v2": {
+      "false_reject": 0,
+      "false_reject_rate": 0.0,
+      "false_support": 0,
+      "false_support_rate": 0.0,
+      "genuine_cases": 354,
+      "wrong_cases": 1302
+    }
+  }
+}
