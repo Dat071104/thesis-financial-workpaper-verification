@@ -212,6 +212,7 @@ Pai làm Q3 và Q4 **trước**, vì pilot của Dat (Q5) cần hai phần này.
 - [ ] `build/spike/C2_PLAN.md` viết **trước** khi dựng: 5 tầng × 30, tag PRIMARY/CR06_ONLY, danh sách seed DEV mới, luật đạt ≥ 27/30 mỗi tầng, quy trình như T0-R35.
 - [ ] Dựng packet trên máy Dat. Key và output solver chỉ để trong `private/`. Có test báo lỗi nếu key bị track. Sửa `rebuild_spike.py` để không dựng bộ audit cũ nữa.
 - [ ] **Phiên agent dựng packet không được cho Dat hay Pai xem đáp án.**
+- [ ] **Bỏ cột `minutes`** khỏi template, GRADER và SUBMIT_LABELS (quyết định của Dat ngày 16/11). Giờ chấm chỉ ghi vào hours log. Test lại tool trước khi gửi.
 - [ ] Đóng zip cho Pai **như T0 Step 2**: ITEMS.html, GRADER, codebook, template CSV, hướng dẫn. → Yêu cầu **gate R3** → gửi Pai.
 - [ ] Hai người gán nhãn độc lập → lock → đối chiếu → báo cáo PRIMARY và CR06_ONLY riêng. Dat gửi Claude dữ liệu nhãn đã lock để kiểm (Claude không gán nhãn).
 
