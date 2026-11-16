@@ -1,3 +1,5 @@
+> **SUPERSEDED for run 2 (16 Nov 2026).** Read `build/spike/DECISIONS_IN_FORCE.md` in full instead. This file is kept unchanged below for history.
+
 # Prompt 37 — build the P-GEN-1 generator spike for Pai
 
 > **Working prompt prepared 2026-11-12.** The task specification is `handoff_spike/README_PAI.md`. Follow it when this prompt is shorter or ambiguous. This file is not a recovered copy of a prior prompt 37. The supporting plan texts are `handoff_spike/plans/04_ADVANCED_PLAN_v4.1_FINAL.md`, `05_PLAN_v4.2_DELTA.md`, `06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md`, and `07_STUDY3_DESIGN_NOTE_2026-11-10.md`. The panel note is background, not a source of extra binding thresholds. Do not alter the frozen plan or its gates.
