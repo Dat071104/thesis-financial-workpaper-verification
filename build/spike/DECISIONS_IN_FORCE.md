@@ -191,7 +191,7 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
   - crash, then resume without repeating a call;
   - hitting the cap.
 - [x] All pass. Logs saved as **UTF-8**. Evidence: `build/spike/trial/Q4_MOCK_TEST_LOG.txt` (14 passed).
-- [ ] Add the **gate R2 (Pai's part)** request to `GATES.md`.
+- [x] Add the **gate R2 (Pai's part)** request to `GATES.md`. Evidence: `build/spike/GATES.md` (request dated 17 Nov, commit `231a4f2`).
 
 **Q2. Checker v2.1** (fixes P8) · about 4–6 hours · **AI session A**
 - [ ] `src/d4s2/checker_v21.py`: v2, plus ARITHMETIC (bind every operand, recompute the fixed formula), plus the sibling rule (reject if the same row or header carries another account's label).
