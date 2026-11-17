@@ -4,7 +4,90 @@
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
-### CHECKPOINT, 13 Nov evening (newest; read first)
+### CHECKPOINT, 16 Nov (newest; read first)
+
+**Pai reported the spike done.** `origin/spike/p-gen-1` HEAD `1576a8c` (9 new commits since `42d81ee`: 7 authored "Codex", 2 by ezraPai: Part E and W6). Claude reviewed on 16 Nov from a `git archive` snapshot (no worktree touched, nothing merged). Report to the owner in chat; **not merged, no fix applied yet.**
+
+**Codex cross-check, same day:** `evidence/SPIKE_CROSSCHECK_2026-11-16/` (untracked) plus `_handoff/SPIKE_CROSSCHECK_2026-11-16.zip` (sha `12f63ca2…`). Verdict on Claude's review: PASS WITH ISSUES. The corrections below are adopted. Remote HEAD re-fetched by Claude on 16 Nov: still `1576a8c`. Do not commit `inputs/` (1.7 MB copy of 184 spike files, including `src/d4s2`) to `main`. That would be a back-door partial merge. `REVIEW_VI.md` is Vietnamese, against the English-only repo rule.
+
+**Owner, 16 Nov:** Pai did not read the 13 Nov update while working, and that is fine. Treat the gaps as "not done", with no fault, worded neutrally.
+
+**T0-R38 and prompt 42 written on 16 Nov (uncommitted):**
+- `docs/rulings/T0_R38_POST_T0_CLOSEOUT_AND_ADDENDUM_RUN_2026-11-16.md`:
+  - closes the open T0 items (RQ1a headline, residual, S8, terra, errata, Codex config stays hardened until prompt 42 ends);
+  - **Amendment 1 to `38` §3.4:** the executor writes the P1 script, and the plan owner reviews the code at gate `P1-CODE`;
+  - sets how 38b runs in Codex.
+- `docs/prompts/42_PROMPT_CODEX_P1_PARITY_AND_38B.md`: the owner runs it in a fresh Codex session.
+  - Part A is P1, then STOP at gate `P1-CODE`. Part B is the 38b frame and packet, then STOP at gate `38B-PACKET`. Part C is scoring, Part D a fresh R-VERIFY session, Part E covers S8 and T0-R20 metadata.
+  - Both addendum sidecars were verified on 16 Nov.
+- **At each gate, Claude reviews and replies with the exact `<GATE> PASSED` line.**
+
+**DECIDED by the owner, 16 Nov: the GRADER `minutes` column is dropped for every later human session (38b and the C2 audit).**
+- The timer is not fixed. Remove `minutes` from the label templates, from GRADER.html exports and from the `SUBMIT_LABELS` format check.
+- Grading time is self-reported in the weekly hours log only.
+- 38b §3 allows this ("timer fixed, or `minutes` dropped"), so no amendment is needed. Cite this decision in T0-R38.
+- The executor prompt for P1/38b and the C2 packet (DECISIONS_IN_FORCE Q6) must apply it and test the tool before release.
+
+**Q0 done locally (16 Nov):**
+- In worktree `D:\GRADUATION_THESIS\d4-spike`, branch `spike/p-gen-1-r2` from `42d81ee`, commit `0387391` (author "Claude Opus 5.5 (AI, for Dat)").
+- The commit adds `build/spike/DECISIONS_IN_FORCE.md` (the Vietnamese spec), `GATES.md`, the README_PAI pointer, and keeps the run-1 brief as `README_PAI_RUN1.md`.
+- Tag `spike-p-gen-1-run1` → `1576a8c` is local only.
+- **Pushed on 16 Nov at the owner's request:** branch `spike/p-gen-1-r2` @ `0387391` and tag `spike-p-gen-1-run1`, both checked with `ls-remote`.
+- **Split (owner, 16 Nov):** Pai Q1–Q4 (P-0 → Q3 → Q4 → Q2 → Q1); Dat Q5–Q11; C2 labels by both, packet built on Dat's machine and sent like T0; Claude does Q0 and gates R1–R4.
+
+**Single spec for Step 3 close-out:** `deliverables/team/STEP3_CLOSEOUT_TASKS_2026-11-16.md`. It covers tasks, checklists, gates R1–R4, the decisions in force and the Pai/Dat split, and replaces README_PAI from Part D on. The owner copies it to `spike/p-gen-1-r2` as `handoff_spike/README_PAI.md` and `build/spike/DECISIONS_IN_FORCE.md`. Claude reviews only at gates R1–R4.
+
+**Owner choices, 16 Nov (to be frozen as plan 40 after the owner confirms the final table):**
+- Q1b: a new pre-registered held-out run 2, with the case builder fixed.
+- Q2b: checker v2.1 with ARITHMETIC now.
+- Q3a and Q4a.
+- Q5: DeepSeek V4.1 Flash 1017 plus GLM-5.3 Flash as preparers (OpenRouter pages read on 16 Nov):
+  - DeepSeek direct $0.30 / $1.20 per 1M;
+  - Z.ai direct $0.15 / $0.50;
+  - reasoning status not shown on the pages.
+- Pai's machine broke mid-work. The owner redoes D/E/W6 on the owner's machine (d4-spike already has the FAB venv and DEV data). Claude advises: start a new branch from `42d81ee`; never delete Pai's commits (B1); keep run-1 aggregates as superseded.
+
+**Root cause (found in git on 16 Nov):**
+1. *Spec loss across two condensations.*
+   - Claude's prompt 37 (10 Nov) was replaced by the brief `handoff_spike/README_PAI.md` (`f4dc246`, 10 Nov). Pai then added a working prompt 37 (`d356a21`, 12 Nov) that defers to that brief.
+   - The brief has 0 mentions of SOLVED_MATCH-only cases, counterexamples, the 20 hand-written cases, the sibling rule, pilot stratification or the token estimate.
+2. *Decision propagation.*
+   - The 13 Nov update exists only on `main`, as a side document; it was never on the spike branch.
+   - The spike branch's binding text (DEVIATIONS "Owner conditions" 1) still says ORIGINAL = primary and CR-06 = secondary. Part E followed the rules of its own branch.
+3. *No review gate before an irreversible step.* One Codex run went from DEV build (14:07:54) to freeze (14:08:39) to held-out report (14:18:31), about 10 minutes, with no review in between.
+4. *Same author for checker and cases.* Codex wrote v1.5/v2, the case builder and the v1 adapter in one pass, which led to the `wrong_column` information mismatch. Prompt 37 made only the solver independent, not the case builder. That is Claude's spec gap.
+
+**Verified OK:**
+- Part D freeze (`ca72f50` → receipt `e12cc83`). The record is *consistent with* one held-out run after the freeze (12 attempts, 2 stock failures disclosed, seeds 7,100,200–211). Git cannot prove what happened locally, and nothing suggests otherwise.
+- Independent recompute of the DEV assay on the owner's machine (d4-spike data, Pai's frozen code): exact match (1,656 cases; v1 828/1302 FS; v1.5 117/354 FR; v2 0/0).
+- `src/d4` identical to `199f7e6`; no key, `.env` or private answer tracked; `MANIFEST_SPIKE.sha256` 460/460 verify (260 only as CRLF bytes).
+- Part E runner: key only from env, `--live --paid-go`, cap, refuses reruns; no paid call made.
+
+**Not done from the 13 Nov update** (ask the owner whether Pai received it before Part D):
+- Part E trial and the main forecast use PRIMARY, not CR-06 (A2). CR-06 yield (15.2 and 12.0 per binder) appears only as a sensitivity. The trial has no staffing COPY or ARITHMETIC strata, and there is no `PILOT_ESTIMATE.md`.
+- `MAPPABLE_POOL_DEV.md` already covers the cap-lifted pool at the mappable/exact level. Still missing: the uncapped SOLVED_MATCH yield after the solver.
+- C2 re-draw not done; W6 rebuild regenerates the old exposed audit; no D-entry for the history exposure.
+- No `PART_D_LOCK.md`, no `original`/`cr06` tags, no VALUE/COMPUTED split; v1.5 COMPUTED counted as false reject (49/158) instead of "not supported". Held-out already used, so the lock cannot be retro-fitted: re-tabulate frozen decisions only.
+- Pai's facts are already confirmed (39 §1.4). Only the dated written records are missing; do not ask Pai again.
+- ACCESS_LOG stops on 12 Nov. That is not a firewall breach: prompt 37 logs only reads outside the worktree. Add a D/E/W6 provenance line or a no-external-read attestation.
+- AI use: the metadata shows 7 commits authored "Codex" and 2 by Pai with no trailer. Writing style proves nothing. Ask Pai for a disclosure; do not infer one.
+- Retabulation fixes the reporting only. The missing lock, the SOLVED_MATCH filter and the sibling-label rule stay recorded as deviations, and Part D stays PARTIAL.
+
+**Part D validity issues:**
+- `wrong_column` decoy: 237/237 DEV cases are identical to `real_support` in every field v1 sees (only the gold-derived `expected_field` differs), so v1's 63% false support includes cases it cannot detect; without them about 55%.
+- 13 AMBIGUOUS packs in the DEV suite; held-out packs never ran through the solver.
+- ARITHMETIC outside v2; no counterexamples, no 20-case hand-written slot, no sibling-label rule.
+
+**Runner/scorer before any paid GO** (corrected after Codex):
+- The runner has no resume, and its cap applies per invocation.
+- The reservation lives only in RAM, and a response is written only after `_live_call` returns. A paid call that fails can therefore leave no durable record.
+- `content: ""` is fine (scored INVALID). `content: null` raises TypeError, and a missing field raises KeyError.
+- The scorer follows the prompt contract (string value, no Markdown): keep it strict. Before the run, pre-register where INVALID and ABSTAIN go in the yield and error-rate denominators.
+- The mock exercised only ABSTAIN. Mock-test ANSWER, error and retry paths before GO.
+
+**Merge:** do not merge into `main`. It would bring 7 `build/sol-dev` commits (`src/d4`) into `main` before `V2C_INPUT_PACKAGE`, and prompt 37 conflicts (add/add). Tag the branch after the fixes instead.
+
+### CHECKPOINT, 13 Nov evening
 
 **DECIDED by the owner on 13 Nov:**
 - A2: CR-06 for Studies 2/2b/3. The supervisor is told later; if they reject it, A1 applies automatically.
