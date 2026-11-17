@@ -150,10 +150,11 @@ kbd { border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:3px; padd
       h += `</div>`;
     });
     if (!multi) h += choose(labelCols[0], 'Your label', s);
-    const mins = Math.max(1, Math.ceil((s.sec||0)/60));
+    const timer = tpl.cols.includes('minutes')
+      ? `<span class="timer">time on item: ~${Math.max(1, Math.ceil((s.sec||0)/60))} min</span>`
+      : '';
     h += `<div class="foot"><input id="note" placeholder="Optional note (commas are removed)" value="${escapeHtml(s.note||'')}">
-      <span class="timer">time on item: ~${mins} min</span>
-      <button class="sec" id="prev">&larr; Prev</button><button id="next">Next &rarr;</button></div>`;
+      ${timer}<button class="sec" id="prev">&larr; Prev</button><button id="next">Next &rarr;</button></div>`;
     $('card').innerHTML = h;
     $('card').querySelectorAll('.choose button').forEach(b => b.onclick = () => setLabel(b.dataset.col, b.dataset.v));
     $('card').querySelectorAll('.ver').forEach(d => d.onclick = e => { if (multi && e.target.tagName !== 'BUTTON') { activeCol = +d.dataset.vi; render(); } });

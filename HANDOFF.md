@@ -4,7 +4,40 @@
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
-### CHECKPOINT, 17 Nov (newest; read first)
+### CHECKPOINT, 17 Nov evening: prompt 42, P1 done and 38b packet released (newest; read first)
+
+**Prompt 42 in Codex Desktop.** Gates `P1-CODE` and `38B-PACKET` are PASSED by Claude. The run is now at receipt `38B_RELEASED`. Parts C, D and E have not started.
+- **First session:** it ran out of context after `P1-CODE`. The new session resumed with `docs/prompts/42R_RESUME_AFTER_P1_CODE.md`.
+- **Ruling T0-R39** (`docs/rulings/T0_R39_…_2026-11-17.md`) answers Q42_2 and fixes:
+  - the P1 fingerprint: rebuild with the builder defaults (`gpt-5.6-luna`, medium, no api_base), not the provider-prefixed id;
+  - the 38b frame source: the KR records of record in `VERIFY_IN\RESUME27`, all criterion kinds included;
+  - the scope of the forbidden-word scan: builder text only; evidence is shown verbatim;
+  - the GRADER test, which must actually be run.
+- **P1 R2 (count tables only, `EVAL\addendum\P1_COUNTS.md`):**
+  - all 174 JUDGE_SENT components were verified (0 D_UNVERIFIED);
+  - parity held on 168/174;
+  - the 6 PARITY_FALSE are all COMMENT_NOT_SHOWN, all in G2 post-review versions (V1: 2 J1 + 2 J2; V2: 1 J1 + 1 J2). G1C and W0 had full parity;
+  - secondary counts: SINGLE_CELL_FORMAT_MISSING 1 in each G2 view; SKIPPED_WITHOUT_RECORDED_CAUSE 1 (G2 V1 J2; it may be the MISSING S8 position);
+  - run 1 (all D_UNVERIFIED) is kept in `P1_RUN1_D_UNVERIFIED\`.
+- **38b frame and packet:**
+  - reconciliation MATCH: B1-NEW 234/2/2 and FRESH 234/10/10;
+  - flags and controls: 2 + 2 and 10 + 10, giving 24 items with shortfall 0;
+  - one-version evidence term count = **13**, to be disclosed in REPORT_38B;
+  - GRADER test script `EVAL\addendum\38B\GRADER_B38_TEST.js` (sha `54b14db3…`). Claude re-ran it, and a negative control (template with `minutes`) correctly gave FAIL.
+- **Zips:**
+  - SV1: `_handoff\SV1_38B.zip` (`6cd1066a…`);
+  - SV2: `_handoff\PAI_GRADING\38B\PAI_38B.zip` (`62afb59c…`).
+  - **Owner, 17 Nov: the zips stay local and are NOT sent yet, because Pai is busy.** The owner decides when to send them; the label target is 10 Dec.
+- **Grading tool:** Codex changed `GRADER.html` (hides the timer when the template has no `minutes` column) and `SUBMIT_LABELS.ps1` (round 38b). Both were reviewed and committed 17 Nov.
+- **Before the owner types `PART C`:** Claude writes a short Part C ruling. It adds count-only disclosures to REPORT_38B:
+  - the cue count of 13;
+  - a COMMENT_NOT_SHOWN parity count for the 38b items, computed after the lock, using the P1 functions unchanged.
+- **Next:**
+  - `PART E` can run any time;
+  - `PART D` (a fresh session) runs after Part C, so that it verifies both 38b and RQ1a.
+- **Firewall:** Claude never opens `_sealed\`, `PARITY_FLAGS.csv` rows or verdict fields. The owner (SV1) does not open them before the lock either.
+
+### CHECKPOINT, 17 Nov (Pai's P-0)
 
 **Pai's P-0 (`bea7bdb`) and erratum E-1, pushed to `spike/p-gen-1-r2` @ `d145fc4`.**
 - Pai restored the run-1 code: 11/11 files blob-identical to tag `spike-p-gen-1-run1`. Old machine: `spike_out/checker/heldout/`, `private/`, `spike_out/part_e/` and the held-out binders all still exist (yes/no only).
