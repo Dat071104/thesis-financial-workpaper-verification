@@ -156,10 +156,18 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
   ```
   Commit them unchanged, in one commit, with the message "Restore run-1 code from tag spike-p-gen-1-run1 (unchanged)". Only edit them in later commits. Run-1 reports and outputs (`build/spike/CHECKER_*`, `build/spike/trial/`) stay on the tag; read them there (`git show spike-p-gen-1-run1:<path>`) and do not copy them back.
 - [ ] Report, folder by folder, whether each still exists on the old machine: `spike_out/checker/heldout/`, `private/`, `spike_out/part_e/`, the held-out binders. Answer yes/no only; **do not open** any file in `private/`.
-- [ ] Rebuild the FAB environment (`uv sync --frozen --python 3.12` in `_upstream/fab`). Run `python -m d4s2.rebuild_spike replay --label pai_restore`. Record the result in `build/spike/ENV_PAI_SETUP_<date>.json`.
+- [ ] *(amended 17 Nov, erratum E-1, §9)* Rebuild the FAB environment (`uv sync --frozen --python 3.12` in `_upstream/fab`). Regenerate the 20 registered DEV binders from `WORLD_MANIFEST_DEV.csv` and check each against that manifest. **Do not run `rebuild_spike replay`** on this branch. Record the exact commands and the results in `build/spike/ENV_PAI_SETUP_<date>.json`.
 - [ ] Compare the CR-06 DEV pack hashes with `build/spike/PACKS_DEV_CR06_HASHES.csv`. They must match 100% before Pai's and Dat's machines can share manifests.
 
 **Q3. CR-06 pilot manifest** (fixes P1) · about 2–3 hours
+- [ ] *(added 17 Nov, erratum E-1, §9)* **First, solver parity on CR-06 DEV**, cost $0:
+  ```
+  python -m d4s2.pack_run --selection cr06
+  git diff --exit-code build/spike/PACKS_DEV_CR06_HASHES.csv
+  python -m d4s2.solver_displayed --packs spike_out/packs/dev_cr06 --out spike_out/answers/dev_cr06.jsonl
+  python -c "import json; from pathlib import Path; from d4s2.audit import audit_run, summarise; r = Path('.'); e = json.loads((r / 'build/spike/SOLVABILITY.json').read_text(encoding='utf-8'))['runs']['SECONDARY_CR06']; print('MATCH' if summarise(audit_run(r, 'SECONDARY_CR06')) == e else 'DIFFER')"
+  ```
+  The `git diff` must be empty and the last line must print `MATCH`. Record both in `ENV_PAI_SETUP_<date>.json`. **Do not run `python -m d4s2.audit`**: it overwrites the committed `SOLVABILITY.json`/`.md`. These commands write gold and solver answers under `private/`; do not open them.
 - [ ] `part_e_trial.py` selects 5 strata × 20 from CR-06 DEV, taking only non-degenerate SOLVED_MATCH packs: SX COPY, SX AGGREGATE, SX ARITHMETIC, staffing COPY, staffing AGGREGATE. Fix the selection seed.
 - [ ] Keep the original-selection manifest as `TRIAL_MANIFEST_A1_FALLBACK.json`.
 - [ ] The manifest records the sha256 of each pack and contains no answers. A test checks that payloads contain no gold.
@@ -284,3 +292,19 @@ In parallel, outside Step 3:
 - weekly hours log (both);
 - RQ4-VN answer key (Pai; corpus freeze 30 Nov);
 - 38b labels (both, around 10 Dec).
+
+## 9. Errata
+
+Each erratum is dated, says who decided it, and points to the items it changes. The earlier text stays readable in git history.
+
+**E-1 · 17 Nov · P-0 replay (decided by Dat, proposed by Claude).**
+- *Problem.* The P-0 line "Run `python -m d4s2.rebuild_spike replay --label pai_restore`" was written in `0387391`, before the branch had `rebuild_spike.py`. The restored run-1 script accepts only `run1` and `run2`. With either label, the replay would also need run-1 files that P-0 keeps on the tag (`GENERATION_LOG_CHECKER_HELDOUT.csv`, `PART_E_CAPACITY.json`), rebuild the void 150-item audit set on a labeler's machine, and recompute Part E on the original selection, against A2. Pai stopped and recorded this (D-37). The fault is in the spec.
+- *Decision.*
+  1. P-0 parity = the FAB environment, the 20 registered DEV binders matching `WORLD_MANIFEST_DEV.csv`, and 357/357 CR-06 DEV pack hashes matching `PACKS_DEV_CR06_HASHES.csv`. Pai's result of 17 Nov (`ENV_PAI_SETUP_2026-11-17.json`) meets this.
+  2. Solver parity on CR-06 DEV is added as the first item of Q3, because Q3 selects SOLVED_MATCH packs.
+  3. The run-1 replay is not run on this branch. W6 (Dat) reworks it after Q3/Q4: run-2 labels, inputs only from this branch, no old audit set.
+  4. `rebuild_spike.py` stops building the old audit set now (C2_PLAN §8), with a test (`tests/spike/test_rebuild_no_old_audit.py`).
+  5. The restore commit `bea7bdb` is accepted: 11/11 files blob-identical to the tag. It also carried D-37 and the ENV file; no history rewrite (B1).
+  6. Pai's deviation is renumbered D-28 → D-37 (D-28 to D-31 are run-1 entries on the tag; D-32 to D-36 are reserved for Q7).
+- *Known state.* `tests/spike/test_checker_part_d.py` passes on this branch. `tests/spike/test_part_e.py` fails 4 of 6 tests, because they read run-1 outputs that stay on the tag and assert the original selection. Pai rewrites them in Q3/Q4 (Pai owns them). Until then the spike suite is not expected to be green.
+- *Changes:* P-0 third item, Q3 first item, `DEVIATIONS.md` D-28 to D-37.
