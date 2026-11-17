@@ -110,6 +110,7 @@ Pai's runner, scorer, capacity and W6 rebuild code is **kept as the starting poi
 | Range | Use |
 |---|---|
 | DEV 7,100,000–7,100,199 | Use only seeds never generated before. Used seeds are listed in the manifests. Every new seed must be logged |
+| C2 audit: 7,100,040–7,100,079 *(added 17 Nov)* | **Reserved for the C2 packet only** ([`C2_PLAN.md`](C2_PLAN.md) §3). No other Step 3 work generates a seed here |
 | Held-out run 1: 7,100,200–7,100,211 | **Already used, never reuse** |
 | Held-out run 2: 7,100,230–7,100,259 | Use **once**, after gate R1 |
 | Study 2 and Study 3 ranges | Do not generate during Step 3 |
