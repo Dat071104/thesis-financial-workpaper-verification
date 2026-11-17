@@ -1,10 +1,21 @@
 # HANDOFF: entry point for the next session (Claude / advisor)
 
-**Updated:** 2026-11-13, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
+**Updated:** 2026-11-17, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
-### CHECKPOINT, 16 Nov (newest; read first)
+### CHECKPOINT, 17 Nov (newest; read first)
+
+**Pai's P-0 (`bea7bdb`) and erratum E-1, pushed to `spike/p-gen-1-r2` @ `d145fc4`.**
+- Pai restored the run-1 code: 11/11 files blob-identical to tag `spike-p-gen-1-run1`. Old machine: `spike_out/checker/heldout/`, `private/`, `spike_out/part_e/` and the held-out binders all still exist (yes/no only).
+- The P-0 replay `rebuild_spike replay --label pai_restore` was a **spec error** (written in `0387391`, before the script was on the branch): the run-1 CLI takes only run1/run2, needs run-1 files kept on the tag, and rebuilds the void audit set. Pai stopped and recorded it.
+- **Decided (Dat, 17 Nov), DECISIONS_IN_FORCE §9 E-1:** P-0 parity = FAB env + 20 DEV binders vs manifest + 357/357 CR-06 pack hashes (Pai PASS). Solver parity on CR-06 DEV added as the first item of Q3 (one-liner prints MATCH on Dat's machine). No run-1 replay on r2; W6 (Dat) reworks it after Q3/Q4. Pai's deviation renumbered D-28 → D-37 (run-1 D-28..D-31 are on the tag; D-32..D-36 reserved for Q7).
+- `bf4dee9`: `rebuild_spike.py` no longer builds the old HUMAN_AUDIT_150 (C2_PLAN §8), with `tests/spike/test_rebuild_no_old_audit.py`.
+- Known: `test_part_e.py` fails 4/6 on r2 (reads run-1 outputs and asserts the original selection). Pai rewrites it in Q3/Q4.
+- **Open for Pai:** ENV json update (restore PASS, replay superseded, exact commands), AI-use line, then tick P-0 → solver parity → Q3.
+- **Next for Dat/Claude:** the C2 packet-builder prompt (C2_PLAN §8), now unblocked by the restore commit.
+
+### CHECKPOINT, 16 Nov
 
 **Pai reported the spike done.** `origin/spike/p-gen-1` HEAD `1576a8c` (9 new commits since `42d81ee`: 7 authored "Codex", 2 by ezraPai: Part E and W6). Claude reviewed on 16 Nov from a `git archive` snapshot (no worktree touched, nothing merged). Report to the owner in chat; **not merged, no fix applied yet.**
 
