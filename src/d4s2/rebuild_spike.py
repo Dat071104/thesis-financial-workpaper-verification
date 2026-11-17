@@ -2,6 +2,11 @@
 
 This module never generates held-out checker seeds or invokes a model API.
 The frozen Part D code and the held-out decisions are verified by hashes only.
+It no longer builds the void run-1 human audit set (C2_PLAN.md §8, 17 Nov).
+
+Run 2 note (DECISIONS_IN_FORCE.md, erratum E-1): the replay below is still the
+run-1 flow and needs run-1 inputs that stay on tag spike-p-gen-1-run1. It is
+reworked for run 2 in W6 (Dat), after Q3/Q4. Do not run it before then.
 
     python -m d4s2.rebuild_spike restore
     python -m d4s2.rebuild_spike replay --label run1
@@ -23,7 +28,6 @@ from financial_audit_bench.synthetic_binders.models import SyntheticBinderConfig
 from d4s2.audit import audit_run, summarise
 from d4s2.fileutil import write_text
 from d4s2.gen_keep import run_synthetic_binder_keep
-from d4s2.human_audit import build as build_human_audit
 from d4s2.pack_run import payload_text
 from d4s2.pack_run import run as build_packs
 from d4s2.part_a import _manifest_row
@@ -112,10 +116,8 @@ def restore_outputs(root: Path, source: Path) -> None:
         if actual != expected[run]:
             raise AssertionError(f"replayed solvability differs: {run}")
         print(f"solvability matched {run}", flush=True)
-    rows = build_human_audit(root)
-    if len(rows) != 150:
-        raise AssertionError("human audit export must contain 150 items")
-    print("restored 150-item local human-audit export", flush=True)
+    # The run-1 human audit set (src/d4s2/human_audit.py) is void (C2_PLAN.md §1,
+    # D-32) and is never rebuilt; the C2 packet replaces it (C2_PLAN.md §8).
     if root != source:
         capacity = calculate_capacity(root)
         expected_capacity = json.loads((source / "build/spike/PART_E_CAPACITY.json").read_text(encoding="utf-8"))
@@ -128,9 +130,9 @@ def restore_outputs(root: Path, source: Path) -> None:
 def replay_hashes(root: Path) -> dict[str, str]:
     patterns = ("private/PART_B_TARGETS_DEV.jsonl", "private/PACK_GOLD_*.jsonl",
                 "private/PART_E_TRIAL_GOLD.jsonl", "private/AUDIT_RESULTS_*.jsonl",
-                "private/HUMAN_AUDIT_150_KEY.csv", "spike_out/packs/**/*.json",
+                "spike_out/packs/**/*.json",
                 "spike_out/packs/**/INDEX.txt", "spike_out/answers/*.jsonl",
-                "spike_out/HUMAN_AUDIT_150/ITEMS.html", "spike_out/part_e/public_packs.jsonl",
+                "spike_out/part_e/public_packs.jsonl",
                 "build/spike/PART_E_CAPACITY.json", "build/spike/trial/TRIAL_MANIFEST.json")
     paths = sorted({p for pattern in patterns for p in root.glob(pattern)})
     if len(paths) < 900:
