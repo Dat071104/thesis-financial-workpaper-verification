@@ -1,0 +1,6 @@
+# Frozen research files must retain their committed bytes on every checkout.
+src/d4/** -text
+src/d4s2/solver_displayed.py -text
+src/d4s2/checker_part_d.py -text
+src/d4s2/checker_cases.py -text
+src/d4s2/checker_assay.py -text

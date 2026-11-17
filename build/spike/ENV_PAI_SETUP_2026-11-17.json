@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-17",
+  "status": "PARTIAL",
+  "branch": "spike/p-gen-1-r2",
+  "checkout_commit": "58b14c3dd5e4f01669168766e2489c47f34c4624",
+  "fab_commit": "fc8a5cc76f71c399a93b91ac7d0290ee188a356c",
+  "fab_environment": {
+    "status": "PASS",
+    "command": "uv sync --frozen --python 3.12",
+    "python": "3.12.16"
+  },
+  "run1_code_restore": {
+    "status": "PARTIAL",
+    "source_tag": "spike-p-gen-1-run1",
+    "files_restored": 11,
+    "raw_git_blob_hashes_match": 11,
+    "reason": "The required one-commit restore is pending Pai's commit."
+  },
+  "original_checkout_inventory": {
+    "spike_out/checker/heldout/": "yes",
+    "private/": "yes",
+    "spike_out/part_e/": "yes",
+    "held-out binders": "yes"
+  },
+  "requested_replay": {
+    "status": "BLOCKED",
+    "command": "python -m d4s2.rebuild_spike replay --label pai_restore",
+    "reason": "The restored run-1 CLI accepts only run1 and run2 labels; it rejects pai_restore before replay begins.",
+    "additional_limit": "The restored replay also requires run-1 report inputs that the run-2 spec says to leave on the tag, and rebuilds the retired 150-item human-audit export."
+  },
+  "targeted_dev_verification": {
+    "status": "PASS",
+    "registered_dev_binders_regenerated_and_manifest_verified": 20,
+    "cr06_dev_pack_hash_csv": "build/spike/PACKS_DEV_CR06_HASHES.csv",
+    "expected_pack_hashes": 357,
+    "regenerated_pack_hashes": 357,
+    "matching_pack_hashes": 357,
+    "mismatching_pack_hashes": 0,
+    "method": "restore_binders with WORLD_MANIFEST_DEV.csv only; pack_run.run with pool=dev, selection=cr06, write=False; compare SHA-256 of payload_text for each pack against committed CSV"
+  },
+  "paid_model_calls": 0,
+  "heldout_or_study2_3_seeds_generated": 0
+}
