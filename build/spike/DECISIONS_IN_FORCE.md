@@ -141,23 +141,23 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
 ### Pai
 
 **P-0. Recovery and environment (do now)**
-- [ ] *(added 17 Nov)* Fresh clone and FAB copy, as in run 1:
+- [x] *(added 17 Nov)* Fresh clone and FAB copy, as in run 1. Evidence: `build/spike/ENV_PAI_SETUP_2026-11-17.json`:
   ```
   git clone --branch spike/p-gen-1-r2 https://github.com/Dat071104/thesis-financial-workpaper-verification.git d4-spike
   cd d4-spike
   git clone https://github.com/modus-audit/financial-audit-bench _upstream/fab
   git -C _upstream/fab checkout fc8a5cc76f71c399a93b91ac7d0290ee188a356c
   ```
-- [ ] *(added 17 Nov)* Restore the run-1 code as the starting point. This branch was cut from `42d81ee`, so it does not yet contain it. Restore `.gitattributes` **first**, so the frozen checkers keep their bytes:
+- [x] *(added 17 Nov)* Restore the run-1 code as the starting point. This branch was cut from `42d81ee`, so it does not yet contain it. Restore `.gitattributes` **first**, so the frozen checkers keep their bytes. Evidence: commit `bea7bdb`, `build/spike/ENV_PAI_SETUP_2026-11-17.json`:
   ```
   git fetch origin --tags
   git checkout spike-p-gen-1-run1 -- .gitattributes
   git checkout spike-p-gen-1-run1 -- src/d4s2/checker_assay.py src/d4s2/checker_cases.py src/d4s2/checker_part_d.py src/d4s2/part_e_capacity.py src/d4s2/part_e_runner.py src/d4s2/part_e_scorer.py src/d4s2/part_e_trial.py src/d4s2/rebuild_spike.py tests/spike/test_checker_part_d.py tests/spike/test_part_e.py
   ```
   Commit them unchanged, in one commit, with the message "Restore run-1 code from tag spike-p-gen-1-run1 (unchanged)". Only edit them in later commits. Run-1 reports and outputs (`build/spike/CHECKER_*`, `build/spike/trial/`) stay on the tag; read them there (`git show spike-p-gen-1-run1:<path>`) and do not copy them back.
-- [ ] Report, folder by folder, whether each still exists on the old machine: `spike_out/checker/heldout/`, `private/`, `spike_out/part_e/`, the held-out binders. Answer yes/no only; **do not open** any file in `private/`.
-- [ ] *(amended 17 Nov, erratum E-1, §9)* Rebuild the FAB environment (`uv sync --frozen --python 3.12` in `_upstream/fab`). Regenerate the 20 registered DEV binders from `WORLD_MANIFEST_DEV.csv` and check each against that manifest. **Do not run `rebuild_spike replay`** on this branch. Record the exact commands and the results in `build/spike/ENV_PAI_SETUP_<date>.json`.
-- [ ] Compare the CR-06 DEV pack hashes with `build/spike/PACKS_DEV_CR06_HASHES.csv`. They must match 100% before Pai's and Dat's machines can share manifests.
+- [x] Report, folder by folder, whether each still exists on the old machine: `spike_out/checker/heldout/`, `private/`, `spike_out/part_e/`, the held-out binders. Answer yes/no only; **do not open** any file in `private/`. Evidence: `build/spike/ENV_PAI_SETUP_2026-11-17.json`.
+- [x] *(amended 17 Nov, erratum E-1, §9)* Rebuild the FAB environment (`uv sync --frozen --python 3.12` in `_upstream/fab`). Regenerate the 20 registered DEV binders from `WORLD_MANIFEST_DEV.csv` and check each against that manifest. **Do not run `rebuild_spike replay`** on this branch. Record the exact commands and the results in `build/spike/ENV_PAI_SETUP_<date>.json`. Evidence: `build/spike/ENV_PAI_SETUP_2026-11-17.json`.
+- [x] Compare the CR-06 DEV pack hashes with `build/spike/PACKS_DEV_CR06_HASHES.csv`. They must match 100% before Pai's and Dat's machines can share manifests. Evidence: `build/spike/ENV_PAI_SETUP_2026-11-17.json`.
 
 **Q3. CR-06 pilot manifest** (fixes P1) · about 2–3 hours
 - [ ] *(added 17 Nov, erratum E-1, §9)* **First, solver parity on CR-06 DEV**, cost $0:

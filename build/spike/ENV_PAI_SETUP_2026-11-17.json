@@ -1,20 +1,21 @@
 {
   "date": "2026-11-17",
-  "status": "PARTIAL",
+  "status": "PASS",
   "branch": "spike/p-gen-1-r2",
   "checkout_commit": "58b14c3dd5e4f01669168766e2489c47f34c4624",
   "fab_commit": "fc8a5cc76f71c399a93b91ac7d0290ee188a356c",
   "fab_environment": {
     "status": "PASS",
-    "command": "uv sync --frozen --python 3.12",
+    "command": "& 'C:\\GradThesis\\thesis-financial-workpaper-verification\\_upstream\\.uvtools\\bin\\uv.exe' sync --frozen --python 3.12",
+    "working_directory": "C:\\GradThesis\\d4-spike\\_upstream\\fab",
     "python": "3.12.16"
   },
   "run1_code_restore": {
-    "status": "PARTIAL",
+    "status": "PASS",
     "source_tag": "spike-p-gen-1-run1",
+    "commit": "bea7bdb78ad4f277d28d4d927e2944739dc6636a",
     "files_restored": 11,
-    "raw_git_blob_hashes_match": 11,
-    "reason": "The required one-commit restore is pending Pai's commit."
+    "raw_git_blob_hashes_match": 11
   },
   "original_checkout_inventory": {
     "spike_out/checker/heldout/": "yes",
@@ -23,10 +24,11 @@
     "held-out binders": "yes"
   },
   "requested_replay": {
-    "status": "BLOCKED",
+    "status": "SUPERSEDED_BY_E_1",
     "command": "python -m d4s2.rebuild_spike replay --label pai_restore",
-    "reason": "The restored run-1 CLI accepts only run1 and run2 labels; it rejects pai_restore before replay begins.",
-    "additional_limit": "The restored replay also requires run-1 report inputs that the run-2 spec says to leave on the tag, and rebuilds the retired 150-item human-audit export."
+    "erratum": "build/spike/DECISIONS_IN_FORCE.md §9 E-1",
+    "decision": "The run-1 replay is not required or run on this branch; targeted DEV manifest and CR-06 pack-hash parity are the P-0 checks.",
+    "historical_deviation": "build/spike/DEVIATIONS.md D-37"
   },
   "targeted_dev_verification": {
     "status": "PASS",
@@ -36,8 +38,14 @@
     "regenerated_pack_hashes": 357,
     "matching_pack_hashes": 357,
     "mismatching_pack_hashes": 0,
-    "method": "restore_binders with WORLD_MANIFEST_DEV.csv only; pack_run.run with pool=dev, selection=cr06, write=False; compare SHA-256 of payload_text for each pack against committed CSV"
+    "method": "restore_binders with WORLD_MANIFEST_DEV.csv only; pack_run.run with pool=dev, selection=cr06, write=False; compare SHA-256 of payload_text for each pack against committed CSV",
+    "working_directory": "C:\\GradThesis\\d4-spike",
+    "commands_run": [
+      "$env:PYTHONPATH='src'; & '_upstream\\fab\\.venv\\Scripts\\python.exe' -c \"from pathlib import Path; from d4s2.rebuild_spike import restore_binders; p=Path('.').resolve(); restore_binders(p,p,('WORLD_MANIFEST_DEV.csv',))\"",
+      "$env:PYTHONPATH='src'; & '_upstream\\fab\\.venv\\Scripts\\python.exe' -c \"import csv,hashlib; from pathlib import Path; from d4s2.pack_run import run,payload_text; p=Path('.').resolve(); expected={r['pack_id']:r['payload_sha256'] for r in csv.DictReader((p/'build/spike/PACKS_DEV_CR06_HASHES.csv').open(newline='',encoding='utf-8'))}; built=run(p,write=False,pool='dev',selection='cr06')['built']; actual={r['pack_id']:hashlib.sha256(payload_text(r['payload']).encode('utf-8')).hexdigest() for r in built}; mismatches={k for k in expected.keys()|actual.keys() if expected.get(k)!=actual.get(k)}; print(f'CR06_DEV_HASH_CHECK expected={len(expected)} actual={len(actual)} mismatches={len(mismatches)}'); raise SystemExit(0 if not mismatches else 1)\""
+    ]
   },
+  "ai_use_note": "Codex assisted Pai with P-0 setup, DEV regeneration and hash verification, and this receipt and checklist update; no paid model calls were made.",
   "paid_model_calls": 0,
   "heldout_or_study2_3_seeds_generated": 0
 }
