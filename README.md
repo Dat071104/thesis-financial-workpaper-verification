@@ -2,7 +2,9 @@
 
 Graduation-thesis planning and experiment repo. Benchmark: FinancialAuditBench (FAB). Method under test: EIR (Evidence-First Independent Reperformance).
 
-**Start here:** [`HANDOFF.md`](HANDOFF.md), then [`STATE.md`](STATE.md). Process and roles: [`PIPELINE.md`](PIPELINE.md). Old path to new path: [`PATH_MAP.md`](PATH_MAP.md).
+> **On branch `spike/p-gen-1-r2` (Step 3, run 2)?** Start at [`handoff_spike/README_PAI.md`](handoff_spike/README_PAI.md). The only spec is [`build/spike/DECISIONS_IN_FORCE.md`](build/spike/DECISIONS_IN_FORCE.md). Ignore `HANDOFF.md`, `STATE.md` and `PIPELINE.md` below; they describe work on `main`.
+
+**Start here (main):** [`HANDOFF.md`](HANDOFF.md), then [`STATE.md`](STATE.md). Process and roles: [`PIPELINE.md`](PIPELINE.md). Old path to new path: [`PATH_MAP.md`](PATH_MAP.md).
 
 **Roles:**
 - Claude (plan owner) writes the plans and PREREGs.
