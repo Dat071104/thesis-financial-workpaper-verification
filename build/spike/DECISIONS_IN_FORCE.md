@@ -1,271 +1,271 @@
-# Step 3, đóng việc: nhiệm vụ, checklist và các quyết định đang áp dụng (P-GEN-1 run 2)
+# Step 3 closeout: tasks, checklists and decisions in force (P-GEN-1 run 2)
 
-**Ngày:** 16/11/2026.
-**Người viết:** Claude (plan owner), dựa trên review ngày 16/11, cross-check của Codex (`_handoff/SPIKE_CROSSCHECK_2026-11-16.zip`, sha256 `12f63ca2…`) và quyết định của Dat.
-**Bản chính:** `build/spike/DECISIONS_IN_FORCE.md` trên nhánh `spike/p-gen-1-r2`. Bản trên `main` (`deliverables/team/STEP3_CLOSEOUT_TASKS_2026-11-16.md`) chỉ là bản sao để tham khảo.
-**Ngôn ngữ:** tiếng Việt, theo yêu cầu của Dat ngày 16/11. Tên file, lệnh và mã giữ nguyên tiếng Anh.
-**Thay thế:** `handoff_spike/README_PAI.md` cũ và prompt 37 của Pai, cho mọi việc từ Part D trở đi.
+**Date:** 16 Nov 2026.
+**Author:** Claude (plan owner), based on the 16 Nov review, Codex's cross-check (`_handoff/SPIKE_CROSSCHECK_2026-11-16.zip`, sha256 `12f63ca2…`) and Dat's decisions.
+**Authoritative copy:** `build/spike/DECISIONS_IN_FORCE.md` on branch `spike/p-gen-1-r2`. The copy on `main` (`deliverables/team/STEP3_CLOSEOUT_TASKS_2026-11-16.md`) is for reference only.
+**Language:** English (translated from the Vietnamese original of 16 Nov at Dat's request on 17 Nov; the content is unchanged). File names, commands and code are as before.
+**Supersedes:** the old `handoff_spike/README_PAI.md` and Pai's prompt 37, for all work from Part D onward.
 
-## 0. Luật bắt buộc (mọi người và mọi agent AI phải đọc)
+## 0. Mandatory rules (every person and every AI agent must read these)
 
-1. **Đọc hết file này trước khi làm bất cứ việc gì.** Với agent AI: dán **nguyên văn** cả file vào tin nhắn đầu tiên, không tóm tắt. Run 1 mất yêu cầu chính vì spec bị tóm tắt (§2).
-2. **Mọi mục checklist phải được tick, kèm đường dẫn bằng chứng.** Còn mục chưa tick thì Step 3 chưa xong. Mục nào không làm được thì ghi lý do vào `build/spike/DEVIATIONS.md` và đánh dấu `PARTIAL`. Không bao giờ tick cho qua.
-3. **File này thắng mọi file cũ** (prompt 37, README_PAI cũ, mục "Owner conditions" trong DEVIATIONS). Cụ thể: **CR-06 là selection chính** cho mọi việc sau Part C (§3, A2).
-4. `D:\GRADUATION_THESIS\AGENTS.md` (Groq, xoay vòng key) **không áp dụng** cho project này.
-5. **Cấm:**
-   - đọc, in hoặc commit `.env` hay key;
-   - mở các file đáp án trong `private/` nếu bạn sẽ là người gán nhãn;
-   - sinh seed ngoài các dải ở §4;
-   - sửa `src/d4/`;
-   - gọi API trả phí khi chưa có GO bằng chữ của Dat;
-   - force-push hoặc xóa commit.
-6. **Gate review R1–R4 (§7) là điểm dừng cứng.** Chỉ đi tiếp khi Claude đã ghi "GATE Rn PASSED" vào `build/spike/GATES.md`.
+1. **Read this whole file before doing anything.** For an AI agent: paste the **entire file verbatim** into the first message, never a summary. Run 1 lost key requirements because the spec was summarized (§2).
+2. **Every checklist item must be ticked, with a path to its evidence.** Step 3 is not done while any item is unticked. If an item cannot be done, record the reason in `build/spike/DEVIATIONS.md` and mark it `PARTIAL`. Never tick an item just to move on.
+3. **This file overrides all older files** (prompt 37, the old README_PAI, the "Owner conditions" section in DEVIATIONS). In particular: **CR-06 is the primary selection** for all work after Part C (§3, A2).
+4. `D:\GRADUATION_THESIS\AGENTS.md` (Groq, key rotation) **does not apply** to this project.
+5. **Forbidden:**
+   - reading, printing or committing `.env` or any key;
+   - opening the answer files in `private/` if you will be a labeler;
+   - generating seeds outside the ranges in §4;
+   - modifying `src/d4/`;
+   - calling a paid API without Dat's written GO;
+   - force-pushing or deleting commits.
+6. **Review gates R1–R4 (§7) are hard stops.** Proceed only after Claude has written "GATE Rn PASSED" in `build/spike/GATES.md`.
 
-## 1. Step 3 để làm gì, và khi nào là xong
+## 1. What Step 3 is for, and when it is done
 
-Step 3 trả lời hai câu hỏi:
-- Generator FAB có tạo được bài với đáp án chính xác mà bằng chứng hiển thị đủ để ra đáp án không?
-- Checker của chúng ta có bắt được trích dẫn sai không?
+Step 3 answers two questions:
+- Can the FAB generator produce tasks with exact answers, where the displayed evidence is enough to derive the answer?
+- Does our checker catch wrong citations?
 
-Study 2, 2b và 3 phụ thuộc vào câu trả lời này. Gate Study 2 ngày 15/12 cần:
-- (a) spike hợp lệ;
-- (b) dự báo ≥ 40 target dùng được, từ pilot trả phí;
-- (c) chi phí nằm trong đợt ngân sách đầu $8.
+Studies 2, 2b and 3 depend on these answers. The Study 2 gate on 15 Dec needs:
+- (a) a valid spike;
+- (b) a forecast of ≥ 40 usable targets, from the paid pilot;
+- (c) costs within the first $8 budget tranche.
 
-**Step 3 xong khi:**
-- Part D và E đã làm lại trên CR-06.
-- Held-out run 2 đã chạy đúng một lần, sau khi lock và freeze.
-- Pilot đã chạy và chấm xong.
-- Audit C2 đã được hai người gán nhãn, lock và đối chiếu.
-- Báo cáo cuối đã qua gate R4.
+**Step 3 is done when:**
+- Parts D and E have been redone on CR-06.
+- Held-out run 2 has been run exactly once, after lock and freeze.
+- The pilot has been run and scored.
+- The C2 audit has been labeled by two people, locked and reconciled.
+- The final report has passed gate R4.
 
-## 2. Chuyện gì đã xảy ra ở run 1 (không quy lỗi cho ai)
+## 2. What happened in run 1 (no blame)
 
-Pai nộp Part D, E và W6 ngày 14/11 (nhánh `spike/p-gen-1` @ `1576a8c`, tag `spike-p-gen-1-run1`). Review của Claude và cross-check độc lập của Codex thống nhất các phát hiện dưới đây. Sau đó máy của Pai bị hỏng, nên các file cục bộ (không có trong git) có thể đã mất.
+Pai submitted Parts D, E and W6 on 14 Nov (branch `spike/p-gen-1` @ `1576a8c`, tag `spike-p-gen-1-run1`). Claude's review and Codex's independent cross-check agree on the findings below. Pai's machine then failed, so local files (not in git) may have been lost.
 
-**Bốn nguyên nhân gốc, tìm thấy trong git:**
-1. *Spec bị tóm tắt làm rơi yêu cầu.* Prompt 37 (10/11) được rút gọn thành README_PAI (`f4dc246`), rồi rút gọn thêm thành prompt riêng của Pai (`d356a21`). Nhiều yêu cầu rơi mất trên đường đi.
-2. *Quyết định không tới được nhánh làm việc.* Các quyết định ngày 13/11 chỉ nằm trên `main`, trong khi nhánh spike vẫn ghi "selection gốc là primary". Part E làm **đúng theo luật của nhánh**.
-3. *Không có review trước bước chỉ làm được một lần.* Dựng DEV → freeze → chạy held-out mất khoảng 10 phút, trong một lượt agent duy nhất.
-4. *Cùng một tác giả viết checker và đề kiểm tra checker.*
+**Four root causes, traced in git:**
+1. *Summarizing the spec dropped requirements.* Prompt 37 (10 Nov) was condensed into README_PAI (`f4dc246`), then condensed again into Pai's own prompt (`d356a21`). Several requirements were lost along the way.
+2. *Decisions never reached the working branch.* The 13 Nov decisions lived only on `main`, while the spike branch still said "the original selection is primary". Part E was done **correctly by the branch's rules**.
+3. *No review before a step that can only be done once.* Building DEV → freeze → held-out run took about 10 minutes, in a single agent turn.
+4. *The same author wrote the checker and the test set for the checker.*
 
-**Run 1 được giữ trong lịch sử.** Các con số đã commit được báo cáo là "run 1, đã bị thay", không bao giờ xóa:
+**Run 1 is kept in the history.** The committed numbers are reported as "run 1, superseded" and are never deleted:
 
-| Checker | Chấp nhận claim sai | Từ chối claim đúng |
+| Checker | Accepts false claims | Rejects true claims |
 |---|---|---|
 | v1 | 376/594 | 0/158 |
 | v1.5 | 0/594 | 49/158 |
 | v2 | 0/594 | 0/158 |
 
-**Các lỗi cần sửa:**
+**Issues to fix:**
 
-| ID | Mức | Lỗi | Vì sao quan trọng | Thuộc Q |
+| ID | Severity | Issue | Why it matters | Q |
 |---|---|---|---|---|
-| P1 | BLOCKER | Pilot và forecast dùng selection gốc thay vì CR-06; thiếu tầng staffing COPY và ARITHMETIC; không có `PILOT_ESTIMATE.md` | Pilot sẽ đo một quần thể mà Study 2 không dùng | Q3, Q5 |
-| P2 | BLOCKER | C2 chưa rút lại mẫu; W6 vẫn dựng lại bộ audit cũ, mà đáp án của bộ cũ đọc được trong lịch sử git | Audit người chấm không còn mù | Q6 |
-| P3 | BLOCKER | Runner: không chạy tiếp được; cap tính theo từng lần chạy, không cộng dồn; phần tiền dự trù chỉ lưu trong RAM; lượt đã trả tiền chỉ được ghi sau khi gọi xong; `content: null` hoặc thiếu trường thì crash | Có thể tốn tiền mà không có ghi chép, hoặc trả tiền hai lần | Q4 |
-| P4 | MAJOR | Không có `PART_D_LOCK.md` trước held-out | Phân tích không được chốt trước | Q1 |
-| P5 | MAJOR | Decoy `wrong_column`: v1 không nhận trường được hỏi, nên case trông như case đúng đối với v1 (237/237 cặp DEV) | Tỷ lệ 63% của v1 bị thổi phồng; bỏ loại decoy này còn khoảng 55% | Q1 |
-| P6 | MAJOR | 13 pack AMBIGUOUS tạo 78 case DEV; pack held-out không chạy qua solver | Trái luật "chỉ SOLVED_MATCH" | Q1 |
-| P7 | MAJOR | v1.5 bị tính lỗi ở COMPUTED dù không hỗ trợ loại này; thiếu bảng tách VALUE/COMPUTED và original/CR-06 | Phóng đại lợi thế của v2 | Q1 |
-| P8 | MAJOR | v2 thiếu ARITHMETIC; thiếu sibling rule; thiếu 10 phản ví dụ mỗi checker; thiếu chỗ cho 20 case viết tay | Thiếu các mục W4 của prompt 37; Study 2b cần ARITHMETIC dưới CR-06 | Q2, Q1 |
-| P9 | MINOR | `MANIFEST_SPIKE.sha256` hash theo CRLF (260/460 lỗi trên máy LF); log pytest ở UTF-16 | Máy khác không kiểm lại được | Q7 |
-| P10 | MINOR | ACCESS_LOG dừng ở 12/11; chưa khai báo dùng AI cho E và W6; thiếu bản ghi có ngày cho các xác nhận của Pai | Nguồn gốc và phụ lục AI-use | Q7 |
-| P11 | QUY TRÌNH | Bốn nguyên nhân gốc ở trên | Sẽ lặp lại ở Study 2 và 3 | Q11 |
+| P1 | BLOCKER | Pilot and forecast use the original selection instead of CR-06; staffing COPY and ARITHMETIC strata missing; no `PILOT_ESTIMATE.md` | The pilot would measure a population Study 2 does not use | Q3, Q5 |
+| P2 | BLOCKER | C2 not resampled; W6 still rebuilds the old audit set, whose answers are readable in git history | The labelers' audit is no longer blind | Q6 |
+| P3 | BLOCKER | Runner: cannot resume; cap is per run, not cumulative; reserved spend held only in memory; paid calls logged only after they complete; crashes on `content: null` or missing fields | Money could be spent without a record, or paid twice | Q4 |
+| P4 | MAJOR | No `PART_D_LOCK.md` before the held-out run | Analysis not fixed in advance | Q1 |
+| P5 | MAJOR | `wrong_column` decoy: v1 never receives the requested field, so to v1 the case looks like a correct one (237/237 DEV pairs) | v1's 63% rate is inflated; without this decoy type it is about 55% | Q1 |
+| P6 | MAJOR | 13 AMBIGUOUS packs produce 78 DEV cases; held-out packs were not run through the solver | Breaks the "SOLVED_MATCH only" rule | Q1 |
+| P7 | MAJOR | v1.5 is scored as failing on COMPUTED although it does not support that type; no VALUE/COMPUTED or original/CR-06 split tables | Overstates v2's advantage | Q1 |
+| P8 | MAJOR | v2 lacks ARITHMETIC; no sibling rule; no 10 counterexamples per checker; no slot for 20 handwritten cases | Missing prompt 37 W4 items; Study 2b needs ARITHMETIC under CR-06 | Q2, Q1 |
+| P9 | MINOR | `MANIFEST_SPIKE.sha256` hashes CRLF bytes (260/460 fail on an LF machine); pytest logs in UTF-16 | Cannot be re-verified on another machine | Q7 |
+| P10 | MINOR | ACCESS_LOG stops at 12 Nov; AI use for E and W6 not declared; no dated record of Pai's confirmations | Provenance and the AI-use appendix | Q7 |
+| P11 | PROCESS | The four root causes above | Would recur in Studies 2 and 3 | Q11 |
 
-**Run 1 làm đúng những gì, và phần nào được tái sử dụng:**
-- `src/d4` không bị sửa.
-- Không commit bí mật hay đáp án nào.
-- Freeze được commit trước báo cáo held-out.
-- Chế độ trả phí có bảo vệ (`--live --paid-go`, key chỉ đọc từ biến môi trường).
-- Ý tưởng replay của W6 (1.185 hash bằng nhau).
+**What run 1 got right, and what is reused:**
+- `src/d4` was not modified.
+- No secrets or answers were committed.
+- The freeze was committed before the held-out report.
+- Paid mode is guarded (`--live --paid-go`, key read only from an environment variable).
+- The W6 replay idea (1,185 identical hashes).
 
-Code runner, scorer, capacity và rebuild W6 của Pai được **giữ lại làm điểm xuất phát** (ghi rõ nguồn) và sửa tiếp.
+Pai's runner, scorer, capacity and W6 rebuild code is **kept as the starting point** (with attribution) and fixed from there.
 
-## 3. Các quyết định đang áp dụng
+## 3. Decisions in force
 
-| # | Quyết định | Ai quyết | Ngày |
+| # | Decision | Decided by | Date |
 |---|---|---|---|
-| A2 | CR-06 là luật chọn ô cho Study 2/2b/3 và là **primary** cho Part D và E. Nhãn Phase C của spike vẫn là NARROW. Nếu thầy bác CR-06 thì dùng A1 (selection gốc, COPY + AGGREGATE) | Dat | 13/11 |
-| B1 | Giữ lịch sử git, không viết lại, không force-push. Ai làm thì commit bằng tên mình; có AI giúp thì thêm `Co-Authored-By` | Dat | 13/11 |
-| C2 | Rút lại mẫu audit 150 câu từ seed DEV mới | Dat | 13/11 |
-| 38b | Xác nhận break của Study 1, phương án (a). Không thuộc Step 3 | Dat | 13/11 |
-| Q0 | Nhánh mới `spike/p-gen-1-r2` từ `42d81ee`. Nhánh cũ giữ nguyên, tag `spike-p-gen-1-run1`. Không xóa gì | Claude đề xuất, Dat chọn | 16/11 |
-| Q1 | **Held-out run 2:** lock mới, case builder mới, seed mới 7.100.230–7.100.259, chạy một lần. Run 1 giữ làm bản đã bị thay (deviation D-36) | Dat | 16/11 |
-| Q2 | **Checker v2.1** có ARITHMETIC và sibling rule. Kiểm trong run 2 cùng với v1, v1.5, v2 đã freeze | Dat | 16/11 |
-| Q3 | Pilot theo CR-06, 5 tầng × 20 pack. Giữ manifest selection gốc làm dự phòng A1. Chỉ chạy một trong hai, chọn sau khi thầy trả lời về CR-06 | Dat | 16/11 |
-| Q4 | Sửa runner và scorer. Scorer chấm chặt; INVALID và ABSTAIN tính riêng, không bao giờ tính là draft sai dùng được, nhưng vẫn nằm trong mẫu số số lượt gọi | Dat; luật chấm do Claude | 16/11 |
-| Q5 | Preparer: `deepseek/deepseek-v4.1-flash-1017` và `z-ai/glm-5.3-flash` trên OpenRouter, khóa provider chính hãng. Giá đọc ngày 16/11: DeepSeek $0,30 vào / $1,20 ra; Z.ai $0,15 / $0,50 (USD trên 1 triệu token). Reasoning cố định, giống nhau cho cả hai. Key riêng, giới hạn cứng $5. **Dat trả bằng key của Dat; GO chỉ sau gate R2** | Dat; khóa provider và reasoning do Claude | 16/11 |
-| Q6 | C2: 150 câu (5 tầng family × industry, mỗi tầng 30). Một tầng đạt nếu ≥ 27/30 câu được người xác nhận là pack đủ để ra đáp án. Luật này chốt trước khi gán nhãn. Dat dựng packet trên máy Dat rồi gửi Pai **như T0 (Step 2)** | Claude đề xuất, Dat chọn cách làm | 16/11 |
-| Q7 | Hồ sơ: deviation D-32→D-36; người thực hiện tự khai báo dùng AI; ghi lại kèm ngày các xác nhận Pai đã đưa; không hỏi lại Pai | Claude đề xuất | 16/11 |
-| Q8 | Không merge vào `main` (ruling 30 §6.1: chưa được trước `V2C_INPUT_PACKAGE`) | Claude đề xuất | 16/11 |
-| Q10 | Cross-check của Codex: chỉ commit script, JSON và manifest. `inputs/` và `REVIEW_VI.md` để trong zip | Claude đề xuất | 16/11 |
-| Q11 | File này là spec duy nhất trên nhánh làm việc. Có review trước mọi bước chỉ làm được một lần. Case builder do một phiên AI khác với phiên viết checker | Claude đề xuất | 16/11 |
-| **Chia việc** | **Pai: Q1–Q4. Dat: Q5–Q11. Q6 gán nhãn chung. Claude: Q0 và các gate** | Dat | 16/11 |
+| A2 | CR-06 is the cell-selection rule for Studies 2/2b/3 and is **primary** for Parts D and E. The spike's Phase C label stays NARROW. If the advisor rejects CR-06, use A1 (original selection, COPY + AGGREGATE) | Dat | 13 Nov |
+| B1 | Keep git history: no rewriting, no force-push. Whoever does the work commits under their own name; add `Co-Authored-By` when AI helped | Dat | 13 Nov |
+| C2 | Resample the 150-item audit from fresh DEV seeds | Dat | 13 Nov |
+| 38b | Confirm the Study 1 break, option (a). Not part of Step 3 | Dat | 13 Nov |
+| Q0 | New branch `spike/p-gen-1-r2` from `42d81ee`. Old branch kept as is, tagged `spike-p-gen-1-run1`. Nothing deleted | Proposed by Claude, chosen by Dat | 16 Nov |
+| Q1 | **Held-out run 2:** new lock, new case builder, new seeds 7,100,230–7,100,259, run once. Run 1 kept as superseded (deviation D-36) | Dat | 16 Nov |
+| Q2 | **Checker v2.1** with ARITHMETIC and the sibling rule. Tested in run 2 alongside the frozen v1, v1.5 and v2 | Dat | 16 Nov |
+| Q3 | Pilot on CR-06, 5 strata × 20 packs. Keep the original-selection manifest as the A1 fallback. Run only one of the two, chosen after the advisor answers on CR-06 | Dat | 16 Nov |
+| Q4 | Fix the runner and scorer. The scorer is strict; INVALID and ABSTAIN are counted separately and never count as usable wrong drafts, but they stay in the denominator of calls | Dat; scoring rules by Claude | 16 Nov |
+| Q5 | Preparers: `deepseek/deepseek-v4.1-flash-1017` and `z-ai/glm-5.3-flash` on OpenRouter, pinned to the first-party provider. Prices read on 16 Nov: DeepSeek $0.30 in / $1.20 out; Z.ai $0.15 / $0.50 (USD per million tokens). Fixed reasoning setting, identical for both. Dedicated key with a hard $5 limit. **Dat pays with Dat's key; GO only after gate R2** | Dat; provider pinning and reasoning by Claude | 16 Nov |
+| Q6 | C2: 150 items (5 family × industry strata, 30 each). A stratum passes if ≥ 27/30 items are confirmed by a human as having a pack sufficient to derive the answer. This rule is fixed before labeling. Dat builds the packet on Dat's machine and sends it to Pai **the same way as T0 (Step 2)** | Proposed by Claude, approach chosen by Dat | 16 Nov |
+| Q7 | Records: deviations D-32→D-36; whoever does the work declares their own AI use; record, with dates, the confirmations Pai has already given; do not ask Pai again | Proposed by Claude | 16 Nov |
+| Q8 | No merge into `main` (ruling 30 §6.1: not allowed before `V2C_INPUT_PACKAGE`) | Proposed by Claude | 16 Nov |
+| Q10 | Codex cross-check: commit only scripts, JSON and the manifest. `inputs/` and `REVIEW_VI.md` stay in the zip | Proposed by Claude | 16 Nov |
+| Q11 | This file is the single spec on the working branch. Every once-only step gets a review first. The case builder is written by a different AI session from the one that wrote the checker | Proposed by Claude | 16 Nov |
+| **Split of work** | **Pai: Q1–Q4. Dat: Q5–Q11. Q6 labeling shared. Claude: Q0 and the gates** | Dat | 16 Nov |
 
-## 4. Seed, nhánh, tiền
+## 4. Seeds, branch, money
 
-**Seed:**
+**Seeds:**
 
-| Dải | Dùng cho |
+| Range | Use |
 |---|---|
-| DEV 7.100.000–7.100.199 | Chỉ dùng seed chưa từng sinh. Seed đã dùng được liệt kê trong các manifest. Mọi seed mới phải ghi log |
-| Held-out run 1: 7.100.200–7.100.211 | **Đã dùng, không bao giờ dùng lại** |
-| Held-out run 2: 7.100.230–7.100.259 | Dùng **một lần**, sau gate R1 |
-| Dải của Study 2 và Study 3 | Không sinh trong Step 3 |
+| DEV 7,100,000–7,100,199 | Use only seeds never generated before. Used seeds are listed in the manifests. Every new seed must be logged |
+| Held-out run 1: 7,100,200–7,100,211 | **Already used, never reuse** |
+| Held-out run 2: 7,100,230–7,100,259 | Use **once**, after gate R1 |
+| Study 2 and Study 3 ranges | Do not generate during Step 3 |
 
-**Nhánh:** cả hai làm trên `spike/p-gen-1-r2`.
-- Pai sở hữu:
+**Branch:** both work on `spike/p-gen-1-r2`.
+- Pai owns:
   - `src/d4s2/checker_*`, `src/d4s2/case_*`;
   - `src/d4s2/part_e_runner.py`, `src/d4s2/part_e_scorer.py`, `src/d4s2/part_e_trial.py`;
-  - các test tương ứng;
+  - the corresponding tests;
   - `build/spike/trial/TRIAL_MANIFEST*.json`, `build/spike/PART_D_*`, `build/spike/CHECKER_*`.
-- Dat sở hữu phần còn lại.
-- Luôn `git pull` trước khi làm, commit nhỏ, không force-push.
+- Dat owns everything else.
+- Always `git pull` before starting, make small commits, never force-push.
 
-**Tiền:** chỉ pilot tốn tiền, ước khoảng $0,15–0,40 cho 200 lượt (cap trong code $3, key giới hạn $5). Dat trả. Mọi việc khác đều $0.
+**Money:** only the pilot costs money, estimated at about $0.15–0.40 for 200 calls (cap in code $3, key limit $5). Dat pays. Everything else is $0.
 
-## 5. Phân công
+## 5. Assignments
 
-| Người | Việc | Ước tính |
+| Who | Work | Estimate |
 |---|---|---|
-| **Pai** | P-0 (khôi phục, dựng môi trường), **Q3 → Q4 → Q2 → Q1** theo đúng thứ tự này, cộng gán nhãn C2 | khoảng 23–33 giờ, cộng 3–4 giờ gán nhãn |
-| **Dat** | **Q5 → Q11**: config model, ước tính chi phí, capacity, chạy và chấm pilot; dựng packet C2 và gửi Pai; hồ sơ; W6; báo cáo cuối; cộng gán nhãn C2 | khoảng 17–23 giờ, cộng 3–4 giờ gán nhãn |
-| **Claude** | Q0 (đã làm: tạo nhánh, đưa file này lên), các gate R1–R4, kiểm dữ liệu nhãn sau khi lock (**không bao giờ gán nhãn**) | ≤ 24 giờ mỗi gate |
+| **Pai** | P-0 (recovery, environment setup), then **Q3 → Q4 → Q2 → Q1** in exactly this order, plus C2 labeling | about 23–33 hours, plus 3–4 hours of labeling |
+| **Dat** | **Q5 → Q11**: model config, cost estimate, capacity, running and scoring the pilot; building the C2 packet and sending it to Pai; records; W6; final report; plus C2 labeling | about 17–23 hours, plus 3–4 hours of labeling |
+| **Claude** | Q0 (done: branch created, this file pushed), gates R1–R4, checking the label data after lock (**never labels**) | ≤ 24 hours per gate |
 
-Pai làm Q3 và Q4 **trước**, vì pilot của Dat (Q5) cần hai phần này. Q2 phải xong trước Q1, vì run 2 kiểm cả v2.1.
+Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be finished before Q1, because run 2 also tests v2.1.
 
-## 6. Checklist
+## 6. Checklists
 
 ### Pai
 
-**P-0. Khôi phục và môi trường (làm ngay)**
-- [ ] Báo từng thư mục trên máy cũ còn hay mất: `spike_out/checker/heldout/`, `private/`, `spike_out/part_e/`, binder held-out. Chỉ trả lời có/không, **không mở** file trong `private/`.
-- [ ] Dựng lại môi trường FAB (`uv sync --frozen --python 3.12` trong `_upstream/fab`). Chạy `python -m d4s2.rebuild_spike replay --label pai_restore`. Ghi kết quả vào `build/spike/ENV_PAI_SETUP_<ngày>.json`.
-- [ ] So hash pack DEV CR-06 với `build/spike/PACKS_DEV_CR06_HASHES.csv`. Phải khớp 100% thì máy Pai và máy Dat mới dùng chung manifest được.
+**P-0. Recovery and environment (do now)**
+- [ ] Report, folder by folder, whether each still exists on the old machine: `spike_out/checker/heldout/`, `private/`, `spike_out/part_e/`, the held-out binders. Answer yes/no only; **do not open** any file in `private/`.
+- [ ] Rebuild the FAB environment (`uv sync --frozen --python 3.12` in `_upstream/fab`). Run `python -m d4s2.rebuild_spike replay --label pai_restore`. Record the result in `build/spike/ENV_PAI_SETUP_<date>.json`.
+- [ ] Compare the CR-06 DEV pack hashes with `build/spike/PACKS_DEV_CR06_HASHES.csv`. They must match 100% before Pai's and Dat's machines can share manifests.
 
-**Q3. Manifest pilot theo CR-06** (sửa P1) · khoảng 2–3 giờ
-- [ ] `part_e_trial.py` chọn 5 tầng × 20 từ CR-06 DEV, chỉ lấy SOLVED_MATCH không suy biến: SX COPY, SX AGGREGATE, SX ARITHMETIC, staffing COPY, staffing AGGREGATE. Cố định seed chọn.
-- [ ] Giữ manifest selection gốc thành `TRIAL_MANIFEST_A1_FALLBACK.json`.
-- [ ] Manifest ghi sha256 của từng pack, không có đáp án. Test kiểm payload không chứa gold.
+**Q3. CR-06 pilot manifest** (fixes P1) · about 2–3 hours
+- [ ] `part_e_trial.py` selects 5 strata × 20 from CR-06 DEV, taking only non-degenerate SOLVED_MATCH packs: SX COPY, SX AGGREGATE, SX ARITHMETIC, staffing COPY, staffing AGGREGATE. Fix the selection seed.
+- [ ] Keep the original-selection manifest as `TRIAL_MANIFEST_A1_FALLBACK.json`.
+- [ ] The manifest records the sha256 of each pack and contains no answers. A test checks that payloads contain no gold.
 
-**Q4. Runner và scorer** (sửa P3) · khoảng 5–7 giờ
-- [ ] Ledger bền vững `ledger.jsonl`: ghi phần tiền dự trù **trước** mỗi lượt gọi; ghi response và usage **ngay sau** khi nhận.
-- [ ] Cap cộng dồn qua các lần chạy, đọc từ ledger.
-- [ ] Chạy tiếp được: bỏ qua các cặp (trial_id, model) đã xong, không gọi trùng.
-- [ ] Retry tối đa 1 lần mỗi lượt, có tính vào cap.
-- [ ] `content` là `null` hoặc thiếu thì ghi INVALID, không crash. Luôn ghi `RUN_SUMMARY.json`, kể cả khi lỗi.
-- [ ] Hỗ trợ trường `provider` (order, `allow_fallbacks: false`) và `reasoning` trong config. Giá trị cụ thể do Dat điền ở Q5.
-- [ ] Viết `trial/SCORING_RULES.md` trước khi chạy:
-  - chấm chặt theo prompt;
-  - 5 loại kết quả;
-  - chỉ "sai giá trị" mới tính là draft sai dùng được;
-  - ABSTAIN và INVALID vẫn nằm trong mẫu số.
-- [ ] Mock test các trường hợp:
-  - ANSWER đúng, ANSWER sai, đúng giá trị nhưng sai trích dẫn;
-  - INVALID: `null`, thiếu trường, JSON hỏng;
-  - lỗi HTTP rồi retry;
-  - crash rồi chạy tiếp mà không gọi trùng;
-  - chạm cap.
-- [ ] Tất cả pass. Log lưu **UTF-8**.
-- [ ] Ghi yêu cầu **gate R2 (phần Pai)** vào `GATES.md`.
+**Q4. Runner and scorer** (fixes P3) · about 5–7 hours
+- [ ] Durable ledger `ledger.jsonl`: write the reserved spend **before** each call; write the response and usage **immediately after** receiving them.
+- [ ] Cumulative cap across runs, read from the ledger.
+- [ ] Resumable: skip (trial_id, model) pairs already done; never repeat a call.
+- [ ] At most 1 retry per call, counted against the cap.
+- [ ] If `content` is `null` or missing, record INVALID and do not crash. Always write `RUN_SUMMARY.json`, even on failure.
+- [ ] Support `provider` (order, `allow_fallbacks: false`) and `reasoning` fields in the config. Dat fills in the actual values in Q5.
+- [ ] Write `trial/SCORING_RULES.md` before running:
+  - strict scoring against the prompt;
+  - 5 outcome types;
+  - only "wrong value" counts as a usable wrong draft;
+  - ABSTAIN and INVALID stay in the denominator.
+- [ ] Mock tests for:
+  - correct ANSWER, wrong ANSWER, right value but wrong citation;
+  - INVALID: `null`, missing field, malformed JSON;
+  - HTTP error followed by retry;
+  - crash, then resume without repeating a call;
+  - hitting the cap.
+- [ ] All pass. Logs saved as **UTF-8**.
+- [ ] Add the **gate R2 (Pai's part)** request to `GATES.md`.
 
-**Q2. Checker v2.1** (sửa P8) · khoảng 4–6 giờ · **phiên AI A**
-- [ ] `src/d4s2/checker_v21.py`: v2, cộng ARITHMETIC (bind mọi toán hạng, tính lại công thức cố định), cộng sibling rule (từ chối nếu cùng dòng hoặc header có nhãn của tài khoản khác).
-- [ ] v1, v1.5, v2 giữ nguyên từng byte (`.gitattributes -text`).
-- [ ] Unit test cho ARITHMETIC và sibling rule.
+**Q2. Checker v2.1** (fixes P8) · about 4–6 hours · **AI session A**
+- [ ] `src/d4s2/checker_v21.py`: v2, plus ARITHMETIC (bind every operand, recompute the fixed formula), plus the sibling rule (reject if the same row or header carries another account's label).
+- [ ] v1, v1.5 and v2 stay byte-identical (`.gitattributes -text`).
+- [ ] Unit tests for ARITHMETIC and the sibling rule.
 
-**Q1. Held-out run 2** (sửa P4–P7) · khoảng 10–14 giờ · **case builder do phiên AI B viết, phiên B không được thấy code checker**
-- [ ] **Case builder mới**:
-  - chỉ dùng pack SOLVED_MATCH (chạy solver đã freeze trên mọi pack, kể cả held-out);
-  - mỗi claim mang theo trường được hỏi, và **v1 cũng nhận trường đó**;
-  - decoy `wrong_column` thật: trích sang cột khác có cùng giá trị;
-  - gắn tag `original`/`cr06` và `VALUE`/`COMPUTED`;
-  - có ARITHMETIC.
-- [ ] Ghi vào `build/spike/CASE_BUILDER_PROVENANCE.md`: phiên B được đưa những gì.
-- [ ] Bộ DEV: bảng checker × loại decoy × VALUE/COMPUTED × tag, cả số đếm và tỷ lệ.
-  - v1.5 với COMPUTED ghi **"không hỗ trợ"**.
-  - 10 phản ví dụ mỗi checker.
-  - `build/spike/handwritten_cases/README.md`: chỗ và định dạng cho 20 case viết tay.
-- [ ] `PART_D_LOCK.md`: selection, các loại case, số case mỗi ô, bảng báo cáo, dải seed 7.100.230–259, cách xử lý run 1, deviation D-36.
-- [ ] → Yêu cầu **gate R1** → khi PASS thì freeze (commit code, rồi `CHECKER_FREEZE_R2.json` chứa hash các file **và** sha256 của lock).
-- [ ] Held-out run 2: sinh 10 binder từ seed 7.100.230 trở đi, chạy v1, v1.5, v2, v2.1 **một lần**. Seed nào sinh lỗi thì ghi lại rồi dùng seed kế tiếp. Sau đó không sửa gì nữa.
-- [ ] Đóng zip case và kết quả held-out, **commit sha256 của zip vào git** và gửi zip cho Dat, để mất máy không làm mất dữ liệu nữa.
-- [ ] `CHECKER_PART_D_REPORT_R2.md`: bảng run 2; run 1 ghi là bản đã bị thay; giới hạn (decoy tự dựng, không phải tỷ lệ lỗi thực tế).
+**Q1. Held-out run 2** (fixes P4–P7) · about 10–14 hours · **case builder written by AI session B; session B must not see the checker code**
+- [ ] **New case builder**:
+  - uses only SOLVED_MATCH packs (run the frozen solver on every pack, held-out included);
+  - every claim carries the requested field, and **v1 receives that field too**;
+  - a genuine `wrong_column` decoy: cites a different column holding the same value;
+  - tagged `original`/`cr06` and `VALUE`/`COMPUTED`;
+  - includes ARITHMETIC.
+- [ ] Record in `build/spike/CASE_BUILDER_PROVENANCE.md` exactly what session B was given.
+- [ ] DEV set: a table of checker × decoy type × VALUE/COMPUTED × tag, with both counts and rates.
+  - For v1.5 on COMPUTED, write **"not supported"**.
+  - 10 counterexamples per checker.
+  - `build/spike/handwritten_cases/README.md`: the slot and format for 20 handwritten cases.
+- [ ] `PART_D_LOCK.md`: selection, case types, cases per cell, report tables, seed range 7,100,230–259, how run 1 is handled, deviation D-36.
+- [ ] → Request **gate R1** → once PASSED, freeze (commit the code, then `CHECKER_FREEZE_R2.json` containing the file hashes **and** the sha256 of the lock).
+- [ ] Held-out run 2: generate 10 binders from seed 7,100,230 upward, run v1, v1.5, v2 and v2.1 **once**. If a seed fails to generate, log it and use the next seed. Change nothing afterward.
+- [ ] Zip the held-out cases and results, **commit the zip's sha256 to git** and send the zip to Dat, so a lost machine cannot lose the data again.
+- [ ] `CHECKER_PART_D_REPORT_R2.md`: run 2 tables; run 1 marked as superseded; limitations (self-built decoys, not real-world error rates).
 
-**Gán nhãn C2** · khoảng 3–4 giờ
-- [ ] Nhận zip từ Dat, gán nhãn 150 câu **một mình**, nộp CSV. Lock xong mới đối chiếu với Dat.
+**C2 labeling** · about 3–4 hours
+- [ ] Receive the zip from Dat, label the 150 items **alone**, submit the CSV. Reconcile with Dat only after locking.
 
 ### Dat
 
-**Q5. Pilot** (sửa P1) · khoảng 6–8 giờ
-- [ ] Điền config: 2 model, provider chính hãng, `allow_fallbacks: false`, reasoning cố định, temperature 0, key đọc từ `PART_E_OPENROUTER_API_KEY`. Kiểm lại giá vào ngày chạy.
+**Q5. Pilot** (fixes P1) · about 6–8 hours
+- [ ] Fill in the config: 2 models, first-party provider, `allow_fallbacks: false`, fixed reasoning, temperature 0, key read from `PART_E_OPENROUTER_API_KEY`. Re-check prices on the day of the run.
 - [ ] `build/spike/PILOT_ESTIMATE.md`:
-  - token mỗi lượt (mean, p95, max) từ 100 payload thật;
-  - chi phí 100 × 2 lượt cộng 20%, ghi giá, ngày và provider;
-  - so với ngân sách $8 / $32 / $40.
-- [ ] Capacity theo CR-06: yield SOLVED_MATCH khi bỏ cap (chạy solver trên mọi ô map được); forecast TEST và TRAIN (CR-06 là chính, selection gốc là sensitivity).
-- [ ] → Yêu cầu **gate R2**. Smoke test 2 lượt (dưới $0,01) nằm trong lần GO.
-- [ ] Dat GO bằng chữ → chạy pilot bằng key riêng giới hạn $5 → chấm → `trial/PILOT_RESULT.md` có dự báo cho gate (b).
+  - tokens per call (mean, p95, max) from 100 real payloads;
+  - cost of 100 × 2 calls plus 20%, with price, date and provider;
+  - compared against the $8 / $32 / $40 budgets.
+- [ ] CR-06 capacity: SOLVED_MATCH yield with the cap removed (run the solver on every mappable cell); TEST and TRAIN forecasts (CR-06 primary, original selection as sensitivity).
+- [ ] → Request **gate R2**. A 2-call smoke test (under $0.01) is covered by the same GO.
+- [ ] Dat gives a written GO → run the pilot with the dedicated $5-limit key → score → `trial/PILOT_RESULT.md` with the forecast for gate (b).
 
-**Q6. C2** (sửa P2) · dựng packet 4–6 giờ, gán nhãn 3–4 giờ, đối chiếu khoảng 1 giờ
-- [ ] `build/spike/C2_PLAN.md` viết **trước** khi dựng: 5 tầng × 30, tag PRIMARY/CR06_ONLY, danh sách seed DEV mới, luật đạt ≥ 27/30 mỗi tầng, quy trình như T0-R35.
-- [ ] Dựng packet trên máy Dat. Key và output solver chỉ để trong `private/`. Có test báo lỗi nếu key bị track. Sửa `rebuild_spike.py` để không dựng bộ audit cũ nữa.
-- [ ] **Phiên agent dựng packet không được cho Dat hay Pai xem đáp án.**
-- [ ] **Bỏ cột `minutes`** khỏi template, GRADER và SUBMIT_LABELS (quyết định của Dat ngày 16/11). Giờ chấm chỉ ghi vào hours log. Test lại tool trước khi gửi.
-- [ ] Đóng zip cho Pai **như T0 Step 2**: ITEMS.html, GRADER, codebook, template CSV, hướng dẫn. → Yêu cầu **gate R3** → gửi Pai.
-- [ ] Hai người gán nhãn độc lập → lock → đối chiếu → báo cáo PRIMARY và CR06_ONLY riêng. Dat gửi Claude dữ liệu nhãn đã lock để kiểm (Claude không gán nhãn).
+**Q6. C2** (fixes P2) · packet build 4–6 hours, labeling 3–4 hours, reconciliation about 1 hour
+- [ ] Write `build/spike/C2_PLAN.md` **before** building: 5 strata × 30, PRIMARY/CR06_ONLY tags, the list of fresh DEV seeds, the ≥ 27/30 per-stratum pass rule, procedure as in T0-R35.
+- [ ] Build the packet on Dat's machine. The key and solver output stay in `private/` only. Add a test that fails if the key is tracked. Change `rebuild_spike.py` so it no longer builds the old audit set.
+- [ ] **The agent session that builds the packet must not show the answers to Dat or Pai.**
+- [ ] **Drop the `minutes` column** from the template, GRADER and SUBMIT_LABELS (Dat's decision, 16 Nov). Grading time goes only into the hours log. Re-test the tools before sending.
+- [ ] Zip it for Pai **as in T0 Step 2**: ITEMS.html, GRADER, codebook, CSV template, instructions. → Request **gate R3** → send to Pai.
+- [ ] Two people label independently → lock → reconcile → report PRIMARY and CR06_ONLY separately. Dat sends Claude the locked label data for checking (Claude does not label).
 
-**Q7. Hồ sơ** (sửa P9, P10) · khoảng 2 giờ
+**Q7. Records** (fixes P9, P10) · about 2 hours
 - [ ] DEVIATIONS:
-  - D-32: đáp án audit cũ lộ trong lịch sử git;
-  - D-33: Part D run 1 thiếu lock;
-  - D-34: Part E chuyển sang CR-06;
-  - D-35: lỗi case builder ở run 1;
-  - D-36: held-out run 2 và lý do.
-- [ ] Ghi lại kèm ngày các xác nhận cũ của Pai (`CONFIRMATIONS_PAI.md`); khai báo dùng AI cho E/W6 (Pai trả lời một dòng); ACCESS_LOG.
-- [ ] `MANIFEST_SPIKE.sha256` hash trên byte đã chuẩn hóa LF; log pytest UTF-8.
+  - D-32: old audit answers exposed in git history;
+  - D-33: Part D run 1 had no lock;
+  - D-34: Part E moved to CR-06;
+  - D-35: case builder bugs in run 1;
+  - D-36: held-out run 2 and why.
+- [ ] Record, with dates, Pai's earlier confirmations (`CONFIRMATIONS_PAI.md`); AI-use declaration for E/W6 (Pai answers in one line); ACCESS_LOG.
+- [ ] `MANIFEST_SPIKE.sha256` hashes LF-normalized bytes; pytest logs in UTF-8.
 
-**Q8 + Q10.** · khoảng 30 phút
-- [ ] Không merge vào `main`.
-- [ ] Commit phần cross-check của Codex: chỉ script, JSON và manifest.
+**Q8 + Q10.** · about 30 minutes
+- [ ] No merge into `main`.
+- [ ] Commit the Codex cross-check: scripts, JSON and manifest only.
 
-**Q11 + W6 + báo cáo cuối.** · khoảng 4–5 giờ
-- [ ] Rebuild 2 lần, hash bằng nhau (held-out run 2 kiểm bằng hash, không sinh lại).
-- [ ] Spike suite và full suite đều pass; `src/d4` giống `199f7e6` từng byte.
-- [ ] `SPIKE_P_GEN_1_REPORT.md` cập nhật:
-  - nhãn NARROW (Phase C, không đổi);
+**Q11 + W6 + final report.** · about 4–5 hours
+- [ ] Rebuild twice, identical hashes (held-out run 2 is checked by hash, not regenerated).
+- [ ] Spike suite and full suite both pass; `src/d4` byte-identical to `199f7e6`.
+- [ ] Update `SPIKE_P_GEN_1_REPORT.md`:
+  - NARROW label (Phase C, unchanged);
   - Part D run 2;
-  - kết quả pilot;
-  - kết quả C2;
-  - mọi mục checklist ghi PASS/PARTIAL kèm bằng chứng;
-  - run 1 ghi là bản đã bị thay.
-- [ ] → Yêu cầu **gate R4** (Claude review, rồi Codex cross-check) → push → **Step 3 đóng**.
+  - pilot results;
+  - C2 results;
+  - every checklist item marked PASS/PARTIAL with evidence;
+  - run 1 marked as superseded.
+- [ ] → Request **gate R4** (Claude reviews, then Codex cross-checks) → push → **Step 3 closed**.
 
-## 7. Gate review
+## 7. Review gates
 
-| Gate | Trước bước | Claude kiểm | Chặn |
+| Gate | Before | Claude checks | Blocks |
 |---|---|---|---|
-| R1 | Freeze Part D, held-out run 2 | Bộ DEV, lock, tính độc lập của case builder (phiên A và B), dải seed | Sinh bất kỳ seed held-out nào |
-| R2 | Pilot trả phí | Q3, Q4, config Q5, ước tính chi phí, log mock test | Mọi lượt gọi trả phí |
-| R3 | Gửi packet C2 | Packet không có đáp án, đủ tầng, key được niêm phong | Gán nhãn |
-| R4 | Đóng Step 3 | Mọi mục checklist có bằng chứng | Đóng Step 3, bắt đầu PREREG-G |
+| R1 | Part D freeze, held-out run 2 | DEV set, lock, case-builder independence (sessions A and B), seed range | Generating any held-out seed |
+| R2 | Paid pilot | Q3, Q4, Q5 config, cost estimate, mock test logs | Every paid call |
+| R3 | Sending the C2 packet | Packet has no answers, all strata present, key sealed | Labeling |
+| R4 | Closing Step 3 | Every checklist item has evidence | Closing Step 3, starting PREREG-G |
 
-Cách yêu cầu một gate: ghi hash commit và danh sách đường dẫn bằng chứng vào `build/spike/GATES.md`, rồi báo Dat. Claude trả lời trong 24 giờ.
+How to request a gate: add the commit hash and the list of evidence paths to `build/spike/GATES.md`, then tell Dat. Claude replies within 24 hours.
 
-## 8. Lịch
+## 8. Schedule
 
-| Ngày | Pai | Dat |
+| Date | Pai | Dat |
 |---|---|---|
-| 16–17/11 | P-0 | C2_PLAN, dựng packet C2 |
-| 17–19/11 | Q3, Q4 → gate R2 (phần Pai) | Config Q5, PILOT_ESTIMATE, capacity |
-| ~20/11 | Q2 | Gate R2 → GO → pilot (khoảng $0,15–0,40) |
-| 20–22/11 | Q1 bộ DEV và lock → gate R1 | Gate R3 → gửi packet C2 cho Pai; chấm pilot |
-| 23–24/11 | Held-out run 2 | Q7, Q10 |
-| 24/11–6/12 | Gán nhãn C2 | Gán nhãn C2, đối chiếu, W6, báo cáo cuối |
-| ~6/12 | — | Gate R4 → **Step 3 đóng** → PREREG-G trước 10/12 |
+| 16–17 Nov | P-0 | C2_PLAN, build the C2 packet |
+| 17–19 Nov | Q3, Q4 → gate R2 (Pai's part) | Q5 config, PILOT_ESTIMATE, capacity |
+| ~20 Nov | Q2 | Gate R2 → GO → pilot (about $0.15–0.40) |
+| 20–22 Nov | Q1 DEV set and lock → gate R1 | Gate R3 → send the C2 packet to Pai; score the pilot |
+| 23–24 Nov | Held-out run 2 | Q7, Q10 |
+| 24 Nov–6 Dec | C2 labeling | C2 labeling, reconciliation, W6, final report |
+| ~6 Dec | — | Gate R4 → **Step 3 closed** → PREREG-G before 10 Dec |
 
-Song song, ngoài Step 3:
-- log giờ làm hằng tuần (cả hai);
-- answer key RQ4-VN (Pai; corpus freeze 30/11);
-- nhãn 38b (cả hai, khoảng 10/12).
+In parallel, outside Step 3:
+- weekly hours log (both);
+- RQ4-VN answer key (Pai; corpus freeze 30 Nov);
+- 38b labels (both, around 10 Dec).
