@@ -173,24 +173,24 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
 - [x] The manifest records the sha256 of each pack and contains no answers. A test checks that payloads contain no gold. Evidence: `build/spike/trial/TRIAL_MANIFEST.json`, `tests/spike/test_part_e.py`.
 
 **Q4. Runner and scorer** (fixes P3) · about 5–7 hours
-- [ ] Durable ledger `ledger.jsonl`: write the reserved spend **before** each call; write the response and usage **immediately after** receiving them.
-- [ ] Cumulative cap across runs, read from the ledger.
-- [ ] Resumable: skip (trial_id, model) pairs already done; never repeat a call.
-- [ ] At most 1 retry per call, counted against the cap.
-- [ ] If `content` is `null` or missing, record INVALID and do not crash. Always write `RUN_SUMMARY.json`, even on failure.
-- [ ] Support `provider` (order, `allow_fallbacks: false`) and `reasoning` fields in the config. Dat fills in the actual values in Q5.
-- [ ] Write `trial/SCORING_RULES.md` before running:
+- [x] Durable ledger `ledger.jsonl`: write the reserved spend **before** each call; write the response and usage **immediately after** receiving them. Evidence: `src/d4s2/part_e_runner.py`, `tests/spike/test_part_e_q4.py`.
+- [x] Cumulative cap across runs, read from the ledger. Evidence: `src/d4s2/part_e_runner.py`, `tests/spike/test_part_e_q4.py`.
+- [x] Resumable: skip (trial_id, model) pairs already done; never repeat a call. Evidence: `src/d4s2/part_e_runner.py`, `tests/spike/test_part_e_q4.py`.
+- [x] At most 1 retry per call, counted against the cap. Evidence: `src/d4s2/part_e_runner.py`, `tests/spike/test_part_e_q4.py`.
+- [x] If `content` is `null` or missing, record INVALID and do not crash. Always write `RUN_SUMMARY.json`, even on failure. Evidence: `src/d4s2/part_e_runner.py`, `src/d4s2/part_e_scorer.py`, `tests/spike/test_part_e_q4.py`.
+- [x] Support `provider` (order, `allow_fallbacks: false`) and `reasoning` fields in the config. Dat fills in the actual values in Q5. Evidence: `src/d4s2/part_e_runner.py`, `build/spike/trial/TRIAL_CONFIG.template.json`, `tests/spike/test_part_e_q4.py`.
+- [x] Write `trial/SCORING_RULES.md` before running. Evidence: `build/spike/trial/SCORING_RULES.md`, `src/d4s2/part_e_scorer.py`:
   - strict scoring against the prompt;
   - 5 outcome types;
   - only "wrong value" counts as a usable wrong draft;
   - ABSTAIN and INVALID stay in the denominator.
-- [ ] Mock tests for:
+- [x] Mock tests for (evidence: `tests/spike/test_part_e_q4.py`, `tests/spike/test_part_e.py`):
   - correct ANSWER, wrong ANSWER, right value but wrong citation;
   - INVALID: `null`, missing field, malformed JSON;
   - HTTP error followed by retry;
   - crash, then resume without repeating a call;
   - hitting the cap.
-- [ ] All pass. Logs saved as **UTF-8**.
+- [x] All pass. Logs saved as **UTF-8**. Evidence: `build/spike/trial/Q4_MOCK_TEST_LOG.txt` (14 passed).
 - [ ] Add the **gate R2 (Pai's part)** request to `GATES.md`.
 
 **Q2. Checker v2.1** (fixes P8) · about 4–6 hours · **AI session A**

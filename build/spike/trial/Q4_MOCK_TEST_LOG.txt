@@ -1,0 +1,4 @@
+Command: -m pytest tests/spike/test_part_e_q4.py tests/spike/test_part_e.py::test_trial_selection_is_cr06_and_public_payload_has_no_gold tests/spike/test_part_e.py::test_scorer_distinguishes_value_citation_and_format_errors tests/spike/test_part_e.py::test_fake_run_makes_no_live_call_and_scores_all_items tests/spike/test_part_e.py::test_paid_mode_requires_separate_go_before_any_call tests/spike/test_part_e.py::test_live_reservation_cap_stops_before_transport -q
+
+..............                                                           [100%]
+14 passed in 3.18s

@@ -1,0 +1,32 @@
+{
+  "trial_size": 100,
+  "spend_cap_usd": "3.00",
+  "max_output_tokens": 256,
+  "input_token_overhead_reserve": 2048,
+  "models": [
+    {
+      "key": "preparer_a",
+      "family": "REPLACE_WITH_FAMILY_A",
+      "model_id": "REPLACE_WITH_MODEL_A",
+      "endpoint_url": "https://openrouter.ai/api/v1/chat/completions",
+      "endpoint_env": "PART_E_OPENROUTER_ENDPOINT",
+      "api_key_env": "PART_E_OPENROUTER_API_KEY",
+      "input_usd_per_million": "0",
+      "output_usd_per_million": "0",
+      "provider": {"order": ["REPLACE_WITH_FIRST_PARTY_PROVIDER_A"], "allow_fallbacks": false},
+      "reasoning": {"enabled": false}
+    },
+    {
+      "key": "preparer_b",
+      "family": "REPLACE_WITH_FAMILY_B",
+      "model_id": "REPLACE_WITH_MODEL_B",
+      "endpoint_url": "https://openrouter.ai/api/v1/chat/completions",
+      "endpoint_env": "PART_E_OPENROUTER_ENDPOINT",
+      "api_key_env": "PART_E_OPENROUTER_API_KEY",
+      "input_usd_per_million": "0",
+      "output_usd_per_million": "0",
+      "provider": {"order": ["REPLACE_WITH_FIRST_PARTY_PROVIDER_B"], "allow_fallbacks": false},
+      "reasoning": {"enabled": false}
+    }
+  ]
+}

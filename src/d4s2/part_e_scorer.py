@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter, defaultdict
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -17,12 +18,19 @@ from d4s2.part_a import sha256_file
 
 OUTCOMES = ("CORRECT_VALUE_AND_CITATION", "CORRECT_VALUE_WRONG_CITATION",
             "WRONG_VALUE", "ABSTAIN", "INVALID_OUTPUT")
+DECIMAL_TEXT = re.compile(r"[+-]?\d+(?:\.\d+)?\Z")
+
+
+def _unique_fields(pairs: list[tuple[str, object]]) -> dict:
+    if len({key for key, _ in pairs}) != len(pairs):
+        raise ValueError("duplicate JSON field")
+    return dict(pairs)
 
 
 def classify(text: str, gold: dict, known_records: set[str]) -> str:
     try:
-        answer = json.loads(text)
-    except (json.JSONDecodeError, TypeError):
+        answer = json.loads(text, object_pairs_hook=_unique_fields)
+    except (json.JSONDecodeError, TypeError, ValueError):
         return "INVALID_OUTPUT"
     if not isinstance(answer, dict) or set(answer) != {"status", "value", "cited_records"}:
         return "INVALID_OUTPUT"
@@ -31,7 +39,8 @@ def classify(text: str, gold: dict, known_records: set[str]) -> str:
         return "INVALID_OUTPUT"
     if status == "ABSTAIN":
         return "ABSTAIN" if answer["value"] is None and not cited else "INVALID_OUTPUT"
-    if status != "ANSWER" or not isinstance(answer["value"], str) or not cited:
+    if (status != "ANSWER" or not isinstance(answer["value"], str)
+            or not DECIMAL_TEXT.fullmatch(answer["value"]) or not cited):
         return "INVALID_OUTPUT"
     try:
         value = Decimal(answer["value"])
@@ -89,8 +98,11 @@ def score(root: Path, responses_path: Path) -> dict:
         for key in (result["model_key"], f"{result['model_key']}|{result['industry']}|{result['family']}"):
             grouped[key][result["outcome"]] += 1
     report = {"mode": run_summary["mode"], "interpretation": "plumbing only; not a preparer error estimate"
-              if run_summary["mode"] == "fake" else "observed trial responses, conditional on selected primary packs",
+              if run_summary["mode"] == "fake" else "observed trial responses, conditional on selected CR-06 packs",
               "planned_calls": run_summary["planned_calls"], "completed_calls": len(results),
+              "denominator_calls": len(results),
+              "usable_wrong_drafts": sum(r["outcome"] == "WRONG_VALUE" for r in results),
+              "pending_uncertain_calls": run_summary.get("pending_uncertain_calls", 0),
               "response_sha256": sha256_file(responses_path),
               "by_model_and_stratum": {key: {outcome: counter[outcome] for outcome in OUTCOMES}
                                        for key, counter in sorted(grouped.items())}}
@@ -104,7 +116,8 @@ def render(report: dict) -> str:
              "|---|---:|---:|---:|---:|---:|"]
     for key, values in report["by_model_and_stratum"].items():
         lines.append("| " + key.replace("|", " / ") + " | " + " | ".join(str(values[name]) for name in OUTCOMES) + " |")
-    lines += ["", "The runner sees only displayed packs. Gold values and required record IDs stay in `private/PART_E_TRIAL_GOLD.jsonl` and are read only by this scorer. Fake-mode outcomes must not be used to estimate preparer error rates.", ""]
+    lines += ["", f"Usable wrong drafts: {report['usable_wrong_drafts']} of {report['denominator_calls']} scored calls. Only WRONG_VALUE counts; ABSTAIN and INVALID_OUTPUT remain in the denominator.",
+              "", "The runner sees only displayed packs. Gold values and required record IDs stay in `private/PART_E_TRIAL_GOLD.jsonl` and are read only by this scorer. Fake-mode outcomes must not be used to estimate preparer error rates.", ""]
     return "\n".join(lines)
 
 

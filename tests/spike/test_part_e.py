@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
+from d4s2.part_a import sha256_file
 from d4s2.part_e_capacity import calculate
 from d4s2.part_e_runner import run
 from d4s2.part_e_scorer import classify, score
 from d4s2.part_e_trial import QUOTAS, select
-from d4s2.part_a import sha256_file
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -72,6 +72,11 @@ def test_scorer_distinguishes_value_citation_and_format_errors():
     wrong_value = {**answer, "value": "11"}
     assert classify(json.dumps(wrong_value), gold, known) == "WRONG_VALUE"
     assert classify("not json", gold, known) == "INVALID_OUTPUT"
+    assert classify(None, gold, known) == "INVALID_OUTPUT"
+    assert classify('{"status":"ANSWER","value":"10"}', gold, known) == "INVALID_OUTPUT"
+    assert classify('{"status":"ANSWER","value":"1e1","cited_records":["r1"]}', gold, known) == "INVALID_OUTPUT"
+    assert classify('{"status":"ANSWER","value":"10","cited_records":["unknown"]}', gold, known) == "INVALID_OUTPUT"
+    assert classify('{"status":"ANSWER","value":"10","value":"11","cited_records":["r1"]}', gold, known) == "INVALID_OUTPUT"
     assert classify('{"status":"ABSTAIN","value":null,"cited_records":[]}', gold, known) == "ABSTAIN"
 
 
@@ -85,6 +90,7 @@ def test_fake_run_makes_no_live_call_and_scores_all_items(tmp_path, monkeypatch)
     assert summary["reserved_usd"] == "0"
     result = score(ROOT, output / "responses.jsonl")
     assert result["mode"] == "fake"
+    assert result["denominator_calls"] == 200 and result["usable_wrong_drafts"] == 0
     assert all(row["ABSTAIN"] == 100 for key, row in result["by_model_and_stratum"].items()
                if key in ("preparer_a", "preparer_b"))
 
@@ -105,6 +111,7 @@ def test_live_reservation_cap_stops_before_transport(tmp_path, monkeypatch):
         model["input_usd_per_million"] = "100"
         model["output_usd_per_million"] = "100"
     monkeypatch.setattr("d4s2.part_e_runner._config", lambda root, live, path: config)
+    monkeypatch.setattr("d4s2.part_e_runner._gate_passed", lambda root: True)
     monkeypatch.setattr("d4s2.part_e_runner._live_call",
                         lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("transport called")))
     summary = run(ROOT, tmp_path / "capped", live=True, paid_go=True)
