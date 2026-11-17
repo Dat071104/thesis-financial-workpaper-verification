@@ -45,7 +45,20 @@
       "$env:PYTHONPATH='src'; & '_upstream\\fab\\.venv\\Scripts\\python.exe' -c \"import csv,hashlib; from pathlib import Path; from d4s2.pack_run import run,payload_text; p=Path('.').resolve(); expected={r['pack_id']:r['payload_sha256'] for r in csv.DictReader((p/'build/spike/PACKS_DEV_CR06_HASHES.csv').open(newline='',encoding='utf-8'))}; built=run(p,write=False,pool='dev',selection='cr06')['built']; actual={r['pack_id']:hashlib.sha256(payload_text(r['payload']).encode('utf-8')).hexdigest() for r in built}; mismatches={k for k in expected.keys()|actual.keys() if expected.get(k)!=actual.get(k)}; print(f'CR06_DEV_HASH_CHECK expected={len(expected)} actual={len(actual)} mismatches={len(mismatches)}'); raise SystemExit(0 if not mismatches else 1)\""
     ]
   },
+  "q3_solver_parity": {
+    "status": "PASS",
+    "pack_build": "python -m d4s2.pack_run --selection cr06",
+    "packs_built": 357,
+    "pack_hash_diff_command": "git diff --exit-code -- build/spike/PACKS_DEV_CR06_HASHES.csv",
+    "pack_hash_diff": "EMPTY",
+    "solver_command": "python -m d4s2.solver_displayed --packs spike_out/packs/dev_cr06 --out spike_out/answers/dev_cr06.jsonl",
+    "solver_output_directory_created": "spike_out/answers",
+    "audit_command": "python -c \"import json; from pathlib import Path; from d4s2.audit import audit_run, summarise; r = Path('.'); e = json.loads((r / 'build/spike/SOLVABILITY.json').read_text(encoding='utf-8'))['runs']['SECONDARY_CR06']; print('MATCH' if summarise(audit_run(r, 'SECONDARY_CR06')) == e else 'DIFFER')\"",
+    "audit_summary_result": "MATCH",
+    "paid_model_calls": 0
+  },
   "ai_use_note": "Codex assisted Pai with P-0 setup, DEV regeneration and hash verification, and this receipt and checklist update; no paid model calls were made.",
+  "q3_ai_use_note": "Codex assisted Pai with CR-06 solver parity, trial-manifest code and its tests; no paid model calls were made.",
   "paid_model_calls": 0,
   "heldout_or_study2_3_seeds_generated": 0
 }

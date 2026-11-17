@@ -1,0 +1,816 @@
+{
+  "audit_source_sha256": "ad5d06eda9948819a7c42b65d22b6ab5cbf4d77b917b1998720a5a6fa7cecd41",
+  "items": [
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-b1139b2e",
+      "pack_sha256": "335ec62c0fffb46ff7289b7a7528d66f44cd3cfa5fddcceb34b5cf7a9c50e1c4",
+      "seed": 7100018,
+      "trial_id": "T001"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-3ce3e2fa",
+      "pack_sha256": "2afcf6e107900aa44e835a17262b2fd9154b82348a3d6e7aae5ded6109145348",
+      "seed": 7100017,
+      "trial_id": "T002"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-db5cb650",
+      "pack_sha256": "2308936375ca769df00ff5dce2e4569f45ee3581825152ef18e563edfe91c1d1",
+      "seed": 7100014,
+      "trial_id": "T003"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-790ab8f6",
+      "pack_sha256": "f672b3a930764908cb861e0b5c6c090d36c1e1188b4284f04394985b4ea6a2d5",
+      "seed": 7100012,
+      "trial_id": "T004"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-596e35ba",
+      "pack_sha256": "0a8f65a31e366655b533508aff63319e5f48f92a0facf6d58544c8e0a7856e57",
+      "seed": 7100019,
+      "trial_id": "T005"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-50431102",
+      "pack_sha256": "dd6d9c9732bd88ae1c899890f8ebe0e2a1c4a266581ddbb2dd688d665395af13",
+      "seed": 7100015,
+      "trial_id": "T006"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-8f295d17",
+      "pack_sha256": "950f5d64e88e896b3f38cb6770953747cc735ebb734d517675d2994ced2d6580",
+      "seed": 7100014,
+      "trial_id": "T007"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-f60fbc16",
+      "pack_sha256": "3191a1bfc6283bd59531a4c5e50dea50e97d9d3c5c0bbb6738dc0cc4a363302b",
+      "seed": 7100014,
+      "trial_id": "T008"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-1bcfe62b",
+      "pack_sha256": "d6d587cf5201398e5d629f2387ba6a5d42d382fe2354c61d3a004cb184cdfbcd",
+      "seed": 7100012,
+      "trial_id": "T009"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-345605c5",
+      "pack_sha256": "39322b20308f628b15ab951fac7ef809c5273282bd26b9dbead6ff7375062744",
+      "seed": 7100012,
+      "trial_id": "T010"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-9f342062",
+      "pack_sha256": "5ae55d4acfeada61d8e49fe0b2b784df17dc3c8ed5b53c34822232f5f42a3e69",
+      "seed": 7100018,
+      "trial_id": "T011"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-bd53a328",
+      "pack_sha256": "e033ea354887c9aeaed01ae81eb266f4f5b2a742ababa7ff46cf1e8d6a629f3a",
+      "seed": 7100010,
+      "trial_id": "T012"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-a2165407",
+      "pack_sha256": "aed3bb72ddc9c9ab90eb98e7cc6b485ec625858f9ec4216d6faed253e52f8d2e",
+      "seed": 7100015,
+      "trial_id": "T013"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-10c64004",
+      "pack_sha256": "15ed420bdbed536217d03c0d0f4d4abca9437aa22f495fa908b2c904e352f5c6",
+      "seed": 7100015,
+      "trial_id": "T014"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-9822721e",
+      "pack_sha256": "8ad50c6f8d793b8a36b8453eafb0aef553a9b015e2e57709b4c8a54ffdd99a2d",
+      "seed": 7100015,
+      "trial_id": "T015"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-e6b19b7f",
+      "pack_sha256": "e4eca757d8d50b98f16f3e8a214cc1ea19e967d0a9cfa29d6f04b8f8acbd1150",
+      "seed": 7100019,
+      "trial_id": "T016"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-d3aff317",
+      "pack_sha256": "a3848d047775092c0289866f1a7f7d2d8eeef98d2d5336767bcd8c91964db924",
+      "seed": 7100010,
+      "trial_id": "T017"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-c3347b50",
+      "pack_sha256": "d063650203ada91351bb16f84e39b1d0a9c867122e8a2c1f3740be5b87a969e2",
+      "seed": 7100010,
+      "trial_id": "T018"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-0ae92cd2",
+      "pack_sha256": "10619b9efbc247bdeff679a646cfe4556e01cb9287a0b685d7a7ce4c76541461",
+      "seed": 7100019,
+      "trial_id": "T019"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-bd9c6401",
+      "pack_sha256": "fd5620f178c362a6697292ca32cc1ad64cab52467a33e50d96cd9260685a43ae",
+      "seed": 7100013,
+      "trial_id": "T020"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-bc75720d",
+      "pack_sha256": "d3ac71d9c99c76787212f3c6a06e6fb71a6a2dcbd97e00560b9e862593ca91a5",
+      "seed": 7100019,
+      "trial_id": "T021"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-f0a884d3",
+      "pack_sha256": "dab8cef21d3a93235d8dd4ef272e19ccaa0e69a7c898f196cd2f6fcaa192957c",
+      "seed": 7100012,
+      "trial_id": "T022"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-fd57c6ef",
+      "pack_sha256": "7c032859f7fbd66b71b3d555fb1c972704b15242c33fe7f6998a9ab37db3ca7c",
+      "seed": 7100014,
+      "trial_id": "T023"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-fa7d37de",
+      "pack_sha256": "5fd8cf725a6e652a0f4e6c83afd536fdbf44e30afbcf6afef2579812368788a8",
+      "seed": 7100013,
+      "trial_id": "T024"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-cc2325c9",
+      "pack_sha256": "283103eb91eea31e8913a27026d58d0e941d0195d112026f412f863308dc95f4",
+      "seed": 7100011,
+      "trial_id": "T025"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-d8bece6c",
+      "pack_sha256": "e59ee5c73804e97e5369bb2066526ed503aa14454d8212953ad642b34d035f14",
+      "seed": 7100018,
+      "trial_id": "T026"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-ac55388c",
+      "pack_sha256": "25871eb375964f981c74af60160ebe71b1774240896808920827f5e7ebf96c31",
+      "seed": 7100010,
+      "trial_id": "T027"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-dd380264",
+      "pack_sha256": "db0f7006dc9dd14ab25f515d0d6116f8e36a4d096d243965b2467ebe4eb60249",
+      "seed": 7100012,
+      "trial_id": "T028"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-3f581ef7",
+      "pack_sha256": "d81341263fa5ed437c80ab991704d3e8383925c0469d743a3e01008f6a3682ee",
+      "seed": 7100017,
+      "trial_id": "T029"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-6891e863",
+      "pack_sha256": "b34a6ad268574c79d7aa2edee8842994f29e0a7f9ba853e0ebae616ca4773a33",
+      "seed": 7100013,
+      "trial_id": "T030"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-92b8e2d0",
+      "pack_sha256": "8aba193f6332a4279aa2518548c2061d742412f815630182d9ae456d9bb8206a",
+      "seed": 7100010,
+      "trial_id": "T031"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-93e1dd7a",
+      "pack_sha256": "fca591586c012142d659db13a9c7e0c74ea77bed87054619dab010e9960a07fd",
+      "seed": 7100018,
+      "trial_id": "T032"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-56529781",
+      "pack_sha256": "6a7c5095dced0e1c1442febf0a166a3c69a40c7cd3197199f4440d7ae5dff210",
+      "seed": 7100016,
+      "trial_id": "T033"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-2d67c724",
+      "pack_sha256": "7cf9f8f134b08c0b32f5a0dc23e0810460f4e282e7da62d230c24ec57040d582",
+      "seed": 7100014,
+      "trial_id": "T034"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-d4aa2585",
+      "pack_sha256": "b23e107c1ef52ee8ac7f62635f52ad5aacea5b884e1992acb1cddddd3d6aba30",
+      "seed": 7100014,
+      "trial_id": "T035"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-ef61f092",
+      "pack_sha256": "531419974e1cdabacc223e113dc2a4157f1ada839202faa4c5dd55d618710620",
+      "seed": 7100017,
+      "trial_id": "T036"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-4df16369",
+      "pack_sha256": "7a9ed8c34df0745a7323260795603906d7c2912f27a70390e7468214fd3bdd14",
+      "seed": 7100017,
+      "trial_id": "T037"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-153da00c",
+      "pack_sha256": "66fdd68e728646e2877d0862118af235d7b8cfc8bfe325281441fa186b25f26e",
+      "seed": 7100013,
+      "trial_id": "T038"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-abc326e9",
+      "pack_sha256": "f6de209295880a949887be4c64e7e988d3577e0726da053e869ab8c997b876ef",
+      "seed": 7100013,
+      "trial_id": "T039"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-fbc084ac",
+      "pack_sha256": "de80025b1452dd873098661bf432bb0c83bfbb368038c1f47ed914a3ffda8739",
+      "seed": 7100018,
+      "trial_id": "T040"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-2ff0284f",
+      "pack_sha256": "ba29895292a1eb1c953bb338071657cff904e9bb81c1dc0ad9bfed83d157d76b",
+      "seed": 7100018,
+      "trial_id": "T041"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-889adb7a",
+      "pack_sha256": "33d766fe4ce1bd11ca94d6aad81cf33d36731fe5d79a5dccbca739249491a959",
+      "seed": 7100016,
+      "trial_id": "T042"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-6be93807",
+      "pack_sha256": "7dd3b440177d607b857e99a62d1b7f266b6f873fd9e00ae2aad521ec2bce9da9",
+      "seed": 7100015,
+      "trial_id": "T043"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-d0d7f1c7",
+      "pack_sha256": "568ab5be033c1a79bd3ccbfe2b9d7a006ffce06be069dda4cec2e2c05ebe2a34",
+      "seed": 7100018,
+      "trial_id": "T044"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-beed37c4",
+      "pack_sha256": "a2d7d5b71416a666fb584ca4f393d56a1103b124f81890164381609037258ec0",
+      "seed": 7100018,
+      "trial_id": "T045"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-ecc5fac4",
+      "pack_sha256": "f2c06c2cef21ea93fe753c5936d0402032e3a4b8f872a656a7153440512b9c90",
+      "seed": 7100016,
+      "trial_id": "T046"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-d43dabab",
+      "pack_sha256": "a8d525e236c70151c66bbe426dc10c465250552d89ff5a38b8128fbaa64e7176",
+      "seed": 7100015,
+      "trial_id": "T047"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-de631e35",
+      "pack_sha256": "0e435e9fb5b7b6464cac14fd0485ec977cedb240dbbdd8e099ccdaa5e63eed66",
+      "seed": 7100016,
+      "trial_id": "T048"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-f7e8d3e1",
+      "pack_sha256": "b348794447772212b85644a5a61be2a1135a25024d5ddbe155c71233d1dbdc0d",
+      "seed": 7100012,
+      "trial_id": "T049"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-e9e43f90",
+      "pack_sha256": "ba447d46b9fcf977b4c0870ccbec4554b643e7c44646c4594f0574488765e4a4",
+      "seed": 7100018,
+      "trial_id": "T050"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-4886a002",
+      "pack_sha256": "310e291c04c672a9e048a43b78165f33654e8b406ba1501f4d6ae30f98140059",
+      "seed": 7100017,
+      "trial_id": "T051"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-48f7fb94",
+      "pack_sha256": "2bc95b3c2c3125f30fd6d4fa9b4c3c4735c224adc12fdac72f9f560b873195e6",
+      "seed": 7100013,
+      "trial_id": "T052"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-6fa63634",
+      "pack_sha256": "6470dfcf99e09e244d9fc083650c48cabc6667b24dfcea44a43bc60ef96b3503",
+      "seed": 7100011,
+      "trial_id": "T053"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-063f7b06",
+      "pack_sha256": "60d1fe2c439442c40e6ffeed1973f3112b1722764907223879cf92e308ad8c5d",
+      "seed": 7100010,
+      "trial_id": "T054"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-7057c19a",
+      "pack_sha256": "0c5a2f0ad3a9a12111dc5e776099830763348f5b86de4076b4e00cc57975efa2",
+      "seed": 7100013,
+      "trial_id": "T055"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-71ed428f",
+      "pack_sha256": "c72e5b85bb9db8c918d4bb77106e0eabcc7c2b2904d31bfbf4d69afe5a87e84d",
+      "seed": 7100019,
+      "trial_id": "T056"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-1a45321a",
+      "pack_sha256": "d0964d4dddbb47d7548cad8e8391a82881c5644ec8c9e7d1bb45097c6066a9a1",
+      "seed": 7100013,
+      "trial_id": "T057"
+    },
+    {
+      "family": "COPY",
+      "industry": "staffing_services",
+      "pack_id": "PK-53f8782f",
+      "pack_sha256": "4f4c6602809b4d4f09dc93bde3b3499e425f2a677012e88686f2ba1e77416339",
+      "seed": 7100010,
+      "trial_id": "T058"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-f5dc69d6",
+      "pack_sha256": "b56dbbeeb25d73a5fccdbb1d7b6c3df2174987601d41e0c2108c26dc7c945244",
+      "seed": 7100018,
+      "trial_id": "T059"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-ab0140e1",
+      "pack_sha256": "d547200ddef439c6c29dac2a8dffead4351f6459962020eedd595260a13c6a16",
+      "seed": 7100019,
+      "trial_id": "T060"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-1927d102",
+      "pack_sha256": "df9a9a7031d74b0b91761fb75b799451525ead77c39ed6320c70444d9990be03",
+      "seed": 7100014,
+      "trial_id": "T061"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-0d54fe79",
+      "pack_sha256": "0cd697a6e64c153871fd86aca7b0e487f8cf8a2eac6ac720805c85875dc99673",
+      "seed": 7100018,
+      "trial_id": "T062"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-25387f86",
+      "pack_sha256": "326ef418488367f086b3689fa85a9728f6424dad8b435dac17a8c1e0fe7246f3",
+      "seed": 7100010,
+      "trial_id": "T063"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-1877ea24",
+      "pack_sha256": "4c36cf8a2f4ffd326d1e23cb54778933992e2a305e1994e5f6aa972d407c0dd0",
+      "seed": 7100013,
+      "trial_id": "T064"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-40c5c48e",
+      "pack_sha256": "7340da3227e72c22d2672034620de75d7ea6c702cdc092b3229a858af429f73b",
+      "seed": 7100011,
+      "trial_id": "T065"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-1247ba15",
+      "pack_sha256": "bfab79db98ce02009cffad99123270650bc024f63898b16665803e00d019d747",
+      "seed": 7100010,
+      "trial_id": "T066"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-2688b6a8",
+      "pack_sha256": "5813f7fa778767737f37e832b32f318df80403da6e1fdd92eb97003aef49d349",
+      "seed": 7100011,
+      "trial_id": "T067"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-db5a99b4",
+      "pack_sha256": "dfbab25eb1f7f797e05b7e6306aa7c94911b2a603927d3b007307585f2b35a0d",
+      "seed": 7100016,
+      "trial_id": "T068"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-ede14886",
+      "pack_sha256": "0b8004f38c5b730e2ea274d4f7ce181bc066c86b7e328f20816b3c03dc263584",
+      "seed": 7100016,
+      "trial_id": "T069"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-b16ee214",
+      "pack_sha256": "5a8a3ca2dc6c437f901d262d6b21ded5136f7b1ce00b3709c3812f0a61862ee2",
+      "seed": 7100015,
+      "trial_id": "T070"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-305123c1",
+      "pack_sha256": "1cc0944ef1b68f19452fd9fbe10b7d9ed23dcb3d70bf6a158423971490928725",
+      "seed": 7100014,
+      "trial_id": "T071"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-e0b218d9",
+      "pack_sha256": "ddad4c1ca15ebf80329450c06e3aa16d89543fa7ff24fd32e2a04bc945c915ba",
+      "seed": 7100018,
+      "trial_id": "T072"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-e88b008e",
+      "pack_sha256": "3d42ac0fc3d000c8e83e462b86e7417c730a95f0cfcf187a99069507503b5be1",
+      "seed": 7100015,
+      "trial_id": "T073"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-9d1f8660",
+      "pack_sha256": "5acdd033a5402cc8b2326f60cac120eede19adc0bdc7ba735afec0349bbcc6a2",
+      "seed": 7100016,
+      "trial_id": "T074"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-ad2a1928",
+      "pack_sha256": "801d189ff3e414126440346d66076ea42ec395ec89ac79a7d9cd5e933394cd18",
+      "seed": 7100012,
+      "trial_id": "T075"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-c0d06233",
+      "pack_sha256": "65a0a99164da9891cb3cd24136b91895a01a919a4912a4dfff72f1ef020b62f6",
+      "seed": 7100018,
+      "trial_id": "T076"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-e7845aad",
+      "pack_sha256": "4895a91940a39e979fcb97992d9a19b52b4cc52ae8765429aa35dce13a9b1f45",
+      "seed": 7100010,
+      "trial_id": "T077"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-64faeee7",
+      "pack_sha256": "d2bb0dd9ace26c90a16e4adfe0a27d239b7517731c41c3ee44ccca88c76b3420",
+      "seed": 7100012,
+      "trial_id": "T078"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-e3cd21a8",
+      "pack_sha256": "a6280109294fe299836ac23cc1e890b4bad4a86b4c7f42358c0fa141980aa98d",
+      "seed": 7100011,
+      "trial_id": "T079"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-b40cfe58",
+      "pack_sha256": "bdf0217d60bcf58e98531e7e96412b900e4f7b6283dc17cc9a79856f2d223cb3",
+      "seed": 7100016,
+      "trial_id": "T080"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "manufacturing",
+      "pack_id": "PK-6dd0963d",
+      "pack_sha256": "0ecc3ec3a898fcef135f90faffd161b505ea01baf9c470422c4cf5e3c9489daf",
+      "seed": 7100012,
+      "trial_id": "T081"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-91482aa2",
+      "pack_sha256": "4f383d4bf25171f0393bc63fa7a66641f279fa98121b74440c2385e4d2b9c96b",
+      "seed": 7100015,
+      "trial_id": "T082"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-e3f2684f",
+      "pack_sha256": "6fe49a4494e99d4c6059997be9e9e18b26e653114e5ba5fa753e1c070d1bad8d",
+      "seed": 7100016,
+      "trial_id": "T083"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-f707e83e",
+      "pack_sha256": "2da5ad366262a019161de6bfd47837c61ac1656eb16f7df1710c6df248e5ce07",
+      "seed": 7100018,
+      "trial_id": "T084"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-640168e0",
+      "pack_sha256": "6ad5215db9178efbc1b59c8bcf2f04e1f880e16728d94748ece96d244c02dd47",
+      "seed": 7100013,
+      "trial_id": "T085"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-8731fb41",
+      "pack_sha256": "ac9a523bee99a593d7a8020a3963f77d8a57f6ecd9a9bb7971c6a392adaeeec6",
+      "seed": 7100017,
+      "trial_id": "T086"
+    },
+    {
+      "family": "AGGREGATE",
+      "industry": "staffing_services",
+      "pack_id": "PK-1c03784c",
+      "pack_sha256": "4a64a68943eb54197f5251465d871e1def6d02242a96fd326c9e6363f17b1364",
+      "seed": 7100010,
+      "trial_id": "T087"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-3f1274ea",
+      "pack_sha256": "f163d2028d99b8a55bb86836a00f5a8c5cc1a4abcb10c77a33c6b100329ad489",
+      "seed": 7100014,
+      "trial_id": "T088"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-d601c0fa",
+      "pack_sha256": "5d01a557d40d5227718899b4440e5cf744328f4bccf4ff8cdc1e2d43e8feb8e6",
+      "seed": 7100015,
+      "trial_id": "T089"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-a50b0acb",
+      "pack_sha256": "40caa322f941d06bafa3edd7aa907df595f84b6f3da34020d82144a3a9a7f670",
+      "seed": 7100011,
+      "trial_id": "T090"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-a3568322",
+      "pack_sha256": "35167a41dc480ecc1bd10ad7f7493b71686e366ce6bbabdf6f558c2dbd0b723a",
+      "seed": 7100017,
+      "trial_id": "T091"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-5572956c",
+      "pack_sha256": "87496819124ee6f4b429ab1efb9b07dd069259fe806129d1ddaa3f6044e92ff7",
+      "seed": 7100017,
+      "trial_id": "T092"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-fa4f75b3",
+      "pack_sha256": "022068d1c3a1054c23acac4a89fac62577310180f94f9d490c6589dbc0655a81",
+      "seed": 7100019,
+      "trial_id": "T093"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-7eb481c1",
+      "pack_sha256": "2da7abbb2a49bfc1229e768070743d4476f892bdf5330c5b151721a6e73c84ad",
+      "seed": 7100019,
+      "trial_id": "T094"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-b29428e6",
+      "pack_sha256": "dfd4ae19b6d2652cf5b491da3cd81722024d33bd8cfacddeda482d121880bee0",
+      "seed": 7100016,
+      "trial_id": "T095"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-30aa7771",
+      "pack_sha256": "8f3bd1090792bebbc9e49fbbc40dd3fd678811ce3ddb735b20cb9cb1c33089c5",
+      "seed": 7100012,
+      "trial_id": "T096"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-84be97d0",
+      "pack_sha256": "245c48ec2f7429aef19cf73afa2f6aabc341438e6c8dca91950e5bb7d2432149",
+      "seed": 7100013,
+      "trial_id": "T097"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-234cac45",
+      "pack_sha256": "b253cc0f8929bd8cc9de468144c27c8fccb411d679bc086cbb98c1d4c3c42dae",
+      "seed": 7100014,
+      "trial_id": "T098"
+    },
+    {
+      "family": "ARITHMETIC",
+      "industry": "manufacturing",
+      "pack_id": "PK-220dfc1f",
+      "pack_sha256": "1d884409b8f983cf0d148b6fbc34d95fe68ca80860af5b4771b07d22326b4770",
+      "seed": 7100014,
+      "trial_id": "T099"
+    },
+    {
+      "family": "COPY",
+      "industry": "manufacturing",
+      "pack_id": "PK-7215a6d9",
+      "pack_sha256": "4e3a490bc8788aa93b81f5960080dde0759a963886e82a4354514e653ace27cc",
+      "seed": 7100019,
+      "trial_id": "T100"
+    }
+  ],
+  "packs": 100,
+  "public_packs_sha256": "3178e6d3b9cf184a7b86c7ad1b4e85506a0b9bccde9cf89071385bdecae59fa3",
+  "quotas": {
+    "manufacturing|AGGREGATE": 20,
+    "manufacturing|ARITHMETIC": 20,
+    "manufacturing|COPY": 20,
+    "staffing_services|AGGREGATE": 20,
+    "staffing_services|COPY": 20
+  },
+  "selection": "CR-06 nondegenerate SOLVED_MATCH only",
+  "selection_seed": 20261114
+}

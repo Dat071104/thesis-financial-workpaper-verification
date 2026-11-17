@@ -1,6 +1,7 @@
 """Part E planning, public/private split, fake run, and scorer contracts."""
 
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -9,6 +10,7 @@ from d4s2.part_e_capacity import calculate
 from d4s2.part_e_runner import run
 from d4s2.part_e_scorer import classify, score
 from d4s2.part_e_trial import QUOTAS, select
+from d4s2.part_a import sha256_file
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -25,16 +27,39 @@ def test_capacity_uses_primary_nondegenerate_matches_and_separate_cr06():
     assert sum(r["estimated_generation_attempts"] for r in result["forecast"]["test_60_binders_six_cells_each"].values()) == 64
 
 
-def test_trial_selection_is_primary_only_and_public_pack_has_no_private_key():
+def test_trial_selection_is_cr06_and_public_payload_has_no_gold():
     chosen = select(ROOT)
     assert len(chosen) == 100
-    assert {(r["industry"], r["family"]) for r in chosen} == set(QUOTAS)
-    assert all(r["class"] == "SOLVED_MATCH" and r["tag"] is None and r["run"] == "PRIMARY" for r in chosen)
+    assert Counter((r["industry"], r["family"]) for r in chosen) == QUOTAS
+    assert all(r["class"] == "SOLVED_MATCH" and r["tag"] is None
+               and r["run"] == "SECONDARY_CR06" for r in chosen)
     public = [json.loads(line) for line in (ROOT / "spike_out/part_e/public_packs.jsonl").read_text(encoding="utf-8").splitlines()]
+    manifest = json.loads((ROOT / "build/spike/trial/TRIAL_MANIFEST.json").read_text(encoding="utf-8"))
     assert len(public) == 100
+    assert manifest["selection"] == "CR-06 nondegenerate SOLVED_MATCH only"
+    assert manifest["packs"] == 100
+    assert sha256_file(ROOT / "spike_out/part_e/public_packs.jsonl") == manifest["public_packs_sha256"]
     assert all(set(row) == {"trial_id", "pack"} for row in public)
     assert all(set(row["pack"]) == {"pack_id", "task_text", "records"} for row in public)
-    assert all("gold_value" not in json.dumps(row) and "required_records" not in json.dumps(row) for row in public)
+    assert all(set(item) == {"trial_id", "pack_id", "industry", "family", "seed", "pack_sha256"}
+               for item in manifest["items"])
+    for row, item in zip(public, manifest["items"], strict=True):
+        assert row["trial_id"] == item["trial_id"]
+        assert row["pack"]["pack_id"] == item["pack_id"]
+        pack_path = ROOT / "spike_out/packs/dev_cr06" / f"{item['pack_id']}.json"
+        assert sha256_file(pack_path) == item["pack_sha256"]
+        assert row["pack"] == json.loads(pack_path.read_text(encoding="utf-8"))
+
+    def keys(value):
+        if isinstance(value, dict):
+            return set(value) | {key for item in value.values() for key in keys(item)}
+        if isinstance(value, list):
+            return {key for item in value for key in keys(item)}
+        return set()
+
+    forbidden = {"gold", "gold_value", "required_records", "answer", "cited_records"}
+    assert not keys(public) & forbidden
+    assert not keys(manifest) & forbidden
 
 
 def test_scorer_distinguishes_value_citation_and_format_errors():

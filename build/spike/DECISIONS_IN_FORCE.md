@@ -160,17 +160,17 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
 - [x] Compare the CR-06 DEV pack hashes with `build/spike/PACKS_DEV_CR06_HASHES.csv`. They must match 100% before Pai's and Dat's machines can share manifests. Evidence: `build/spike/ENV_PAI_SETUP_2026-11-17.json`.
 
 **Q3. CR-06 pilot manifest** (fixes P1) · about 2–3 hours
-- [ ] *(added 17 Nov, erratum E-1, §9)* **First, solver parity on CR-06 DEV**, cost $0:
+- [x] *(added 17 Nov, erratum E-1, §9)* **First, solver parity on CR-06 DEV**, cost $0:
   ```
   python -m d4s2.pack_run --selection cr06
   git diff --exit-code build/spike/PACKS_DEV_CR06_HASHES.csv
   python -m d4s2.solver_displayed --packs spike_out/packs/dev_cr06 --out spike_out/answers/dev_cr06.jsonl
   python -c "import json; from pathlib import Path; from d4s2.audit import audit_run, summarise; r = Path('.'); e = json.loads((r / 'build/spike/SOLVABILITY.json').read_text(encoding='utf-8'))['runs']['SECONDARY_CR06']; print('MATCH' if summarise(audit_run(r, 'SECONDARY_CR06')) == e else 'DIFFER')"
   ```
-  The `git diff` must be empty and the last line must print `MATCH`. Record both in `ENV_PAI_SETUP_<date>.json`. **Do not run `python -m d4s2.audit`**: it overwrites the committed `SOLVABILITY.json`/`.md`. These commands write gold and solver answers under `private/`; do not open them.
-- [ ] `part_e_trial.py` selects 5 strata × 20 from CR-06 DEV, taking only non-degenerate SOLVED_MATCH packs: SX COPY, SX AGGREGATE, SX ARITHMETIC, staffing COPY, staffing AGGREGATE. Fix the selection seed.
-- [ ] Keep the original-selection manifest as `TRIAL_MANIFEST_A1_FALLBACK.json`.
-- [ ] The manifest records the sha256 of each pack and contains no answers. A test checks that payloads contain no gold.
+  The `git diff` must be empty and the last line must print `MATCH`. Record both in `ENV_PAI_SETUP_<date>.json`. **Do not run `python -m d4s2.audit`**: it overwrites the committed `SOLVABILITY.json`/`.md`. These commands write gold and solver answers under `private/`; do not open them. Evidence: `build/spike/ENV_PAI_SETUP_2026-11-17.json`.
+- [x] `part_e_trial.py` selects 5 strata × 20 from CR-06 DEV, taking only non-degenerate SOLVED_MATCH packs: SX COPY, SX AGGREGATE, SX ARITHMETIC, staffing COPY, staffing AGGREGATE. Fix the selection seed. Evidence: `src/d4s2/part_e_trial.py`, `build/spike/trial/TRIAL_MANIFEST.json`.
+- [x] Keep the original-selection manifest as `TRIAL_MANIFEST_A1_FALLBACK.json`. Evidence: `build/spike/trial/TRIAL_MANIFEST_A1_FALLBACK.json` (byte-identical to `spike-p-gen-1-run1:build/spike/trial/TRIAL_MANIFEST.json`).
+- [x] The manifest records the sha256 of each pack and contains no answers. A test checks that payloads contain no gold. Evidence: `build/spike/trial/TRIAL_MANIFEST.json`, `tests/spike/test_part_e.py`.
 
 **Q4. Runner and scorer** (fixes P3) · about 5–7 hours
 - [ ] Durable ledger `ledger.jsonl`: write the reserved spend **before** each call; write the response and usage **immediately after** receiving them.
