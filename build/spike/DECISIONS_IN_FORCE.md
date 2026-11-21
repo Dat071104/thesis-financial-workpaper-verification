@@ -194,9 +194,9 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
 - [x] Add the **gate R2 (Pai's part)** request to `GATES.md`. Evidence: `build/spike/GATES.md` (request dated 17 Nov, commit `231a4f2`).
 
 **Q2. Checker v2.1** (fixes P8) · about 4–6 hours · **AI session A**
-- [ ] `src/d4s2/checker_v21.py`: v2, plus ARITHMETIC (bind every operand, recompute the fixed formula), plus the sibling rule (reject if the same row or header carries another account's label).
-- [ ] v1, v1.5 and v2 stay byte-identical (`.gitattributes -text`).
-- [ ] Unit tests for ARITHMETIC and the sibling rule.
+- [x] `src/d4s2/checker_v21.py`: v2, plus ARITHMETIC (bind every operand, recompute the fixed formula), plus the sibling rule (reject if the same row or header carries another account's label). Evidence: `src/d4s2/checker_v21.py`, `build/spike/CHECKER_V21_Q2_REPORT.md`.
+- [x] v1, v1.5 and v2 stay byte-identical (`.gitattributes -text`). Evidence: `build/spike/CHECKER_V21_Q2_REPORT.md`, `build/spike/SRC_D4_SHA256.txt`.
+- [x] Unit tests for ARITHMETIC and the sibling rule. Evidence: `tests/spike/test_checker_v21.py`, `build/spike/CHECKER_V21_Q2_TEST_LOG.txt`.
 
 **Q1. Held-out run 2** (fixes P4–P7) · about 10–14 hours · **case builder written by AI session B; session B must not see the checker code**
 - [ ] **New case builder**:
