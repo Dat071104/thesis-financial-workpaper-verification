@@ -29,7 +29,7 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
 - Date: 22 Nov 2026
 - Gate: R1 (Part D freeze and held-out run 2)
 - Requester: Pai, prepared by AI session B
-- Commit hash: pending Pai's DEV submission commit. Base checkout: `3d08688cbbcc81090f3f34b886f1fc60ee86bcb7`.
+- Commit hash: `19e148111371214a34b6769e1177319a84e8eca6` (Pai's Q1 DEV submission; base checkout `3d08688cbbcc81090f3f34b886f1fc60ee86bcb7`).
 - Lock SHA-256: `eb4fd482b03e00a4ce25126644e0bbf1f7211c256e19307be8c307660a2f2b7b`.
 - Evidence paths:
   - `build/spike/PART_D_LOCK.md` and `build/spike/CASE_BUILDER_PROVENANCE.md`

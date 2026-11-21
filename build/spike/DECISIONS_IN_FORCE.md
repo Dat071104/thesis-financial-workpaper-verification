@@ -205,12 +205,13 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
   - a genuine `wrong_column` decoy: cites a different column holding the same value;
   - tagged `original`/`cr06` and `VALUE`/`COMPUTED`;
   - includes ARITHMETIC.
-- [ ] Record in `build/spike/CASE_BUILDER_PROVENANCE.md` exactly what session B was given.
-- [ ] DEV set: a table of checker × decoy type × VALUE/COMPUTED × tag, with both counts and rates.
+  - DEV implementation evidence: `src/d4s2/case_builder_r2.py`, `src/d4s2/case_dev_inputs_r2.py`, `tests/spike/test_case_builder_r2.py`; held-out solver run remains pending R1.
+- [x] Record in `build/spike/CASE_BUILDER_PROVENANCE.md` exactly what session B was given. Evidence: `build/spike/CASE_BUILDER_PROVENANCE.md`.
+- [x] DEV set: a table of checker × decoy type × VALUE/COMPUTED × tag, with both counts and rates. Evidence: `build/spike/part_d_dev_r2/checker_table.csv`, `build/spike/part_d_dev_r2/checker_table_by_family.csv`, `build/spike/part_d_dev_r2/counterexamples.csv`, `build/spike/part_d_dev_r2/DEV_REPORT.md`, `build/spike/handwritten_cases/README.md`.
   - For v1.5 on COMPUTED, write **"not supported"**.
   - 10 counterexamples per checker.
   - `build/spike/handwritten_cases/README.md`: the slot and format for 20 handwritten cases.
-- [ ] `PART_D_LOCK.md`: selection, case types, cases per cell, report tables, seed range 7,100,230–259, how run 1 is handled, deviation D-36.
+- [x] `PART_D_LOCK.md`: selection, case types, cases per cell, report tables, seed range 7,100,230–259, how run 1 is handled, deviation D-36. Evidence: `build/spike/PART_D_LOCK.md`, `build/spike/GATES.md` (R1 request).
 - [ ] → Request **gate R1** → once PASSED, freeze (commit the code, then `CHECKER_FREEZE_R2.json` containing the file hashes **and** the sha256 of the lock).
 - [ ] Held-out run 2: generate 10 binders from seed 7,100,230 upward, run v1, v1.5, v2 and v2.1 **once**. If a seed fails to generate, log it and use the next seed. Change nothing afterward.
 - [ ] Zip the held-out cases and results, **commit the zip's sha256 to git** and send the zip to Dat, so a lost machine cannot lose the data again.
