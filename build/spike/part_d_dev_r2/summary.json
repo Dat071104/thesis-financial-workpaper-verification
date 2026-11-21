@@ -1,0 +1,175 @@
+{
+  "cases": 3707,
+  "scored": 12572,
+  "counterexamples_available": {
+    "v1": 1629,
+    "v2": 449,
+    "v1.5": 167,
+    "v2.1": 108
+  },
+  "column_origins": {
+    "synthetic_fixture": 449
+  },
+  "totals": [
+    {
+      "checker": "v1",
+      "selection": "cr06",
+      "evidence_type": "VALUE",
+      "true_cases": 272,
+      "false_cases": 642,
+      "false_rejects": 0,
+      "false_accepts": 321,
+      "status": "scored"
+    },
+    {
+      "checker": "v1",
+      "selection": "cr06",
+      "evidence_type": "COMPUTED",
+      "true_cases": 165,
+      "false_cases": 1155,
+      "false_rejects": 0,
+      "false_accepts": 660,
+      "status": "scored"
+    },
+    {
+      "checker": "v1",
+      "selection": "original",
+      "evidence_type": "VALUE",
+      "true_cases": 177,
+      "false_cases": 360,
+      "false_rejects": 0,
+      "false_accepts": 180,
+      "status": "scored"
+    },
+    {
+      "checker": "v1",
+      "selection": "original",
+      "evidence_type": "COMPUTED",
+      "true_cases": 117,
+      "false_cases": 819,
+      "false_rejects": 0,
+      "false_accepts": 468,
+      "status": "scored"
+    },
+    {
+      "checker": "v1.5",
+      "selection": "cr06",
+      "evidence_type": "VALUE",
+      "true_cases": 272,
+      "false_cases": 642,
+      "false_rejects": 0,
+      "false_accepts": 107,
+      "status": "scored"
+    },
+    {
+      "checker": "v1.5",
+      "selection": "cr06",
+      "evidence_type": "COMPUTED",
+      "true_cases": 165,
+      "false_cases": 1155,
+      "false_rejects": null,
+      "false_accepts": null,
+      "status": "not supported"
+    },
+    {
+      "checker": "v1.5",
+      "selection": "original",
+      "evidence_type": "VALUE",
+      "true_cases": 177,
+      "false_cases": 360,
+      "false_rejects": 60,
+      "false_accepts": 0,
+      "status": "scored"
+    },
+    {
+      "checker": "v1.5",
+      "selection": "original",
+      "evidence_type": "COMPUTED",
+      "true_cases": 117,
+      "false_cases": 819,
+      "false_rejects": null,
+      "false_accepts": null,
+      "status": "not supported"
+    },
+    {
+      "checker": "v2",
+      "selection": "cr06",
+      "evidence_type": "VALUE",
+      "true_cases": 272,
+      "false_cases": 642,
+      "false_rejects": 0,
+      "false_accepts": 107,
+      "status": "scored"
+    },
+    {
+      "checker": "v2",
+      "selection": "cr06",
+      "evidence_type": "COMPUTED",
+      "true_cases": 165,
+      "false_cases": 1155,
+      "false_rejects": 48,
+      "false_accepts": 117,
+      "status": "scored"
+    },
+    {
+      "checker": "v2",
+      "selection": "original",
+      "evidence_type": "VALUE",
+      "true_cases": 177,
+      "false_cases": 360,
+      "false_rejects": 60,
+      "false_accepts": 0,
+      "status": "scored"
+    },
+    {
+      "checker": "v2",
+      "selection": "original",
+      "evidence_type": "COMPUTED",
+      "true_cases": 117,
+      "false_cases": 819,
+      "false_rejects": 0,
+      "false_accepts": 117,
+      "status": "scored"
+    },
+    {
+      "checker": "v2.1",
+      "selection": "cr06",
+      "evidence_type": "VALUE",
+      "true_cases": 272,
+      "false_cases": 642,
+      "false_rejects": 48,
+      "false_accepts": 0,
+      "status": "scored"
+    },
+    {
+      "checker": "v2.1",
+      "selection": "cr06",
+      "evidence_type": "COMPUTED",
+      "true_cases": 165,
+      "false_cases": 1155,
+      "false_rejects": 0,
+      "false_accepts": 0,
+      "status": "scored"
+    },
+    {
+      "checker": "v2.1",
+      "selection": "original",
+      "evidence_type": "VALUE",
+      "true_cases": 177,
+      "false_cases": 360,
+      "false_rejects": 60,
+      "false_accepts": 0,
+      "status": "scored"
+    },
+    {
+      "checker": "v2.1",
+      "selection": "original",
+      "evidence_type": "COMPUTED",
+      "true_cases": 117,
+      "false_cases": 819,
+      "false_rejects": 0,
+      "false_accepts": 0,
+      "status": "scored"
+    }
+  ]
+}

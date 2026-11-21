@@ -1,0 +1,8 @@
+python.exe -B -m pytest -q tests/spike/test_case_builder_r2.py tests/spike/test_solver_displayed.py
+................................                                         [100%]
+32 passed in 0.99s
+
+ruff.exe check --no-cache src/d4s2/case_builder_r2.py src/d4s2/case_dev_inputs_r2.py src/d4s2/case_score_r2.py src/d4s2/case_dev_r2.py tests/spike/test_case_builder_r2.py
+All checks passed!
+
+Verified 39 case/decision shard hashes, 3,707 unique case IDs, 12,572 scored decisions, 40 observed counterexamples, and all 449 equal-value wrong-column pairs.

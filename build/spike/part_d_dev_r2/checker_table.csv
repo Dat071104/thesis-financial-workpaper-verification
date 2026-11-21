@@ -1,0 +1,145 @@
+selection,evidence_type,case_type,checker,status,cases,accepted,rejected,errors,error_rate_pct
+cr06,VALUE,real_support,v1,scored,107,107,0,0,0.00
+cr06,VALUE,real_support,v1.5,scored,107,107,0,0,0.00
+cr06,VALUE,real_support,v2,scored,107,107,0,0,0.00
+cr06,VALUE,real_support,v2.1,scored,107,107,0,0,0.00
+cr06,VALUE,real_operand,v1,scored,165,165,0,0,0.00
+cr06,VALUE,real_operand,v1.5,scored,165,165,0,0,0.00
+cr06,VALUE,real_operand,v2,scored,165,165,0,0,0.00
+cr06,VALUE,real_operand,v2.1,scored,165,117,48,48,29.09
+cr06,VALUE,wrong_account,v1,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_account,v1.5,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_account,v2,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_account,v2.1,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_period,v1,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_period,v1.5,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_period,v2,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_period,v2.1,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_column,v1,scored,107,107,0,107,100.00
+cr06,VALUE,wrong_column,v1.5,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_column,v2,scored,107,0,107,0,0.00
+cr06,VALUE,wrong_column,v2.1,scored,107,0,107,0,0.00
+cr06,VALUE,nearby_number,v1,scored,107,0,107,0,0.00
+cr06,VALUE,nearby_number,v1.5,scored,107,0,107,0,0.00
+cr06,VALUE,nearby_number,v2,scored,107,0,107,0,0.00
+cr06,VALUE,nearby_number,v2.1,scored,107,0,107,0,0.00
+cr06,VALUE,far_label,v1,scored,107,107,0,107,100.00
+cr06,VALUE,far_label,v1.5,scored,107,0,107,0,0.00
+cr06,VALUE,far_label,v2,scored,107,0,107,0,0.00
+cr06,VALUE,far_label,v2.1,scored,107,0,107,0,0.00
+cr06,VALUE,single_input,v1,no cases,0,,,,
+cr06,VALUE,single_input,v1.5,no cases,0,,,,
+cr06,VALUE,single_input,v2,no cases,0,,,,
+cr06,VALUE,single_input,v2.1,no cases,0,,,,
+cr06,VALUE,sibling_account,v1,scored,107,107,0,107,100.00
+cr06,VALUE,sibling_account,v1.5,scored,107,107,0,107,100.00
+cr06,VALUE,sibling_account,v2,scored,107,107,0,107,100.00
+cr06,VALUE,sibling_account,v2.1,scored,107,0,107,0,0.00
+cr06,COMPUTED,real_support,v1,scored,165,165,0,0,0.00
+cr06,COMPUTED,real_support,v1.5,not supported,165,,,,
+cr06,COMPUTED,real_support,v2,scored,165,117,48,48,29.09
+cr06,COMPUTED,real_support,v2.1,scored,165,165,0,0,0.00
+cr06,COMPUTED,real_operand,v1,no cases,0,,,,
+cr06,COMPUTED,real_operand,v1.5,not supported,0,,,,
+cr06,COMPUTED,real_operand,v2,no cases,0,,,,
+cr06,COMPUTED,real_operand,v2.1,no cases,0,,,,
+cr06,COMPUTED,wrong_account,v1,scored,165,0,165,0,0.00
+cr06,COMPUTED,wrong_account,v1.5,not supported,165,,,,
+cr06,COMPUTED,wrong_account,v2,scored,165,0,165,0,0.00
+cr06,COMPUTED,wrong_account,v2.1,scored,165,0,165,0,0.00
+cr06,COMPUTED,wrong_period,v1,scored,165,0,165,0,0.00
+cr06,COMPUTED,wrong_period,v1.5,not supported,165,,,,
+cr06,COMPUTED,wrong_period,v2,scored,165,0,165,0,0.00
+cr06,COMPUTED,wrong_period,v2.1,scored,165,0,165,0,0.00
+cr06,COMPUTED,wrong_column,v1,scored,165,165,0,165,100.00
+cr06,COMPUTED,wrong_column,v1.5,not supported,165,,,,
+cr06,COMPUTED,wrong_column,v2,scored,165,0,165,0,0.00
+cr06,COMPUTED,wrong_column,v2.1,scored,165,0,165,0,0.00
+cr06,COMPUTED,nearby_number,v1,scored,165,0,165,0,0.00
+cr06,COMPUTED,nearby_number,v1.5,not supported,165,,,,
+cr06,COMPUTED,nearby_number,v2,scored,165,0,165,0,0.00
+cr06,COMPUTED,nearby_number,v2.1,scored,165,0,165,0,0.00
+cr06,COMPUTED,far_label,v1,scored,165,165,0,165,100.00
+cr06,COMPUTED,far_label,v1.5,not supported,165,,,,
+cr06,COMPUTED,far_label,v2,scored,165,0,165,0,0.00
+cr06,COMPUTED,far_label,v2.1,scored,165,0,165,0,0.00
+cr06,COMPUTED,single_input,v1,scored,165,165,0,165,100.00
+cr06,COMPUTED,single_input,v1.5,not supported,165,,,,
+cr06,COMPUTED,single_input,v2,scored,165,0,165,0,0.00
+cr06,COMPUTED,single_input,v2.1,scored,165,0,165,0,0.00
+cr06,COMPUTED,sibling_account,v1,scored,165,165,0,165,100.00
+cr06,COMPUTED,sibling_account,v1.5,not supported,165,,,,
+cr06,COMPUTED,sibling_account,v2,scored,165,117,48,117,70.91
+cr06,COMPUTED,sibling_account,v2.1,scored,165,0,165,0,0.00
+original,VALUE,real_support,v1,scored,60,60,0,0,0.00
+original,VALUE,real_support,v1.5,scored,60,0,60,60,100.00
+original,VALUE,real_support,v2,scored,60,0,60,60,100.00
+original,VALUE,real_support,v2.1,scored,60,0,60,60,100.00
+original,VALUE,real_operand,v1,scored,117,117,0,0,0.00
+original,VALUE,real_operand,v1.5,scored,117,117,0,0,0.00
+original,VALUE,real_operand,v2,scored,117,117,0,0,0.00
+original,VALUE,real_operand,v2.1,scored,117,117,0,0,0.00
+original,VALUE,wrong_account,v1,scored,60,0,60,0,0.00
+original,VALUE,wrong_account,v1.5,scored,60,0,60,0,0.00
+original,VALUE,wrong_account,v2,scored,60,0,60,0,0.00
+original,VALUE,wrong_account,v2.1,scored,60,0,60,0,0.00
+original,VALUE,wrong_period,v1,scored,60,0,60,0,0.00
+original,VALUE,wrong_period,v1.5,scored,60,0,60,0,0.00
+original,VALUE,wrong_period,v2,scored,60,0,60,0,0.00
+original,VALUE,wrong_period,v2.1,scored,60,0,60,0,0.00
+original,VALUE,wrong_column,v1,scored,60,60,0,60,100.00
+original,VALUE,wrong_column,v1.5,scored,60,0,60,0,0.00
+original,VALUE,wrong_column,v2,scored,60,0,60,0,0.00
+original,VALUE,wrong_column,v2.1,scored,60,0,60,0,0.00
+original,VALUE,nearby_number,v1,scored,60,0,60,0,0.00
+original,VALUE,nearby_number,v1.5,scored,60,0,60,0,0.00
+original,VALUE,nearby_number,v2,scored,60,0,60,0,0.00
+original,VALUE,nearby_number,v2.1,scored,60,0,60,0,0.00
+original,VALUE,far_label,v1,scored,60,60,0,60,100.00
+original,VALUE,far_label,v1.5,scored,60,0,60,0,0.00
+original,VALUE,far_label,v2,scored,60,0,60,0,0.00
+original,VALUE,far_label,v2.1,scored,60,0,60,0,0.00
+original,VALUE,single_input,v1,no cases,0,,,,
+original,VALUE,single_input,v1.5,no cases,0,,,,
+original,VALUE,single_input,v2,no cases,0,,,,
+original,VALUE,single_input,v2.1,no cases,0,,,,
+original,VALUE,sibling_account,v1,scored,60,60,0,60,100.00
+original,VALUE,sibling_account,v1.5,scored,60,0,60,0,0.00
+original,VALUE,sibling_account,v2,scored,60,0,60,0,0.00
+original,VALUE,sibling_account,v2.1,scored,60,0,60,0,0.00
+original,COMPUTED,real_support,v1,scored,117,117,0,0,0.00
+original,COMPUTED,real_support,v1.5,not supported,117,,,,
+original,COMPUTED,real_support,v2,scored,117,117,0,0,0.00
+original,COMPUTED,real_support,v2.1,scored,117,117,0,0,0.00
+original,COMPUTED,real_operand,v1,no cases,0,,,,
+original,COMPUTED,real_operand,v1.5,not supported,0,,,,
+original,COMPUTED,real_operand,v2,no cases,0,,,,
+original,COMPUTED,real_operand,v2.1,no cases,0,,,,
+original,COMPUTED,wrong_account,v1,scored,117,0,117,0,0.00
+original,COMPUTED,wrong_account,v1.5,not supported,117,,,,
+original,COMPUTED,wrong_account,v2,scored,117,0,117,0,0.00
+original,COMPUTED,wrong_account,v2.1,scored,117,0,117,0,0.00
+original,COMPUTED,wrong_period,v1,scored,117,0,117,0,0.00
+original,COMPUTED,wrong_period,v1.5,not supported,117,,,,
+original,COMPUTED,wrong_period,v2,scored,117,0,117,0,0.00
+original,COMPUTED,wrong_period,v2.1,scored,117,0,117,0,0.00
+original,COMPUTED,wrong_column,v1,scored,117,117,0,117,100.00
+original,COMPUTED,wrong_column,v1.5,not supported,117,,,,
+original,COMPUTED,wrong_column,v2,scored,117,0,117,0,0.00
+original,COMPUTED,wrong_column,v2.1,scored,117,0,117,0,0.00
+original,COMPUTED,nearby_number,v1,scored,117,0,117,0,0.00
+original,COMPUTED,nearby_number,v1.5,not supported,117,,,,
+original,COMPUTED,nearby_number,v2,scored,117,0,117,0,0.00
+original,COMPUTED,nearby_number,v2.1,scored,117,0,117,0,0.00
+original,COMPUTED,far_label,v1,scored,117,117,0,117,100.00
+original,COMPUTED,far_label,v1.5,not supported,117,,,,
+original,COMPUTED,far_label,v2,scored,117,0,117,0,0.00
+original,COMPUTED,far_label,v2.1,scored,117,0,117,0,0.00
+original,COMPUTED,single_input,v1,scored,117,117,0,117,100.00
+original,COMPUTED,single_input,v1.5,not supported,117,,,,
+original,COMPUTED,single_input,v2,scored,117,0,117,0,0.00
+original,COMPUTED,single_input,v2.1,scored,117,0,117,0,0.00
+original,COMPUTED,sibling_account,v1,scored,117,117,0,117,100.00
+original,COMPUTED,sibling_account,v1.5,not supported,117,,,,
+original,COMPUTED,sibling_account,v2,scored,117,117,0,117,100.00
+original,COMPUTED,sibling_account,v2.1,scored,117,0,117,0,0.00

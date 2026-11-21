@@ -23,3 +23,19 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
   - `build/spike/trial/SCORING_RULES.md`, `build/spike/trial/PREPARER_PROMPT.md`, and `build/spike/trial/TRIAL_CONFIG.template.json` (Q4 rules and safe template)
   - `tests/spike/test_part_e_q4.py` and `build/spike/trial/Q4_MOCK_TEST_LOG.txt` (14 passing offline tests, UTF-8 log)
 - Dat's Q5 config, capacity, and `PILOT_ESTIMATE.md` remain pending for the full R2 review. No paid call is authorized by this request; wait for `GATE R2 PASSED` and Dat's written GO.
+
+## R1 request — Pai's Q1 DEV assay and lock
+
+- Date: 22 Nov 2026
+- Gate: R1 (Part D freeze and held-out run 2)
+- Requester: Pai, prepared by AI session B
+- Commit hash: pending Pai's DEV submission commit. Base checkout: `3d08688cbbcc81090f3f34b886f1fc60ee86bcb7`.
+- Lock SHA-256: `eb4fd482b03e00a4ce25126644e0bbf1f7211c256e19307be8c307660a2f2b7b`.
+- Evidence paths:
+  - `build/spike/PART_D_LOCK.md` and `build/spike/CASE_BUILDER_PROVENANCE.md`
+  - `src/d4s2/case_builder_r2.py`, `src/d4s2/case_dev_inputs_r2.py`, `src/d4s2/case_score_r2.py`, `src/d4s2/case_dev_r2.py` and `tests/spike/test_case_builder_r2.py`
+  - `build/spike/part_d_dev_r2/DEV_REPORT.md`, `checker_table.csv`, `checker_table_by_family.csv`, `pack_funnel.csv` and `counterexamples.csv` in the same folder
+  - `build/spike/part_d_dev_r2/verification.txt`, `dev_case_receipts.csv` and `MANIFEST.sha256` in the same folder
+  - `build/spike/handwritten_cases/README.md`
+- Review the 3,707 DEV cases, the 40 observed counterexamples, session-B input disclosure and the locked seed range of 7,100,230–7,100,259. The case and decision shards are retained locally under `_handoff/part_d_dev_r2/` and can be reproduced from the registered DEV inputs.
+- R1 is pending. Freeze and held-out work await Claude's written pass.
