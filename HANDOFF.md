@@ -1,10 +1,68 @@
 # HANDOFF: entry point for the next session (Claude / advisor)
 
-**Updated:** 2026-11-17, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
+**Updated:** 2026-11-22, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
-### CHECKPOINT, 17 Nov evening: prompt 42, P1 done and 38b packet released (newest; read first)
+### CHECKPOINT, 22 Nov: Pai's Q1–Q4 reviewed; R1 NOT PASSED; R2 Pai's part accepted with fixes (newest; read first)
+
+**Pai pushed Q3, Q4, Q2 and Q1 (DEV + lock) to `spike/p-gen-1-r2` @ `e97f192`.** These are 7 commits by ezraPai. AI use is declared in the files, but the commits carry no `Co-Authored-By` trailer.
+
+**Claude reviewed on 22 Nov** from a `git archive` snapshot in the scratchpad and replied in the branch's `build/spike/GATES.md`, section "Claude's reply, 22 Nov 2026". That section is the full record; read it there.
+
+**Verified at $0 on Dat's machine:**
+- `case_dev_r2` reproduces all 6 report files and all 39 shard hashes byte for byte.
+- The Q3 trial selection matches its manifest exactly (100 items, `public_packs_sha256`, 5 × 20).
+- The A1 fallback blob, the frozen checkers and solver, and `src/d4` (= `199f7e6`) are all byte-identical to their references.
+- The lock hashes are LF bytes.
+- 61 offline tests pass.
+
+**GATE R1 NOT PASSED.** The DEV work is sound; the reasons are in the reply:
+- **R1-1 (BLOCKER):** the held-out run-2 script does not exist. It must be committed and rehearsed on the 20 DEV binders, with byte-identical tables, before R1.
+- **R1-2:** `sibling_account` uses session A's `header_fields`/`account_label` extension, so it is not independent. Keep it as interface conformance and leave it out of the headline rows.
+- **R1-3:** one "not supported" rule for v1.5 × COMPUTED, v2 × ARITHMETIC and v2.1 × VALUE-in-ARITHMETIC.
+- **R1-4:** every DEV cell is 0% or 100%, so the per-case-type matrix is the primary table and aggregate rates depend on the decoy mix.
+- **R1-5 to R1-7 (minor):** seed order, LF freeze bytes plus `.gitattributes`, and the AI trailer.
+
+**R2, Pai's part:** Q3 accepted; Q4 accepted with 3 fixes. The gate stays open until Dat's Q5.
+- **R2-1:** no way to run the 2-call smoke test.
+- **R2-2:** non-retryable 4xx errors use up all 200 pairs.
+- **R2-3:** two tests write to the pilot's ledger.
+- **Careful:** the runner unlocks paid mode on any line of `GATES.md` that begins with `GATE R2 PASSED`. Write that line only for the full pass.
+
+**Erratum E-2** (R1 scope now covers the held-out script) was decided by Dat and pushed in `0ad6129`, together with the `GATES.md` reply and `R1_R2_REVIEW_EXPLAINED_2026-11-22.md` (an evidence-first explainer for Pai's agent). On the spike branch, reviews are signed "Dat's reply" or "Dat's review" (owner's rule).
+
+**Later on 22 Nov:**
+- **C2 prompt:** `build/spike/C2_BUILD_PROMPT.md` was pushed in `544f22d`, before any C2 seed. Codex built the packet (local commits `ba34a3c`, `300e619`, `2bff56a`; not pushed):
+  - 20/20 binders (seeds 7,100,040–049);
+  - 150 items;
+  - key sealed, sha `628d415c…`; zip `2fb9c2d5…`.
+- **Gate R3 NOT PASSED:**
+  - R3-1: hand-in order. Dat is a labeler, so SV1 is handed in before Pai sends SV2, and `lock` enforces this.
+  - R3-2: the executor's model name appears in `C2_BUILD_REPORT.md`.
+  - R3-3 and R3-4: recorded as `C2_PLAN` amendments A-1 (leak test) and A-2 (the tag follows the family), with deviation D-39.
+- **E-3, CR-06 final:** the supervisor said "decide yourselves" and meets after Step 3. CR-06 is now final and the A1 fallback is retired, so no S6 stratum is added. PREREG-G replaces the tagged original-rule subset with an AGGREGATE-only robustness view, because CR-06 and the original rule share no COPY cell.
+- **Pushed:** the R3 reply, E-3, A-1/A-2 and D-39, together with Codex's 3 build commits, in `spike/p-gen-1-r2` @ `138aef6`.
+- **Long-run check (owner question, 22 Nov).** The design still matches the red-teamed v4.2: core, gated and upside tiers are unchanged. 38b and CR-06 make the thesis stronger. Three drifts to manage:
+  1. **Study 3 scope.** v4.2 has training as optional (first cut; master's proposal if the defence is not in May). The 10 Nov design note raised it to "possibly required", which is still unconfirmed. Ask the supervisor in writing at the post-Step-3 meeting, together with the defence month. Default is v4.2.
+  2. **Schedule.** Step 3 slips from 22 Nov to about 6 Dec (R4), which leaves about 4 days before PREREG-G (10 Dec). Claude drafts PREREG-G in parallel, without waiting for R4.
+  3. **Hours rule.** This is the largest risk to Study 2/2b: ≥ 11 h/week each and ≥ 25 own pages by 13 Dec. `HOURS_LOG.md` now has pre-filled task rows for 17 and 22 Nov; the students fill in their own hours.
+- **PREREG-G must state:**
+  - CR-06 with 5 strata;
+  - results per family × industry first;
+  - a robustness view without ARITHMETIC;
+  - an AGGREGATE-only rule-invariant view (E-3), replacing the tagged original-rule subset;
+  - the EIR arm of Study 2b uses checker v2.1, if held-out run 2 supports it (v2 rejects every ARITHMETIC formula);
+  - ARITHMETIC claims are COMPUTED (R1-3).
+
+**Next:**
+- Pai fixes R1-1 to R1-7 and R2-1 to R2-3 (R2 first), then re-requests R1.
+- Codex fixes R3-1 and R3-2 and adds the report label, then re-requests R3. Send the zip to Pai only after R3 passes.
+- Dat: Q5 (the pilot runs `TRIAL_MANIFEST.json`, CR-06), Q7, the hours log (fill in hours; add 18–21 Nov if worked), and a dated record of the supervisor's "decide yourselves" answer.
+- Claude: start the PREREG-G draft; review R1, R2 and R3 re-requests within 24 h.
+- Prompt 42 is still waiting for the Part C ruling.
+
+### CHECKPOINT, 17 Nov evening: prompt 42, P1 done and 38b packet released
 
 **Prompt 42 in Codex Desktop.** Gates `P1-CODE` and `38B-PACKET` are PASSED by Claude. The run is now at receipt `38B_RELEASED`. Parts C, D and E have not started.
 - **First session:** it ran out of context after `P1-CODE`. The new session resumed with `docs/prompts/42R_RESUME_AFTER_P1_CODE.md`.
