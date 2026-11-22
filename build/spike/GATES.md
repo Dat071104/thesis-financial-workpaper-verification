@@ -4,8 +4,8 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
 
 | Gate | Before | Status |
 |---|---|---|
-| R1 | Part D freeze + held-out run 2 | open |
-| R2 | Paid pilot | open |
+| R1 | Part D freeze + held-out run 2 | NOT PASSED, 22 Nov (Dat's review below: R1-1 to R1-7) |
+| R2 | Paid pilot | open (Pai's part accepted with fixes R2-1 to R2-3, 22 Nov; Dat's Q5 pending) |
 | R3 | Release of the C2 packet | open |
 | R4 | Close of Step 3 | open |
 
@@ -39,3 +39,137 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
   - `build/spike/handwritten_cases/README.md`
 - Review the 3,707 DEV cases, the 40 observed counterexamples, session-B input disclosure and the locked seed range of 7,100,230–7,100,259. The case and decision shards are retained locally under `_handoff/part_d_dev_r2/` and can be reproduced from the registered DEV inputs.
 - R1 is pending. Freeze and held-out work await Claude's written pass.
+
+## Dat's reply, 22 Nov 2026 (R1 request of 22 Nov; R2 Pai's-part request of 17 Nov)
+
+Reviewed at `e97f192` from a clean snapshot; no file of Pai's was changed. Checked on Dat's machine at $0:
+- `python -m d4s2.case_dev_r2` reproduces all six report files and all 39 case and decision shard hashes in `dev_case_receipts.csv`, byte for byte.
+- The Q3 selection, recomputed read-only, matches `TRIAL_MANIFEST.json`: the audit-source hash, the 100 items, every pack hash and `public_packs_sha256`. The packs fall into 5 strata × 20, and no payload contains a gold or role key.
+- These files are byte-identical to their references:
+  - `TRIAL_MANIFEST_A1_FALLBACK.json` matches the tag's blob;
+  - the frozen v1.5/v2 files and the solver match the tag;
+  - `src/d4` matches `199f7e6`.
+- The file hashes in `PART_D_LOCK.md` are the committed (LF) bytes, and they verify.
+- Offline tests: 61 passed (case builder, v2.1, Q4, solver, scorer). The 8 tests that need local `spike_out/` or `private/` were not run here; see R2-3 for why.
+
+### GATE R1 NOT PASSED
+
+The DEV work is sound and reproducible. The problem is the step after the pass: the held-out run-2 code does not exist yet. Under the current lock it would be written after R1 and then run once without review, which is root cause 3 of run 1. Fix the items below, then re-request R1 with a new commit hash.
+
+**R1-1 · BLOCKER · Held-out script and DEV rehearsal.**
+
+Write and commit the held-out run-2 script before re-requesting R1, for example `src/d4s2/case_heldout_r2.py`.
+- Session B or a fresh session writes it. That session must not open checker source, and the script calls the checkers only through `case_score_r2.score_cases`.
+- The functions it needs already exist:
+  - `gen_keep.run_synthetic_binder_keep`;
+  - `packs.BinderContext` and `packs.build_one`;
+  - `pack_checks.verify_pack`;
+  - `selection.select(..., scoped=True/False)`;
+  - `case_builder_r2.audited_cases`.
+
+The script must do the following:
+- a. **Seeds.** Accept only seeds 7,100,230–7,100,259. Refuse 7,100,200–229 and 7,100,260–299 in the code itself; the guard alone allows all of 200–299.
+- b. **Generation log.** Append one line per generation attempt (industry, seed, success or failure, reason or receipt) and flush it before the next attempt, so a crash still leaves a record.
+- c. **Packs.** Build packs for both selections, keep gold in memory only, and classify each pack with `audited_cases`.
+  - One pack never aborts the run. A builder exception or a masking violation becomes a funnel row (`BUILDER_EXCLUDED` or `MASKING_EXCLUDED`, with the reason).
+  - Pre-register this rule in the lock.
+- d. **Guards.**
+  - Write binders and outputs outside `spike_out/dev/` (run 1 wrote held-out binders into the DEV folder).
+  - Refuse to start if the output folder already exists.
+  - Refuse to start unless `CHECKER_FREEZE_R2.json` exists with every listed hash matching, and `GATES.md` has a line beginning with the R1 pass words.
+- e. **Tables.** Build the run-2 tables with the same functions as DEV (`case_dev_r2._group_report` and the rest).
+- f. **Rehearsal.** Provide a `--rehearsal-dev` mode that runs the same pipeline on the 20 registered DEV binders: no generation, packs rebuilt from the binders, gold taken from the pack builder in memory.
+  - **Acceptance:** the rehearsal must produce `pack_funnel.csv`, `checker_table.csv` and `checker_table_by_family.csv` byte-identical to the committed ones, and the same 3,707 case IDs with identical case and decision records (order-insensitive).
+  - Commit the rehearsal receipt: counts and hashes only.
+
+**R1-2 · MAJOR · `sibling_account` is not independent evidence.**
+- The decoy uses `header_fields` plus `account_label`. That is the extension session A's `CHECKER_V21_Q2_REPORT.md` defines ("the explicit extension for a future case builder"). Session B read that report and traced which keys the checkers read.
+- FAB packs display no account label.
+- It is also the only decoy that separates v2.1 from v2. It accounts for all of v1.5's and v2's VALUE false accepts (107/642) and all of v2's 117 COMPUTED false accepts.
+- In the lock:
+  - keep the decoy, but call it an interface-conformance check;
+  - leave it out of every aggregate or headline row, and show the aggregate with and without it.
+- State the coupling in `CASE_BUILDER_PROVENANCE.md` ("code-blind, behaviour-informed"). No new session is needed.
+
+**R1-3 · MAJOR · One rule for capability limits.**
+
+Three checkers each have a case type they cannot handle by design:
+- v2.1 sends every `total` task to the formula check, so it rejects all isolated-operand VALUE claims under ARITHMETIC. That is 48/48, the whole v2.1 false-reject count.
+- v2 rejects all 48 ARITHMETIC formulas.
+- v1.5 has no COMPUTED support.
+
+The lock labels only v1.5 as "not supported". Pre-register one rule for all three:
+- v1.5 × COMPUTED, v2 × ARITHMETIC × COMPUTED and v2.1 × VALUE × ARITHMETIC are shown as "not supported" in headline rows;
+- the raw decisions stay in the family table.
+
+"Ten counterexamples per checker" then becomes "up to ten; write 'none observed' if a checker has no error".
+
+**R1-4 · MAJOR · The primary table is the per-case-type matrix.**
+- Every DEV cell is 0% or 100%. The checkers are deterministic rules, so an aggregate rate ("v1 accepts 50% of false claims") only reflects the mix of decoy types the builder chose.
+- Make checker × case type the primary result, and label aggregate rates as mix-dependent.
+- State what each decoy tests. `wrong_account` and `wrong_period` change the claim, not the evidence, so they test whether the claim agrees with the task, not citation binding. All four checkers reject them 100%.
+
+**R1-5 · MINOR · Seed order.**
+
+"Strictly increasing seeds without reuse" and "advance one seed for that industry" can be read two ways. Write the order as one counter:
+1. Start at 7,100,230.
+2. Generate manufacturing until 5 succeed.
+3. Staffing starts at the next unused seed.
+4. Every attempt uses up its seed.
+5. Stop if the counter passes 7,100,259.
+
+This is how run 1 used 7,100,200–211.
+
+**R1-6 · MINOR · Freeze bytes.**
+- `CHECKER_FREEZE_R2.json` hashes the committed (LF) bytes, as the lock already does. Say so in the file.
+- In the freeze commit, add `checker_v21.py`, `case_builder_r2.py`, `case_score_r2.py`, `case_dev_inputs_r2.py` and the held-out script to `.gitattributes` with `-text`. Session A found 38 of 39 `src/d4` files with CRLF on Pai's disk.
+
+**R1-7 · MINOR · AI trailer.** Pai's 7 commits have no `Co-Authored-By` line, although AI helped (the files declare it). No rewrite (B1); add the trailer from now on.
+
+**Accepted as is:**
+- the DEV assay and its numbers;
+- the lock structure, case types and cell counts;
+- the D-36 handling;
+- the handwritten-case slot;
+- the session-B provenance record, with the R1-2 addition.
+
+### R2, Pai's part (Q3 and Q4): accepted with 3 required fixes; gate R2 stays open
+
+Gate R2 also needs Dat's Q5: the config, `PILOT_ESTIMATE.md` and capacity. The runner unlocks paid mode when a line begins with the R2 pass words, so this reply deliberately contains no such line.
+
+**Q3 is accepted** (reproduced, see above).
+
+**Q4: these parts are correct:**
+- the ledger order: reserve and fsync before the call, write the result right after it;
+- the cumulative cap;
+- resume;
+- never repeating an uncertain call;
+- `null` or missing content scored as INVALID;
+- the five outcomes and `SCORING_RULES.md`.
+
+**R2-1 · MAJOR · The 2-call smoke test is not possible.**
+- The runner has no call limit.
+- A tiny cap followed by a new run would leave the smoke pairs blocked forever: a new run skips every pair that has a live reservation from another run (`part_e_runner.py` L261–266).
+- Add `--max-new-calls N`. It stops after N new reservations in the same run (same output folder, run id and config). The smoke calls are then the first 2 calls of the pilot, and a plain resume continues it.
+- Test: N = 2, then resume. Expect 200 results and no pair called twice.
+
+**R2-2 · MAJOR · Non-retryable HTTP errors use up the pilot.**
+- Today every HTTP error is retried once, immediately, and then recorded as an INVALID result.
+- A wrong model id or an unfunded key (400/401/402/403/404) would mark all 200 pairs as done and INVALID, at $0. The cross-run skip would then stop any new run from calling them.
+- Fix:
+  - on 400/401/402/403/404, stop the run at once;
+  - record the `http_error` with a truncated response body, and write no result;
+  - treat a pair whose attempts all ended this way as not called, also for the cross-run skip;
+  - retry only 408, 429 and 5xx, after a fixed wait (for example 20 s).
+- Add tests for both paths.
+
+**R2-3 · MAJOR · Tests write to the pilot's ledger.**
+- `test_part_e.py::test_fake_run_makes_no_live_call_and_scores_all_items` and `::test_live_reservation_cap_stops_before_transport` call `run(ROOT, ...)` without `ledger_path`. They therefore use `spike_out/part_e/ledger.jsonl`, the ledger the paid pilot reads.
+- Every suite run adds 400 fake events to it, and W6 runs the suite on the pilot machine.
+- If the cap logic ever regressed, the live-mode test would leave a live reservation in that ledger and silently block that pilot pair.
+- Fix: pass a `tmp_path` ledger in every test, and make the runner refuse fake mode on the default ledger.
+
+**For Dat's Q5 (not Pai's work):**
+- In the smoke test, confirm that `usage.completion_tokens` ≤ `max_output_tokens` for both providers. The request sends `max_completion_tokens`; check that OpenRouter applies it.
+- Keep reasoning off for both models, or raise the ceiling: reasoning tokens count as output.
+- If either smoke response is INVALID (for example, wrapped in a Markdown fence), stop and report before any further call.

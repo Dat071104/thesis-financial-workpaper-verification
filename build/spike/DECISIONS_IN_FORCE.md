@@ -212,6 +212,7 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
   - 10 counterexamples per checker.
   - `build/spike/handwritten_cases/README.md`: the slot and format for 20 handwritten cases.
 - [x] `PART_D_LOCK.md`: selection, case types, cases per cell, report tables, seed range 7,100,230–259, how run 1 is handled, deviation D-36. Evidence: `build/spike/PART_D_LOCK.md`, `build/spike/GATES.md` (R1 request).
+- [ ] *(added 22 Nov, erratum E-2, §9)* Held-out run-2 script committed and rehearsed on the 20 DEV binders before R1 is requested (`GATES.md`, Dat's review of 22 Nov, R1-1).
 - [ ] → Request **gate R1** → once PASSED, freeze (commit the code, then `CHECKER_FREEZE_R2.json` containing the file hashes **and** the sha256 of the lock).
 - [ ] Held-out run 2: generate 10 binders from seed 7,100,230 upward, run v1, v1.5, v2 and v2.1 **once**. If a seed fails to generate, log it and use the next seed. Change nothing afterward.
 - [ ] Zip the held-out cases and results, **commit the zip's sha256 to git** and send the zip to Dat, so a lost machine cannot lose the data again.
@@ -270,7 +271,7 @@ Pai does Q3 and Q4 **first**, because Dat's pilot (Q5) needs both. Q2 must be fi
 
 | Gate | Before | Claude checks | Blocks |
 |---|---|---|---|
-| R1 | Part D freeze, held-out run 2 | DEV set, lock, case-builder independence (sessions A and B), seed range | Generating any held-out seed |
+| R1 | Part D freeze, held-out run 2 | DEV set, lock, case-builder independence (sessions A and B), seed range, held-out script and its DEV rehearsal (E-2) | Generating any held-out seed |
 | R2 | Paid pilot | Q3, Q4, Q5 config, cost estimate, mock test logs | Every paid call |
 | R3 | Sending the C2 packet | Packet has no answers, all strata present, key sealed | Labeling |
 | R4 | Closing Step 3 | Every checklist item has evidence | Closing Step 3, starting PREREG-G |
@@ -309,3 +310,11 @@ Each erratum is dated, says who decided it, and points to the items it changes. 
   6. Pai's deviation is renumbered D-28 → D-37 (D-28 to D-31 are run-1 entries on the tag; D-32 to D-36 are reserved for Q7).
 - *Known state.* `tests/spike/test_checker_part_d.py` passes on this branch. `tests/spike/test_part_e.py` fails 4 of 6 tests, because they read run-1 outputs that stay on the tag and assert the original selection. Pai rewrites them in Q3/Q4 (Pai owns them). Until then the spike suite is not expected to be green.
 - *Changes:* P-0 third item, Q3 first item, `DEVIATIONS.md` D-28 to D-37.
+
+**E-2 · 22 Nov · R1 scope (decided by Dat).**
+- *Problem.* `PART_D_LOCK.md` had the held-out execution code written after the R1 pass and run once without review. That repeats root cause 3 of run 1 (§2).
+- *Decision.*
+  1. Gate R1 also reviews the held-out run-2 script and its rehearsal on the 20 registered DEV binders (`GATES.md`, Dat's review of 22 Nov, item R1-1).
+  2. `CHECKER_FREEZE_R2.json` covers that script.
+  3. No held-out seed is generated before `GATES.md` contains a line that begins with the R1 pass words.
+- *Changes:* §7 row R1; a new Q1 item before "Request gate R1".
