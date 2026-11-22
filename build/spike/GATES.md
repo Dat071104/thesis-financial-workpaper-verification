@@ -199,3 +199,59 @@ Evidence:
 - `build/spike/PYTEST_SPIKE_SAFE.txt`
 - `build/spike/PYTEST_AUDIT_UNIT.txt`
 - `build/spike/DEVIATIONS.md` (D-38 records the suite limitation)
+
+## Dat's reply to the R3 request, 22 Nov 2026
+
+Reviewed at `2bff56a` (3 local commits after `544f22d`, not yet pushed). The review used counts and hashes only. Nobody opened item contents of the key.
+
+**Checked and correct:**
+- **Order:** `C2_PLAN.md` (17 Nov) and `C2_BUILD_PROMPT.md` (`544f22d`) were committed before the first C2 seed.
+- **Seeds:** 7,100,040–7,100,049 for both industries; 20 attempted, 20 succeeded, 0 failed, so no replacement or top-up was needed. All attempts are logged (pool `C2`). Binders are in `spike_out/c2/`; none are in `spike_out/dev/`.
+- **Draw:** 5 strata × 30 = 150 items, 8 records each, from 46/45/52/60/60 eligible items. The item order is unrelated to the stratum: the mean item number per stratum is between 71 and 80.
+- **Leaks:**
+  - no packet file contains a pack id, a C2 seed, a family name, a tag, a run id or the words gold, solver, stratum, distractor or role;
+  - no gold value appears in any task text (0 of 150);
+  - `ITEMS.html` matches the renderer output (`test_real_packet_has_no_hidden_key_data`).
+- **Key:** `private/c2/C2_KEY.csv` is ignored by git, and its sha256 matches `C2_KEY.sha256`. The zip's sha256 matches `C2_PACKET.sha256`, and the zip holds the 5 packet files only.
+- **Tools:**
+  - the template header is `item,status,answer,records_used,note`, with no `minutes` column;
+  - the lock, reconcile and score commands are tested on synthetic data only;
+  - no existing source file was changed, and `human_audit.py` is unchanged.
+- **Tests, re-run here:** `test_c2_packet.py` 8 passed, `test_gen_keep.py` 7 passed, `test_rebuild_no_old_audit.py` 2 passed. The `gen_keep` result that D-38 left unverified is now verified. D-38 is accepted as PARTIAL; the full suite runs at W6.
+
+### Gate R3 not passed yet: 2 fixes, then 2 records
+
+**R3-1 · MAJOR · The hand-in order breaks blinding.**
+- `INSTRUCTIONS.md` step 8 tells both labelers to send their file to Dat. But Dat is the other labeler. If Pai's file arrives before Dat has finished, Dat could see Pai's answers.
+- Fix:
+  1. Add a `hand-in` step to `c2_audit`, for example `python -m d4s2.c2_audit handin --labeler SV1 <file>`. It checks the schema and records the sha256, size and time in a hand-in receipt without printing any row. It refuses a second hand-in for the same labeler.
+  2. `lock` refuses to run unless SV1 was handed in before SV2.
+  3. Rewrite step 8:
+     - Dat hands in SV1 first and tells Pai the receipt hash;
+     - only then does Pai send `LABELS_C2_SV2.csv`;
+     - Dat hands it in and runs the lock without opening it.
+  4. Add a test, then rebuild the zip and update `C2_PACKET.sha256`. `ITEMS.html` must not change.
+
+**R3-2 · MINOR · `C2_BUILD_REPORT.md` names the executor's model.** Replace the "Author" line with "Codex". Project rule: the executor is called only Codex.
+
+**R3-3 · Recorded as `C2_PLAN.md` amendment A-1 (decided by Dat).**
+- The test "no packet file contains a gold value string" cannot hold. For COPY, the answer is a displayed figure by design, and other figures in the records can equal a gold value by chance.
+- The replacement check is accepted:
+  - the packet equals the renderer output from the frozen packs;
+  - no key metadata appears in it;
+  - no gold value appears in any task text.
+
+**R3-4 · Recorded as `C2_PLAN.md` amendment A-2 and erratum E-3 (decided by Dat).**
+- The tag follows the family exactly:
+  - S2 and S5 (AGGREGATE) are all `PRIMARY`;
+  - S1, S3 and S4 (COPY, ARITHMETIC) are all `CR06_ONLY`.
+- Why this happens:
+  - for AGGREGATE, CR-06 scope is decided per register, so an in-scope register gives the same cells under both selections;
+  - for COPY, the original selection's first six cells fall outside the fiscal-year scope.
+- Consequences:
+  - the PRIMARY/CR06_ONLY split adds nothing beyond the family split;
+  - under the A1 fallback, C2 would have no human evidence for original-rule COPY cells. E-3 makes CR-06 final and retires A1, so no stratum is added.
+- Code change: `C2_REPORT.md` labels the PRIMARY/CR06_ONLY table "same as the family split (A-2)".
+- Record both before labeling starts.
+
+After R3-1, R3-2 and the report label are committed, re-request R3 with the new commit hash and zip hash. Send nothing to Pai before the pass.

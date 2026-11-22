@@ -86,14 +86,14 @@ Pai's runner, scorer, capacity and W6 rebuild code is **kept as the starting poi
 
 | # | Decision | Decided by | Date |
 |---|---|---|---|
-| A2 | CR-06 is the cell-selection rule for Studies 2/2b/3 and is **primary** for Parts D and E. The spike's Phase C label stays NARROW. If the advisor rejects CR-06, use A1 (original selection, COPY + AGGREGATE) | Dat | 13 Nov |
+| A2 | CR-06 is the cell-selection rule for Studies 2/2b/3 and is **primary** for Parts D and E. The spike's Phase C label stays NARROW. If the advisor rejects CR-06, use A1 (original selection, COPY + AGGREGATE). *(22 Nov, E-3: CR-06 is final; the A1 fallback is retired.)* | Dat | 13 Nov |
 | B1 | Keep git history: no rewriting, no force-push. Whoever does the work commits under their own name; add `Co-Authored-By` when AI helped | Dat | 13 Nov |
 | C2 | Resample the 150-item audit from fresh DEV seeds | Dat | 13 Nov |
 | 38b | Confirm the Study 1 break, option (a). Not part of Step 3 | Dat | 13 Nov |
 | Q0 | New branch `spike/p-gen-1-r2` from `42d81ee`. Old branch kept as is, tagged `spike-p-gen-1-run1`. Nothing deleted | Proposed by Claude, chosen by Dat | 16 Nov |
 | Q1 | **Held-out run 2:** new lock, new case builder, new seeds 7,100,230–7,100,259, run once. Run 1 kept as superseded (deviation D-36) | Dat | 16 Nov |
 | Q2 | **Checker v2.1** with ARITHMETIC and the sibling rule. Tested in run 2 alongside the frozen v1, v1.5 and v2 | Dat | 16 Nov |
-| Q3 | Pilot on CR-06, 5 strata × 20 packs. Keep the original-selection manifest as the A1 fallback. Run only one of the two, chosen after the advisor answers on CR-06 | Dat | 16 Nov |
+| Q3 | Pilot on CR-06, 5 strata × 20 packs. Keep the original-selection manifest as the A1 fallback. Run only one of the two, chosen after the advisor answers on CR-06. *(22 Nov, E-3: the pilot runs the CR-06 manifest.)* | Dat | 16 Nov |
 | Q4 | Fix the runner and scorer. The scorer is strict; INVALID and ABSTAIN are counted separately and never count as usable wrong drafts, but they stay in the denominator of calls | Dat; scoring rules by Claude | 16 Nov |
 | Q5 | Preparers: `deepseek/deepseek-v4.1-flash-1017` and `z-ai/glm-5.3-flash` on OpenRouter, pinned to the first-party provider. Prices read on 16 Nov: DeepSeek $0.30 in / $1.20 out; Z.ai $0.15 / $0.50 (USD per million tokens). Fixed reasoning setting, identical for both. Dedicated key with a hard $5 limit. **Dat pays with Dat's key; GO only after gate R2** | Dat; provider pinning and reasoning by Claude | 16 Nov |
 | Q6 | C2: 150 items (5 family × industry strata, 30 each). A stratum passes if ≥ 27/30 items are confirmed by a human as having a pack sufficient to derive the answer. This rule is fixed before labeling. Dat builds the packet on Dat's machine and sends it to Pai **the same way as T0 (Step 2)** | Proposed by Claude, approach chosen by Dat | 16 Nov |
@@ -318,3 +318,22 @@ Each erratum is dated, says who decided it, and points to the items it changes. 
   2. `CHECKER_FREEZE_R2.json` covers that script.
   3. No held-out seed is generated before `GATES.md` contains a line that begins with the R1 pass words.
 - *Changes:* §7 row R1; a new Q1 item before "Request gate R1".
+
+**E-3 · 22 Nov · CR-06 is final; the A1 fallback is retired (decided by Dat).**
+- *Problem.*
+  - A2 and Q3 left CR-06 open until the supervisor answered, and kept A1 (the original selection) as a fallback.
+  - On 22 Nov Dat reported the supervisor's answer: the students decide, and the next meeting is after Step 3.
+  - The C2 review (gate R3, item R3-4) also showed that CR-06 and the original rule share no COPY cell. Keeping A1 open would therefore need an extra human-audit stratum, and a "tagged original-rule subset" would contain no COPY target.
+- *Decision.*
+  1. CR-06 is the final cell-selection rule for Parts D and E, C2 and Studies 2, 2b and 3. The A1 fallback is retired.
+  2. `TRIAL_MANIFEST_A1_FALLBACK.json` stays committed as a record and is not run. The pilot (Q5) runs `TRIAL_MANIFEST.json`.
+  3. Part D keeps both selections, as locked in `PART_D_LOCK.md`. Its original-selection rows are descriptive.
+  4. The disclosure in A2 stays:
+     - CR-06 was written after the first DEV funnel;
+     - it met its pre-declared criterion on 20 untouched CONFIRM seeds;
+     - it is described as "the in-period transaction population that a re-performance test of the audited year targets".
+  5. PREREG-G (Studies 2 and 2b) replaces the "results on the target subset the original rule would also select" view:
+     - under CR-06 that subset contains AGGREGATE targets only, where both rules select the same cells;
+     - it is reported as an AGGREGATE-only robustness view, never as a COPY result.
+  6. Dat keeps a dated record of the supervisor's answer (the message, or a note of the conversation) with the Step 1 supervisor records.
+- *Changes:* §3 rows A2 and Q3 (pointer added); `C2_PLAN.md` amendments A-1 and A-2; `DEVIATIONS.md` D-39.

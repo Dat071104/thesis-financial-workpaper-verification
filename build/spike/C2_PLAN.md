@@ -120,4 +120,23 @@ The first audit set (`spike_out/HUMAN_AUDIT_150`, built by `src/d4s2/human_audit
 
 ## Amendments
 
-None yet.
+**A-1 · 22 Nov 2026 · Packet leak test (§8) (decided by Dat, at gate R3, before any label exists).**
+- §8 asks for a test that "no packet file contains a gold value string". That cannot hold:
+  - for COPY, the answer is a figure displayed in a record by design;
+  - other displayed figures can equal a gold value by chance.
+- The test is replaced by three checks, which together are stricter:
+  1. `ITEMS.html` equals the renderer output from the frozen packs;
+  2. no key metadata (pack id, seed, family, tag, role, run id, path) appears in any packet file;
+  3. no gold value appears in any task text.
+- Later human packets (38b, the auditor packets, Study 3) use the same three checks.
+
+**A-2 · 22 Nov 2026 · The tag follows the family (§2, §6) (decided by Dat, at gate R3, before any label exists).**
+- In the built draw, S2 and S5 (AGGREGATE) are all `PRIMARY`, and S1, S3 and S4 (COPY, ARITHMETIC) are all `CR06_ONLY`.
+- This is a property of the rules, not a bug:
+  - for AGGREGATE, CR-06 scope is decided per register, so an in-scope register gives the same cells under both rules;
+  - for COPY, the original rule's first six cells fall outside the audited year;
+  - ARITHMETIC and staffing COPY exist only under CR-06.
+- Consequences:
+  - The PRIMARY/CR06_ONLY split in §6 equals the family split. `C2_REPORT.md` still prints it, labelled "same as the family split (A-2)", and draws no conclusion from it.
+  - Erratum E-3 (`DECISIONS_IN_FORCE.md` §9) retires the A1 fallback, so no stratum is added for original-rule COPY cells.
+  - Strata, draw, pass rule and packet are unchanged.
