@@ -255,3 +255,18 @@ Reviewed at `2bff56a` (3 local commits after `544f22d`, not yet pushed). The rev
 - Record both before labeling starts.
 
 After R3-1, R3-2 and the report label are committed, re-request R3 with the new commit hash and zip hash. Send nothing to Pai before the pass.
+## R3 request, 2026-11-22
+
+Build commit: `e690109` (R3-1 hand-in order, R3-2 author line, and A-2 score label).
+Zip SHA-256: `d00255f2cdd86e9c7c9ad93d720e4ea2d56ebb1cc14a933e68e6759da23bdda4`. The zip remains local and has not been sent.
+Please review the C2 packet follow-up before it is sent to Pai.
+
+Evidence:
+- `src/d4s2/c2_audit.py`
+- `tests/spike/test_c2_packet.py`
+- `build/spike/c2_packet/INSTRUCTIONS.md`
+- `build/spike/c2_packet/MANIFEST.sha256`
+- `build/spike/C2_PACKET.sha256`
+- `_handoff/C2_PACKET_2026-11-22.zip`
+- `build/spike/C2_BUILD_REPORT.md`
+- `build/spike/PYTEST_C2_R3.txt`
