@@ -102,12 +102,15 @@ def test_lock_records_hashes_metrics_and_reconcile_restricts_edits(tmp_path: Pat
     rows_b[0]["answer"] = "1234.5"
     _write_csv(a_path, c2_audit.LABEL_FIELDS, rows_a)
     _write_csv(b_path, c2_audit.LABEL_FIELDS, rows_b)
+    handin_dir = tmp_path / "handins"
+    c2_audit.handin_label("SV1", a_path, handin_dir, expected_item_ids=(1, 2))
+    c2_audit.handin_label("SV2", b_path, handin_dir, expected_item_ids=(1, 2))
     out_dir = tmp_path / "lock"
-    lock = c2_audit.lock_labels(a_path, b_path, out_dir, expected_item_ids=(1, 2))
+    lock = c2_audit.lock_labels(a_path, b_path, out_dir, expected_item_ids=(1, 2), handin_dir=handin_dir)
     if lock["item_count"] != 2 or lock["disagreement_count"] != 1:
         pytest.fail("lock counts are invalid")
     receipt = json.loads((out_dir / "C2_LOCK_RECEIPT.json").read_text(encoding="utf-8"))
-    if not receipt["label_files"]["a"]["sha256"] or not receipt["label_files"]["b"]["modified_at_utc"]:
+    if not receipt["label_files"]["SV1"]["sha256"] or not receipt["label_files"]["SV2"]["modified_at_utc"]:
         pytest.fail("lock receipt is missing file metadata")
     worksheet_path = out_dir / "C2_DISAGREEMENTS.csv"
     with worksheet_path.open("r", encoding="utf-8", newline="") as stream:
@@ -129,7 +132,81 @@ def test_lock_records_hashes_metrics_and_reconcile_restricts_edits(tmp_path: Pat
         c2_audit.reconcile(worksheet_path, out_dir / "C2_LOCK_RECEIPT.json", reconciled,
                            expected_item_ids=(1, 2))
     with pytest.raises(c2_audit.C2Error):
-        c2_audit.lock_labels(a_path, b_path, out_dir, expected_item_ids=(1, 2))
+        c2_audit.lock_labels(a_path, b_path, out_dir, expected_item_ids=(1, 2), handin_dir=handin_dir)
+
+
+def test_handin_validates_schema_records_receipt_and_refuses_second_submission(tmp_path: Path) -> None:
+    label_path = tmp_path / "sv1.csv"
+    _write_csv(label_path, c2_audit.LABEL_FIELDS, _label_rows())
+    receipt_dir = tmp_path / "handins"
+    result = c2_audit.handin_label("SV1", label_path, receipt_dir, expected_item_ids=(1, 2))
+    receipt_path = receipt_dir / c2_audit.HANDIN_RECEIPT_FILES["SV1"]
+    receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    if result["handin_receipt_sha256"] != c2_audit.sha256_file(receipt_path):
+        pytest.fail("hand-in receipt hash is invalid")
+    if (receipt.get("labeler") != "SV1" or receipt.get("label_file_sha256") != c2_audit.sha256_file(label_path)
+            or receipt.get("size_bytes") != label_path.stat().st_size or not receipt.get("handed_in_at_utc")):
+        pytest.fail("hand-in receipt metadata is incomplete")
+    with pytest.raises(c2_audit.C2Error):
+        c2_audit.handin_label("SV1", label_path, receipt_dir, expected_item_ids=(1, 2))
+
+    invalid_path = tmp_path / "invalid_minutes.csv"
+    _write_csv(invalid_path, (*c2_audit.LABEL_FIELDS, "minutes"),
+               [{**row, "minutes": "1"} for row in _label_rows()])
+    invalid_receipt_dir = tmp_path / "invalid_handins"
+    c2_audit.handin_label("SV1", label_path, invalid_receipt_dir, expected_item_ids=(1, 2))
+    with pytest.raises(c2_audit.C2Error):
+        c2_audit.handin_label("SV2", invalid_path, invalid_receipt_dir, expected_item_ids=(1, 2))
+    if (invalid_receipt_dir / c2_audit.HANDIN_RECEIPT_FILES["SV2"]).exists():
+        pytest.fail("invalid schema produced a hand-in receipt")
+
+
+def test_handin_cli_reports_metadata_without_printing_rows(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    label_path = tmp_path / "sv1.csv"
+    rows = [{"item": str(item), "status": "ANSWERED", "answer": str(item),
+             "records_used": "r1", "note": ""} for item in range(1, 151)]
+    _write_csv(label_path, c2_audit.LABEL_FIELDS, rows)
+    receipt_dir = tmp_path / "cli_handins"
+    exit_code = c2_audit._main([
+        "handin", "--labeler", "SV1", str(label_path), "--handin-dir", str(receipt_dir),
+        "--repo-root", str(tmp_path),
+    ])
+    output = capsys.readouterr().out
+    if exit_code != 0 or "handin_receipt_sha256=" not in output or "size_bytes=" not in output:
+        pytest.fail("hand-in command did not report receipt metadata")
+    if "1,234.50" in output or "ANSWERED" in output or "records_used" in output:
+        pytest.fail("hand-in command printed label data")
+
+
+def test_lock_requires_sv1_before_sv2_and_matching_handin_files(tmp_path: Path) -> None:
+    a_path, b_path = tmp_path / "sv1.csv", tmp_path / "sv2.csv"
+    _write_csv(a_path, c2_audit.LABEL_FIELDS, _label_rows())
+    _write_csv(b_path, c2_audit.LABEL_FIELDS, _label_rows())
+    handin_dir = tmp_path / "handins"
+    with pytest.raises(c2_audit.C2Error):
+        c2_audit.handin_label("SV2", b_path, handin_dir, expected_item_ids=(1, 2))
+    with pytest.raises(c2_audit.C2Error):
+        c2_audit.lock_labels(a_path, b_path, tmp_path / "lock_before_handin",
+                             expected_item_ids=(1, 2), handin_dir=handin_dir)
+    c2_audit.handin_label("SV1", a_path, handin_dir, expected_item_ids=(1, 2))
+    c2_audit.handin_label("SV2", b_path, handin_dir, expected_item_ids=(1, 2))
+    b_path.write_text("changed after hand-in", encoding="utf-8")
+    with pytest.raises(c2_audit.C2Error):
+        c2_audit.lock_labels(a_path, b_path, tmp_path / "lock_changed_file",
+                             expected_item_ids=(1, 2), handin_dir=handin_dir)
+    _write_csv(b_path, c2_audit.LABEL_FIELDS, _label_rows())
+    c2_audit.lock_labels(a_path, b_path, tmp_path / "lock_valid",
+                         expected_item_ids=(1, 2), handin_dir=handin_dir)
+
+    sv1_receipt_path = handin_dir / c2_audit.HANDIN_RECEIPT_FILES["SV1"]
+    sv2_receipt_path = handin_dir / c2_audit.HANDIN_RECEIPT_FILES["SV2"]
+    sv1_receipt = json.loads(sv1_receipt_path.read_text(encoding="utf-8"))
+    sv2_receipt = json.loads(sv2_receipt_path.read_text(encoding="utf-8"))
+    sv2_receipt["handed_in_at_utc"] = sv1_receipt["handed_in_at_utc"]
+    sv2_receipt_path.write_text(json.dumps(sv2_receipt), encoding="utf-8")
+    with pytest.raises(c2_audit.C2Error):
+        c2_audit.lock_labels(a_path, b_path, tmp_path / "lock_reversed",
+                             expected_item_ids=(1, 2), handin_dir=handin_dir)
 
 
 def test_score_waits_for_reconciliation_and_writes_aggregate_only_report(tmp_path: Path) -> None:
@@ -159,7 +236,8 @@ def test_score_waits_for_reconciliation_and_writes_aggregate_only_report(tmp_pat
     _write_csv(key_path, c2_audit.KEY_FIELDS, key_rows)
     result = c2_audit.score(reconciled, key_path, report_path, expected_item_ids=(1, 2))
     report = report_path.read_text(encoding="utf-8")
-    if result["item_count"] != 2 or "1/2" not in report or "1,234.50" in report:
+    if (result["item_count"] != 2 or "1/2" not in report or "1,234.50" in report or
+            "same as the family split (A-2)" not in report):
         pytest.fail("scoring output is not aggregate-only")
 
 

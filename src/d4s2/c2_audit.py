@@ -70,6 +70,7 @@ MANIFEST_FIELDS_C2 = MANIFEST_FIELDS
 GENERATION_LOG_FIELDS = ("pool", "industry", "seed", "outcome", "reason", "replaced_by_seed", "source")
 PACKET_FILES = ("ITEMS.html", "GRADER.html", "CODEBOOK.md", "LABELS_C2_TEMPLATE.csv", "INSTRUCTIONS.md")
 PACKET_ZIP_DATE = (2026, 11, 22, 0, 0, 0)
+HANDIN_RECEIPT_FILES = {"SV1": "C2_HANDIN_SV1.json", "SV2": "C2_HANDIN_SV2.json"}
 
 
 class C2Error(ValueError):
@@ -624,15 +625,111 @@ def _status_agreement(rows_a: list[dict[str, str]], rows_b: list[dict[str, str]]
     }
 
 
-def lock_labels(label_a: Path, label_b: Path, out_dir: Path,
-                expected_item_ids: Iterable[int] = range(1, 151)) -> dict[str, Any]:
+def _handin_receipt_path(receipt_dir: Path, labeler: str) -> Path:
+    try:
+        return receipt_dir / HANDIN_RECEIPT_FILES[labeler]
+    except KeyError:
+        raise C2Error("labeler must be SV1 or SV2") from None
+
+
+def _read_handin_receipt(receipt_dir: Path, labeler: str) -> tuple[dict[str, Any], Path]:
+    receipt_path = _handin_receipt_path(receipt_dir, labeler)
+    try:
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        raise C2Error(f"{labeler} hand-in receipt is missing or invalid") from None
+    if (receipt.get("labeler") != labeler or
+            not re.fullmatch(r"[0-9a-f]{64}", str(receipt.get("label_file_sha256", ""))) or
+            not isinstance(receipt.get("size_bytes"), int) or receipt["size_bytes"] <= 0):
+        raise C2Error(f"{labeler} hand-in receipt is invalid")
+    try:
+        handed_in_at = datetime.fromisoformat(receipt["handed_in_at_utc"])
+    except (KeyError, TypeError, ValueError):
+        raise C2Error(f"{labeler} hand-in receipt time is invalid") from None
+    if handed_in_at.tzinfo is None or handed_in_at.utcoffset() is None:
+        raise C2Error(f"{labeler} hand-in receipt time is invalid")
+    return receipt, receipt_path
+
+
+def handin_label(labeler: str, label_path: Path, receipt_dir: Path,
+                 expected_item_ids: Iterable[int] = range(1, 151)) -> dict[str, Any]:
+    """Validate a label file and record one immutable, row-free hand-in receipt."""
+    if labeler not in HANDIN_RECEIPT_FILES:
+        raise C2Error("labeler must be SV1 or SV2")
+    receipt_path = _handin_receipt_path(receipt_dir, labeler)
+    if receipt_path.exists():
+        raise C2Error(f"{labeler} has already handed in a file")
+    sv2_path = _handin_receipt_path(receipt_dir, "SV2")
+    sv1_receipt: dict[str, Any] | None = None
+    if labeler == "SV1":
+        if sv2_path.exists():
+            raise C2Error("SV1 must hand in before SV2")
+    else:
+        sv1_receipt, _ = _read_handin_receipt(receipt_dir, "SV1")
+
+    validate_label_csv(label_path, expected_item_ids)
+    stat = label_path.stat()
+    now = datetime.now(UTC)
+    if sv1_receipt is not None:
+        sv1_time = datetime.fromisoformat(sv1_receipt["handed_in_at_utc"]).astimezone(UTC)
+        if now <= sv1_time:
+            raise C2Error("SV2 hand-in time must be after SV1")
+    receipt = {
+        "labeler": labeler,
+        "label_file_sha256": sha256_file(label_path),
+        "size_bytes": stat.st_size,
+        "handed_in_at_utc": now.isoformat(timespec="microseconds"),
+    }
+    encoded = (json.dumps(receipt, indent=2, sort_keys=True) + "\n").encode("utf-8")
+    receipt_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        with receipt_path.open("xb") as stream:
+            stream.write(encoded)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except FileExistsError:
+        raise C2Error(f"{labeler} has already handed in a file") from None
+    return {
+        "handin_receipt_sha256": _sha256_bytes(encoded),
+        "label_file_sha256": receipt["label_file_sha256"],
+        "size_bytes": stat.st_size,
+        "handed_in_at_utc": receipt["handed_in_at_utc"],
+    }
+
+
+def _verify_handin_files(label_sv1: Path, label_sv2: Path, handin_dir: Path) -> dict[str, Any]:
+    sv1, sv1_path = _read_handin_receipt(handin_dir, "SV1")
+    sv2, sv2_path = _read_handin_receipt(handin_dir, "SV2")
+    sv1_time = datetime.fromisoformat(sv1["handed_in_at_utc"]).astimezone(UTC)
+    sv2_time = datetime.fromisoformat(sv2["handed_in_at_utc"]).astimezone(UTC)
+    if sv1_time >= sv2_time:
+        raise C2Error("SV1 must be handed in before SV2")
+    for labeler, path, receipt in (("SV1", label_sv1, sv1), ("SV2", label_sv2, sv2)):
+        try:
+            size_bytes = path.stat().st_size
+        except OSError:
+            raise C2Error(f"{labeler} hand-in file is missing") from None
+        if size_bytes != receipt["size_bytes"] or sha256_file(path) != receipt["label_file_sha256"]:
+            raise C2Error(f"{labeler} hand-in file does not match its receipt")
+    return {
+        "SV1": {"receipt_sha256": sha256_file(sv1_path), "handed_in_at_utc": sv1["handed_in_at_utc"]},
+        "SV2": {"receipt_sha256": sha256_file(sv2_path), "handed_in_at_utc": sv2["handed_in_at_utc"]},
+    }
+
+
+def lock_labels(label_sv1: Path, label_sv2: Path, out_dir: Path,
+                expected_item_ids: Iterable[int] = range(1, 151),
+                handin_dir: Path | None = None) -> dict[str, Any]:
     receipt_path = out_dir / "C2_LOCK_RECEIPT.json"
     worksheet_path = out_dir / "C2_DISAGREEMENTS.csv"
     if receipt_path.exists() or worksheet_path.exists():
         raise C2Error("C2 label lock already exists")
+    if handin_dir is None:
+        raise C2Error("hand-in receipts are required before locking")
+    handins = _verify_handin_files(label_sv1, label_sv2, handin_dir)
     expected = tuple(expected_item_ids)
-    rows_a = validate_label_csv(label_a, expected)
-    rows_b = validate_label_csv(label_b, expected)
+    rows_a = validate_label_csv(label_sv1, expected)
+    rows_b = validate_label_csv(label_sv2, expected)
     if len(rows_a) != len(rows_b):
         raise C2Error("label files have different item counts")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -664,11 +761,12 @@ def lock_labels(label_a: Path, label_b: Path, out_dir: Path,
     receipt = {
         "locked_at_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         "label_files": {
-            "a": {"sha256": sha256_file(label_a), "size_bytes": label_a.stat().st_size,
-                  "modified_at_utc": datetime.fromtimestamp(label_a.stat().st_mtime, UTC).isoformat(timespec="seconds")},
-            "b": {"sha256": sha256_file(label_b), "size_bytes": label_b.stat().st_size,
-                  "modified_at_utc": datetime.fromtimestamp(label_b.stat().st_mtime, UTC).isoformat(timespec="seconds")},
+            "SV1": {"sha256": sha256_file(label_sv1), "size_bytes": label_sv1.stat().st_size,
+                    "modified_at_utc": datetime.fromtimestamp(label_sv1.stat().st_mtime, UTC).isoformat(timespec="seconds")},
+            "SV2": {"sha256": sha256_file(label_sv2), "size_bytes": label_sv2.stat().st_size,
+                    "modified_at_utc": datetime.fromtimestamp(label_sv2.stat().st_mtime, UTC).isoformat(timespec="seconds")},
         },
+        "hand_in_receipts": handins,
         "item_count": len(rows_a),
         "disagreement_count": disagreements,
         "worksheet_locked_projection_sha256": _csv_projection_hash(worksheet_rows, immutable_fields),
@@ -676,6 +774,8 @@ def lock_labels(label_a: Path, label_b: Path, out_dir: Path,
     }
     write_text(receipt_path, json.dumps(receipt, indent=2, sort_keys=True) + "\n")
     return {"item_count": len(rows_a), "disagreement_count": disagreements,
+            "sv1_handin_receipt_sha256": handins["SV1"]["receipt_sha256"],
+            "sv2_handin_receipt_sha256": handins["SV2"]["receipt_sha256"],
             "receipt_sha256": sha256_file(receipt_path), "worksheet_sha256": sha256_file(worksheet_path)}
 
 
@@ -837,7 +937,7 @@ def score_reconciled(reconciled_rows: list[dict[str, str]], key_rows: list[dict[
         interval = "n/a" if item["n"] == 0 else f"[{lower:.3f}, {upper:.3f}]"
         result = "PASS" if item["n"] == PER_STRATUM and item["confirmed"] >= 27 else "FAIL"
         lines.append(f"| {code} | {item['confirmed']}/{item['n']} | {result} | {interval} | {item['wrong']} | {item['unsure']} | {unresolved_by_stratum[code]} |")
-    lines += ["", "## PRIMARY and CR06_ONLY descriptive split", "", "| Stratum | Tag | Confirmed | Items | Records-used exact match, SV1 | Records-used exact match, SV2 |",
+    lines += ["", "## PRIMARY and CR06_ONLY descriptive split (same as the family split (A-2))", "", "| Stratum | Tag | Confirmed | Items | Records-used exact match, SV1 | Records-used exact match, SV2 |",
               "|---|---|---:|---:|---:|---:|"]
     for code, _, _ in STRATA:
         for tag in TAG_VALUES:
@@ -904,7 +1004,11 @@ def _summary_text(summary: dict[str, Any]) -> str:
     if "packet_built" in summary:
         fields.append("packet_built=" + str(summary["packet_built"]))
     for key in ("items_sha256", "key_sha256", "zip_sha256", "receipt_sha256", "worksheet_sha256",
-                "reconciled_sha256", "report_sha256"):
+                "reconciled_sha256", "report_sha256", "handin_receipt_sha256", "label_file_sha256",
+                "sv1_handin_receipt_sha256", "sv2_handin_receipt_sha256"):
+        if key in summary:
+            fields.append(f"{key}={summary[key]}")
+    for key in ("size_bytes", "handed_in_at_utc"):
         if key in summary:
             fields.append(f"{key}={summary[key]}")
     if "failure_classes" in summary:
@@ -919,10 +1023,13 @@ def _summary_text(summary: dict[str, Any]) -> str:
 
 def _main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("action", choices=("generate", "build", "lock", "reconcile", "score"))
+    parser.add_argument("action", choices=("generate", "build", "handin", "lock", "reconcile", "score"))
+    parser.add_argument("label_file", nargs="?", type=Path)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
-    parser.add_argument("--label-a", type=Path)
-    parser.add_argument("--label-b", type=Path)
+    parser.add_argument("--labeler", choices=("SV1", "SV2"))
+    parser.add_argument("--handin-dir", type=Path)
+    parser.add_argument("--label-sv1", "--label-a", dest="label_sv1", type=Path)
+    parser.add_argument("--label-sv2", "--label-b", dest="label_sv2", type=Path)
     parser.add_argument("--out-dir", type=Path)
     parser.add_argument("--worksheet", type=Path)
     parser.add_argument("--receipt", type=Path)
@@ -940,10 +1047,18 @@ def _main(argv: list[str] | None = None) -> int:
         result = build_packet(root)
         print(_summary_text(result), flush=True)
         return 0 if result.get("packet_built") else 2
+    if args.action == "handin":
+        if not args.labeler or not args.label_file:
+            parser.error("handin requires --labeler and a label CSV path")
+        handin_dir = args.handin_dir or root / "private" / "c2" / "handins"
+        result = handin_label(args.labeler, args.label_file, handin_dir)
+        print(_summary_text(result), flush=True)
+        return 0
     if args.action == "lock":
-        if not args.label_a or not args.label_b or not args.out_dir:
-            parser.error("lock requires --label-a, --label-b and --out-dir")
-        result = lock_labels(args.label_a, args.label_b, args.out_dir)
+        if not args.label_sv1 or not args.label_sv2 or not args.out_dir:
+            parser.error("lock requires --label-sv1, --label-sv2 and --out-dir")
+        handin_dir = args.handin_dir or root / "private" / "c2" / "handins"
+        result = lock_labels(args.label_sv1, args.label_sv2, args.out_dir, handin_dir=handin_dir)
         print(_summary_text(result), flush=True)
         return 0
     if args.action == "reconcile":
