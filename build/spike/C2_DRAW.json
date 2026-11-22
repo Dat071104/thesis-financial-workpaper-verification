@@ -1,0 +1,620 @@
+{
+  "drawn_per_stratum": {
+    "S1": 30,
+    "S2": 30,
+    "S3": 30,
+    "S4": 30,
+    "S5": 30
+  },
+  "eligible_per_stratum": {
+    "S1": 46,
+    "S2": 45,
+    "S3": 52,
+    "S4": 60,
+    "S5": 60
+  },
+  "items": [
+    {
+      "item": 1,
+      "pack_sha256": "a9c7fdf4182a5cc44df6eb75a54804de4f3926672e1a90951d27a7a5f3e34274"
+    },
+    {
+      "item": 2,
+      "pack_sha256": "5edd558bce3f5ce524f424ec0ec6b946c157b0d4bf62cacd5eafae95c323b48f"
+    },
+    {
+      "item": 3,
+      "pack_sha256": "6b88bedea213eaf4e27b99685440b0097a448d978fd5ab8923a11073830b588e"
+    },
+    {
+      "item": 4,
+      "pack_sha256": "0170916761c89ae371a963080051d7a9af361ce4eaf7e9f0f1c9b302ebb97ac9"
+    },
+    {
+      "item": 5,
+      "pack_sha256": "831b6ca94450107201fc5461eed7d39b0a5ee91d702bb58450a88c167d7a7e35"
+    },
+    {
+      "item": 6,
+      "pack_sha256": "7779258d3ff4b644e517e067b123271a28fdee8e522e3c542ec292dd8b50b4a0"
+    },
+    {
+      "item": 7,
+      "pack_sha256": "6725e257c558511a25a5849b82c6a4f35be09e0973b35377347f6da590ff58dc"
+    },
+    {
+      "item": 8,
+      "pack_sha256": "2b5090fdb823cede873d0a91fb11f15cf7861c7c2c5fde6d43c1c611e77e33b5"
+    },
+    {
+      "item": 9,
+      "pack_sha256": "12e04eb32681c7836ce8099ddd44fdd51b59e03494cd33fe8c872d65f2e5b3d3"
+    },
+    {
+      "item": 10,
+      "pack_sha256": "82ecacc1be84cba64e9d9a789ba2c34253285e68c0d9f832f828710a21ef1795"
+    },
+    {
+      "item": 11,
+      "pack_sha256": "8a5485d0068f2caba724bb70e4e60b49ce7d514ab2564a25478724c4bfaaeab5"
+    },
+    {
+      "item": 12,
+      "pack_sha256": "6f19d018d187bcc0398b5bc771f8647f369e2660cfc6db0d7c447d166ba1dd1c"
+    },
+    {
+      "item": 13,
+      "pack_sha256": "3e267c72c13697d32d1e78a274a7b0cdcb9e681cbecd2ed05751d8b781b24b64"
+    },
+    {
+      "item": 14,
+      "pack_sha256": "dadcaef15c38bb83222bb6b14fc6580b59bb4342554016bd7ea5fdca4486b6ae"
+    },
+    {
+      "item": 15,
+      "pack_sha256": "08e5d6f77629447b293792b82e10af69c0ddf8d88f5bfcbef35c73181560fd1d"
+    },
+    {
+      "item": 16,
+      "pack_sha256": "3cb4e6dfda8663fa38751d8a802a4e74b24b3e097886ca64d2d18a9260c17675"
+    },
+    {
+      "item": 17,
+      "pack_sha256": "918bca9188d6eb9ddacbb34f59d4c37307687ce4cffe5cefe2b48428b48720bf"
+    },
+    {
+      "item": 18,
+      "pack_sha256": "24df6e37894c75677a301c8e1c377fed9f5066dc055bf2cafd603dd3ed7b2e6a"
+    },
+    {
+      "item": 19,
+      "pack_sha256": "086d9c8c4284ac3e2f16d1c807ae6412e70b6ae32831191a836081579c7e8166"
+    },
+    {
+      "item": 20,
+      "pack_sha256": "b5e9eb716b287995c3d156874a26225f9c403598b927ca8e66e8f8a95558a29f"
+    },
+    {
+      "item": 21,
+      "pack_sha256": "9bcf4b21593f0af814ca10e8505c9f1cd4be567fa59adb9f169333ef68482de7"
+    },
+    {
+      "item": 22,
+      "pack_sha256": "728d0c0273f8364c9517ff2036d89b942de71f81d7bfa0cd0dba2476ff722f46"
+    },
+    {
+      "item": 23,
+      "pack_sha256": "55d95242bb4c9c7be70da38cac68e5692d881c538b7c6f0d60538c43ae817413"
+    },
+    {
+      "item": 24,
+      "pack_sha256": "024c2a7e28524a9407034df5e3feddbcca7107dae8748eaa487fc6ecc48834b3"
+    },
+    {
+      "item": 25,
+      "pack_sha256": "95be119d2f94840328f8fe5587295b69b959b3959cca70d57de40895b241c9fe"
+    },
+    {
+      "item": 26,
+      "pack_sha256": "641dceb09447a4e11c83779934e7474226b391608cb0077a2bb908403e8e03df"
+    },
+    {
+      "item": 27,
+      "pack_sha256": "f1e677ac248f84fe5b7545a878b33efe963b2354d3952eaf0e19260663e73abd"
+    },
+    {
+      "item": 28,
+      "pack_sha256": "e00d8c0309725369edd7a6b625b12c601ced8d866fe68bf5afc3568e43892b49"
+    },
+    {
+      "item": 29,
+      "pack_sha256": "f04d0c816bad7cd9a86d91132a7c7c3aca9af73a64bc072e3e8d3e847326cff7"
+    },
+    {
+      "item": 30,
+      "pack_sha256": "ee88eab810d25ef659614276629033306f3699580d385128550d6196a901d879"
+    },
+    {
+      "item": 31,
+      "pack_sha256": "c921882bd06f354005c3e3619d822c98399234109b58081aa603a0bcbe94ab61"
+    },
+    {
+      "item": 32,
+      "pack_sha256": "53a03e5fca2acb5c6d9a5b4884b380a4c3f184e12dd726ae3c639ba7b55ed0db"
+    },
+    {
+      "item": 33,
+      "pack_sha256": "aa464b163407ed234b97bd755b9706bba994629c46e655edd4184bd351a0c673"
+    },
+    {
+      "item": 34,
+      "pack_sha256": "d2b2a8dec2ce3f5bedfcd90f8c0ea4d30e2e9b4d376960abb92233bd984a0240"
+    },
+    {
+      "item": 35,
+      "pack_sha256": "1fe1afae8c240d1307483c51f83432662051573b9e8a9f5b702f0f1553b1ca44"
+    },
+    {
+      "item": 36,
+      "pack_sha256": "2e4023d41be2beb3e19a17e793d05c9801eb2e1706c6f397f3fb8f030d447677"
+    },
+    {
+      "item": 37,
+      "pack_sha256": "687c824aa905d8720382126d0d48a47c41fb2ccf1cff341a7bed6b98a51716e7"
+    },
+    {
+      "item": 38,
+      "pack_sha256": "10fbc83c7afebfde62ec3e7aba98561ff0877acfacb98f8c565cc7159b934051"
+    },
+    {
+      "item": 39,
+      "pack_sha256": "c1b4e67f69b970e1318081eb7fdbcdaa0e15e76bf840dad2b10a9453f6ad5dd6"
+    },
+    {
+      "item": 40,
+      "pack_sha256": "c44fbd72b198af2b6f5f210c041ba3564479e2998c31924ddacf4f2972bc316c"
+    },
+    {
+      "item": 41,
+      "pack_sha256": "13adadb3c852d1234b880187f563567e55418f8e173b0111330e2e5cf409c9da"
+    },
+    {
+      "item": 42,
+      "pack_sha256": "85a0cde18f5af30908568fda09409a9a8b91dc55e8acf2bc79401e1508f8be64"
+    },
+    {
+      "item": 43,
+      "pack_sha256": "fe262e66c19cee4303f339b6ab28463ce5fcf9805eed10b4c58a97ebe557954c"
+    },
+    {
+      "item": 44,
+      "pack_sha256": "dca61c5b0f7572f6cdeaa45618d43d2e69b4f6a12eec437b087939188b328761"
+    },
+    {
+      "item": 45,
+      "pack_sha256": "b71fe9b578a240b5ef1fe95515221ebdc7871ba93ab486f98f1f697210559682"
+    },
+    {
+      "item": 46,
+      "pack_sha256": "1a729337f39920085d6386465a06492aad0f7dd6ab2d333ccfeee7bb52d139bd"
+    },
+    {
+      "item": 47,
+      "pack_sha256": "32c4a34c6e57b2467849f90e222007f6c04ed9d0c20ed0716dc4ccc9a0021117"
+    },
+    {
+      "item": 48,
+      "pack_sha256": "801f11650fd2a4ba6df3ceead6ec019af7bdb0d0704c99387623ce499e36e8f6"
+    },
+    {
+      "item": 49,
+      "pack_sha256": "30bde9ed971fdbb52b0b725bcce3a470f9b03047f2c9e71702f5fa555da85822"
+    },
+    {
+      "item": 50,
+      "pack_sha256": "0c0e92d4e0b5c94b19a72670b7883530e0e7c0bf4a980657eb1ea0aa0d3b7472"
+    },
+    {
+      "item": 51,
+      "pack_sha256": "db0fdcf5c165d849f33508d24a9e0a9b438046b29ca68cd32017a64af50637a0"
+    },
+    {
+      "item": 52,
+      "pack_sha256": "3548912f426e519ede6d2dc3ea2d920f0c83c0d89a5498133319763d5ef3c495"
+    },
+    {
+      "item": 53,
+      "pack_sha256": "0597f4d147853bf8dd221b0ad80f8de3446adf9e0bb3677e2d21cb6de2703a32"
+    },
+    {
+      "item": 54,
+      "pack_sha256": "9ede911339ae47cde8741ec95f8928ff58450a3de4c4bd8c0bbe776c26d82718"
+    },
+    {
+      "item": 55,
+      "pack_sha256": "fafef2cb6face7958b969d653145fb0b43565c4440801a83181470a51274de7b"
+    },
+    {
+      "item": 56,
+      "pack_sha256": "f02daeea2a264ed406648f3d683f40358e90eb9b9a03395256f4f43dc1b2c778"
+    },
+    {
+      "item": 57,
+      "pack_sha256": "5a0605ef41e3ac8bbcd878773cb32f09aaf17eadb834f8272f65c06655682426"
+    },
+    {
+      "item": 58,
+      "pack_sha256": "b848101bc0925ad3176f0970d2b5e9c0ae205894b784cb6c5ac99cfc24cca0dd"
+    },
+    {
+      "item": 59,
+      "pack_sha256": "9195e1efe530a247f42105234746276d0e71990e2a2d5748aa4d3ce9aa0a929c"
+    },
+    {
+      "item": 60,
+      "pack_sha256": "47cd79a2a71989c56e9cfeb26fb5866a42d21ef7c4b8cded894d3ace8da93a29"
+    },
+    {
+      "item": 61,
+      "pack_sha256": "ca21633d22fcc7455541f58ed0cca8f4db5acf00bdf6d2998863decdcd336895"
+    },
+    {
+      "item": 62,
+      "pack_sha256": "33b85993495f462e4817311d92ac14c56e0c27e0c08992153e2d1d4c0e23dd9c"
+    },
+    {
+      "item": 63,
+      "pack_sha256": "5389451657554badbd59541b9c0c312728295d83bf55616a273748fe03f2a5e8"
+    },
+    {
+      "item": 64,
+      "pack_sha256": "2b676c6f20a8631ab27ab2097b254f14b88a5c3f10c078756b1c7ea5b18a2f21"
+    },
+    {
+      "item": 65,
+      "pack_sha256": "3eb3fbc4dc21807ea744699273fceca4624ef97582f1c5a8d56fa8ac9af9d136"
+    },
+    {
+      "item": 66,
+      "pack_sha256": "c421a617a25a6becd80cffc999ce38302917d73f2804a963334c5ca31eb521b6"
+    },
+    {
+      "item": 67,
+      "pack_sha256": "d006ef59c60557edf94a3a9c9ec7d32b433cb26b2560c8b37444c0c035eaab62"
+    },
+    {
+      "item": 68,
+      "pack_sha256": "eeea1527dcaa07f431f76b0a2f3c79963f3daed69e1bbffa7deb441ce1da0ece"
+    },
+    {
+      "item": 69,
+      "pack_sha256": "eafbcf3d14135d24e74302a351a5bacf4d004523d7253d14aab1c72db0b8557c"
+    },
+    {
+      "item": 70,
+      "pack_sha256": "4f12c90d49e3bb95659cd7de23f8f40fb7644f4b4f3e81346514babbb438433b"
+    },
+    {
+      "item": 71,
+      "pack_sha256": "da6d01f5d016121f88f3e077d53725eb994693ca324ba68cdc69e989fdc87b2d"
+    },
+    {
+      "item": 72,
+      "pack_sha256": "58752cb8c4222b29fa44f42a745aac5eea732f9f1a6c8b817cb274b1074116e5"
+    },
+    {
+      "item": 73,
+      "pack_sha256": "ac79f1ae7b42d127383816d2e49f7a83d33b630b7f2c0cf474654879f166dd3a"
+    },
+    {
+      "item": 74,
+      "pack_sha256": "1dde1b98756bbf26dfb059b0910a49d8c02b5943b9184848c8969664155414f2"
+    },
+    {
+      "item": 75,
+      "pack_sha256": "1e806a5f815166cf0fe90654918fbe5fb5cf90501a96edf6fac5f50589c53e7a"
+    },
+    {
+      "item": 76,
+      "pack_sha256": "42fc1f763ccf048998a6852f27b11848999e86e41bf0b558109a022ffb8434aa"
+    },
+    {
+      "item": 77,
+      "pack_sha256": "974097d380108a5f7b5a82757b67d1e0cbd44781331ac0531ce701f6daf93cf6"
+    },
+    {
+      "item": 78,
+      "pack_sha256": "9b60b7cf29225c8073d4741e1c78f5ccc8364b97930e19fd94d4db4ba11402a3"
+    },
+    {
+      "item": 79,
+      "pack_sha256": "968a7298c395c33bfb893b6f2a73ab7c4a5647629d70495667dc55740be025d0"
+    },
+    {
+      "item": 80,
+      "pack_sha256": "805aae64f977a1bf2865e3a8bf339447954304202c42697b1223a44c315dfdc3"
+    },
+    {
+      "item": 81,
+      "pack_sha256": "8d68041d375084e89c360e2e556d718c74a8b2834757d9ebef50739c4edbe3ab"
+    },
+    {
+      "item": 82,
+      "pack_sha256": "29b9224bf619424748e74ef4511125bb0d56a3a6456b4f72377946594961f737"
+    },
+    {
+      "item": 83,
+      "pack_sha256": "6eb42ea50174b2afb2b521a5308a6980b90ff819a62db13faf6d103640b4cb69"
+    },
+    {
+      "item": 84,
+      "pack_sha256": "517eb286c5bd03e85d8ce89c227ab523f1ccee3fb8b7a1dd108f6a8e361f2524"
+    },
+    {
+      "item": 85,
+      "pack_sha256": "f11f75de592907a2670e6c12ea7383cd1fe21ba4225a67a44a5cb1ece1935847"
+    },
+    {
+      "item": 86,
+      "pack_sha256": "a0b93aa0e48a57418ada8543e6e8b194bb39dcdadcaac1269b3b3a79709ff244"
+    },
+    {
+      "item": 87,
+      "pack_sha256": "0e10c245976ae0ec7b7e50c40fa6959c60bc72491a6cb681e2a91be3f1bbf7d8"
+    },
+    {
+      "item": 88,
+      "pack_sha256": "9bf43cb96db03d9938b27648c4239e02b02b3509e42d212c62ff649c8d19852e"
+    },
+    {
+      "item": 89,
+      "pack_sha256": "5cab77719a155c92a7c15db455f66e257871779870c8d0d67e01dd7df9785e4a"
+    },
+    {
+      "item": 90,
+      "pack_sha256": "d3537a330879edbc563e563dcb41fd7815386f7c8d2321030fb0758c27462f9a"
+    },
+    {
+      "item": 91,
+      "pack_sha256": "66ac9ecdf81777564142fd4b00556a6258fdbaa4d5673f65242487ec3ec4269d"
+    },
+    {
+      "item": 92,
+      "pack_sha256": "fad1eacaf31a086e962543afe155ce82f38bcd997840cd20454c8a599178002e"
+    },
+    {
+      "item": 93,
+      "pack_sha256": "398c0237ca1b1a1493c0dc615b6c234bcc0dde4440fd8e666937b081c2003bb1"
+    },
+    {
+      "item": 94,
+      "pack_sha256": "6a99527d851ac3ae390a218e182abe813d9a8e03c2fb136cfbf0ce39108dd683"
+    },
+    {
+      "item": 95,
+      "pack_sha256": "af0f19b07c8fd77e654873f6879c07fd692adb2361c0330046580c3dbe6fbfa7"
+    },
+    {
+      "item": 96,
+      "pack_sha256": "ecafa442d4024752a6dae31e0265fd85645a7d2488c3d443f44a9f17f940eebd"
+    },
+    {
+      "item": 97,
+      "pack_sha256": "867a2a1a3ec49a49e1d62a006b98a548bc265818317c90d278247e9f17c41905"
+    },
+    {
+      "item": 98,
+      "pack_sha256": "72ee7dbea1738934c2b5c2368851f3e066b4568525d93ee97860f046dfba3ed6"
+    },
+    {
+      "item": 99,
+      "pack_sha256": "277d8ee8124b8784401ceaa6b21c12509a0802e6650770a4b00c796666235184"
+    },
+    {
+      "item": 100,
+      "pack_sha256": "9a1f4b586cdc90833a3d739ecc0305b2756f0148b1c9be9616356ac92d710ed8"
+    },
+    {
+      "item": 101,
+      "pack_sha256": "e359a882e8d7b90a34c18f62807bd40d207b331c5492c8c1b905a54f74192548"
+    },
+    {
+      "item": 102,
+      "pack_sha256": "a13db9899bfc228fe53ba42e324a72817927b2f8b32912aafee553a1846848ba"
+    },
+    {
+      "item": 103,
+      "pack_sha256": "0661f3dd4767e2dcdcc4f6e34c7182cd538022a72b4fa003a88bf7559bfad386"
+    },
+    {
+      "item": 104,
+      "pack_sha256": "472116f7437e8c3d5b4bec8d4c3b1d275183e5313fb1152c7f9f05c08af6a56b"
+    },
+    {
+      "item": 105,
+      "pack_sha256": "048d32606c31f3969b85587aec508a0457bd84759676953071f9bace86158e28"
+    },
+    {
+      "item": 106,
+      "pack_sha256": "d1e9d71bba789f08ae781b72bf70d11def25bf97a050fda23704a0e64168ba6b"
+    },
+    {
+      "item": 107,
+      "pack_sha256": "1beb5a274b4e709385ed17ef2bb50417876595c6ec9b68ae2139f7582d00af30"
+    },
+    {
+      "item": 108,
+      "pack_sha256": "c6c575acb72107264c67e3e60a1c2bac961c8a39ab77c30b012d8d3fd6848d72"
+    },
+    {
+      "item": 109,
+      "pack_sha256": "be0db161a5d6a8a8dfd656ed83fd090a3edba959e5de05d67bfc82fb3763fcab"
+    },
+    {
+      "item": 110,
+      "pack_sha256": "83a311e4f5febb78a7a0a123931056796f6959f9e8bca45059917cb551338b63"
+    },
+    {
+      "item": 111,
+      "pack_sha256": "f509ff13151668f943018da395f9a39f077431c857a1eb64c01ca6556b019725"
+    },
+    {
+      "item": 112,
+      "pack_sha256": "779425aed322e4f44a47c1b3baec8958acd263dd525d2b95e258983dfae7e2e4"
+    },
+    {
+      "item": 113,
+      "pack_sha256": "2a767a4a8c1155f9697d466a77c3f325afdc86c229170988c068a140813e14be"
+    },
+    {
+      "item": 114,
+      "pack_sha256": "37f5f2ce1e3ab51e26fd1c6de0d329ea82054f1480d59c56fc179050603fa2e7"
+    },
+    {
+      "item": 115,
+      "pack_sha256": "97703fea37175200e802f5b1f1b3b88ec2ccd1ba01d28d17c1e58406093d0abe"
+    },
+    {
+      "item": 116,
+      "pack_sha256": "8c67e7be1d1c33229131fcf640089151444ffb549c008230abd0e6dbe98827b7"
+    },
+    {
+      "item": 117,
+      "pack_sha256": "d6893f24695bcd1d7d9e5ee038faf6f660674f5fd79224515d1325780ae34286"
+    },
+    {
+      "item": 118,
+      "pack_sha256": "bab9ad51324539fad8545b8f9ead6b95a5b21db345e5aaf5a127e31f9eff58c5"
+    },
+    {
+      "item": 119,
+      "pack_sha256": "5e428454351cf5838c76b86ffe21e1d8766ec62c76c950e729ff2cf825771c7d"
+    },
+    {
+      "item": 120,
+      "pack_sha256": "9c560bc992fb0ed6a2bfb79ece2ddb7dada9c498aac87a7ba825e2afcf77dec7"
+    },
+    {
+      "item": 121,
+      "pack_sha256": "1c954e635982e09f1f1e169dc93bcacab9f3fed45f674db6a4f2d5c887927edc"
+    },
+    {
+      "item": 122,
+      "pack_sha256": "acb31e2e8959d299facdb34dac76f74adc287512de8133647874ba801e4ce444"
+    },
+    {
+      "item": 123,
+      "pack_sha256": "3aa51a7be9abb6b13b521d872ed9f84779cb217f91a817e50c8fdd3f10f9c225"
+    },
+    {
+      "item": 124,
+      "pack_sha256": "865bcb9099ca9a5873d102fc0b614cb0872c74c5ad34aba0299084f052c76ab1"
+    },
+    {
+      "item": 125,
+      "pack_sha256": "a04e492c656689db093f94ac7d49fb7176465d6e27c0e1125ba4157c59a716f5"
+    },
+    {
+      "item": 126,
+      "pack_sha256": "911c9e77d74487cbe590bb69db944e465d4ac7182505377434cb3890bd6ee7db"
+    },
+    {
+      "item": 127,
+      "pack_sha256": "dbc74319f21acd7a7934efeedff1eaa2748cb169abc3a0124496840e74d622fb"
+    },
+    {
+      "item": 128,
+      "pack_sha256": "e72cc4bd2ccca47877b29617d308c6ab968d69f312423e16d4c29669004fc333"
+    },
+    {
+      "item": 129,
+      "pack_sha256": "555238718bd63b36dcdbba2ed67eab816efeb46c3bf809ea1fc5b818cc9d6857"
+    },
+    {
+      "item": 130,
+      "pack_sha256": "b7307e73e83b4c9f3e9c39a6815b03da083b4e67e7d9bedd1c36d6cd7a859ecd"
+    },
+    {
+      "item": 131,
+      "pack_sha256": "5d60b31fe8326d0e1f4289defc968532fedc8dfe9d92541ee1be87570bc120f0"
+    },
+    {
+      "item": 132,
+      "pack_sha256": "efb7cbb90c025ce1514ae64a7c409490a7c24d852b2ed01edff452605d9281ff"
+    },
+    {
+      "item": 133,
+      "pack_sha256": "d4b3e4fbc5b9129e0e8b1be0ea5cb32653c321974f7b2c7036f3fdd899eecc40"
+    },
+    {
+      "item": 134,
+      "pack_sha256": "b90ce4a87aaf021af16d16eb52375e8b986b4efe5a02ddf1b0be5f0e0c8ed51c"
+    },
+    {
+      "item": 135,
+      "pack_sha256": "e78ec1391fa136eefa7a8c4f31dbf56aa9eab3484c756c3a938b969c914f04d5"
+    },
+    {
+      "item": 136,
+      "pack_sha256": "ef018fc01f93ab53ecc797d7e9f4b661c36fe4f7adc3704a3f56c9dd5c2b84e9"
+    },
+    {
+      "item": 137,
+      "pack_sha256": "1909b54cc534a67f7bdc47ce9655dd8f633cf72fcd6a6d10c9c63383e42ef175"
+    },
+    {
+      "item": 138,
+      "pack_sha256": "e8cc7f4e6b00188e215613b76314ceee5fe504cd670a6d4d60f8d2e9199bf3c8"
+    },
+    {
+      "item": 139,
+      "pack_sha256": "405ef74e683d98a335aeaf817f9921ada9f9c3462040328f398b803e889c1c1b"
+    },
+    {
+      "item": 140,
+      "pack_sha256": "f2f3f09b217791678cd6247b605a27fd02cfda0480611fa2fc5061cbee46cf3d"
+    },
+    {
+      "item": 141,
+      "pack_sha256": "d0cef59d9bcec7adcff2a000085e6734ff42edc54a82eb00b2902a4b133c5661"
+    },
+    {
+      "item": 142,
+      "pack_sha256": "eb746143288a6b6068ce5f31073435662b6d9cd997400784eeb6050649b9752d"
+    },
+    {
+      "item": 143,
+      "pack_sha256": "4693273f46cb75babf230d8dc699d7539f93171c2e12337988d8cbe3086cd110"
+    },
+    {
+      "item": 144,
+      "pack_sha256": "dd4e9ac856e9056acb4d398b225714b5f1d3d9dee70e9f50ea8b65353387976b"
+    },
+    {
+      "item": 145,
+      "pack_sha256": "7a8c4cf605ff503105977631973af6049daf9ec874884dfc6f362b93f118e191"
+    },
+    {
+      "item": 146,
+      "pack_sha256": "bfe5b702cdfab306d51b25b55c1dd99f08551841a39f1b7f3d5f19e152befb48"
+    },
+    {
+      "item": 147,
+      "pack_sha256": "3f17d32b2cab7e882d48cfe23d6cf7f7938e898414a14b7a85f8aae8eb3848ab"
+    },
+    {
+      "item": 148,
+      "pack_sha256": "917ba695a091bf04f8693235a7dc6e02873090a2315c0035de330790c480bf9b"
+    },
+    {
+      "item": 149,
+      "pack_sha256": "ecbad9c87e6725dcd5cd6e21531f42438caf82ce9f531418532fd85b5f94c462"
+    },
+    {
+      "item": 150,
+      "pack_sha256": "2b4ff6cc20ab75446708a67f60bed33d7b04122121198207776b61eb7fb1cd0a"
+    }
+  ],
+  "seed_c2": 20261117,
+  "short_strata": []
+}

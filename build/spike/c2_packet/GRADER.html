@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C2 Label Grader</title>
+<style>
+:root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --mute:#5b6470; --line:#d7dce2; --blue:#1f4e79; --good:#1e7a45; --unsure:#9a6b00; --sel:#fff3c4; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI",Calibri,Arial,sans-serif; font-size:15px; color:var(--ink); background:var(--bg); }
+header { position:sticky; top:0; z-index:5; background:var(--blue); color:#fff; padding:8px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+header b { font-size:16px; } header .grow { flex:1; }
+header button { background:#fff; color:var(--blue); border:0; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; }
+.bar { height:6px; background:#ffffff40; border-radius:3px; width:180px; overflow:hidden; } .bar i { display:block; height:100%; background:#9fe0b4; width:0; }
+main { max-width:1180px; margin:0 auto; padding:16px; }
+.setup { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; max-width:760px; margin:30px auto; }
+.setup h1 { margin:0 0 6px; color:var(--blue); font-size:22px; }
+.setup li { margin-bottom:10px; }
+.setup input[type=file], .setup input[type=text] { display:block; margin-top:5px; }
+.setup input[type=text] { padding:8px; border:1px solid var(--line); border-radius:5px; font-size:15px; }
+.warn { background:#fdf3ec; border:1px solid #efc9a9; border-radius:6px; padding:10px 12px; margin:12px 0; font-size:14px; }
+.layout { display:grid; grid-template-columns:170px 1fr; gap:16px; }
+@media (max-width:800px) { .layout { grid-template-columns:1fr; } nav { display:none; } }
+nav { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px; height:calc(100vh - 90px); overflow:auto; position:sticky; top:62px; }
+nav a { display:flex; justify-content:space-between; padding:5px 8px; border-radius:4px; color:var(--ink); text-decoration:none; font-size:13px; cursor:pointer; }
+nav a.cur { background:var(--sel); font-weight:700; } nav a .ok { color:var(--good); } nav a .no { color:#c0c6cd; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+.id { font-size:22px; font-weight:700; color:var(--blue); }
+.task { background:#eef4fb; border-left:4px solid var(--blue); padding:10px 12px; margin:8px 0 14px; line-height:1.45; }
+.record { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:12px 0; }
+.record h3 { margin:0 0 6px; font-size:16px; }
+table { border-collapse:collapse; width:100%; font-size:13.5px; margin:4px 0; }
+th, td { border:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+th { background:#f1f3f5; width:30%; font-weight:normal; }
+.used { display:flex; gap:8px; align-items:center; margin-top:8px; font-size:13px; }
+.answer-box { display:grid; grid-template-columns:1fr; gap:10px; margin-top:18px; }
+.answer-box label { font-weight:600; }
+.answer-box input[type=text], .answer-box select, .answer-box textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+.answer-box textarea { min-height:64px; resize:vertical; }
+.choose { display:flex; gap:8px; align-items:center; margin:12px 0; flex-wrap:wrap; }
+.choose button { border:2px solid var(--line); background:#fff; border-radius:6px; padding:8px 16px; font-size:15px; font-weight:700; cursor:pointer; }
+.choose button.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+.foot { display:flex; gap:10px; align-items:center; margin-top:16px; flex-wrap:wrap; }
+.foot button { padding:9px 18px; border-radius:6px; border:0; background:var(--blue); color:#fff; font-weight:600; cursor:pointer; }
+.foot button.sec { background:#e6eaef; color:var(--ink); }
+.help { color:var(--mute); font-size:12px; margin-top:10px; }
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none">
+  <b>C2 labels</b><span id="hCount"></span><div class="bar"><i id="hBar"></i></div><span class="grow"></span>
+  <button id="dl">Download CSV</button>
+</header>
+<main>
+<div class="setup" id="setup">
+  <h1>C2 Label Grader</h1>
+  <p>This page works only in this browser. It sends nothing anywhere. Your entries are saved in this browser as you work; download the CSV when you finish.</p>
+  <ol>
+    <li><b>Choose this packet's ITEMS.html</b><input type="file" id="fItems" accept=".html,.htm"></li>
+    <li><b>Choose this packet's LABELS_C2_TEMPLATE.csv</b><input type="file" id="fTpl" accept=".csv"></li>
+    <li><b>Enter your labeler code</b><input type="text" id="labeler" placeholder="SV1 or SV2" autocomplete="off"></li>
+  </ol>
+  <div class="warn"><b>Rules:</b> use ITEMS.html only; work alone; do not use AI; do not discuss any item before both files are locked. Read CODEBOOK.md before starting. Record grading time in the hours log.</div>
+  <div id="err" style="color:#b3261e"></div>
+</div>
+<div class="layout" id="app" style="display:none">
+  <nav id="nav"></nav>
+  <div class="card" id="card"></div>
+</div>
+</main>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const columns = ['item','status','answer','records_used','note'];
+  const codes = ['NOT_SHOWN','AMBIGUOUS','CONFLICT','PACKET_PROBLEM','OTHER'];
+  let items = [], templateRows = [], state = {}, current = 0, labelerCode = '', storeKey = '';
+
+  function readFile(file){ return new Promise((resolve,reject) => { const r=new FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsText(file,'utf-8'); }); }
+  function parseCsv(text){
+    const rows=[]; let row=[], cell='', quoted=false;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i];
+      if(quoted){ if(ch==='"' && text[i+1]==='"'){ cell+='"'; i++; } else if(ch==='"'){ quoted=false; } else { cell+=ch; } }
+      else if(ch==='"'){ quoted=true; }
+      else if(ch===','){ row.push(cell); cell=''; }
+      else if(ch==='\n'){ row.push(cell); rows.push(row); row=[]; cell=''; }
+      else if(ch!=='\r'){ cell+=ch; }
+    }
+    if(cell.length || row.length){ row.push(cell); rows.push(row); }
+    return rows.filter(r => !(r.length===1 && r[0]===''));
+  }
+  function parseTemplate(text){
+    const rows=parseCsv(text); if(!rows.length || rows[0].join(',')!==columns.join(',')) throw new Error('Template columns do not match this packet.');
+    const out=rows.slice(1).map(r => ({item:r[0],status:r[1]||'',answer:r[2]||'',records_used:r[3]||'',note:r[4]||''}));
+    if(out.length!==150 || new Set(out.map(r=>r.item)).size!==150 || out.some((r,i)=>r.item!==String(i+1))) throw new Error('Template item list is incomplete or out of order.');
+    if(out.some(r=>r.status||r.answer||r.records_used||r.note)) throw new Error('Use the blank template from this packet.');
+    return out;
+  }
+  function parseItems(text){
+    const doc=new DOMParser().parseFromString(text,'text/html');
+    doc.querySelectorAll('script,iframe,object,embed,link').forEach(n=>n.remove());
+    return Array.from(doc.querySelectorAll('section.item')).map(section=>{
+      const id=(section.id.match(/^item-(\d+)$/)||[])[1];
+      const records=Array.from(section.querySelectorAll('table')).map(table=>({
+        caption:table.querySelector('caption')?.textContent||'',
+        fields:Array.from(table.querySelectorAll('tr')).map(tr=>({label:tr.querySelector('th')?.textContent||'',value:tr.querySelector('td')?.textContent||''}))
+      }));
+      return {id:id||'', task:section.querySelector('.task')?.textContent||'', records};
+    });
+  }
+  function save(){ try{ localStorage.setItem(storeKey,JSON.stringify(state)); }catch(e){} }
+  function done(id){
+    const s=state[id];
+    if(!s || !s.status)return false;
+    if(s.status==='ANSWERED')return Boolean(String(s.answer||'').trim() && (s.records||[]).length);
+    return s.status==='UNSURE';
+  }
+  function updateStatus(status){
+    const s=state[items[current].id]; s.status=status;
+    if(status==='UNSURE'){ s.answer=''; s.records=[]; }
+    save(); render();
+  }
+  function render(){
+    const item=items[current], s=state[item.id];
+    $('nav').innerHTML=items.map((x,i)=>`<a data-i="${i}" class="${i===current?'cur':''}">${x.id}<span class="${done(x.id)?'ok':'no'}">${done(x.id)?'✓':'○'}</span></a>`).join('');
+    $('nav').querySelectorAll('a').forEach(a=>a.onclick=()=>go(Number(a.dataset.i)));
+    const complete=items.filter(x=>done(x.id)).length;
+    $('hCount').textContent=`${complete} / ${items.length} items labelled`;
+    $('hBar').style.width=(100*complete/items.length)+'%';
+    let body=`<div class="id">Item ${item.id}</div><div class="task">${escapeHtml(item.task)}</div>`;
+    item.records.forEach((record,index)=>{
+      body+=`<div class="record"><h3>${escapeHtml(record.caption)}</h3><table><tbody>`;
+      record.fields.forEach(field=>{ body+=`<tr><th>${escapeHtml(field.label)}</th><td>${escapeHtml(field.value)}</td></tr>`; });
+      body+=`</tbody></table><label class="used"><input type="checkbox" data-record="${index}" ${(s.records||[]).includes(index)?'checked':''}> I used this record</label></div>`;
+    });
+    body+='<div class="choose"><b>Status:</b>';
+    for(const status of ['ANSWERED','UNSURE']) body+=`<button class="${s.status===status?'on':''}" data-status="${status}">${status}</button>`;
+    body+='</div>';
+    if(s.status==='ANSWERED'){
+      body+=`<div class="answer-box"><label for="answer">Your answer</label><input type="text" id="answer" value="${escapeHtml(s.answer||'')}" autocomplete="off"><label for="note">Optional note</label><textarea id="note">${escapeHtml(s.note||'')}</textarea></div>`;
+    } else if(s.status==='UNSURE'){
+      body+=`<div class="answer-box"><label for="code">UNSURE reason code</label><select id="code">${codes.map(code=>`<option ${s.code===code?'selected':''}>${code}</option>`).join('')}</select><label for="note">Optional note</label><textarea id="note">${escapeHtml(s.note||'')}</textarea></div>`;
+    } else { body+='<p class="help">Choose ANSWERED or UNSURE. If you answer, select every record you used.</p>'; }
+    body+='<div class="foot"><button class="sec" id="prev">← Previous</button><button id="next">Next →</button></div>';
+    $('card').innerHTML=body;
+    $('card').querySelectorAll('[data-status]').forEach(button=>button.onclick=()=>updateStatus(button.dataset.status));
+    $('card').querySelectorAll('[data-record]').forEach(box=>box.onchange=()=>{
+      const index=Number(box.dataset.record), set=new Set(s.records||[]); if(box.checked)set.add(index);else set.delete(index); s.records=Array.from(set).sort((a,b)=>a-b); save();
+    });
+    if($('answer')) $('answer').oninput=e=>{s.answer=e.target.value;save();};
+    if($('note')) $('note').oninput=e=>{s.note=e.target.value;save();};
+    if($('code')) $('code').onchange=e=>{s.code=e.target.value;save();};
+    $('prev').onclick=()=>go(current-1); $('next').onclick=()=>go(current+1);
+  }
+  function escapeHtml(value){ return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+  function go(index){ if(index<0||index>=items.length)return; current=index; try{localStorage.setItem(storeKey+':current',String(current));}catch(e){} render(); window.scrollTo(0,0); }
+  function csvCell(value){ return '"'+String(value??'').replace(/"/g,'""')+'"'; }
+  function buildCsv(){
+  const lines=[columns.join(',')];
+    for(const row of templateRows){
+      const s=state[row.item];
+      const status=s.status||'';
+      const note=status==='UNSURE' ? `${s.code||'OTHER'}${s.note?': '+s.note:''}` : (s.note||'');
+      const values=[row.item,status,status==='ANSWERED'?(s.answer||''):'',status==='ANSWERED'?(s.records||[]).map(i=>`r${i+1}`).join(' '):'',note];
+      lines.push(values.map(csvCell).join(','));
+    }
+    return lines.join('\n')+'\n';
+  }
+  $('dl').onclick=()=>{
+    const incomplete=templateRows.filter(row=>!done(row.item)).length;
+    if(incomplete && !confirm(`${incomplete} item(s) are incomplete. Download a partial file anyway? Do not hand in a partial file.`))return;
+    const blob=new Blob([buildCsv()],{type:'text/csv;charset=utf-8'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download=`LABELS_C2_${labelerCode}.csv`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+  };
+  async function tryStart(){
+    $('err').textContent=''; const itemFile=$('fItems').files[0], templateFile=$('fTpl').files[0];
+    labelerCode=$('labeler').value.trim().toUpperCase();
+    if(!itemFile||!templateFile||!labelerCode)return;
+    if(!/^SV[1-9][0-9]*$/.test(labelerCode)){ $('err').textContent='Use a labeler code such as SV1 or SV2.'; return; }
+    try{
+      items=parseItems(await readFile(itemFile)); templateRows=parseTemplate(await readFile(templateFile));
+      if(items.length!==150 || items.some((item,index)=>item.id!==String(index+1))){ throw new Error('ITEMS.html does not contain the expected item list.'); }
+      storeKey=`c2grader:${labelerCode}`; let saved={};
+      try{ saved=JSON.parse(localStorage.getItem(storeKey)||'{}'); }catch(e){}
+      state={}; items.forEach(item=>{ state[item.id]=saved[item.id]||{status:'',answer:'',records:[],note:'',code:'NOT_SHOWN'}; });
+      current=Math.min(Number(localStorage.getItem(storeKey+':current')||0),items.length-1);
+      $('setup').style.display='none'; $('app').style.display=''; $('hdr').style.display=''; render();
+    }catch(error){ $('err').textContent='Could not load the packet files: '+error.message; }
+  }
+  $('fItems').onchange=tryStart; $('fTpl').onchange=tryStart; $('labeler').onchange=tryStart;
+})();
+</script>
+</body>
+</html>
