@@ -173,3 +173,29 @@ Gate R2 also needs Dat's Q5: the config, `PILOT_ESTIMATE.md` and capacity. The r
 - In the smoke test, confirm that `usage.completion_tokens` ≤ `max_output_tokens` for both providers. The request sends `max_completion_tokens`; check that OpenRouter applies it.
 - Keep reasoning off for both models, or raise the ceiling: reasoning tokens count as output.
 - If either smoke response is INVALID (for example, wrapped in a Markdown fence), stop and report before any further call.
+
+## R3 request, 2026-11-22
+
+Build commit: `ba34a3c` (`Build C2 audit packet`). Please review the C2 packet before it is sent to Pai. The zip is local at `_handoff/C2_PACKET_2026-11-22.zip`; it has not been sent.
+
+Evidence:
+- `build/spike/C2_PLAN.md`
+- `build/spike/WORLD_MANIFEST_C2.csv`
+- `build/spike/GENERATION_LOG.csv`
+- `build/spike/C2_DRAW.json`
+- `build/spike/C2_KEY.sha256`
+- `build/spike/C2_PACKET.sha256`
+- `_handoff/C2_PACKET_2026-11-22.zip`
+- `build/spike/c2_packet/ITEMS.html`
+- `build/spike/c2_packet/GRADER.html`
+- `build/spike/c2_packet/CODEBOOK.md`
+- `build/spike/c2_packet/LABELS_C2_TEMPLATE.csv`
+- `build/spike/c2_packet/INSTRUCTIONS.md`
+- `build/spike/c2_packet/MANIFEST.sha256`
+- `src/d4s2/c2_audit.py`
+- `tests/spike/test_c2_packet.py`
+- `tests/spike/test_rebuild_no_old_audit.py`
+- `build/spike/PYTEST_C2_PACKET.txt`
+- `build/spike/PYTEST_SPIKE_SAFE.txt`
+- `build/spike/PYTEST_AUDIT_UNIT.txt`
+- `build/spike/DEVIATIONS.md` (D-38 records the suite limitation)
