@@ -85,7 +85,8 @@ def test_fake_run_makes_no_live_call_and_scores_all_items(tmp_path, monkeypatch)
         raise AssertionError("fake mode must not call transport")
     monkeypatch.setattr("d4s2.part_e_runner._live_call", no_network)
     output = tmp_path / "fake"
-    summary = run(ROOT, output)
+    test_ledger = tmp_path / "fake_ledger.jsonl"
+    summary = run(ROOT, output, ledger_path=test_ledger)
     assert summary["mode"] == "fake" and summary["completed_calls"] == 200
     assert summary["reserved_usd"] == "0"
     result = score(ROOT, output / "responses.jsonl")
@@ -95,12 +96,22 @@ def test_fake_run_makes_no_live_call_and_scores_all_items(tmp_path, monkeypatch)
                if key in ("preparer_a", "preparer_b"))
 
 
+def test_fake_mode_refuses_pilot_ledger(tmp_path):
+    with pytest.raises(ValueError, match="separate ledger"):
+        run(ROOT, tmp_path / "fake_default")
+    with pytest.raises(ValueError, match="separate ledger"):
+        run(ROOT, tmp_path / "fake_explicit", ledger_path=ROOT / "spike_out/part_e/ledger.jsonl")
+    assert not (tmp_path / "fake_default").exists()
+    assert not (tmp_path / "fake_explicit").exists()
+
+
 def test_paid_mode_requires_separate_go_before_any_call(tmp_path, monkeypatch):
     def no_network(*args, **kwargs):
         raise AssertionError("paid mode must stop before transport")
     monkeypatch.setattr("d4s2.part_e_runner._live_call", no_network)
     with pytest.raises(ValueError, match="separate GO"):
-        run(ROOT, tmp_path / "live", live=True, paid_go=False)
+        run(ROOT, tmp_path / "live", live=True, paid_go=False,
+            ledger_path=tmp_path / "go_ledger.jsonl")
     assert not (tmp_path / "live").exists()
 
 
@@ -114,5 +125,6 @@ def test_live_reservation_cap_stops_before_transport(tmp_path, monkeypatch):
     monkeypatch.setattr("d4s2.part_e_runner._gate_passed", lambda root: True)
     monkeypatch.setattr("d4s2.part_e_runner._live_call",
                         lambda *args, **kwargs: (_ for _ in ()).throw(AssertionError("transport called")))
-    summary = run(ROOT, tmp_path / "capped", live=True, paid_go=True)
+    summary = run(ROOT, tmp_path / "capped", live=True, paid_go=True,
+                  ledger_path=tmp_path / "capped_ledger.jsonl")
     assert summary["cap_stopped"] and summary["completed_calls"] == 0
