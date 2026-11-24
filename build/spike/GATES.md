@@ -4,9 +4,9 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
 
 | Gate | Before | Status |
 |---|---|---|
-| R1 | Part D freeze + held-out run 2 | NOT PASSED, 22 Nov (Dat's review below: R1-1 to R1-7) |
-| R2 | Paid pilot | open (Pai's part accepted with fixes R2-1 to R2-3, 22 Nov; Dat's Q5 pending) |
-| R3 | Release of the C2 packet | open |
+| R1 | Part D freeze + held-out run 2 | NOT PASSED, 22 Nov. Lock revision of 24 Nov accepted (R1-2 to R1-6); R1-1 (held-out script and DEV rehearsal) and R1-7 open |
+| R2 | Paid pilot | open. Pai's part ACCEPTED 24 Nov (R2-1 to R2-3 fixed); Dat's Q5 pending |
+| R3 | Release of the C2 packet | PASSED, 24 Nov (zip `d00255f2…`) |
 | R4 | Close of Step 3 | open |
 
 ## R2 request — Pai's Q3 and Q4 work
@@ -270,3 +270,88 @@ Evidence:
 - `_handoff/C2_PACKET_2026-11-22.zip`
 - `build/spike/C2_BUILD_REPORT.md`
 - `build/spike/PYTEST_C2_R3.txt`
+
+## Dat's reply to the R3 re-request, 24 Nov 2026
+
+Checked at `b7c367c` on 24 Nov, again with counts and hashes only (no item content and no key row opened):
+- **R3-1 done.**
+  - `handin` validates the file, writes a receipt with no rows (sha256, size, UTC time), and refuses a second hand-in.
+  - SV2 is refused until SV1 has handed in, and must be later in time.
+  - `lock` refuses without both receipts, refuses if SV1 is not earlier, and refuses if a file no longer matches its receipt.
+  - A rejected file prints a generic error only: no item number and no value, so a bad SV2 file cannot show Pai's labels to Dat.
+  - `INSTRUCTIONS.md` step 8 states the order.
+- **R3-2 done:** the Author line reads "Codex".
+- **A-2 done:** the report labels the PRIMARY/CR06_ONLY table "same as the family split (A-2)".
+- **Packet:**
+  - `ITEMS.html` is unchanged (`ac22543f…`);
+  - the zip (`d00255f2…`) matches `C2_PACKET.sha256`;
+  - its 5 files match `MANIFEST.sha256`, and so do the 5 files in `build/spike/c2_packet/`;
+  - since `ba34a3c`, only `INSTRUCTIONS.md` and `MANIFEST.sha256` changed in the packet;
+  - the key still matches `C2_KEY.sha256` (`628d415c…`), and nothing under `private/` is tracked.
+- **Tests:** `test_c2_packet.py` 11 passed and `test_rebuild_no_old_audit.py` 2 passed (re-run here, 24 Nov).
+- No change to `C2_PLAN.md`, `DECISIONS_IN_FORCE.md`, `ITEMS.html` or Pai's files.
+
+GATE R3 PASSED, 24 Nov 2026. The packet `_handoff/C2_PACKET_2026-11-22.zip` (sha256 `d00255f2cdd86e9c7c9ad93d720e4ea2d56ebb1cc14a933e68e6759da23bdda4`) may be sent to Pai.
+
+**Hand-in procedure (binding):**
+1. Each labeler works alone from `ITEMS.html`:
+   - no AI;
+   - nobody opens `private/`;
+   - no discussion of items before the lock.
+2. **SV1 first, with a public timestamp.**
+   - Dat runs `handin --labeler SV1`.
+   - Dat appends one line to this file: `C2 SV1 hand-in: label sha256 <…>, receipt sha256 <…>, <UTC time>`. The line contains hashes only, never labels.
+   - Dat commits and pushes that line, and Pai sees it on this branch.
+3. Only after that commit is on GitHub does Pai send `LABELS_C2_SV2.csv` to Dat.
+4. Dat runs `handin --labeler SV2` and then `lock` without opening Pai's file. The lock receipt goes to Claude for checking (`C2_PLAN.md` §7.4). Claude checks that the SV1 label sha256 in the lock receipt equals the one in the public line from step 2.
+5. The sealed key is opened only by `score`, after the reconciled file exists.
+
+## Dat's reply to Pai's R2 fixes and R1 lock revision, 24 Nov 2026
+
+Reviewed at `5b8d7b4` (`2cb2efd` fix R2, `5b8d7b4` small changes for R1) from a clean snapshot; no file of Pai's was changed. Merged with the local R3 commits in `dfbde09` (merge, not rebase, so the hashes cited above stay valid).
+
+### R2, Pai's part: ACCEPTED. Gate R2 stays open for Dat's Q5
+
+- **R2-1 done.**
+  - `--max-new-calls N` caps the run's total reservations, retries included.
+  - Repeating the flag on resume adds nothing.
+  - Resuming without the flag continues the same run id.
+  - Tested: N = 2, then resume gives 200 unique pairs and 200 reservations.
+- **R2-2 done.**
+  - Any HTTP status other than 408, 429 and 5xx stops the run at once. The ledger keeps the status and a 512-character body with the key redacted, and no result is written.
+  - A pair whose every attempt was rejected this way does not block a corrected new run.
+  - 408, 429 and 5xx get one retry after 20 s.
+  - Tested for 400–404, 409, 408, 429, 503 and the mixed case.
+- **R2-3 done.**
+  - Fake mode refuses the pilot ledger, whether it is the default or passed explicitly.
+  - Every test passes a temporary ledger.
+- **Checked here at $0:**
+  - Built the 100 trial packs inside the snapshot. The rebuilt `TRIAL_MANIFEST.json` is byte-identical to the committed one (`5424b0ea…`), and the public packs hash `3178e6d3…` matches it.
+  - `test_part_e.py` + `test_part_e_q4.py`: 27 passed. That includes the 200-call fake run plus scorer, which Pai could not run.
+  - After the whole suite, no file exists at `spike_out/part_e/ledger.jsonl`, which confirms R2-3.
+  - The 1 failure is the old run-1 capacity test, which needs the run-1 primary audit file. That test is Dat's Q5 capacity revision.
+  - Ruff is clean, and 35 tests pass on the merged tree.
+
+**For Dat's Q5 and the pilot (no code change for Pai):**
+- **Q5-a.** If a non-retryable error stops the pilot after the smoke test (for example 402 when the key's limit is reached, or 403 moderation), that run cannot be resumed. A new run would continue, but the responses would then sit in two run folders, and the scorer reads one. Stop and report before starting a second run; the rule for combining them is written before scoring.
+- **Q5-b.** A pair whose two attempts both get 408/429/5xx is recorded INVALID and stays in the denominator. `PILOT_RESULT.md` reports "INVALID after HTTP retries" separately from INVALID content; the ledger tells them apart.
+- **Q5-c.** A pair with a retryable error followed by a non-retryable one stays blocked in later runs. This is conservative and tested. If it happens, disclose the missing pair.
+
+### R1 lock revision: R1-2 to R1-6 accepted; R1-1 and R1-7 still open; GATE R1 NOT PASSED
+
+- **R1-2 done.**
+  - `CASE_BUILDER_PROVENANCE.md` states "code-blind, behaviour-informed".
+  - `sibling_account` is an interface-conformance check, kept out of the primary matrix and every headline aggregate, with a diagnostic aggregate shown with and without it.
+- **R1-3 done.** One "not supported" rule covers the three checker × case-type pairs; "up to ten" and "none observed".
+- **R1-4 done.** The matrix is the primary result, aggregates are labeled mix-dependent, and every case type is explained, including `wrong_account`/`wrong_period`.
+- **R1-5 done.** One shared seed counter.
+- **R1-6 done in the lock text.** It applies in the freeze commit: committed LF bytes, and `-text` for the five files.
+- **R1-1 specified, not built.** The lock now pre-registers items a–f, including `BUILDER_EXCLUDED`/`MASKING_EXCLUDED`, but the held-out script and its DEV rehearsal do not exist yet. Pai confirmed this and that no held-out seed has been run.
+  - Checked here: no committed log or data file contains a seed from 7,100,230–259.
+  - All 8 file hashes listed in the lock verify against the committed bytes.
+  - No DEV code, data or table changed.
+- **One addition to R1-1, which follows from the revised rules.** The headline tables (not-supported cells, `sibling_account` left out, the with/without aggregate) need new presentation code.
+  - `--rehearsal-dev` must also write those headline tables from DEV, and their hashes go into the rehearsal receipt. That way the code is reviewed on DEV numbers before it runs once on held-out data.
+  - The byte-identical check still applies to the three existing tables.
+- **R1-7 not yet followed.** Neither `2cb2efd` nor `5b8d7b4` has a `Co-Authored-By` line. No rewrite (B1). If AI helped with these two commits, say so in one line (for example in `Q4_R2_FIX_REPORT.md`) and add the trailer from the next commit on.
+- **Re-request R1** with the script commit, the rehearsal receipt and the new lock SHA-256. The lock is now `33a189f1…`, no longer `eb4fd482…`; recompute it if the lock changes again.
