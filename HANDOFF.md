@@ -1,10 +1,46 @@
 # HANDOFF: entry point for the next session (Claude / advisor)
 
-**Updated:** 2026-11-22, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
+**Updated:** 2026-11-24, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
-### CHECKPOINT, 22 Nov: Pai's Q1–Q4 reviewed; R1 NOT PASSED; R2 Pai's part accepted with fixes (newest; read first)
+### CHECKPOINT, 24 Nov: R3 PASSED; R2 Pai's part ACCEPTED; R1 still NOT PASSED (newest; read first)
+
+**Pai pushed 2 commits to `spike/p-gen-1-r2`:**
+- `2cb2efd`: the R2 runner fixes.
+- `5b8d7b4`: the R1 lock and provenance revision.
+
+Pai confirmed that the R1 held-out script and DEV rehearsal are still Pai's to do, and that no held-out seed has been run. Pai asked for the corrected C2 packet after R3.
+
+**Branch state.**
+- The local Codex R3 commits `e690109`/`b7c367c` had never been pushed, and neither had the R3 pass reply drafted in `GATES.md`.
+- Claude re-verified everything on 24 Nov and merged (not rebased, so the cited hashes stay valid) in `dfbde09`.
+- The reply was pushed in `a7a9092`, confirmed with `ls-remote`.
+
+**Results (full record in the branch's `GATES.md`):**
+- **GATE R3 PASSED, 24 Nov.** The zip `_handoff/C2_PACKET_2026-11-22.zip` (`d00255f2…`) may be sent to Pai.
+  - The binding hand-in procedure is in `GATES.md`.
+  - SV1 hands in first, and Dat commits and pushes a hashes-only line `C2 SV1 hand-in: …`. Only after that does Pai send SV2.
+  - Claude checks the lock receipt's SV1 sha against that public line.
+- **R2, Pai's part ACCEPTED** (R2-1 to R2-3 fixed).
+  - Checked at $0 in a snapshot:
+    - the rebuilt `TRIAL_MANIFEST.json` is byte-identical;
+    - the Part E suites give 27 passed, including the 200-call fake run plus the scorer;
+    - no pilot ledger was created.
+  - 1 known failure: the old run-1 capacity test, which is Dat's Q5.
+  - The gate stays open for Dat's Q5. Notes Q5-a to Q5-c cover a mid-pilot non-retryable stop, INVALID after HTTP retries, and a mixed-error pair.
+- **R1 NOT PASSED.**
+  - R1-2 to R1-6 are accepted in the lock text. The new lock sha is `33a189f1…`, and all 8 listed file hashes verify.
+  - R1-1 is still the blocker. One addition: the rehearsal must also emit the revised headline tables from DEV, with their hashes.
+  - R1-7: Pai's 2 new commits still have no trailer.
+
+**Next:**
+- Dat sends Pai the zip and the reply.
+- Dat labels SV1 alone, then follows the hand-in procedure.
+- Dat does Q5: config, `PILOT_ESTIMATE.md`, capacity. No file exists yet, and `spike_out/part_e/` has not been built on Dat's machine.
+- Pai does R1-1 and then re-requests R1.
+
+### CHECKPOINT, 22 Nov: Pai's Q1–Q4 reviewed; R1 NOT PASSED; R2 Pai's part accepted with fixes
 
 **Pai pushed Q3, Q4, Q2 and Q1 (DEV + lock) to `spike/p-gen-1-r2` @ `e97f192`.** These are 7 commits by ezraPai. AI use is declared in the files, but the commits carry no `Co-Authored-By` trailer.
 
