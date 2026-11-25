@@ -1,0 +1,48 @@
+{
+  "mode": "rehearsal-dev",
+  "binders": 20,
+  "checks": {
+    "tables_byte_identical": {
+      "pack_funnel.csv": true,
+      "checker_table.csv": true,
+      "checker_table_by_family.csv": true
+    },
+    "case_and_decision_shard_receipts_identical": true,
+    "local_dev_evidence_compared": false,
+    "case_count": 3707,
+    "decision_count": 14828,
+    "case_ids_identical": true,
+    "case_records_identical": true,
+    "decision_records_identical": true,
+    "registered_payloads_rebuilt": 477,
+    "registered_payloads": 477,
+    "payload_sha_mismatches": [],
+    "passed": true
+  },
+  "summary": {
+    "cases": 3707,
+    "decisions": 14828,
+    "case_ids_sha256": "91828dfe6bfce07950e77e127f0c089c3f7b72c8dba43532d7e398a8e351836a",
+    "exclusions": {
+      "UNMAPPED": 120
+    },
+    "files": {
+      "case_receipts.csv": "fe2534a4e83b888490d8fd83420914285444be716c73320cce22e89b0c84a1ff",
+      "checker_table.csv": "c5dc21e5913e3ac81cc18a9342f0f386e18e268bbde6c646a9966170db8bbd78",
+      "checker_table_by_family.csv": "fc52e18143a7196a8ab6e4a55773871ba7c8660717c14ccdb56c06be32c7039a",
+      "counterexamples.csv": "2bacd5f271172ab1c0a4266457c909198da14ea7d92785790a8f2a2fa9a3b270",
+      "headline_aggregates.csv": "caea3d2c514aae539fa0dccde2d973a58fcf2eb6959314ae8096e5eb1e4f88bd",
+      "headline_counterexamples.csv": "9263d891e453d5887ff866294b687cb5c6040ac057c201e2c5cadd5fde167e7a",
+      "headline_matrix.csv": "e84e8e1a9edded9c0d1f2adec150eee9f34703e68ff8db6d42a60d51665eae0b",
+      "headline_matrix_by_family.csv": "e49f65c36044905eb8854663a741314a6c71e6adb01b0df382dd870c461ea445",
+      "HEADLINE_NOTES.md": "4349c289238a37d721095b40ecbfd35a9b6c4734b11c1df609bed9c195f2d05a",
+      "pack_exclusions.csv": "10bf69f583c963aae8bd5761ce8dc36d1770dd214d0163e9e5b61c912f2bce70",
+      "pack_funnel.csv": "21e1ba712204c6b9c30a4837dbf0a9251ae10fe30687872ba742192e78fc8bc0"
+    }
+  },
+  "committed_dev_tables": {
+    "pack_funnel.csv": "21e1ba712204c6b9c30a4837dbf0a9251ae10fe30687872ba742192e78fc8bc0",
+    "checker_table.csv": "c5dc21e5913e3ac81cc18a9342f0f386e18e268bbde6c646a9966170db8bbd78",
+    "checker_table_by_family.csv": "fc52e18143a7196a8ab6e4a55773871ba7c8660717c14ccdb56c06be32c7039a"
+  }
+}
