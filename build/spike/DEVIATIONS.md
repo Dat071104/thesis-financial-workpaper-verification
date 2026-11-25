@@ -119,3 +119,15 @@ The rest of C1 is as briefed: K = 8 packs with deterministic distractors (fixed 
   - Evidence: `C2_PLAN.md` (Amendments); `GATES.md`, Dat's reply to the R3 request of 22 Nov; `DECISIONS_IN_FORCE.md` E-3.
 
 - **D-40 Division of work and AI assistance (25 Nov 2026, Dat).** On 24 Nov Pai asked Dat to finish the rest of Q1: the held-out script, the rehearsal, the run and its report. From 25 Nov the two students divide Step 3 tasks freely. AI assistance is permitted by the supervisor and was used by both students. Individual contributions are recorded in the commit history and in each student's hours log, so no further per-commit declaration is kept; R1-7 is closed on this basis. One rule is unchanged: C2 labels are produced independently by each labeler, without AI, and neither labeler sees the other's labels before the lock.
+
+- **D-41 Q5 pilot: network path, preparer B and an account setting (25 Nov 2026, Dat).** All changes were decided before any model response was received.
+  - **First attempt.** The first live attempt (`spike_out/part_e/pilot_q5`) stopped on its first request with HTTP 400 "Request path cannot be relayed". OpenRouter refused inference requests from the local network path (`loc=VN`, `colo=HKG`) on two different networks, while GET requests worked. Spend $0. The directory and its ledger rows are kept.
+  - **Network path.** Live calls now go through an HTTPS CONNECT proxy on Google Cloud Shell (`loc=SG`, `colo=SIN`), set with `HTTPS_PROXY`. TLS runs end to end, and the key, ledger and outputs stay on this machine. No code change. The procedure is in `D:\GRADUATION_THESIS\or-egress\RUNBOOK.md`, outside the repo.
+  - **Preparer B.** The Z.AI endpoint of `z-ai/glm-5.3-flash` rejects requests with reasoning disabled ("Reasoning is mandatory for this endpoint and cannot be disabled"). The runner requires identical reasoning settings for both preparers, and reasoning tokens would share the 256-token output ceiling.
+    - Preparer B is replaced by `mistralai/ministral-8b-2512`: family `mistral`, provider `mistral`, no fallbacks, reasoning `{"enabled": false}`.
+    - It is priced at $0.165 in / $0.165 out per million tokens, the higher of its two first-party endpoints.
+    - Preparer A is unchanged.
+    - New config SHA-256 `ad0f7e4eb4958c52dec39b25515873db7253f0f6cc30c6225aa4196a68c0c208`. The rerun estimate is $0.16 expected (with 20 %) and $0.48 worst case.
+  - **Account setting.** The OpenRouter account setting that excludes providers which may train on paid inputs filters out DeepSeek's first-party endpoint. Dat allows such providers for the pilot and restores the setting afterwards. The inputs are synthetic DEV packs and contain no real or personal data.
+  - **Out-dir.** The pilot runs in a new out-dir, `spike_out/part_e/pilot_q5b`, with the shared ledger.
+  - **Evidence.** `GATES.md` (R2 amendment), `trial/TRIAL_CONFIG.json`, `PILOT_ESTIMATE.md`.

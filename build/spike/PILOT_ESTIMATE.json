@@ -12,7 +12,7 @@
   },
   "bytes_per_token_assumed": "3.5",
   "max_output_tokens": 256,
-  "prices_checked": "2026-11-25, OpenRouter /api/v1/models/<id>/endpoints, first-party endpoint",
+  "prices_checked": "2026-11-25, OpenRouter /api/v1/models/<id>/endpoints, first-party endpoint (highest first-party price where several)",
   "models": [
     {
       "key": "preparer_a",
@@ -28,34 +28,34 @@
     },
     {
       "key": "preparer_b",
-      "model_id": "z-ai/glm-5.3-flash",
+      "model_id": "mistralai/ministral-8b-2512",
       "provider": [
-        "z-ai"
+        "mistral"
       ],
-      "input_usd_per_million": "0.15",
-      "output_usd_per_million": "0.50",
-      "expected_usd": "0.0452",
-      "expected_plus_20pct_usd": "0.0543",
-      "runner_reservation_usd": "0.1569"
+      "input_usd_per_million": "0.165",
+      "output_usd_per_million": "0.165",
+      "expected_usd": "0.0399",
+      "expected_plus_20pct_usd": "0.0479",
+      "runner_reservation_usd": "0.1628"
     }
   ],
-  "total_expected_plus_20pct_usd": "0.1689",
-  "total_runner_reservation_usd": "0.4758",
+  "total_expected_plus_20pct_usd": "0.1625",
+  "total_runner_reservation_usd": "0.4817",
   "spend_cap_usd": "3.00",
   "reservation_fits_cap": true,
   "budgets": {
     "8": {
-      "share_pct": "2.11"
+      "share_pct": "2.03"
     },
     "32": {
-      "share_pct": "0.53"
+      "share_pct": "0.51"
     },
     "40": {
-      "share_pct": "0.42"
+      "share_pct": "0.41"
     }
   },
   "input_sha256": {
-    "config": "1070672f59f50984ef63634882dbaa5160551579001bf5863bc1948ef6a625cb",
+    "config": "ad0f7e4eb4958c52dec39b25515873db7253f0f6cc30c6225aa4196a68c0c208",
     "prompt": "6ed243bc58c91dbe368db43466c1ac1992877ded043220f2581c90cad32f6824",
     "public_packs": "3178e6d3b9cf184a7b86c7ad1b4e85506a0b9bccde9cf89071385bdecae59fa3"
   }

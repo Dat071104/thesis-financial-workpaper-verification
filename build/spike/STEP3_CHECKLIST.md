@@ -30,7 +30,7 @@ Updated 25 Nov 2026 (evening). Branch `spike/p-gen-1-r2`. This file is the singl
 | # | Stream | Status | Gate |
 |---|---|---|---|
 | 1 | Part D held-out run 2 (Q1) | **DONE 25 Nov** | R1 PASSED |
-| 2 | Paid pilot (Q5) | $0 prep done; R2 PASSED and GO written 25 Nov; paid run next (executor prompt ready) | R2 |
+| 2 | Paid pilot (Q5) | $0 prep done; R2 PASSED, amended and GO rewritten 25 Nov (D-41); paid run waits for Dat's privacy setting, then Codex | R2 |
 | 3 | C2 double labelling | packet released (R3 PASSED 24 Nov); labelling open | — |
 | 4 | Records and Step 3 close (Q7, Q8/Q10, Q11) | Q7 mostly done, Q8/Q10 done; Q11 open | R4 |
 | 5 | Step 3 report | open, after 1–4 | R4 |
@@ -55,7 +55,10 @@ Target dates (proposed, not yet agreed): pilot done by 30 Nov, R4 about 6 Dec, P
 - [x] CR-06 capacity numbers, using CR-06 as final (E-3). Fix the old failing capacity test (`test_part_e.py`, `test_scope_selection.py::…cr07`) or record why it is retired.
 - [x] Request R2 in `GATES.md` → review → `GATE R2 PASSED` (`96490ae`, 25 Nov)
 - [x] Dat's written GO (one line in `GATES.md`, 25 Nov, written by Claude on Dat's instruction)
-- [ ] Smoke test: 2 calls → pilot run (`trial/Q5_PILOT_RUN_PROMPT.md`; Dat sets the key in the executor's shell). Key: a dedicated OpenRouter key limited to $5 (the prompt checks the limit via `/api/v1/key`)
+- [x] First live attempt (`pilot_q5`) stopped on HTTP 400 "Request path cannot be relayed", $0. Fixed with the Cloud Shell proxy; preparer B changed to `mistralai/ministral-8b-2512` because GLM-5.3-flash requires reasoning. Recorded in D-41, the R2 amendment and the amended GO (25 Nov).
+- [ ] **Dat:** at openrouter.ai/settings/privacy, allow providers that may train on paid inputs. Without this, DeepSeek's endpoint is filtered out (404). Restore the setting after the pilot.
+- [ ] **Dat:** start the tunnel (`. D:\GRADUATION_THESIS\or-egress\cloudshell.ps1; Start-CsProxy`), then give Codex `trial/Q5_PILOT_RUN_PROMPT.md`
+- [ ] Model check → smoke test (2 calls) → pilot run in `spike_out/part_e/pilot_q5b`. Key: the dedicated OpenRouter key limited to $5 (the prompt checks the limit via `/api/v1/key`)
 - [ ] `PILOT_RESULT.md`: counts, spend, errors, ledger hash, gate (b) forecast (≥ 40 usable targets) → Claude double-checks
 
 ## 3. C2 double labelling (`C2_PLAN.md` §7)
@@ -112,7 +115,7 @@ The report collects results; it adds no new analysis. Inputs:
 ## Next actions (25 Nov evening)
 
 1. **Dat:** send Pai the two zips (`_handoff/PART_D_HELDOUT_R2_2026-11-25.zip` and `_handoff/C2_PACKET_2026-11-22.zip`), and keep a second copy of the Part D zip off this machine.
-2. **Dat:** create the $5 OpenRouter key, set it in a shell and start Codex with `trial/Q5_PILOT_RUN_PROMPT.md`. Claude double-checks `PILOT_RESULT.md`.
+2. **Dat:** change the OpenRouter privacy setting and start the tunnel (section 2). Then start Codex with `trial/Q5_PILOT_RUN_PROMPT.md`. Claude double-checks `PILOT_RESULT.md`.
 3. **Dat and Pai:** C2 labelling (SV1 first, with the hand-in line; then SV2).
 4. **Anyone:** Q11 (rebuild twice, full suite, `SPIKE_P_GEN_1_REPORT.md` for run 2, `MANIFEST_SPIKE.sha256`), then the R4 request.
 
