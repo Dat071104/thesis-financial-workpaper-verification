@@ -1,10 +1,43 @@
 # HANDOFF: entry point for the next session (Claude / advisor)
 
-**Updated:** 2026-11-24, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
+**Updated:** 2026-11-25, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
-### CHECKPOINT, 24 Nov: R3 PASSED; R2 Pai's part ACCEPTED; R1 still NOT PASSED (newest; read first)
+### CHECKPOINT, 25 Nov: Part D DONE (R1 PASSED, held-out run 2 executed once); R2 PASSED; records written (newest; read first)
+
+**The live tracker is `build/spike/STEP3_CHECKLIST.md` on `spike/p-gen-1-r2`.** Start there. Its "Start here" section is written for executors without memory. Spike branch head: `41740d9`.
+
+**Working rules from 25 Nov (Dat):**
+- Dat and Pai split work freely, and an AI session may write, review, run and commit any task (DEVIATIONS D-40). This overrides the earlier Pai/Dat/Claude split.
+- Unchanged: C2 labels are produced independently by each labeler without AI; `GATE Rn PASSED` is written only for a full pass; once-only steps are never rerun.
+
+**Done on 25 Nov (spike branch):**
+- **Q1 / Part D run 2.**
+  - Held-out script `case_heldout_r2.py`, committed in `00c3825`.
+  - DEV rehearsal byte-identical (3 tables, 3,707 case IDs, 39 shard receipts).
+  - GATE R1 PASSED (`fc6286d`), freeze (`9b83d06`).
+  - Held-out run executed once on seeds 7,100,230–241: 10 binders, 1,780 cases (`45c5176`). The per-family headline matrix equals DEV in all 384 cells.
+  - Report `CHECKER_PART_D_REPORT_R2.md`; zip `_handoff/PART_D_HELDOUT_R2_2026-11-25.zip` (`fcede254…`).
+  - **Never rerun.**
+- **Q5 $0 work** (`96490ae`).
+  - Config: DeepSeek v4.1 flash on `deepseek` and GLM-5.3 flash on `z-ai`. Prices are unchanged from 16 Nov.
+  - `PILOT_ESTIMATE.md`: expected $0.17, worst case $0.48, cap $3.00.
+  - `CAPACITY_CR06.md`, with the capped view equal to the DEV funnel.
+  - Old tests fixed; spike suite 180/180.
+  - GATE R2 PASSED (`0c95fdc`). Dat's GO line was written on Dat's instruction.
+  - Executor prompt for the paid run: `trial/Q5_PILOT_RUN_PROMPT.md`.
+- **Q7 records** (`41740d9`): D-32 to D-36 and D-40, `CONFIRMATIONS_PAI.md`, `ACCESS_LOG.csv` brought to 25 Nov. `src/d4` is identical to `199f7e6`.
+- **Q8/Q10 on `main`** (`40e2b74`): the cross-check scripts, JSON and manifest are committed. Inputs and worker folders stay untracked.
+
+**Next:**
+1. Dat sends Pai the two zips (Part D and C2 packet) and backs up the Part D zip.
+2. Dat creates a dedicated $5 OpenRouter key and runs Codex with `Q5_PILOT_RUN_PROMPT.md`. Claude double-checks `PILOT_RESULT.md`, including the gate (b) forecast (≥ 40 usable targets).
+3. C2 labelling: SV1 first, with the hand-in line; then SV2, lock and reconcile.
+4. Q11: rebuild twice, full suite, `SPIKE_P_GEN_1_REPORT.md` for run 2, `MANIFEST_SPIKE.sha256`. Then R4 (target about 6 Dec), then PREREG-G.
+5. Dat files the supervisor's 22 Nov "students decide" message (E-3).
+
+### CHECKPOINT, 24 Nov: R3 PASSED; R2 Pai's part ACCEPTED; R1 still NOT PASSED
 
 **Pai pushed 2 commits to `spike/p-gen-1-r2`:**
 - `2cb2efd`: the R2 runner fixes.
