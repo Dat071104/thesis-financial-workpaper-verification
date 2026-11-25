@@ -12,7 +12,11 @@ Paste this whole file as the first message.
 
 ## Hard rules
 
-1. Dat sets `PART_E_OPENROUTER_API_KEY` in the shell before starting you. Never print, log, echo or commit it. Never read any `.env`. If the variable is missing, stop and ask Dat.
+1. The key lives **outside the repo** in `D:\D4SpikeENV\openrouter_pilot.env`, as one line `PART_E_OPENROUTER_API_KEY=<key>`. Never print, `cat`, `Get-Content` to output, log, echo, copy or commit it, and never read any other `.env`. Each shell call starts fresh, so load the key **in the same command** as every step that needs it (the key check, the runner), with this prefix:
+   ```powershell
+   $env:PART_E_OPENROUTER_API_KEY = ((Get-Content 'D:\D4SpikeENV\openrouter_pilot.env' | Where-Object { $_ -match '^PART_E_OPENROUTER_API_KEY=' }) -split '=', 2)[1].Trim(); $env:PYTHONUTF8='1'; $env:PYTHONPATH='src';
+   ```
+   If the file or the line is missing, stop and ask Dat. To confirm it loaded, print only `[bool]$env:PART_E_OPENROUTER_API_KEY`.
 2. Use exactly the commands below. Do not edit `TRIAL_CONFIG.json`, the runner, the scorer, the prompt, or any file listed in `build/spike/CHECKER_FREEZE_R2.json`.
 3. Never delete or edit `spike_out/part_e/ledger.jsonl` or the run directory. A run is resumed only with the same `--out-dir` and config.
 4. Never open `private/c2/` or `private/HUMAN_AUDIT_150_KEY.csv`.
@@ -46,4 +50,4 @@ Paste this whole file as the first message.
    - Commit `PILOT_RESULT.md`, `PILOT_SCORE.*` and the ledger SHA-256 line. Do not commit the ledger or the responses, which are under the ignored `spike_out/`.
    - Push, and tick section 2 of `STEP3_CHECKLIST.md`.
    - Report to Dat in chat: spend, the gate (b) number, and anything that deviated. Claude double-checks before R4.
-7. Tell Dat to remove the key from the shell: `Remove-Item Env:PART_E_OPENROUTER_API_KEY`.
+7. Remind Dat that the key file `D:\D4SpikeENV\openrouter_pilot.env` stays outside the repo. Dat may delete it, or revoke the key on OpenRouter, after the pilot.
