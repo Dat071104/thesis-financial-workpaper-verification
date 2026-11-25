@@ -20,7 +20,7 @@ Paste this whole file as the first message.
 2. Use exactly the commands below. Do not edit `TRIAL_CONFIG.json`, the runner, the scorer, the prompt, or any file listed in `build/spike/CHECKER_FREEZE_R2.json`.
 3. Never delete or edit `spike_out/part_e/ledger.jsonl` or the run directory. A run is resumed only with the same `--out-dir` and config.
 4. Never open `private/c2/` or `private/HUMAN_AUDIT_150_KEY.csv`.
-5. On anything unexpected, stop and report without retrying. This covers a 4xx error, a pending or uncertain call, a spend above $0.50, and a model or provider mismatch.
+5. **The runner's built-in retry policy is authorized**, as reviewed at gate R2: one automatic retry after 20 s on HTTP 408, 429 and 5xx, and an automatic stop with no result on other 4xx such as 400–404. Do not add retries of your own, and do not rerun the command after the runner stops on an error. Stop and report if the runner stops on an error, if any call is pending or uncertain, if spend exceeds $0.50, or if the model or provider in a response does not match the config.
 
 ## Steps
 
