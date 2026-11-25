@@ -6,9 +6,10 @@ Paste this whole file as the first message.
 
 - Repo `D:\GRADUATION_THESIS\d4-spike`, branch `spike/p-gen-1-r2`. **Do not run any git command.** The folder is a linked worktree whose git metadata is outside your writable area, and Claude syncs the branch and commits for you.
 - Read `build/spike/STEP3_CHECKLIST.md` (rules and status) and `build/spike/trial/README.md` (runner behaviour).
-- Gate R2 passed on 25 Nov and was amended the same day. Dat's **amended** GO line is the last block of `build/spike/GATES.md`. The $0 preparation is done: config `build/spike/trial/TRIAL_CONFIG.json` (SHA-256 `ad0f7e4e…`), `build/spike/PILOT_ESTIMATE.md` (expected $0.16, worst case $0.48, runner cap $3.00) and `build/spike/CAPACITY_CR06.md`.
+- Gate R2 passed on 25 Nov and was amended the same day. Dat's **amended** GO line is the last block of `build/spike/GATES.md`. The $0 preparation is done: config `build/spike/trial/TRIAL_CONFIG.json` (SHA-256 `45ec766e…`), `build/spike/PILOT_ESTIMATE.md` (expected $0.16, worst case $0.48, runner cap $3.00) and `build/spike/CAPACITY_CR06.md`.
 - What changed on 25 Nov (`DEVIATIONS.md` D-41):
   - Preparer B is now `mistralai/ministral-8b-2512`, because GLM-5.3-flash cannot run with reasoning off.
+  - Preparer A keeps its DeepSeek model but runs on provider `together`, because the account setting blocks DeepSeek's own endpoint.
   - Live calls go through a Cloud Shell proxy at `127.0.0.1:8899`, because the direct path returns 400 "Request path cannot be relayed".
   - The new out-dir is `spike_out/part_e/pilot_q5b`. Leave `pilot_q5`, which holds one failed attempt at $0, as it is.
 - **Dat starts the proxy tunnel** before this session (`. D:\GRADUATION_THESIS\or-egress\cloudshell.ps1; Start-CsProxy`). It runs for up to 12 h. Do not start or stop it yourself.
@@ -37,8 +38,8 @@ Paste this whole file as the first message.
    - **Proxy check.** Run `curl.exe -s --max-time 30 -x http://127.0.0.1:8899 https://openrouter.ai/cdn-cgi/trace`. Record the `loc=` and `colo=` lines. Stop and ask Dat to run `Start-CsProxy` if the call fails or shows `loc=VN`.
    - **Model check (authorized by Dat; about $0.00001, outside the ledger).** Run, with the prefix, `python -I D:\GRADUATION_THESIS\or-egress\smoke_openrouter.py`.
      - It must exit 0, with `PASS` for both preparers.
-     - If DeepSeek fails with 404 and "Paid model training violation (account settings)", stop and ask Dat to allow providers that may train on paid inputs at openrouter.ai/settings/privacy.
-     - Any other failure: stop and report.
+     - Each `PASS` line must show the pinned provider: `Together` for preparer A and `Mistral` for preparer B.
+     - Any failure: stop and report.
      - Keep its output, which contains no key, for `PILOT_RESULT.md`.
 2. **Smoke test (2 calls):**
    `python -m d4s2.part_e_runner --config build/spike/trial/TRIAL_CONFIG.json --live --paid-go --out-dir spike_out/part_e/pilot_q5b --max-new-calls 2`
@@ -66,6 +67,6 @@ Paste this whole file as the first message.
    - Report to Dat in chat: spend, the gate (b) number, and anything that deviated. Claude double-checks before R4.
 7. Remind Dat of the clean-up after the pilot:
    - stop the tunnel with `Stop-CsProxy`;
-   - restore the OpenRouter privacy setting;
+   - restore the OpenRouter privacy setting if Dat changed it;
    - remove the Windows User variable with `[Environment]::SetEnvironmentVariable('PART_E_OPENROUTER_API_KEY', $null, 'User')`;
    - delete the key file `D:\D4SpikeENV\openrouter_pilot.env` or revoke the key. The file stays outside the repo.

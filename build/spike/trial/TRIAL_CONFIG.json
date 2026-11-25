@@ -14,7 +14,7 @@
       "api_key_env": "PART_E_OPENROUTER_API_KEY",
       "input_usd_per_million": "0.30",
       "output_usd_per_million": "1.20",
-      "provider": {"order": ["deepseek"], "allow_fallbacks": false},
+      "provider": {"order": ["together"], "allow_fallbacks": false, "max_price": {"prompt": 0.30, "completion": 1.20}},
       "reasoning": {"enabled": false}
     },
     {

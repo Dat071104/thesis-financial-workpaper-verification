@@ -16,7 +16,7 @@ Output is costed at the ceiling of 256 tokens per call. Token counts are estimat
 
 | Preparer | Model | Provider | $/M in | $/M out | Expected | +20% | Runner worst-case reservation |
 |---|---|---|---:|---:|---:|---:|---:|
-| preparer_a | `deepseek/deepseek-v4.1-flash-1017` | deepseek | 0.30 | 1.20 | $0.0955 | $0.1146 | $0.3189 |
+| preparer_a | `deepseek/deepseek-v4.1-flash-1017` | together | 0.30 | 1.20 | $0.0955 | $0.1146 | $0.3189 |
 | preparer_b | `mistralai/ministral-8b-2512` | mistral | 0.165 | 0.165 | $0.0399 | $0.0479 | $0.1628 |
 
 - **Total expected +20%: $0.1625.**
@@ -30,4 +30,4 @@ Output is costed at the ceiling of 256 tokens per call. Token counts are estimat
 | $32 | 0.51% |
 | $40 | 0.41% |
 
-Input hashes: config `ad0f7e4eb495…`, prompt `6ed243bc58c9…`, public_packs `3178e6d3b9cf…`
+Input hashes: config `45ec766e1973…`, prompt `6ed243bc58c9…`, public_packs `3178e6d3b9cf…`

@@ -380,15 +380,19 @@ Dat's GO for the Q5 pilot, 25 Nov 2026: run `build/spike/trial/TRIAL_CONFIG.json
 
 ## R2 amendment, 25 Nov 2026 (Q5 config change before any pilot result)
 
-- **Change.** Preparer B `z-ai/glm-5.3-flash` is replaced by `mistralai/ministral-8b-2512` (provider `mistral`, $0.165/$0.165). Live calls go through the Cloud Shell proxy, and the out-dir is `spike_out/part_e/pilot_q5b`. Reasons and the account setting: `DEVIATIONS.md` D-41.
+- **Change.**
+  - Preparer B `z-ai/glm-5.3-flash` is replaced by `mistralai/ministral-8b-2512` (provider `mistral`, $0.165/$0.165).
+  - Preparer A keeps its model but is pinned to `together` instead of `deepseek`, with `max_price` $0.30/$1.20.
+  - Live calls go through the Cloud Shell proxy, and the out-dir is `spike_out/part_e/pilot_q5b`.
+  - Reasons: `DEVIATIONS.md` D-41. Final config SHA-256 `45ec766e…`.
 - **Checks.**
   - `_config(live=False)` and `_config(live=True)` accept the new config (dummy key, no network).
-  - Fake run: 200/200 with a separate ledger (`spike_out/part_e/fake_q5b/`, local), 0 pending, $0.
+  - Fake run: 200/200 with a separate ledger (`spike_out/part_e/fake_q5c/`, local), 0 pending, $0.
   - Estimate rerun: $0.1625 expected with 20 % margin, $0.4817 worst case; fits the $3.00 cap.
   - Tests: `test_part_e.py` and `test_part_e_q4.py`, 28 passed.
-  - Smoke test through the proxy, outside the ledger: Mistral passed (0 reasoning tokens, $0.0000018). DeepSeek was blocked by the account setting, which Dat changes before the pilot.
-- **Unchanged.** `PREPARER_PROMPT.md`, the runner, the scorer, the public packs, the capacity numbers and preparer A.
+  - Model check through the proxy, outside the ledger: both preparers passed with 0 reasoning tokens. Together billed at $0.30/$1.20 ($0.0000057); Mistral cost $0.0000018.
+- **Unchanged.** `PREPARER_PROMPT.md`, the runner, the scorer, the public packs, the capacity numbers and preparer A's model.
 
 R2 amendment accepted, 25 Nov 2026 (Claude's review, Dat's decision).
 
-Dat's GO for the Q5 pilot (amended), 25 Nov 2026: run `build/spike/trial/TRIAL_CONFIG.json` SHA-256 `ad0f7e4e…` (runner cap $3.00; expected $0.16, worst case $0.48) with the dedicated OpenRouter key limited to $5, through the Cloud Shell proxy, in out-dir `spike_out/part_e/pilot_q5b`, following `build/spike/trial/Q5_PILOT_RUN_PROMPT.md`. This replaces the GO line above. Written by Claude on Dat's instruction.
+Dat's GO for the Q5 pilot (amended), 25 Nov 2026: run `build/spike/trial/TRIAL_CONFIG.json` SHA-256 `45ec766e…` (runner cap $3.00; expected $0.16, worst case $0.48) with the dedicated OpenRouter key limited to $5, through the Cloud Shell proxy, in out-dir `spike_out/part_e/pilot_q5b`, following `build/spike/trial/Q5_PILOT_RUN_PROMPT.md`. This replaces the GO line above. Written by Claude on Dat's instruction.

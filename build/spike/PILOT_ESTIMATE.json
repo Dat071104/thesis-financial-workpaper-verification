@@ -18,7 +18,7 @@
       "key": "preparer_a",
       "model_id": "deepseek/deepseek-v4.1-flash-1017",
       "provider": [
-        "deepseek"
+        "together"
       ],
       "input_usd_per_million": "0.30",
       "output_usd_per_million": "1.20",
@@ -55,7 +55,7 @@
     }
   },
   "input_sha256": {
-    "config": "ad0f7e4eb4958c52dec39b25515873db7253f0f6cc30c6225aa4196a68c0c208",
+    "config": "45ec766e197324216de6b85d2f22c6c2f8cadfed587cd21ef036175972f7bdec",
     "prompt": "6ed243bc58c91dbe368db43466c1ac1992877ded043220f2581c90cad32f6824",
     "public_packs": "3178e6d3b9cf184a7b86c7ad1b4e85506a0b9bccde9cf89071385bdecae59fa3"
   }

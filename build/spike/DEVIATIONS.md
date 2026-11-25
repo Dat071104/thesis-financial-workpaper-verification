@@ -127,7 +127,10 @@ The rest of C1 is as briefed: K = 8 packs with deterministic distractors (fixed 
     - Preparer B is replaced by `mistralai/ministral-8b-2512`: family `mistral`, provider `mistral`, no fallbacks, reasoning `{"enabled": false}`.
     - It is priced at $0.165 in / $0.165 out per million tokens, the higher of its two first-party endpoints.
     - Preparer A is unchanged.
-    - New config SHA-256 `ad0f7e4eb4958c52dec39b25515873db7253f0f6cc30c6225aa4196a68c0c208`. The rerun estimate is $0.16 expected (with 20 %) and $0.48 worst case.
-  - **Account setting.** The OpenRouter account setting that excludes providers which may train on paid inputs filters out DeepSeek's first-party endpoint. Dat allows such providers for the pilot and restores the setting afterwards. The inputs are synthetic DEV packs and contain no real or personal data.
+  - **Preparer A provider.** The OpenRouter account setting that excludes providers which may train on paid inputs filters out DeepSeek's first-party endpoint ("Paid model training violation (account settings)"), and changing the setting did not clear the filter.
+    - Preparer A keeps its model `deepseek/deepseek-v4.1-flash-1017`, but is pinned to `together` instead of `deepseek`.
+    - `max_price` is set to the config price ($0.30/$1.20), so the dearer Together endpoints are not used.
+    - The first-party pin therefore no longer holds for preparer A. Together does not publish its quantization.
+  - **Final config.** SHA-256 `45ec766e197324216de6b85d2f22c6c2f8cadfed587cd21ef036175972f7bdec`. The rerun estimate is $0.16 expected (with 20 %) and $0.48 worst case.
   - **Out-dir.** The pilot runs in a new out-dir, `spike_out/part_e/pilot_q5b`, with the shared ledger.
   - **Evidence.** `GATES.md` (R2 amendment), `trial/TRIAL_CONFIG.json`, `PILOT_ESTIMATE.md`.
