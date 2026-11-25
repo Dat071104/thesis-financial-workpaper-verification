@@ -4,7 +4,7 @@ Paste this whole file as the first message.
 
 ## Context
 
-- Repo `D:\GRADUATION_THESIS\d4-spike`, branch `spike/p-gen-1-r2`. Run `git pull` first.
+- Repo `D:\GRADUATION_THESIS\d4-spike`, branch `spike/p-gen-1-r2`. **Do not run any git command.** The folder is a linked worktree whose git metadata is outside your writable area, and Claude syncs the branch and commits for you.
 - Read `build/spike/STEP3_CHECKLIST.md` (rules and status) and `build/spike/trial/README.md` (runner behaviour).
 - Gate R2 passed on 25 Nov and Dat's GO line is in `build/spike/GATES.md`. The $0 preparation is done: config `build/spike/trial/TRIAL_CONFIG.json`, `build/spike/PILOT_ESTIMATE.md` (expected $0.17, worst case $0.48, runner cap $3.00) and `build/spike/CAPACITY_CR06.md`.
 - Python: `_upstream\fab\.venv\Scripts\python.exe`, with `$env:PYTHONUTF8='1'; $env:PYTHONPATH='src'`.
@@ -26,6 +26,7 @@ Paste this whole file as the first message.
 
 1. **Pre-flight ($0).**
    - Check that `spike_out/part_e/public_packs.jsonl` exists. If it does not, run `python -m d4s2.part_e_trial` and confirm its SHA-256 equals `public_packs_sha256` in `build/spike/trial/TRIAL_MANIFEST.json`.
+   - The key check below is also the **network check**. If it fails because of the sandbox (no network, DNS or connection error), stop **before** the runner and tell Dat to allow network access for this session. Never start the runner without confirmed network access, because a blocked call can leave a pending ledger entry.
    - Check the key's own limit without printing the key: send a GET to `https://openrouter.ai/api/v1/key` with the bearer header. Record only `limit`, `usage` and `limit_remaining`. Stop if `limit` is null or above 5, unless Dat has written in `GATES.md` that a larger limit is accepted.
 2. **Smoke test (2 calls):**
    `python -m d4s2.part_e_runner --config build/spike/trial/TRIAL_CONFIG.json --live --paid-go --out-dir spike_out/part_e/pilot_q5 --max-new-calls 2`
@@ -47,7 +48,7 @@ Paste this whole file as the first message.
    - limitations: 20 items per stratum, DEV packs, and one run per model.
 6. **Finish.**
    - Run `pytest tests/spike/test_part_e.py tests/spike/test_part_e_q4.py`.
-   - Commit `PILOT_RESULT.md`, `PILOT_SCORE.*` and the ledger SHA-256 line. Do not commit the ledger or the responses, which are under the ignored `spike_out/`.
-   - Push, and tick section 2 of `STEP3_CHECKLIST.md`.
+   - Write the ledger SHA-256 into `PILOT_RESULT.md`. Do not commit anything: Claude reviews, then commits `PILOT_RESULT.md` and `PILOT_SCORE.*`. The ledger and the responses stay under the ignored `spike_out/`.
+   - Tick section 2 of `STEP3_CHECKLIST.md` in the file only.
    - Report to Dat in chat: spend, the gate (b) number, and anything that deviated. Claude double-checks before R4.
 7. Remind Dat that the key file `D:\D4SpikeENV\openrouter_pilot.env` stays outside the repo. Dat may delete it, or revoke the key on OpenRouter, after the pilot.
