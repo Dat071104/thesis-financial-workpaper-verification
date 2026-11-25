@@ -1,0 +1,49 @@
+# Q5 paid pilot — executor prompt (Codex or any session without memory)
+
+Paste this whole file as the first message.
+
+## Context
+
+- Repo `D:\GRADUATION_THESIS\d4-spike`, branch `spike/p-gen-1-r2`. Run `git pull` first.
+- Read `build/spike/STEP3_CHECKLIST.md` (rules and status) and `build/spike/trial/README.md` (runner behaviour).
+- Gate R2 passed on 25 Nov and Dat's GO line is in `build/spike/GATES.md`. The $0 preparation is done: config `build/spike/trial/TRIAL_CONFIG.json`, `build/spike/PILOT_ESTIMATE.md` (expected $0.17, worst case $0.48, runner cap $3.00) and `build/spike/CAPACITY_CR06.md`.
+- Python: `_upstream\fab\.venv\Scripts\python.exe`, with `$env:PYTHONUTF8='1'; $env:PYTHONPATH='src'`.
+- `D:\GRADUATION_THESIS\AGENTS.md` (Groq key rotation) does **not** apply to this project.
+
+## Hard rules
+
+1. Dat sets `PART_E_OPENROUTER_API_KEY` in the shell before starting you. Never print, log, echo or commit it. Never read any `.env`. If the variable is missing, stop and ask Dat.
+2. Use exactly the commands below. Do not edit `TRIAL_CONFIG.json`, the runner, the scorer, the prompt, or any file listed in `build/spike/CHECKER_FREEZE_R2.json`.
+3. Never delete or edit `spike_out/part_e/ledger.jsonl` or the run directory. A run is resumed only with the same `--out-dir` and config.
+4. Never open `private/c2/` or `private/HUMAN_AUDIT_150_KEY.csv`.
+5. On anything unexpected, stop and report without retrying. This covers a 4xx error, a pending or uncertain call, a spend above $0.50, and a model or provider mismatch.
+
+## Steps
+
+1. **Pre-flight ($0).**
+   - Check that `spike_out/part_e/public_packs.jsonl` exists. If it does not, run `python -m d4s2.part_e_trial` and confirm its SHA-256 equals `public_packs_sha256` in `build/spike/trial/TRIAL_MANIFEST.json`.
+   - Check the key's own limit without printing the key: send a GET to `https://openrouter.ai/api/v1/key` with the bearer header. Record only `limit`, `usage` and `limit_remaining`. Stop if `limit` is null or above 5, unless Dat has written in `GATES.md` that a larger limit is accepted.
+2. **Smoke test (2 calls):**
+   `python -m d4s2.part_e_runner --config build/spike/trial/TRIAL_CONFIG.json --live --paid-go --out-dir spike_out/part_e/pilot_q5 --max-new-calls 2`
+   - Check `spike_out/part_e/pilot_q5/responses.jsonl`. There must be 2 rows, both with HTTP success and non-empty content, and `usage` present with prompt and completion token counts.
+   - Score them: `python -m d4s2.part_e_scorer --responses spike_out/part_e/pilot_q5/responses.jsonl --out-prefix spike_out/part_e/SMOKE_Q5`. Both must be scorable, meaning any outcome other than `INVALID_OUTPUT` caused by transport.
+   - Compare the real `prompt_tokens` with the estimate in `PILOT_ESTIMATE.md`. If either call cost more than 3× the estimate per call, stop and report.
+3. **Full pilot.** Run the **same** command without `--max-new-calls`. The runner resumes the same run and stops at 200 calls or at the cap.
+4. **Score:** `python -m d4s2.part_e_scorer --responses spike_out/part_e/pilot_q5/responses.jsonl --out-prefix build/spike/trial/PILOT_SCORE`
+5. **`build/spike/trial/PILOT_RESULT.md`.** Every number must come from a file, with its path. Include:
+   - the run ID, the config, prompt and public-pack SHA-256 (from `STARTED.json`), and `RUN_SUMMARY.json`;
+   - completed, pending and failed calls, and HTTP errors;
+   - actual spend from the ledger and from the key's `usage` before and after, with the SHA-256 of `ledger.jsonl`;
+   - the outcome counts per model × stratum (5 strata: manufacturing COPY / AGGREGATE / ARITHMETIC, staffing COPY / AGGREGATE) over the five outcomes in `SCORING_RULES.md`;
+   - **Gate (b) forecast.**
+     1. Per stratum, take the WRONG_VALUE rate per model. WRONG_VALUE is the only usable wrong draft.
+     2. Take the capped CR-06 usable cells per binder for that stratum: the nondegenerate SOLVED_MATCH packs in `build/spike/part_d_dev_r2/pack_funnel.csv` (selection `cr06`), divided by 10 binders.
+     3. Expected usable targets = Σ over strata of (rate × cells per binder × 30 binders of that industry), per model and averaged.
+     4. Compare with the required ≥ 40. Show the formula and a binomial 95% interval for each rate. This is a projection, not a guarantee.
+   - limitations: 20 items per stratum, DEV packs, and one run per model.
+6. **Finish.**
+   - Run `pytest tests/spike/test_part_e.py tests/spike/test_part_e_q4.py`.
+   - Commit `PILOT_RESULT.md`, `PILOT_SCORE.*` and the ledger SHA-256 line. Do not commit the ledger or the responses, which are under the ignored `spike_out/`.
+   - Push, and tick section 2 of `STEP3_CHECKLIST.md`.
+   - Report to Dat in chat: spend, the gate (b) number, and anything that deviated. Claude double-checks before R4.
+7. Tell Dat to remove the key from the shell: `Remove-Item Env:PART_E_OPENROUTER_API_KEY`.
