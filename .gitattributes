@@ -4,3 +4,9 @@ src/d4s2/solver_displayed.py -text
 src/d4s2/checker_part_d.py -text
 src/d4s2/checker_cases.py -text
 src/d4s2/checker_assay.py -text
+src/d4s2/checker_v21.py -text
+src/d4s2/case_builder_r2.py -text
+src/d4s2/case_score_r2.py -text
+src/d4s2/case_dev_inputs_r2.py -text
+src/d4s2/case_heldout_r2.py -text
+src/d4s2/case_dev_r2.py -text

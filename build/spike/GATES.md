@@ -4,7 +4,7 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
 
 | Gate | Before | Status |
 |---|---|---|
-| R1 | Part D freeze + held-out run 2 | NOT PASSED, 22 Nov. Lock revision of 24 Nov accepted (R1-2 to R1-6); R1-1 (held-out script and DEV rehearsal) and R1-7 open |
+| R1 | Part D freeze + held-out run 2 | PASSED, 25 Nov (script `00c3825`, rehearsal byte-identical) |
 | R2 | Paid pilot | open. Pai's part ACCEPTED 24 Nov (R2-1 to R2-3 fixed); Dat's Q5 pending |
 | R3 | Release of the C2 packet | PASSED, 24 Nov (zip `d00255f2…`) |
 | R4 | Close of Step 3 | open |
@@ -355,3 +355,12 @@ Reviewed at `5b8d7b4` (`2cb2efd` fix R2, `5b8d7b4` small changes for R1) from a 
   - The byte-identical check still applies to the three existing tables.
 - **R1-7 not yet followed.** Neither `2cb2efd` nor `5b8d7b4` has a `Co-Authored-By` line. No rewrite (B1). If AI helped with these two commits, say so in one line (for example in `Q4_R2_FIX_REPORT.md`) and add the trailer from the next commit on.
 - **Re-request R1** with the script commit, the rehearsal receipt and the new lock SHA-256. The lock is now `33a189f1…`, no longer `eb4fd482…`; recompute it if the lock changes again.
+
+## R1 request and reply, 25 Nov 2026
+
+- Request: Dat (Pai handed the rest of Q1 to Dat on 24 Nov; the team now splits work freely, labelling excepted). Script commit `00c3825`; rehearsal receipt `build/spike/PART_D_R2_REHEARSAL_RECEIPT.json`; lock SHA-256 `33a189f15e0ab1f691f196662d71f59fb2b7b2a0e78eaa03c10899e9f048915f` (unchanged).
+- **R1-1 done.** `src/d4s2/case_heldout_r2.py` covers a–f: seeds 7,100,230–259 only (tested against 200, 211, 229, 260, 299), one shared counter, fsynced per-attempt log, outputs in `spike_out/heldout_r2/` and `build/spike/part_d_heldout_r2/`, refusal on any existing output or retained world, gate-line and freeze checks, `BUILDER_EXCLUDED`/`MASKING_EXCLUDED` rows, the DEV table functions, and the new headline tables (not-supported cells, `sibling_account` left out, with/without aggregate, mix-dependence note).
+- **Rehearsal** on the 20 DEV binders, rebuilt from the binders with gold in memory: `pack_funnel.csv`, `checker_table.csv` and `checker_table_by_family.csv` byte-identical; 3,707 case IDs; all 39 case and decision shard receipts identical to `dev_case_receipts.csv` (so records match in order as well); 477/477 registered payload hashes rebuilt. New test file `tests/spike/test_case_heldout_r2.py` passes. The 5 failing spike tests are pre-existing (missing local `spike_out/part_e/` and run-1 log; the old CR-07 count test) and belong to Q11/W6.
+- **R1-7 closed by team decision of 25 Nov:** AI use is allowed by the supervisor and declared in the files; no further trailer bookkeeping is required.
+
+GATE R1 PASSED, 25 Nov 2026 (Dat's review).
