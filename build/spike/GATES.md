@@ -5,7 +5,7 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
 | Gate | Before | Status |
 |---|---|---|
 | R1 | Part D freeze + held-out run 2 | PASSED, 25 Nov (script `00c3825`, rehearsal byte-identical) |
-| R2 | Paid pilot | open. Pai's part ACCEPTED 24 Nov (R2-1 to R2-3 fixed); Dat's Q5 pending |
+| R2 | Paid pilot | PASSED, 25 Nov (Q5 `96490ae`). Paid calls still need Dat's GO line and `--paid-go` |
 | R3 | Release of the C2 packet | PASSED, 24 Nov (zip `d00255f2…`) |
 | R4 | Close of Step 3 | open |
 
@@ -364,3 +364,14 @@ Reviewed at `5b8d7b4` (`2cb2efd` fix R2, `5b8d7b4` small changes for R1) from a 
 - **R1-7 closed by team decision of 25 Nov:** AI use is allowed by the supervisor and declared in the files; no further trailer bookkeeping is required.
 
 GATE R1 PASSED, 25 Nov 2026 (Dat's review).
+
+## R2 request and reply, 25 Nov 2026 (Dat's Q5)
+
+- Request: Dat. Commit `96490ae`. Evidence: `build/spike/trial/TRIAL_CONFIG.json`, `build/spike/PILOT_ESTIMATE.md`/`.json`, `build/spike/CAPACITY_CR06.md`/`.json`, `build/spike/PYTEST_Q5.txt`, fake run `spike_out/part_e/fake_q5/RUN_SUMMARY.json` (local), prompt `build/spike/trial/Q5_PILOT_PROMPT.md`.
+- **Config.** Two families (`deepseek/deepseek-v4.1-flash-1017` on `deepseek`, `z-ai/glm-5.3-flash` on `z-ai`), first-party order, `allow_fallbacks: false`, identical reasoning `{"enabled": false}`, temperature 0 by the runner. Prices read 25 Nov from OpenRouter's public endpoints API, unchanged from 16 Nov: $0.30/$1.20 and $0.15/$0.50 per million tokens. `_config(live=True)` accepts it (checked with a dummy key, no network). Spend cap $3.00 under the key's $5 hard limit.
+- **Fake run.** 200/200 slots completed with a separate ledger, 0 pending, $0 reserved.
+- **Estimate.** Prompt mean 7,557 bytes (p95 9,068, max 9,175). Expected $0.17 with 20% margin; the runner's worst-case reservation is $0.48, which fits the cap. This is 2.1% of the $8 budget. Rerun gives identical output.
+- **Capacity (CR-06 primary, original as sensitivity).** Uncapped and first-six views on the 20 DEV binders. The capped view reproduces the committed DEV funnel (CR-06: 15.2 and 12 usable cells per binder). TEST needs about 31 and 33 generation attempts per industry for 30 binders with at least 6 cells. Under the first-six rule, TRAIN needs about 68 and 91 attempts per industry for 1,000 cells each. Note: `case_builder_r2.cases_from_match` raises on some uncapped SOLVED_MATCH packs outside the first-six selection. Capacity therefore uses the solver and `audit.classify` directly. This does not affect run 2, where every selected pack built its cases.
+- **Tests.** Spike suite 180 passed, 0 failed. `test_part_e.py` needed only the local public packs. The CR-07 count test expected 27/54 before the C2 build appended 20 C2 seeds, and now expects 37/74. The run-1 capacity test is retired and replaced by a check that the capped CR-06 yield equals the DEV funnel.
+
+GATE R2 PASSED, 25 Nov 2026. Paid calls still require Dat's written GO line below and `--paid-go`; Dat types the smoke and pilot commands himself (`Q5_PILOT_PROMPT.md` Part C).

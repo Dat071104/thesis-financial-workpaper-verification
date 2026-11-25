@@ -15,7 +15,7 @@ Updated 25 Nov 2026. Branch `spike/p-gen-1-r2`. Tick items here as they finish; 
 | # | Stream | Status | Gate |
 |---|---|---|---|
 | 1 | Part D held-out run 2 (Q1) | **DONE 25 Nov** | R1 PASSED |
-| 2 | Paid pilot (Q5) | open | R2 |
+| 2 | Paid pilot (Q5) | $0 prep done, R2 PASSED 25 Nov; paid run waits for Dat's GO | R2 |
 | 3 | C2 double labelling | packet released (R3 PASSED 24 Nov); labelling open | — |
 | 4 | Records and Step 3 close (Q7, Q8/Q10, Q11) | open | R4 |
 | 5 | Step 3 report | open, after 1–4 | R4 |
@@ -35,10 +35,10 @@ Target dates (proposed, not yet agreed): pilot done by 30 Nov, R4 about 6 Dec, P
 
 ## 2. Paid pilot (Q5)
 
-- [ ] Pilot config from `build/spike/trial/TRIAL_CONFIG.template.json` (real config, no key in the file)
-- [ ] `PILOT_ESTIMATE.md`: token estimate from the 100 trial payloads, cost range (expected about $0.15–0.40), call cap
-- [ ] CR-06 capacity numbers, using CR-06 as final (E-3). Fix the old failing capacity test (`test_part_e.py`, `test_scope_selection.py::…cr07`) or record why it is retired.
-- [ ] Request R2 in `GATES.md` → review → `GATE R2 PASSED`
+- [x] Pilot config from `build/spike/trial/TRIAL_CONFIG.template.json` (real config, no key in the file)
+- [x] `PILOT_ESTIMATE.md`: token estimate from the 100 trial payloads, cost range (expected about $0.15–0.40), call cap — result $0.17 expected, $0.48 worst case
+- [x] CR-06 capacity numbers, using CR-06 as final (E-3). Fix the old failing capacity test (`test_part_e.py`, `test_scope_selection.py::…cr07`) or record why it is retired.
+- [x] Request R2 in `GATES.md` → review → `GATE R2 PASSED` (`96490ae`, 25 Nov)
 - [ ] Dat's written GO (one line in `GATES.md`)
 - [ ] Smoke test: 2 calls → pilot run
 - [ ] `PILOT_RESULT.md`: counts, spend, errors, ledger hash
@@ -67,7 +67,7 @@ Q8/Q10 (no merge into `main`):
 
 Q11/W6:
 - [ ] Rebuild twice → same hash
-- [ ] Spike suite and full suite pass, including the old capacity test. Currently 5 spike tests fail: 4 need local `spike_out/part_e/` and the run-1 log, and 1 is the CR-07 count.
+- [ ] Spike suite and full suite pass. Spike suite: 180/180 on 25 Nov (`PYTEST_Q5.txt`); the full suite is still to run.
 - [ ] `src/d4` identical to `199f7e6`
 - [ ] `SPIKE_P_GEN_1_REPORT.md` for run 2 (now only on the run-1 tag)
 
