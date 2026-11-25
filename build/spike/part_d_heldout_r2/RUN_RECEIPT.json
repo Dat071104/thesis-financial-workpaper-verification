@@ -1,0 +1,81 @@
+{
+  "mode": "heldout",
+  "freeze_code_commit": "fc6286d96bfc5adb8d16ecc96725217b4051eff9",
+  "lock_sha256": "33a189f15e0ab1f691f196662d71f59fb2b7b2a0e78eaa03c10899e9f048915f",
+  "seeds_used": "7100230-7100241",
+  "generation_attempts": 12,
+  "binders": [
+    {
+      "industry": "manufacturing",
+      "seed": 7100230,
+      "retained_tree_sha256": "3c2d1857f04c757cc46200eb48b9b8cbb7979e74153dcc8afbdc7e7903eb066d"
+    },
+    {
+      "industry": "manufacturing",
+      "seed": 7100231,
+      "retained_tree_sha256": "27e8f48641a7f122bc09243381767c7bca9ccb9a8091f24871c80824b72581c2"
+    },
+    {
+      "industry": "manufacturing",
+      "seed": 7100232,
+      "retained_tree_sha256": "c6ab8b5818a6ee163cc36706294de42e752cfa010145486839cf54c45d207a1d"
+    },
+    {
+      "industry": "manufacturing",
+      "seed": 7100233,
+      "retained_tree_sha256": "b8cacc237cdde5147e9765ed7fd6f378faa359acadf1afba29c471d710359d02"
+    },
+    {
+      "industry": "manufacturing",
+      "seed": 7100234,
+      "retained_tree_sha256": "a852289a16447d3d93f959a8541500b69a13d9afd598082144a76d89d6b7bac4"
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100236,
+      "retained_tree_sha256": "0e3216c8978eaa443ffed7c651ad82c12e37c610ded857b8711061890da4a8c2"
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100238,
+      "retained_tree_sha256": "1e64359edad741b5ebf907452220ea905c8d1905dc51c616e551446d90cd548d"
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100239,
+      "retained_tree_sha256": "039cc587e14291a09c8088015b079f8b06a78ecc26e0151a11925a7de738a3fa"
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100240,
+      "retained_tree_sha256": "8a02561617392d67c2ccf121eefa8f7614671d28fcba978b1a37391e4b1625d5"
+    },
+    {
+      "industry": "staffing_services",
+      "seed": 7100241,
+      "retained_tree_sha256": "b1874bceda23ac0407c11000d31a370d6acd1ced6a7d749018bf45e56795c257"
+    }
+  ],
+  "summary": {
+    "cases": 1780,
+    "decisions": 7120,
+    "case_ids_sha256": "65612ac8fd8cd18a8064a5f8bfdc3852b38e2a75c18c671f0c8325f18ab1958e",
+    "exclusions": {
+      "UNMAPPED": 60
+    },
+    "files": {
+      "case_receipts.csv": "e4f7ac5163f8e3dc63d3c2175343b3dca3b681a16611a2e7a3c8ccd392acf047",
+      "checker_table.csv": "f37769d5b5d12674ba8a5bbcf625eb76b8cb4e645a007a95a0f1b052ff3b0440",
+      "checker_table_by_family.csv": "381982394bfce1acda5a52065de66b8296690ddd6e02b2354e6cb0fcfe115a44",
+      "counterexamples.csv": "3dde2ce0eeae7da0aa8c6045d48fe4f52e95a4aae2a36a8925bb44bc7adf5788",
+      "generation_log.csv": "9341968f1e10248fda2f6dcd2dafe5ff452d4010976e9f75f57af1846c2264cd",
+      "headline_aggregates.csv": "606b4b712b69b283257d00ec0893d12cce99a7cceaf5436926985e7aa0357ddd",
+      "headline_counterexamples.csv": "8ed1edc2bf140aac62e576023218c770b366e6155ec7fb86b84ea6a68d35b5bb",
+      "headline_matrix.csv": "2bdcc66f2a50ba30f5acea630e1c8d7d24c060ec0e3de28e4ab201bf2b178c0d",
+      "headline_matrix_by_family.csv": "4f2921d3473afc5cad850dff017b724e7006ea545f0d21fb7fbe8bd72029ac98",
+      "HEADLINE_NOTES.md": "4349c289238a37d721095b40ecbfd35a9b6c4734b11c1df609bed9c195f2d05a",
+      "pack_exclusions.csv": "a1161f8a3f0d5f44b74fa6e7ece359dc875f8a2aca377a4f1a2e2e112c02d66f",
+      "pack_funnel.csv": "805a0cc60f0136bed570728a228e9ea66536eb4c0e4e737510c22875eff56aa6"
+    }
+  }
+}

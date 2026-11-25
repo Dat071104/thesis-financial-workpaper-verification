@@ -1,0 +1,13 @@
+selection,industry,family,tag,solver_class,packs
+cr06,manufacturing,AGGREGATE,,SOLVED_MATCH,25
+cr06,manufacturing,ARITHMETIC,,SOLVED_MATCH,24
+cr06,manufacturing,ARITHMETIC,ARITHMETIC_DEGENERATE,SOLVED_MATCH,6
+cr06,manufacturing,COPY,,AMBIGUOUS,8
+cr06,manufacturing,COPY,,SOLVED_MATCH,22
+cr06,staffing_services,AGGREGATE,,SOLVED_MATCH,30
+cr06,staffing_services,ARITHMETIC,ARITHMETIC_DEGENERATE,SOLVED_MATCH,30
+cr06,staffing_services,COPY,,SOLVED_MATCH,30
+original,manufacturing,AGGREGATE,,SOLVED_MATCH,25
+original,manufacturing,COPY,,SOLVED_MATCH,30
+original,staffing_services,AGGREGATE,,SOLVED_MATCH,30
+original,staffing_services,ARITHMETIC,ARITHMETIC_DEGENERATE,SOLVED_MATCH,30

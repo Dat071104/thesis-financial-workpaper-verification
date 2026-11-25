@@ -1,0 +1,13 @@
+attempt,industry,seed,status,detail,seconds,time
+1,manufacturing,7100230,GENERATED,retained_tree_sha256=3c2d1857f04c757cc46200eb48b9b8cbb7979e74153dcc8afbdc7e7903eb066d,12.0,2026-11-25T10:01:03+0700
+2,manufacturing,7100231,GENERATED,retained_tree_sha256=27e8f48641a7f122bc09243381767c7bca9ccb9a8091f24871c80824b72581c2,16.1,2026-11-25T10:01:19+0700
+3,manufacturing,7100232,GENERATED,retained_tree_sha256=c6ab8b5818a6ee163cc36706294de42e752cfa010145486839cf54c45d207a1d,15.3,2026-11-25T10:01:35+0700
+4,manufacturing,7100233,GENERATED,retained_tree_sha256=b8cacc237cdde5147e9765ed7fd6f378faa359acadf1afba29c471d710359d02,13.3,2026-11-25T10:01:49+0700
+5,manufacturing,7100234,GENERATED,retained_tree_sha256=a852289a16447d3d93f959a8541500b69a13d9afd598082144a76d89d6b7bac4,15.8,2026-11-25T10:02:06+0700
+6,staffing_services,7100235,GENERATION_FAILED,"ValueError: PBC validation failed: [{'request_id': 'DOC-AR-CONFIRMATION-1', 'field': 'ar_confirmed_balance_1', 'line': 18, 'expected': '$98,778.00', 'actual': 'Balance                                                             $73,010.00'}]",9.3,2026-11-25T10:02:16+0700
+7,staffing_services,7100236,GENERATED,retained_tree_sha256=0e3216c8978eaa443ffed7c651ad82c12e37c610ded857b8711061890da4a8c2,10.6,2026-11-25T10:02:26+0700
+8,staffing_services,7100237,GENERATION_FAILED,"ValueError: PBC validation failed: [{'request_id': 'DOC-AR-CONFIRMATION-1', 'field': 'ar_confirmed_balance_1', 'line': 18, 'expected': '$12,267.50', 'actual': 'Balance                                                              $9,951.50'}]",14.3,2026-11-25T10:02:41+0700
+9,staffing_services,7100238,GENERATED,retained_tree_sha256=1e64359edad741b5ebf907452220ea905c8d1905dc51c616e551446d90cd548d,12.0,2026-11-25T10:02:53+0700
+10,staffing_services,7100239,GENERATED,retained_tree_sha256=039cc587e14291a09c8088015b079f8b06a78ecc26e0151a11925a7de738a3fa,16.3,2026-11-25T10:03:11+0700
+11,staffing_services,7100240,GENERATED,retained_tree_sha256=8a02561617392d67c2ccf121eefa8f7614671d28fcba978b1a37391e4b1625d5,11.5,2026-11-25T10:03:23+0700
+12,staffing_services,7100241,GENERATED,retained_tree_sha256=b1874bceda23ac0407c11000d31a370d6acd1ced6a7d749018bf45e56795c257,12.9,2026-11-25T10:03:37+0700
