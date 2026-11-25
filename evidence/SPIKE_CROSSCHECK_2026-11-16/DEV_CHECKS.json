@@ -1,0 +1,183 @@
+{
+  "source_commit": "1576a8c847e57d2cedb97ca903161f3c3d15aae3",
+  "dev_cases": 1656,
+  "dev_packs": 237,
+  "dev_summary_matches_committed_counts": true,
+  "dev_summary": {
+    "v1": {
+      "wrong_cases": 1302,
+      "genuine_cases": 354,
+      "false_support": 828,
+      "false_reject": 0,
+      "false_support_rate": 0.6359447004608295,
+      "false_reject_rate": 0.0
+    },
+    "v1.5": {
+      "wrong_cases": 1302,
+      "genuine_cases": 354,
+      "false_support": 0,
+      "false_reject": 117,
+      "false_support_rate": 0.0,
+      "false_reject_rate": 0.3305084745762712
+    },
+    "v2": {
+      "wrong_cases": 1302,
+      "genuine_cases": 354,
+      "false_support": 0,
+      "false_reject": 0,
+      "false_support_rate": 0.0,
+      "false_reject_rate": 0.0
+    }
+  },
+  "dev_by_evidence_type": {
+    "VALUE": {
+      "v1": {
+        "wrong_cases": 834,
+        "genuine_cases": 237,
+        "false_support": 594,
+        "false_reject": 0,
+        "false_support_rate": 0.7122302158273381,
+        "false_reject_rate": 0.0
+      },
+      "v1.5": {
+        "wrong_cases": 834,
+        "genuine_cases": 237,
+        "false_support": 0,
+        "false_reject": 0,
+        "false_support_rate": 0.0,
+        "false_reject_rate": 0.0
+      },
+      "v2": {
+        "wrong_cases": 834,
+        "genuine_cases": 237,
+        "false_support": 0,
+        "false_reject": 0,
+        "false_support_rate": 0.0,
+        "false_reject_rate": 0.0
+      }
+    },
+    "COMPUTED": {
+      "v1": {
+        "wrong_cases": 468,
+        "genuine_cases": 117,
+        "false_support": 234,
+        "false_reject": 0,
+        "false_support_rate": 0.5,
+        "false_reject_rate": 0.0
+      },
+      "v1.5": {
+        "wrong_cases": 468,
+        "genuine_cases": 117,
+        "false_support": 0,
+        "false_reject": 117,
+        "false_support_rate": 0.0,
+        "false_reject_rate": 1.0
+      },
+      "v2": {
+        "wrong_cases": 468,
+        "genuine_cases": 117,
+        "false_support": 0,
+        "false_reject": 0,
+        "false_support_rate": 0.0,
+        "false_reject_rate": 0.0
+      }
+    }
+  },
+  "wrong_column_pairs": 237,
+  "wrong_column_changed_fields": {
+    "case_id": 237,
+    "truth": 237,
+    "expected_field": 237,
+    "case_type": 237
+  },
+  "dev_pack_solver_classes": {
+    "SOLVED_MATCH": 224,
+    "AMBIGUOUS": 13
+  },
+  "dev_cases_from_ambiguous_packs": 78,
+  "dev_without_ambiguous_packs": {
+    "v1": {
+      "wrong_cases": 1237,
+      "genuine_cases": 341,
+      "false_support": 789,
+      "false_reject": 0,
+      "false_support_rate": 0.6378334680679062,
+      "false_reject_rate": 0.0
+    },
+    "v1.5": {
+      "wrong_cases": 1237,
+      "genuine_cases": 341,
+      "false_support": 0,
+      "false_reject": 117,
+      "false_support_rate": 0.0,
+      "false_reject_rate": 0.34310850439882695
+    },
+    "v2": {
+      "wrong_cases": 1237,
+      "genuine_cases": 341,
+      "false_support": 0,
+      "false_reject": 0,
+      "false_support_rate": 0.0,
+      "false_reject_rate": 0.0
+    }
+  },
+  "dev_without_wrong_column": {
+    "v1": {
+      "wrong_cases": 1065,
+      "genuine_cases": 354,
+      "false_support": 591,
+      "false_reject": 0,
+      "false_support_rate": 0.5549295774647888,
+      "false_reject_rate": 0.0
+    },
+    "v1.5": {
+      "wrong_cases": 1065,
+      "genuine_cases": 354,
+      "false_support": 0,
+      "false_reject": 117,
+      "false_support_rate": 0.0,
+      "false_reject_rate": 0.3305084745762712
+    },
+    "v2": {
+      "wrong_cases": 1065,
+      "genuine_cases": 354,
+      "false_support": 0,
+      "false_reject": 0,
+      "false_support_rate": 0.0,
+      "false_reject_rate": 0.0
+    }
+  },
+  "heldout_without_wrong_column": {
+    "source": "Arithmetic on committed aggregates only; no held-out code execution",
+    "false_support": 267,
+    "wrong_cases": 485,
+    "rate": 0.5505154639175258
+  },
+  "freeze_hash_checks": [
+    {
+      "name": "v1",
+      "path": "src/d4/evidence/checker.py",
+      "match": true
+    },
+    {
+      "name": "v1.5",
+      "path": "src/d4s2/checker_part_d.py",
+      "match": true
+    },
+    {
+      "name": "v2",
+      "path": "src/d4s2/checker_part_d.py",
+      "match": true
+    },
+    {
+      "name": "case_builder",
+      "path": "src/d4s2/checker_cases.py",
+      "match": true
+    },
+    {
+      "name": "assay",
+      "path": "src/d4s2/checker_assay.py",
+      "match": true
+    }
+  ]
+}

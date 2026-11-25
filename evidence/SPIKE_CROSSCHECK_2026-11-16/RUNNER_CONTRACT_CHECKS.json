@@ -1,0 +1,26 @@
+{
+  "method": "Frozen function AST; mocked HTTP/environment; synthetic responses only",
+  "provider_content": {
+    "empty_string": {
+      "raised": false,
+      "content_length": 0,
+      "usage_returned": {
+        "completion_tokens": 256
+      }
+    },
+    "null": {
+      "raised": true,
+      "exception": "TypeError"
+    },
+    "missing": {
+      "raised": true,
+      "exception": "KeyError"
+    }
+  },
+  "scorer": {
+    "decimal_string": "CORRECT_VALUE_AND_CITATION",
+    "numeric_json": "INVALID_OUTPUT",
+    "markdown_fence": "INVALID_OUTPUT",
+    "empty_string": "INVALID_OUTPUT"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "review_commit": "1576a8c847e57d2cedb97ca903161f3c3d15aae3",
+  "main_commit": "02828b6ff54eb485d635af8c16a890a40a7b5c33",
+  "cached_origin_spike_commit": "1576a8c847e57d2cedb97ca903161f3c3d15aae3",
+  "main_vs_spike_behind_ahead": "56\t45",
+  "build_commits_not_on_main": 7,
+  "src_d4_unchanged_from_build_base": true,
+  "new_commits_since_phase_c": [
+    "1576a8c|2026-11-14T16:24:16+07:00|ezraPai|add W6 Trial Spike Run (unpaid run)",
+    "0deb371|2026-11-14T15:04:44+07:00|ezraPai|add spike Part E",
+    "a6dab3e|2026-11-14T14:32:36+07:00|Codex|Group spike part reports in dedicated folder",
+    "94273ba|2026-11-14T14:27:48+07:00|Codex|Record Pai FAB environment versions",
+    "6184d05|2026-11-14T14:23:01+07:00|Codex|Record Part D validation scope",
+    "72c127e|2026-11-14T14:18:31+07:00|Codex|Report frozen Part D held-out checker comparison",
+    "e12cc83|2026-11-14T14:08:39+07:00|Codex|Freeze Part D checker and assay hashes",
+    "ca72f50|2026-11-14T14:08:20+07:00|Codex|Pin raw bytes for frozen checker files",
+    "5e0f696|2026-11-14T14:07:54+07:00|Codex|Build Part D checker assay on DEV packs"
+  ],
+  "checker_source_history_since_freeze": "",
+  "remote_current_tip_verified": false,
+  "remote_limit": "GitHub connector 404; git ls-remote failed network connection.",
+  "heldout_rerun": false,
+  "new_binder_generation": false,
+  "provider_calls": false,
+  "verification": [
+    {
+      "check": "Frozen DEV count reproduction, all 12 counts",
+      "result": "PASS",
+      "artifact": "DEV_CHECKS.json"
+    },
+    {
+      "check": "Wrong-column semantic input pairing, 237 pairs",
+      "result": "PASS",
+      "artifact": "DEV_CHECKS.json"
+    },
+    {
+      "check": "Solver class join and 13 AMBIGUOUS/78 cases",
+      "result": "PASS",
+      "artifact": "DEV_CHECKS.json"
+    },
+    {
+      "check": "Held-out aggregate exclusion arithmetic",
+      "result": "PASS",
+      "artifact": "DEV_CHECKS.json"
+    },
+    {
+      "check": "All five freeze hashes",
+      "result": "PASS",
+      "artifact": "DEV_CHECKS.json"
+    },
+    {
+      "check": "All 460 manifest hashes, LF/CRLF disclosed",
+      "result": "PASS",
+      "artifact": "MANIFEST_CHECK.json"
+    },
+    {
+      "check": "Empty/null/missing transport and scorer formats using in-memory mocks",
+      "result": "PASS",
+      "artifact": "RUNNER_CONTRACT_CHECKS.json"
+    },
+    {
+      "check": "Root reopened worker code/source citations",
+      "result": "PASS",
+      "limit": "Independent static verification of accepted findings; no full-suite or W6 replay."
+    },
+    {
+      "check": "Novel complete W6 reproduction and full test suite",
+      "result": "NOT VERIFIED",
+      "limit": "Historical receipts read only; not rerun."
+    },
+    {
+      "check": "Global uniqueness of held-out local execution",
+      "result": "NOT VERIFIED",
+      "limit": "Git and hashes do not prove all local actions."
+    }
+  ],
+  "worker_review": [
+    {
+      "worker": "runner",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "status": "PASS after one correction",
+      "scope": "Accepted findings reopened in source and independently checked. Root severity owns final disposition."
+    },
+    {
+      "worker": "requirements",
+      "model": "gpt-6-luna",
+      "effort": "max",
+      "status": "UNVERIFIED as format-compliant deliverable after one correction",
+      "limit": "Retry fixed factual mistakes about build branch/config; findings still do not use requested fixed severity format. Raw report retained; root independently verifies factual claims used in REVIEW_VI.md."
+    }
+  ]
+}
