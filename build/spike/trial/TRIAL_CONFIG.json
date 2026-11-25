@@ -1,0 +1,33 @@
+{
+  "trial_size": 100,
+  "spend_cap_usd": "3.00",
+  "max_output_tokens": 256,
+  "input_token_overhead_reserve": 2048,
+  "prices_checked": "2026-11-25, OpenRouter /api/v1/models/<id>/endpoints, first-party endpoint",
+  "models": [
+    {
+      "key": "preparer_a",
+      "family": "deepseek",
+      "model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "endpoint_url": "https://openrouter.ai/api/v1/chat/completions",
+      "endpoint_env": "PART_E_OPENROUTER_ENDPOINT",
+      "api_key_env": "PART_E_OPENROUTER_API_KEY",
+      "input_usd_per_million": "0.30",
+      "output_usd_per_million": "1.20",
+      "provider": {"order": ["deepseek"], "allow_fallbacks": false},
+      "reasoning": {"enabled": false}
+    },
+    {
+      "key": "preparer_b",
+      "family": "z-ai",
+      "model_id": "z-ai/glm-5.3-flash",
+      "endpoint_url": "https://openrouter.ai/api/v1/chat/completions",
+      "endpoint_env": "PART_E_OPENROUTER_ENDPOINT",
+      "api_key_env": "PART_E_OPENROUTER_API_KEY",
+      "input_usd_per_million": "0.15",
+      "output_usd_per_million": "0.50",
+      "provider": {"order": ["z-ai"], "allow_fallbacks": false},
+      "reasoning": {"enabled": false}
+    }
+  ]
+}

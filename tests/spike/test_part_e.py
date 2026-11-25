@@ -7,7 +7,6 @@ from pathlib import Path
 import pytest
 
 from d4s2.part_a import sha256_file
-from d4s2.part_e_capacity import calculate
 from d4s2.part_e_runner import run
 from d4s2.part_e_scorer import classify, score
 from d4s2.part_e_trial import QUOTAS, select
@@ -15,16 +14,18 @@ from d4s2.part_e_trial import QUOTAS, select
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_capacity_uses_primary_nondegenerate_matches_and_separate_cr06():
-    result = calculate(ROOT)
-    primary = result["primary"]["summary"]
-    cr06 = result["secondary_cr06"]["summary"]
-    assert sum(r["total_usable"] for r in primary.values()) == 177
-    assert primary["manufacturing"]["family"]["ARITHMETIC"]["total"] == 0
-    assert primary["staffing_services"]["family"]["COPY"]["total"] == 0
-    assert sum(r["total_usable"] for r in cr06.values()) == 272
-    assert all(r["six_cell_binders"] == 10 for r in primary.values())
-    assert sum(r["estimated_generation_attempts"] for r in result["forecast"]["test_60_binders_six_cells_each"].values()) == 64
+def test_capacity_cr06_capped_matches_dev_funnel():
+    """Replaces the retired run-1 capacity test (original-selection basis, superseded by E-3 CR-06 final;
+    it also needed the run-1 held-out log kept on the run-1 tag). Q5 capacity: part_e_capacity_r2."""
+    result = json.loads((ROOT / "build/spike/CAPACITY_CR06.json").read_text(encoding="utf-8"))
+    capped = {scope: {i: f["usable_per_binder"]["mean"] for i, f in result["scopes"][scope]["forecast_capped"].items()}
+              for scope in ("cr06", "original")}
+    # first-six capped yield = nondegenerate SOLVED_MATCH packs of part_d_dev_r2/pack_funnel.csv / 10 binders
+    assert capped == {"cr06": {"manufacturing": 15.2, "staffing_services": 12},
+                      "original": {"manufacturing": 11.7, "staffing_services": 6}}
+    assert result["binders"] == 20
+    assert all(f["binders_with_6_usable"] == "10/10"
+               for s in result["scopes"].values() for f in s["forecast_capped"].values())
 
 
 def test_trial_selection_is_cr06_and_public_payload_has_no_gold():

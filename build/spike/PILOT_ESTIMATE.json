@@ -1,0 +1,62 @@
+{
+  "calls": 200,
+  "prompt_bytes": {
+    "mean": 7557,
+    "p95": 9068,
+    "max": 9175
+  },
+  "estimated_input_tokens": {
+    "mean": 2159,
+    "p95": 2591,
+    "max": 2621
+  },
+  "bytes_per_token_assumed": "3.5",
+  "max_output_tokens": 256,
+  "prices_checked": "2026-11-25, OpenRouter /api/v1/models/<id>/endpoints, first-party endpoint",
+  "models": [
+    {
+      "key": "preparer_a",
+      "model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": [
+        "deepseek"
+      ],
+      "input_usd_per_million": "0.30",
+      "output_usd_per_million": "1.20",
+      "expected_usd": "0.0955",
+      "expected_plus_20pct_usd": "0.1146",
+      "runner_reservation_usd": "0.3189"
+    },
+    {
+      "key": "preparer_b",
+      "model_id": "z-ai/glm-5.3-flash",
+      "provider": [
+        "z-ai"
+      ],
+      "input_usd_per_million": "0.15",
+      "output_usd_per_million": "0.50",
+      "expected_usd": "0.0452",
+      "expected_plus_20pct_usd": "0.0543",
+      "runner_reservation_usd": "0.1569"
+    }
+  ],
+  "total_expected_plus_20pct_usd": "0.1689",
+  "total_runner_reservation_usd": "0.4758",
+  "spend_cap_usd": "3.00",
+  "reservation_fits_cap": true,
+  "budgets": {
+    "8": {
+      "share_pct": "2.11"
+    },
+    "32": {
+      "share_pct": "0.53"
+    },
+    "40": {
+      "share_pct": "0.42"
+    }
+  },
+  "input_sha256": {
+    "config": "1070672f59f50984ef63634882dbaa5160551579001bf5863bc1948ef6a625cb",
+    "prompt": "6ed243bc58c91dbe368db43466c1ac1992877ded043220f2581c90cad32f6824",
+    "public_packs": "3178e6d3b9cf184a7b86c7ad1b4e85506a0b9bccde9cf89071385bdecae59fa3"
+  }
+}

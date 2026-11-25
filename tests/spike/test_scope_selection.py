@@ -109,8 +109,10 @@ def test_generation_log_counts_failures_and_logs_replacements_cr07():
     for r in failed:  # the replacement is a seed of the same pool that was generated successfully
         replacement = [x for x in log if (x["industry"], x["seed"], x["pool"]) == (r["industry"], r["replaced_by_seed"], r["pool"])]
         assert len(replacement) == 1 and replacement[0]["outcome"] == "ok"
-    assert failure_rates(log) == {"manufacturing": (1, 27), "staffing_services": (1, 27)}
-    assert len({(r["industry"], r["seed"]) for r in log}) == 54
+    # 27/54 before the C2 build; ba34a3c appended 10 C2 seeds per industry (all ok) -> 37/74.
+    assert sum(r["pool"] == "C2" and r["outcome"] == "ok" for r in log) == 20
+    assert failure_rates(log) == {"manufacturing": (1, 37), "staffing_services": (1, 37)}
+    assert len({(r["industry"], r["seed"]) for r in log}) == 74
     for r in failed:  # a failed seed has no retained world and no delivered binder
         assert not (ROOT / "private" / f"{r['industry']}_{r['seed']}").exists()
         assert not (ROOT / "spike_out" / "dev" / f"{r['industry']}_{r['seed']}").exists()
