@@ -11,3 +11,6 @@ __pycache__/
 runs/
 **/env_copy*
 *.sha256.tmp
+
+# Original label hand-ins (C2 labels equal the sealed key after reconciliation; 38b labels): local only
+Submit/

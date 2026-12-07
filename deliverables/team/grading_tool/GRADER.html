@@ -50,7 +50,6 @@ body.showpaths .path { display:block; }
 .foot input { flex:1; min-width:200px; padding:8px; border:1px solid var(--line); border-radius:6px; font-size:14px; }
 .foot button { padding:9px 18px; border-radius:6px; border:0; background:var(--blue); color:#fff; font-weight:600; cursor:pointer; }
 .foot button.sec { background:#e6eaef; color:var(--ink); }
-.timer { color:var(--mute); font-size:13px; }
 .keys { color:var(--mute); font-size:12px; margin-top:10px; }
 kbd { border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:3px; padding:0 4px; font-size:11px; background:#fff; }
 </style>
@@ -87,7 +86,7 @@ kbd { border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:3px; padd
 <script>
 (function(){
   const $ = id => document.getElementById(id);
-  let items = [], tpl = null, labelCols = [], state = {}, cur = 0, activeCol = 0, key = '', tickStart = null;
+  let items = [], tpl = null, labelCols = [], state = {}, cur = 0, activeCol = 0, key = '';
   const LBL = { P:'PASS', F:'FAIL', U:'UNSURE' };
 
   function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch(e){ return null; } }
@@ -123,9 +122,6 @@ kbd { border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:3px; padd
 
   function save(){ store(key, JSON.stringify(state)); }
 
-  function stopTick(){ if (tickStart !== null && items[cur]) { const s = state[items[cur].id]; s.sec = (s.sec||0) + (Date.now()-tickStart)/1000; tickStart = null; save(); } }
-  function startTick(){ if (!document.hidden) tickStart = Date.now(); }
-
   function done(id){ const s = state[id]; return labelCols.every(c => s.labels[c]); }
 
   function render(){
@@ -150,11 +146,8 @@ kbd { border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:3px; padd
       h += `</div>`;
     });
     if (!multi) h += choose(labelCols[0], 'Your label', s);
-    const timer = tpl.cols.includes('minutes')
-      ? `<span class="timer">time on item: ~${Math.max(1, Math.ceil((s.sec||0)/60))} min</span>`
-      : '';
     h += `<div class="foot"><input id="note" placeholder="Optional note (commas are removed)" value="${escapeHtml(s.note||'')}">
-      ${timer}<button class="sec" id="prev">&larr; Prev</button><button id="next">Next &rarr;</button></div>`;
+      <button class="sec" id="prev">&larr; Prev</button><button id="next">Next &rarr;</button></div>`;
     $('card').innerHTML = h;
     $('card').querySelectorAll('.choose button').forEach(b => b.onclick = () => setLabel(b.dataset.col, b.dataset.v));
     $('card').querySelectorAll('.ver').forEach(d => d.onclick = e => { if (multi && e.target.tagName !== 'BUTTON') { activeCol = +d.dataset.vi; render(); } });
@@ -175,11 +168,10 @@ kbd { border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:3px; padd
     render();
   }
 
-  function go(i){ if (i < 0 || i >= items.length) return; stopTick(); cur = i; activeCol = firstEmpty(); store(key+':cur', String(cur)); render(); startTick(); window.scrollTo(0,0); }
+  function go(i){ if (i < 0 || i >= items.length) return; cur = i; activeCol = firstEmpty(); store(key+':cur', String(cur)); render(); window.scrollTo(0,0); }
   function firstEmpty(){ const s = state[items[cur].id]; const i = labelCols.findIndex(c => !s.labels[c]); return i < 0 ? 0 : i; }
 
   function buildCsv(){
-    stopTick(); startTick();
     const lines = [tpl.header];
     for (const r of tpl.rows) {
       const s = state[r.item_id];
@@ -187,7 +179,6 @@ kbd { border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:3px; padd
         if (c === 'item_id') return r.item_id;
         if (c === 'grader_id') return r.grader_id;
         if (labelCols.includes(c)) return s.labels[c] || '';
-        if (c === 'minutes') return String(Math.max(1, Math.ceil((s.sec||0)/60)));
         if (c === 'note') return (s.note||'').replace(/[,"\r\n]/g,' ').replace(/\s+/g,' ').trim();
         return '';
       });
@@ -221,17 +212,14 @@ kbd { border:1px solid #c5ccd3; border-bottom-width:2px; border-radius:3px; padd
       items = items.filter(x => order.has(x.id)).sort((a,b) => order.get(a.id)-order.get(b.id));
       key = 'grader:' + tpl.rows[0].item_id.split('-')[0] + ':' + tpl.rows[0].grader_id;
       let saved = {}; try { saved = JSON.parse(store(key) || '{}'); } catch(e) {}
-      state = {}; items.forEach(x => { state[x.id] = saved[x.id] || { labels:{}, sec:0, note:'' }; });
+      state = {}; items.forEach(x => { state[x.id] = { labels: (saved[x.id] && saved[x.id].labels) || {}, note: (saved[x.id] && saved[x.id].note) || '' }; });
       cur = Math.min(+(store(key+':cur')||0) || 0, items.length-1);
       $('hTitle').textContent = `${tpl.rows[0].item_id.split('-')[0]} · ${tpl.rows[0].grader_id}`;
       $('setup').style.display = 'none'; $('app').style.display = ''; $('hdr').style.display = '';
-      activeCol = firstEmpty(); render(); startTick();
+      activeCol = firstEmpty(); render();
     } catch(e) { $('err').textContent = 'Could not read the files: ' + e.message; }
   }
   $('fItems').onchange = tryStart; $('fTpl').onchange = tryStart;
-
-  document.addEventListener('visibilitychange', () => { if (!items.length) return; if (document.hidden) stopTick(); else startTick(); });
-  window.addEventListener('beforeunload', stopTick);
 
   document.addEventListener('keydown', e => {
     if (!items.length || e.target.tagName === 'INPUT') { if (e.key === 'Escape') e.target.blur(); return; }

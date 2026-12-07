@@ -4,6 +4,36 @@
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
+### CHECKPOINT, 7 Dec evening: C2 PASS, 38b reconciled, Q11 done, R4 requested (newest)
+
+- **Committed locally, not pushed (owner's instruction, 7 Dec):**
+  - `d4-spike` `spike/p-gen-1-r2`: `1e893dd` (Step 3 close evidence) and `3bb02aa` (R4 request names the evidence commit; manifest 536 files);
+  - `main`: this checkpoint, ruling T0-R40, prompt 43, the 5 Dec roadmap files and plan 08.
+  - Not committed on purpose:
+    - `d4-spike/build/spike/c2_lock/*.csv`: the reconciled answers equal the sealed C2 key, so they are git-ignored, zipped in `_handoff/` and hashed in `GATES.md`;
+    - `Submit/`;
+    - `deliverables/team/HOURS_LOG.md`, which the owner commits himself.
+- **38b Part C ruling written:** `docs/rulings/T0_R40_38B_PART_C_DISCLOSURES_AND_LABEL_RECORDS_2026-12-07.md`. It adds two count-only disclosures (the 13 one-version terms; `COMMENT_NOT_SHOWN` parity with the P1 functions unchanged) and records the hand-in path and the display page. The graders' statements in its §6 are still blank. Next: the owner types `PART C` to Codex together with this ruling.
+- **Codex cross-check prompt:** `docs/prompts/43_PROMPT_CODEX_CROSSCHECK_STEP3_CLOSE_AND_ROADMAP_2026-12-07.md`. Part A covers the Step 3 close; Part B covers the 5 Dec roadmap revision.
+- **Step 3.5 steps:** `PLAN_ROADMAP_OFFICIAL.md` §2.4.
+
+- **C2 (spike branch, `d4-spike`): DONE.**
+  - Lock at 07:29Z (`c2_lock/C2_LOCK_RECEIPT.json` `8015bc90…`). Dat and Pai reconciled the 34 differing rows together in `c2_lock/C2_RECONCILE.html` (all ANSWERED).
+  - `merge` → `reconcile` → `score`: **30/30 confirmed in all five strata, PASS** (rule ≥ 27/30); 0 wrong, 0 UNSURE, 0 UNRESOLVED. `build/spike/C2_REPORT.md` (D-42 note appended).
+  - D-42 (hand-in order not followed): both statements written (`DEVIATIONS.md`, `CONFIRMATIONS_PAI.md`).
+- **38b (this repo): reconciled.**
+  - Lock: `HUMAN\RECONCILE_38B\LOCK.json`, agreement 44/48 (κ 0.631, AC1 0.906).
+  - The 4 rows were decided in `HUMAN\RECONCILE_38B\RECONCILE_38B.html`. `b38_reconcile.py finalize`: 24/24 items complete, 44 agreed + 4 resolved, 0 unresolved (`RECONCILED_B38.csv` `106b210a…`, receipt `B38_RECONCILED`).
+  - **Next: Part C (prompt 42 §4 / 42R).** First Claude writes the short Part C ruling of the 17 Nov checkpoint: count-only disclosures in REPORT_38B, namely the cue count of 13 and the COMMENT_NOT_SHOWN parity count computed after the lock with the P1 functions unchanged. T0-R39 does not cover it. Then the owner types `PART C` to Codex.
+- **Q11 (spike): done.**
+  - Two isolated replays matched 1,183 hashes; `verify` PASS.
+  - Full suite 320 passed, 0 skipped. LibreOffice 7.4.7.2 is reached from `d4-build` through a git-ignored junction `d4-spike\build\tooling\lo747`. Spike suite rerun 7 Dec.
+  - Pilot rechecked by Claude: rescoring is byte-identical; forecast and spend recompute exactly.
+  - `SPIKE_P_GEN_1_REPORT.md` (run 2) written; `MANIFEST_SPIKE.sha256` generated last.
+- **R4 requested** in `GATES.md` (7 Dec). Not passed. The review should be done by a fresh Claude session plus the Codex cross-check, after the owner commits.
+- **Owner:** commit and push both checkouts when ready; send the Part D zip to Pai and keep an off-machine copy; save the supervisor's 22 Nov message.
+- `Submit/` in this checkout holds the four original label files. Keep them; do not edit them.
+
 ### CHECKPOINT, 25 Nov: Part D DONE (R1 PASSED, held-out run 2 executed once); R2 PASSED; records written (newest; read first)
 
 **The live tracker is `build/spike/STEP3_CHECKLIST.md` on `spike/p-gen-1-r2`.** Start there. Its "Start here" section is written for executors without memory. Spike branch head: `41740d9`.
@@ -29,6 +59,15 @@
   - Executor prompt for the paid run: `trial/Q5_PILOT_RUN_PROMPT.md`.
 - **Q7 records** (`41740d9`): D-32 to D-36 and D-40, `CONFIRMATIONS_PAI.md`, `ACCESS_LOG.csv` brought to 25 Nov. `src/d4` is identical to `199f7e6`.
 - **Q8/Q10 on `main`** (`40e2b74`): the cross-check scripts, JSON and manifest are committed. Inputs and worker folders stay untracked.
+- **38b grader: hidden timer removed (owner decision, 25 Nov).**
+  - `GRADER.html` no longer counts time at all. Before, it kept a per-item seconds counter in browser storage that was neither shown nor exported for B38.
+  - Grader sha `42549eb5…` → `b048e86e…`. It is copied to `HUMAN\OUT\B38\`; the old/new GRADER and zip hashes are in the receipt `38B_GRADER_TIMER_REMOVED` (`T0_STATE\RECEIPTS.csv`).
+  - The zips were rebuilt; only GRADER.html changed, and the other 4 files are byte-identical:
+    - `SV1_38B.zip` `6cd1066a…` → `52790285…`;
+    - `PAI_38B.zip` `62afb59c…` → `d6868bab…`.
+  - The old zips (never sent) are in `_handoff\SUPERSEDED_HIDDEN_TIMER_2026-11-25\`.
+  - The GRADER test was rerun: `EVAL\addendum\38B\GRADER_B38_TEST_R3.log`, all PASS.
+  - The C2 grader never had a timer.
 
 **Next:**
 1. Dat sends Pai the two zips (Part D and C2 packet) and backs up the Part D zip.
