@@ -1,6 +1,6 @@
 # P-GEN-1 spike, run 2: final report
 
-Date: 7 Dec 2026. Branch `spike/p-gen-1-r2`. This report replaces the run-1 report, which stays on tag `spike-p-gen-1-run1` (`1576a8c`). It collects results already recorded in the files it links; it adds no new analysis. Status: **gate R4 PASSED, 7 Dec 2026** (fresh-session review of `12a3429`; `GATES.md`, "R4 reply, 7 Dec 2026"). Step 3 is closed once both repositories are pushed.
+Date: 7 Dec 2026. Branch `spike/p-gen-1-r2`. This report replaces the run-1 report, which stays on tag `spike-p-gen-1-run1` (`1576a8c`). It collects results already recorded in the files it links; it adds no new analysis. Status: **gate R4 PASSED, 7 Dec 2026** (fresh-session review of `12a3429`; `GATES.md`, "R4 reply, 7 Dec 2026"). Both repositories were pushed on 7 Dec; Step 3 is closed.
 
 ## Outcome
 
@@ -69,7 +69,6 @@ The full register is [DEVIATIONS.md](DEVIATIONS.md). D-01 to D-31 belong to run 
 | D-42 | C2 hand-in order not followed |
 
 Open after R4 (the conditions in `GATES.md`, "R4 reply, 7 Dec 2026"):
-- **Dat:** push both repositories; Step 3 is then closed.
 - **Dat, before R5:**
   - make off-machine copies of the three `_handoff` zips and send the Part D zip to Pai;
   - save the supervisor's 22 Nov message;

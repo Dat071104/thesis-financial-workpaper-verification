@@ -32,7 +32,7 @@ Updated 7 Dec 2026. Branch `spike/p-gen-1-r2`. This file is the single tracker: 
 | 1 | Part D held-out run 2 (Q1) | **DONE 25 Nov** | R1 PASSED |
 | 2 | Paid pilot (Q5) | Pilot complete (200/200, $0.0942 in `trial/PILOT_RESULT.md`); Claude double-check done 7 Dec | R2 PASSED |
 | 3 | C2 double labelling | **DONE 7 Dec**: 30/30 in all five strata, PASS (D-42 recorded) | — |
-| 4 | Records and Step 3 close (Q7, Q8/Q10, Q11) | Q8/Q10 and Q11 done. Q7 done except two Dat items (key re-read, supervisor's message), due before R5. Push open (Dat) | R4 PASSED 7 Dec |
+| 4 | Records and Step 3 close (Q7, Q8/Q10, Q11) | Q8/Q10 and Q11 done. Q7 done except two Dat items (key re-read, supervisor's message), due before R5. Pushed 7 Dec: **Step 3 closed** | R4 PASSED 7 Dec |
 | 5 | Step 3 report | Technical report `SPIKE_P_GEN_1_REPORT.md` passed R4 (7 Dec). Prose by Dat and Pai still open, due before R5 | R4 PASSED 7 Dec |
 
 Target dates (proposed, not yet agreed): pilot done by 30 Nov, R4 about 6 Dec, PREREG-G before 10 Dec.
@@ -100,7 +100,7 @@ Q11/W6:
 Close:
 - [x] Request R4 in `GATES.md` (requested 7 Dec) → R4 passed 7 Dec: fresh Claude session review of `12a3429`, after the Codex cross-check (prompt 43). Evidence: `GATES.md`, "R4 reply, 7 Dec 2026", which also lists the conditions after the pass
 - [x] R4 condition 5: report status line updated (7 Dec, Claude)
-- [ ] **Dat:** push both repositories (normal push, no force) → **Step 3 closed**. Ready on 7 Dec (fast-forward; publish list checked, `GATES.md` "After R4"). From the main repository: `git push origin main spike/p-gen-1-r2`. Then add the pushed heads to `GATES.md`
+- [x] Push both repositories (normal push, fast-forward), 7 Dec: `spike/p-gen-1-r2` at `b325a23`, `main` at `0f0ce37` → **Step 3 closed** (`GATES.md`, "After R4")
 
 ## 5. Step 3 report — preparation
 

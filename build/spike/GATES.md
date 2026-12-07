@@ -7,7 +7,7 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
 | R1 | Part D freeze + held-out run 2 | PASSED, 25 Nov (script `00c3825`, rehearsal byte-identical) |
 | R2 | Paid pilot | PASSED, 25 Nov (Q5 `96490ae`). Paid calls still need Dat's GO line and `--paid-go` |
 | R3 | Release of the C2 packet | PASSED, 24 Nov (zip `d00255f2…`) |
-| R4 | Close of Step 3 | PASSED, 7 Dec (fresh-session review of `12a3429`, after Codex prompt 43). Step 3 is closed once both repositories are pushed; conditions are listed in "R4 reply, 7 Dec 2026" |
+| R4 | Close of Step 3 | PASSED, 7 Dec (fresh-session review of `12a3429`, after Codex prompt 43). Both repositories pushed 7 Dec (`b325a23`, `0f0ce37`): **Step 3 closed**. Conditions still open are listed in "R4 reply, 7 Dec 2026" |
 
 ## R2 request — Pai's Q3 and Q4 work
 
@@ -624,4 +624,4 @@ Conditions after the pass (owner in brackets):
 
 - **Condition 5: done** (Claude, on Dat's instruction). The status line and the "Open after" list of `SPIKE_P_GEN_1_REPORT.md` were updated, and the manifest was regenerated, in the commit "After R4: report status line" that follows `28ba912`. It is a text change only.
 - **Push check before pushing** (Claude, read-only). After `git fetch`, both branches are fast-forward: `main` is 5 ahead and 0 behind, and `spike/p-gen-1-r2` is ahead and 0 behind. Of the 83 paths to publish, none is a `.env`, `private/`, `_sealed`, `c2_lock/*.csv` or key path, and none is larger than 5 MB. The C2 logs of the Codex cross-check hold only aggregate figures.
-- **Condition 1 (push): open** (Dat). Add one line here with the pushed heads.
+- **Condition 1 (push): done, 7 Dec 2026** (Claude, on Dat's instruction; normal push, fast-forward). Pushed heads: `spike/p-gen-1-r2` at `b325a23`, `main` at `0f0ce37`. **Step 3 is closed.**
