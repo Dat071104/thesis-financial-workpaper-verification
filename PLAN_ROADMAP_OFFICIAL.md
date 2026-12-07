@@ -71,7 +71,7 @@
 |---|---|---|---|
 | A1 | Push cả 2 repo | Claude (Đạt nhờ) | ✅ 07/12: `b325a23`, `0f0ce37` |
 | A2 | Chép 3 zip trong `d4-spike\_handoff\` ra ngoài máy: Part D, pilot raw, C2 lock. Gửi Pai zip Part D | Claude / Đạt | Chép: ✅ 07/12 lên Drive riêng tư. **Còn: Đạt gửi Pai zip Part D**, và tải về một lần để kiểm sha256 |
-| A3 | Đọc lại key usage OpenRouter (`/api/v1/key`, $0) để đóng dòng "NOT VERIFIED" trong `PILOT_RESULT.md` | Đạt | 08 §7.1c. Claude không được đọc key, nên việc này Đạt phải tự làm (hoặc xem trang Activity của OpenRouter) |
+| A3 | Đọc lại key usage OpenRouter (`/api/v1/key`, $0) để đóng dòng "NOT VERIFIED" trong `PILOT_RESULT.md` | Đạt | ✅ 07/12: trang Activity cho thấy key `d4 spike` tiêu $0,094, khớp ledger ($0,09422). Chênh lệch ngày 25/11 là do bộ đếm cập nhật chậm |
 | A4 | Ghi giao thức đo thời gian sinh binder (v4.1 A6, D-09). Đo trong lúc sinh TEST | Claude soạn, Đạt/Pai duyệt | 08 §7.1d. Bản nháp: PREREG-G §11 |
 | A5 | Lưu xác nhận ngày 22/11 của giảng viên | Đạt | ✅ 07/12: giảng viên xác nhận **miệng** (một thành viên nhóm lên hỏi trực tiếp), không có tin nhắn hay ảnh. Đã ghi thành ghi chú cuộc trao đổi ở `DECISIONS_IN_FORCE.md` E-3 bước 6 (bước này cho phép) |
 | A6 | Review R4 trong một **phiên Claude mới**, rồi Codex chạy **prompt 43**, rồi viết dòng `GATE R4 PASSED` | Claude (phiên mới), Codex | ✅ PASSED 07/12 |
