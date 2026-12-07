@@ -639,3 +639,5 @@ Conditions after the pass (owner in brackets):
   - Drive reports the uploaded sizes equal to the local ones (56,420 and 17,172 bytes, and the two parts). Drive returns no content hash, so the sha256 was not re-read from Drive. Dat re-checks it once after downloading.
   - **Open (Dat):** send Pai the Part D zip.
 - **Condition 3 (supervisor's 22 Nov message): open (Dat).** The connected Gmail has no such message between 15 and 30 Nov. It was probably sent through another channel.
+- **Condition 3: done, 7 Dec 2026** (Dat). The supervisor answered orally: a team member asked in person, and the supervisor confirmed that the students decide. No written message or screenshot exists. The record is a dated note of the conversation in `DECISIONS_IN_FORCE.md` E-3 step 6, which that step allows. `STEP3_CHECKLIST.md` §4 is ticked.
+- **Condition 2, Part D to Pai (Dat):** Dat uploads the Part D zip to Drive and shares it with Pai. Pai checks the sha256 after download (`PART_D_HELDOUT_R2_ZIP.sha256`).

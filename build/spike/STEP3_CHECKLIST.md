@@ -86,7 +86,7 @@ Q7 records:
 - [x] Pilot raw data zipped: `_handoff/PILOT_Q5B_RAW_2026-12-07.zip` `2317c402…` (08 plan §7.1b); C2 lock tables zipped: `_handoff/C2_LOCK_LOCAL_2026-12-07.zip` `d7fc8853…`. **Dat:** keep both, and the Part D zip, off this machine.
 - [x] Binder-level forecast and power simulation committed (`trial/pilot_binder_forecast.py`, `PILOT_BINDER_FORECAST.txt`, `trial/study2_power_sim.py`, `STUDY2_POWER_SIM.txt`; 08 plan §7.1e).
 - [ ] **Dat:** re-read the key usage (`/api/v1/key`, $0) to close the "NOT VERIFIED" line in `trial/PILOT_RESULT.md` (08 plan §7.1c).
-- [ ] **Dat:** save the supervisor's "students decide" message of 22 Nov (screenshot or copy, with date) next to the Step 1 supervisor records (E-3 step 6)
+- [x] **Dat:** save the supervisor's "students decide" message of 22 Nov (screenshot or copy, with date) next to the Step 1 supervisor records (E-3 step 6). *7 Dec: the answer was oral (asked in person by a team member); no message or screenshot exists. Recorded as a note of the conversation in `DECISIONS_IN_FORCE.md` E-3 step 6.*
 
 Q8/Q10 (no merge into `main`):
 - [x] Cross-check committed on `main` (`40e2b74`): scripts, JSON and manifest only

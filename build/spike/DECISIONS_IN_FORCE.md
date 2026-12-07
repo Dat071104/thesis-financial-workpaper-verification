@@ -336,4 +336,5 @@ Each erratum is dated, says who decided it, and points to the items it changes. 
      - under CR-06 that subset contains AGGREGATE targets only, where both rules select the same cells;
      - it is reported as an AGGREGATE-only robustness view, never as a COPY result.
   6. Dat keeps a dated record of the supervisor's answer (the message, or a note of the conversation) with the Step 1 supervisor records.
+     - *Record, 7 Dec 2026 (Dat):* the supervisor's answer was given orally. A team member asked the supervisor in person, and the supervisor confirmed that the students decide the cell-selection rule. There is no written message and no screenshot. This note is the record that step 6 allows ("a note of the conversation").
 - *Changes:* §3 rows A2 and Q3 (pointer added); `C2_PLAN.md` amendments A-1 and A-2; `DEVIATIONS.md` D-39.
