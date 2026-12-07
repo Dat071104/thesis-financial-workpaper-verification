@@ -1,0 +1,6 @@
+COMMAND Browser open arXiv public abstract pages 2604.01029, 2602.04288, 2602.02416, 2602.02416v1 and 2602.02416v2
+EXIT n/a (all five pages returned; browser tool has no process exit code)
+V 2604.01029 v2: Jingjie Ning, Xueqi Li, Chengyu Yu. Four matched conditions; most MCQ gains reflect re-solving, null drafts can scaffold code, weak draft content can harm code, and strong drafts helped weaker reviewers. COLM 2026 is in page metadata. Exact point estimates and dataset names are absent from the abstract.
+V 2602.04288 v2: Yun Cheng, Xingyu Zhu, Haoyu Zhao, Sanjeev Arora. Failed attempts induce structurally related errors; 10–20% drops across the evaluation; feedback/self-verification does not remove the effect. Abstract alone does not establish the precise open-weight-math subset, explicit-label protocol or symbolic-gold detail.
+V 2602.02416 v3: Ankur Samanta et al. Structured reasoning improves error localization; Thought-ICS reports 15–31% improvement with oracle verification and autonomous results at least comparable with contemporary baselines. The claimed net balance of breaks and fixes is absent from all three versions' abstracts.
+

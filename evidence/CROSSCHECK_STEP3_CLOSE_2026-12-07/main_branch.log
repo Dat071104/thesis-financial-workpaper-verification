@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
+COMMAND git --no-pager branch --show-current
+EXIT 0
+main

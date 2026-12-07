@@ -1,0 +1,3 @@
+COMMAND Python Path.read_text D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\PLAN_ROADMAP_OFFICIAL.md, lines 1–end
+EXIT 0
+Read 211 lines starting at line 1.

@@ -1,0 +1,6 @@
+CWD D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
+COMMAND git --no-pager log --oneline -3
+EXIT 0
+8e646f0 Step 3 close checkpoint (7 Dec): 38b Part C ruling T0-R40, Codex cross-check prompt 43, 5 Dec roadmap revision, Step 3.5 steps
+075c599 Handoff checkpoint 25 Nov: Part D done (R1 PASSED, held-out run 2), R2 PASSED, Q7 records; tracker STEP3_CHECKLIST.md (spike/p-gen-1-r2 @ 41740d9)
+40e2b74 Q8/Q10: commit the 16 Nov Codex cross-check (scripts, JSON, manifest only)

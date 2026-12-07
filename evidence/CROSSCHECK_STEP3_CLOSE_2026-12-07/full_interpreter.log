@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\_venvs\d4spike_w6\Scripts\python.exe -VV
+EXIT 0
+Python 3.12.13 (main, Jun  2 2026, 22:47:20) [MSC v.1944 64 bit (AMD64)]

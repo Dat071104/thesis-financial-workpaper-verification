@@ -1,0 +1,9 @@
+CWD D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
+COMMAND C:\Python314\python.exe C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\reconcile38_script.py
+EXIT 0
+items {'COMPLETE': 24, 'PARTIAL': 0}
+components {'AGREED': 44, 'BOTH_UNSURE': 0, 'RESOLVED': 4, 'NOT_RESOLVED': 0}
+changed_by {'SV1': 2, 'SV2': 2, 'BOTH': 0}
+Reconciled table hash matches record: True
+docs/rulings/T0_R40_38B_PART_C_DISCLOSURES_AND_LABEL_RECORDS_2026-12-07.md True
+THESIS_ROADMAP_2026-12-05.html True

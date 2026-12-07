@@ -1,0 +1,51 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND C:\Python314\python.exe C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\pilot_aggregates_script.py
+EXIT 0
+Score JSON bytes equal True aa689d1b233c77a1e8ac7843e8e973d148360bb57dcee7ee246d81d04dc9d92e aa689d1b233c77a1e8ac7843e8e973d148360bb57dcee7ee246d81d04dc9d92e
+Score markdown bytes equal True
+Capacity {('manufacturing', 'AGGREGATE'): 57, ('manufacturing', 'ARITHMETIC'): 60, ('manufacturing', 'COPY'): 47, ('staffing_services', 'AGGREGATE'): 60, ('staffing_services', 'COPY'): 60}
+preparer_a manufacturing AGGREGATE [0, 20, 0, 0, 0] 0/20 0.0%–16.1% 57/10 0.00
+preparer_a manufacturing ARITHMETIC [0, 20, 0, 0, 0] 0/20 0.0%–16.1% 60/10 0.00
+preparer_a manufacturing COPY [0, 20, 0, 0, 0] 0/20 0.0%–16.1% 47/10 0.00
+preparer_a staffing_services AGGREGATE [0, 16, 0, 0, 4] 4/20 8.1%–41.6% 60/10 36.00
+preparer_a staffing_services COPY [0, 20, 0, 0, 0] 0/20 0.0%–16.1% 60/10 0.00
+preparer_a sum 36.0
+preparer_b manufacturing AGGREGATE [0, 11, 0, 2, 7] 7/20 18.1%–56.7% 57/10 59.85
+preparer_b manufacturing ARITHMETIC [0, 2, 1, 11, 6] 6/20 14.5%–51.9% 60/10 54.00
+preparer_b manufacturing COPY [14, 6, 0, 0, 0] 0/20 0.0%–16.1% 47/10 0.00
+preparer_b staffing_services AGGREGATE [0, 4, 0, 12, 4] 4/20 8.1%–41.6% 60/10 36.00
+preparer_b staffing_services COPY [8, 12, 0, 0, 0] 0/20 0.0%–16.1% 60/10 0.00
+preparer_b sum 149.850
+Model aggregates {'preparer_a': {'ABSTAIN': 0, 'CORRECT_VALUE_AND_CITATION': 96, 'CORRECT_VALUE_WRONG_CITATION': 0, 'INVALID_OUTPUT': 0, 'WRONG_VALUE': 4}, 'preparer_b': {'ABSTAIN': 22, 'CORRECT_VALUE_AND_CITATION': 35, 'CORRECT_VALUE_WRONG_CITATION': 1, 'INVALID_OUTPUT': 25, 'WRONG_VALUE': 17}}
+Mean 92.925
+Ledger Counter({'reserve': 200, 'result': 200}) result costs 0.09422022 sha256 66621e530ff6981376ebf76fbc8ac521af67e29aeb5d30b334c7e9bd51135c0a
+PILOT_Q5B_RAW_2026-12-07.zip 2317c402a7478e3899405f8c60222abb1bba9f08f273c7b116677e4e00c36183 matches GATES True
+21 members, names only
+spike_out/part_e/ledger.jsonl
+spike_out/part_e/pilot_q5/responses.jsonl
+spike_out/part_e/pilot_q5/RUN_SUMMARY.json
+spike_out/part_e/pilot_q5/STARTED.json
+spike_out/part_e/pilot_q5b/responses.jsonl
+spike_out/part_e/pilot_q5b/RUN_SUMMARY.json
+spike_out/part_e/pilot_q5b/STARTED.json
+spike_out/part_e/public_packs.jsonl
+spike_out/part_e/Q5_KEY_BEFORE.json
+spike_out/part_e/Q5B_FINAL_KEY_AFTER.json
+spike_out/part_e/Q5B_FINAL_KEY_AFTER_REFRESH.json
+spike_out/part_e/Q5B_FINAL_KEY_BEFORE.json
+spike_out/part_e/Q5B_FINAL_KEY_VERIFICATION.json
+spike_out/part_e/Q5B_FINAL_MODEL_CHECK.txt
+spike_out/part_e/Q5B_FINAL_PROXY_TRACE.txt
+spike_out/part_e/Q5B_FINAL_PYTEST.txt
+spike_out/part_e/Q5B_KEY_BEFORE.json
+spike_out/part_e/Q5B_MODEL_CHECK.txt
+spike_out/part_e/Q5B_PROXY_TRACE.txt
+spike_out/part_e/SMOKE_Q5B.json
+spike_out/part_e/SMOKE_Q5B.md
+C2_LOCK_LOCAL_2026-12-07.zip d7fc8853bcdd6dfb4c7a772c11dd1ab3d37a43d445b13bb010ff351466235778 matches GATES True
+5 members, names only
+build/spike/c2_lock/C2_DISAGREEMENTS.csv
+build/spike/c2_lock/C2_RECONCILE_34.csv
+build/spike/c2_lock/C2_RECONCILE_34_FILLED.csv
+build/spike/c2_lock/C2_RECONCILE_INPUT.csv
+build/spike/c2_lock/C2_RECONCILED.csv

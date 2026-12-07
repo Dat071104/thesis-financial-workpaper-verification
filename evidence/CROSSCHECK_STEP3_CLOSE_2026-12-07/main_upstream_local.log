@@ -1,0 +1,17 @@
+CWD D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
+COMMAND git status --short --branch
+EXIT 0
+## main...origin/main [ahead 1]
+ M deliverables/team/HOURS_LOG.md
+?? deliverables/team/GRADING_GUIDE_FOR_PAI_2026-11-08.pdf
+?? deliverables/team/THESIS_ROADMAP_2026-11-08.pdf
+?? deliverables/team/THESIS_ROADMAP_2026-11-13.pdf
+?? evidence/CROSSCHECK_STEP3_CLOSE_2026-12-07/
+?? evidence/REDTEAM_2026-11-01/D4_ADVANCED_PLAN_v4.1_CONSOLIDATED.pdf
+?? evidence/REDTEAM_2026-11-01/D4_MASTER_PLAN_v4.2.pdf
+?? evidence/REDTEAM_2026-11-01/D4_PLAN_BRIEF_v4.1.pdf
+?? evidence/SPIKE_CROSSCHECK_2026-11-16/REVIEW_VI.md
+?? evidence/SPIKE_CROSSCHECK_2026-11-16/inputs/
+?? evidence/SPIKE_CROSSCHECK_2026-11-16/workers/
+?? main.tex
+?? tdtu_logo.png

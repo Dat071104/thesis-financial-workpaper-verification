@@ -1,0 +1,13 @@
+COMMAND Python static inspection of reconciliation HTML and CLI declarations
+EXIT 0
+51: .field input, .field select, .field textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+52: .field textarea { min-height:58px; resize:vertical; }
+67: <p>For Dat (SV1) and Pai (SV2) together, after the lock. This page only shows the two locked answers next to the item and records what you decide. It reads no key and sends nothing anywhere. Entries are kept in this browser as you work; download the CSV when you finish.</p>
+80: <script>
+88: function readFile(f){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsText(f,'utf-8'); }); }
+113: const save = () => { try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){} };
+162: h+=`<div class="field"><label for="why">Reason${isFmt(r)?'':' (name the record and field that decide it)'}</label><textarea id="why">${esc(s.reason)}</textarea></div>`;
+181: function go(i){ if(i<0||i>=rows.length) return; cur=i; try{localStorage.setItem(STORE+':cur',String(i));}catch(e){} render(); window.scrollTo(0,0); }
+189: a.href=URL.createObjectURL(blob); a.download='C2_RECONCILE_34_FILLED.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+199: let saved={}; try{ saved=JSON.parse(localStorage.getItem(STORE)||'{}'); }catch(e){}
+201: cur=Math.min(+(localStorage.getItem(STORE+':cur')||0), rows.length-1);

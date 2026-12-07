@@ -1,0 +1,6 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git --no-pager log --oneline -3
+EXIT 0
+3bb02aa R4 request: record evidence commit 1e893dd; manifest regenerated
+1e893dd Step 3 close (run 2): C2 PASS, Q11/W6 evidence, final report, R4 request
+d96316b Q5: pin preparer A to together (account setting blocks DeepSeek's endpoint; same model and price, max_price guard); model check passes for both (D-41, R2 amendment, GO)

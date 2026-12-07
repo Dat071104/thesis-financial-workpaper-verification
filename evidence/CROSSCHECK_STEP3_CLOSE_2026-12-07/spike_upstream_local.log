@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git status --short --branch
+EXIT 0
+## spike/p-gen-1-r2...origin/spike/p-gen-1-r2 [ahead 2]

@@ -1,0 +1,80 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND C:\Python314\python.exe C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\audit_receipts_script.py
+EXIT 0
+SV1 receipt time 2026-12-07T07:29:34.361911+00:00 GATES time 2026-12-07T07:29:34Z same whole second True
+SV1 Submit mtime 2026-12-06T11:25:10.352831+00:00 receipt mtime 2026-12-06T11:25:10+00:00
+SV2 receipt time 2026-12-07T07:29:37.271619+00:00 GATES time 2026-12-07T07:29:37Z same whole second True
+SV2 Submit mtime 2026-12-06T11:25:56.192194+00:00 receipt mtime 2026-12-06T11:25:56+00:00
+Both Submit mtimes present on GATES dated file-time line: True
+DEVIATIONS.md D-42 line 158
+CONFIRMATIONS_PAI.md D-42 line 10
+C2_REPORT.md D-42 line 48
+git log -1 --format=%h %aI %cI -- evidence/REDTEAM_2026-11-01/plans/08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md : 8e646f0 2026-12-07T16:26:07+07:00 2026-12-07T16:26:07+07:00
+git log -1 --format=%h %aI %cI -- build/spike/c2_lock/C2_LOCK_RECEIPT.json : 1e893dd 2026-12-07T16:23:38+07:00 2026-12-07T16:23:38+07:00
+git log -1 --format=%h %aI %cI -- build/spike/trial/PILOT_RESULT.md : 1e893dd 2026-12-07T16:23:38+07:00 2026-12-07T16:23:38+07:00
+git log -1 --format=%h %aI %cI -- build/spike/CHECKER_FREEZE_R2.json : 9b83d06 2026-11-25T10:00:50+07:00 2026-11-25T10:00:50+07:00
+38b aggregate fields {}
+38b top-level field names only ['finalized_at', 'log_sha256', 'packets', 'ruling']
+Existing W6 replay 1 manifest entries 1183 sha256 6e1e387cf95a904c16636a2c2499abba50d76fa38954762503655d54cabda561
+Existing W6 replay 2 manifest entries 1183 sha256 6e1e387cf95a904c16636a2c2499abba50d76fa38954762503655d54cabda561
+SPIKE_P_GEN_1_REPORT.md linked paths
+20 PART_A_RESULT.md=True src/d4s2/gen_keep.py=True
+21 PART_A_RESULT.md=True tests/spike/test_gen_keep.py=True
+22 WORLD_MANIFEST_DEV.csv=True CROSS_MACHINE_HASH_COMPARISON.txt=True
+23 COVERAGE.md=True LINEAGE_INVENTORY_DEV.csv=True
+24 COVERAGE.md=True
+25 PACK_FUNNEL_DEV.md=True CAPACITY_CR06.md=True
+26 SOLVER_BRIEF.md=True SOLVER_PROVENANCE.md=True src/d4s2/packs.py=True tests/spike/test_packs.py=True
+27 SOLVABILITY_RULES.md=True SOLVABILITY.md=True
+28 C2_PLAN.md=True C2_BUILD_REPORT.md=True C2_REPORT.md=True
+29 PACK_STATS.md=True
+30 PART_D_LOCK.md=True
+31 part_d_dev_r2/DEV_REPORT.md=True PART_D_R2_REHEARSAL_RECEIPT.json=True CHECKER_FREEZE_R2.json=True
+32 PART_D_HELDOUT_R2_ZIP.sha256=True
+33 CHECKER_PART_D_REPORT_R2.md=True
+34 CAPACITY_CR06.md=True
+35 CAPACITY_CR06.md=True
+36 trial/README.md=True PILOT_ESTIMATE.md=True
+37 trial/PILOT_RESULT.md=True
+38 W6_REPRO_COMPARISON.json=True W6_REPLAY_LOG_2026-12-07.txt=True src/d4s2/rebuild_spike.py=True
+39 PYTEST_FULL_2026-12-07.txt=True ENV_W6_FULLSUITE_2026-12-07.txt=True PYTEST_SPIKE_2026-12-07.txt=True
+40 W6_STATIC_VERIFY.json=True
+41 MANIFEST_SPIKE.sha256=True
+42 
+STEP3_CHECKLIST.md linked paths
+42 src/d4s2/case_heldout_r2.py=True tests/spike/test_case_heldout_r2.py=True
+43 PART_D_R2_REHEARSAL_RECEIPT.json=True
+44 CHECKER_FREEZE_R2.json=True
+45 
+46 _handoff/PART_D_HELDOUT_R2_2026-11-25.zip=True PART_D_HELDOUT_R2_ZIP.sha256=True
+47 CHECKER_PART_D_REPORT_R2.md=True
+53 build/spike/trial/TRIAL_CONFIG.template.json=True
+54 PILOT_ESTIMATE.md=True
+55 test_part_e.py=False
+56 GATES.md=True
+57 GATES.md=True
+58 
+62 trial/Q5_PILOT_RUN_PROMPT.md=True
+63 
+64 PILOT_RESULT.md=False
+68 
+69 
+70 
+71 c2_lock/C2_LOCK_RECEIPT.json=True GATES.md=True
+72 DEVIATIONS.md=True CONFIRMATIONS_PAI.md=True
+73 c2_lock/C2_RECONCILE.html=True C2_RECONCILE_34_FILLED.csv=False C2_RECONCILE_INPUT.csv=False
+74 RECONCILE_38B.html=True WORKSHEET_B38.csv=True RECONCILE_RESULT.json=True
+75 C2_REPORT.md=True GATES.md=True
+80 DEVIATIONS.md=True
+81 
+82 CONFIRMATIONS_PAI.md=True
+83 
+84 ACCESS_LOG.csv=True
+85 MANIFEST_SPIKE.sha256=True rebuild_spike.py=False c2_lock/*.csv=False GATES.md=True
+86 _handoff/PILOT_Q5B_RAW_2026-12-07.zip=True _handoff/C2_LOCK_LOCAL_2026-12-07.zip=True
+87 trial/pilot_binder_forecast.py=True PILOT_BINDER_FORECAST.txt=False trial/study2_power_sim.py=True STUDY2_POWER_SIM.txt=False
+92 
+95 W6_REPRO_COMPARISON.json=True W6_REPLAY_LOG_2026-12-07.txt=True W6_STATIC_VERIFY.json=True
+96 PYTEST_FULL_2026-12-07.txt=True ENV_W6_FULLSUITE_2026-12-07.txt=True build/TOOLING_PROVENANCE.json=True ACCESS_LOG.csv=True PYTEST_SPIKE_2026-12-07.txt=True PYTEST_Q5.txt=True
+97 
+98 SPIKE_P_GEN_1_REPORT.md=True

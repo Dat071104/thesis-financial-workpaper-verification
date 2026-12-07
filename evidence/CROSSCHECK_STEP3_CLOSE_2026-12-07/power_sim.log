@@ -1,0 +1,17 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\_venvs\d4spike_w6\Scripts\python.exe build/spike/trial/study2_power_sim.py
+EXIT 0
+Binder-level eligibility from pilot (both preparers):
+  manufacturing: 9/10  Wilson95 0.596-0.982
+  staffing: 4/10  Wilson95 0.168-0.687
+  candidates 30/industry: point 39, low 23, high 50
+  candidates 60/industry: point 78, low 46, high 100
+  candidates 90/industry: point 117, low 69, high 150
+
+Power for H (two reviewers, binder-level paired, 95% CI excludes 0); hidden acc 0.70:
+  n_binders  H=0.05  H=0.08  H=0.10  H=0.15  H=0.20
+         40    0.33    0.60    0.75    0.94    0.99
+         60    0.50    0.80    0.91    0.99    1.00
+         78    0.61    0.88    0.97    1.00    1.00
+         90    0.69    0.94    0.98    1.00    1.00
+        117    0.82    0.98    1.00    1.00    1.00

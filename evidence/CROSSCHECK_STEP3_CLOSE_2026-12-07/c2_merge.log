@@ -1,0 +1,5 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\d4-spike\_upstream\fab\.venv\Scripts\python.exe C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\c2_positive\build\spike\c2_lock\c2_reconcile_helper.py merge C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\c2_positive\build\spike\c2_lock\C2_RECONCILE_34_FILLED.csv
+EXIT 0
+reading decisions from C2_RECONCILE_34_FILLED.csv
+WROTE C2_RECONCILE_INPUT.csv. Next: c2_audit reconcile (see the top of this file).

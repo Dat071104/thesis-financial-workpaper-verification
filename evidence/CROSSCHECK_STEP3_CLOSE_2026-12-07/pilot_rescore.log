@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\d4-spike\_upstream\fab\.venv\Scripts\python.exe -m d4s2.part_e_scorer --responses spike_out/part_e/pilot_q5b/responses.jsonl --out-prefix C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\PILOT_SCORE
+EXIT 0
+Part E scorer: live 200 calls

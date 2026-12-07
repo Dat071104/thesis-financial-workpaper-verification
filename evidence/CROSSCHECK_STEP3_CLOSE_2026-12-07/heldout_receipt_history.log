@@ -1,0 +1,3 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git diff 45c5176 HEAD --name-only -- build/spike/part_d_heldout_r2
+EXIT 0

@@ -1,0 +1,4 @@
+COMMAND Python byte and LF-normalized comparisons with STUDY2_POWER_SIM.txt
+EXIT 0
+Byte-identical: True
+LF-normalized equality: True

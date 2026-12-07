@@ -1,0 +1,8 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\d4-spike\_upstream\fab\.venv\Scripts\python.exe -m d4s2.c2_audit reconcile --worksheet C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\c2_positive\build\spike\c2_lock\C2_RECONCILE_INPUT.csv --receipt D:\GRADUATION_THESIS\d4-spike\build\spike\c2_lock\C2_LOCK_RECEIPT.json --output C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\c2_positive\build\spike\c2_lock\C2_RECONCILED.csv
+EXIT 0
+binders_attempted=0
+binders_succeeded=0
+binders_failed=0
+reconciled_sha256=f631d52fe0507e7412cbbe39f1deea2e5d6019d35ad9aa0f267bc3f086f33842
+item_count=150

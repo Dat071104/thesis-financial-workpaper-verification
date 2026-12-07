@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git log --all --name-only --pretty=format: -- build/spike/solver_answers
+EXIT 0
+3 historical paths. Contents unopened.

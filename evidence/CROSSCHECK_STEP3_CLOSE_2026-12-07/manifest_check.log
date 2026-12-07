@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\d4-spike\_upstream\fab\.venv\Scripts\python.exe -m d4s2.rebuild_spike manifest-check
+EXIT 0
+repository source manifest verified: 536 files

@@ -1,0 +1,9 @@
+COMMAND Python c2_lock_checks: allowlisted hash, timestamp, count and byte checks
+EXIT 0
+SV1 aaefd34dffc112a362610dab26d0747ed4baf356575505647e35250ad31af831 Submit/receipt/GATES labels equal: True; sizes match: True; Submit mtime 2026-12-06T11:25:10+00:00 equals receipt: True; mtime in GATES: True; hand-in 2026-12-07T07:29:34Z matches receipt: False; hand-in receipt hash matches GATES: True
+SV2 77fca9991252f7bc981956aafe1ccd50c170e47e29227bacbe1741f6829baab0 Submit/receipt/GATES labels equal: True; sizes match: True; Submit mtime 2026-12-06T11:25:56+00:00 equals receipt: True; mtime in GATES: False; hand-in 2026-12-07T07:29:37Z matches receipt: False; hand-in receipt hash matches GATES: True
+Lock 2026-12-07T07:29:38+00:00; lock time/hash, worksheet hash and projection prefix match GATES: True
+Receipt items 150, disagreements 34; aggregate agreement {'answer_agreement_among_both_answered': 0.7733333333333333, 'both_answered_n': 150, 'cohen_kappa_status': None, 'gwet_ac1_status': 1.0, 'n': 150, 'pabak_status': 1.0, 'status_agreement': 1.0}
+C2_RECONCILE_34_FILLED.csv hash fa9351f113061e319045119f6de7e41acaaa43f304bc98a4274f32ad1108bd1e appears in GATES: True
+C2_RECONCILED.csv hash f631d52fe0507e7412cbbe39f1deea2e5d6019d35ad9aa0f267bc3f086f33842 appears in GATES: True
+Intended blank helper rows 34; populated final fields [0, 0, 0]

@@ -1,0 +1,17 @@
+COMMAND Python staged read-only W6 inputs and compared receipts/freeze/manifest metadata
+EXIT 0
+Freeze path overlap: []
+Static receipt byte-identical: True
+{
+  "artifact_count": 1183,
+  "exclusions": [
+    "xlsx bytes (ZIP metadata)",
+    "binder generation seconds",
+    "held-out seeds"
+  ],
+  "matching_sha256": "b675f6892cadef93a87fc5b867c50a917b0181048b78283bf5463d759c48753f",
+  "run1_manifest_sha256": "6e1e387cf95a904c16636a2c2499abba50d76fa38954762503655d54cabda561",
+  "run2_manifest_sha256": "6e1e387cf95a904c16636a2c2499abba50d76fa38954762503655d54cabda561",
+  "runs": 2,
+  "status": "PASS"
+}

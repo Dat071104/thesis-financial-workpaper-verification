@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\d4-spike\_upstream\fab\.venv\Scripts\python.exe C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\c2_negative\build\spike\c2_lock\c2_reconcile_helper.py merge C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\c2_negative\build\spike\c2_lock\C2_RECONCILE_34_TAMPERED.csv
+EXIT 1
+STOP: C2_RECONCILE_34_TAMPERED.csv changed a locked column [item identifier suppressed].

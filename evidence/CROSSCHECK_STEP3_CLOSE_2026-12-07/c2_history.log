@@ -1,0 +1,5 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git log --all --name-only --pretty=format:
+EXIT 0
+877 distinct paths checked. 0 matching paths.
+

@@ -1,0 +1,36 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND C:\Python314\python.exe C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\numeric_sources_script.py
+EXIT 0
+384 cells check 384 384 same status and rate by key True
+PART_D_R2_REHEARSAL_RECEIPT.json cases 3707 decisions 14828 files 11
+part_d_heldout_r2/RUN_RECEIPT.json cases 1780 decisions 7120 files 12
+DEV shard rows 39
+Recorded binder result: manufacturing: binders=10 mean_cells=6.0 anyA=0/10 anyB=9/10 anyAB=9/10
+Recorded binder result: staffing_services: binders=10 mean_cells=4.0 anyA=3/10 anyB=3/10 anyAB=4/10
+Min of recorded pilot A correct per industry, using all A non-wrong = correct+citation from fresh scorer:
+manuf binders 10 min 2
+staff binders 10 min 1
+Prep candidate cost from smoke 1.1942640000000002 smoke USD; planning calls 2280, previous calls 1560
+Core 117 binder counts: 468 936 Frontier reference 160 C: if eligible pool (117 / cap 150) -> 702 900 if candidates + DEV -> 1140
+Sum of full plan upper line items, times 1.2 (distinct proposed caps/assumptions): 27.720000000000002
+Draft numeric claims from plan sources:
+04_ADVANCED_PLAN_v4.1_FINAL.md:145: From these, project how many eligible wrong-draft targets 120 candidate binders would give. If the projection is under 40, plan a narrower K4-D-only Study 2 now, not in January.
+04_ADVANCED_PLAN_v4.1_FINAL.md:157: Reviewers: two named models from different vendors, picked at a later preflight, plus the settled backbone where relevant. Preparers: two named cheap models. Target 60 TEST binders, drawn from at most 120 candidates; DEV uses 10 separate binders.
+04_ADVANCED_PLAN_v4.1_FINAL.md:293: 1. Measured average ≥ 11 h/week per student over 2 Nov–13 Dec.
+04_ADVANCED_PLAN_v4.1_FINAL.md:294: 2. At least 25 pages of student-written draft in version history (background + methods), about 1.5–2 h per page.
+04_ADVANCED_PLAN_v4.1_FINAL.md:295: 3. Study 1 and RQ4 are on schedule: RQ4 frozen, and Study 1 labels at least half done or blocked only by T0.
+05_PLAN_v4.2_DELTA.md:85: - **Insufficient sample:** if fewer than 40 eligible binders, report the achieved n and the Δ(π) curve only; no π*.
+05_PLAN_v4.2_DELTA.md:113: | Study 2 + 2b (gated) | $40 | $4–15 |
+05_PLAN_v4.2_DELTA.md:141: | RQ4 corpus / policy freeze | 30 Nov / 12 Dec | 30 Nov / 6 Dec |
+06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md:25: | 7,230,017–7,230,216 | Study 2 TEST (generated only after the PREREG-G freeze) |
+06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md:40: 3. A candidate is eligible if its hidden accuracy over the 20 DEV targets lies between 50% and 90%.
+06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md:42: 5. If fewer than two are eligible, one harder difficulty regime, declared in advance (for example, only cells with three or more operands), may be tried once. No further escalation.
+06_PROTOCOL_CLARIFICATIONS_PC4-PC7_2026-11-10.md:43: 6. If there are still fewer than two, run TEST with the first two listed reviewers and report the study as ceiling-limited or floor-limited. "No headroom in this regime" is then the finding.
+Pilot Q5 estimation, tracked claim excerpts:
+- **Total expected +20%: $0.1625.**
+- Runner worst case (1 token per byte + 2,048 reserve, full output ceiling): $0.4817; spend cap $3.00 → fits. The key has a hard $5 limit on top.
+Current local replay manifest byte equality: True
+Gate record string GATE R3 PASSED True
+Gate record string R1 request and reply, 25 Nov True
+Gate record string Dat’s GO False
+Gate record string Dat's GO True

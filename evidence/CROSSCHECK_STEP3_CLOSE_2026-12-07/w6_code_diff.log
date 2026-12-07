@@ -1,0 +1,187 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git diff d96316b HEAD -- src/d4s2/rebuild_spike.py
+EXIT 0
+diff --git a/src/d4s2/rebuild_spike.py b/src/d4s2/rebuild_spike.py
+index 5c665b1..c26f042 100644
+--- a/src/d4s2/rebuild_spike.py
++++ b/src/d4s2/rebuild_spike.py
+@@ -4,13 +4,24 @@ This module never generates held-out checker seeds or invokes a model API.
+ The frozen Part D code and the held-out decisions are verified by hashes only.
+ It no longer builds the void run-1 human audit set (C2_PLAN.md §8, 17 Nov).
+ 
+-Run 2 note (DECISIONS_IN_FORCE.md, erratum E-1): the replay below is still the
+-run-1 flow and needs run-1 inputs that stay on tag spike-p-gen-1-run1. It is
+-reworked for run 2 in W6 (Dat), after Q3/Q4. Do not run it before then.
++Run-2 flow (W6, 7 Dec 2026; DECISIONS_IN_FORCE.md erratum E-1 item 3). Every input
++comes from this branch; nothing is read from tag spike-p-gen-1-run1.
++  - replay: regenerate the DEV, CONFIRM and EXAMPLES binders from their manifests,
++    then Part B, the four pack sets, the solver, the solvability summaries
++    (checked against SOLVABILITY.json), the CR-06 capacity (checked against
++    CAPACITY_CR06.json) and the 100-pack trial manifest (checked against
++    trial/TRIAL_MANIFEST.json), in an isolated folder under spike_out/w6_replay/.
++  - Part D run 2 is not replayed here. Its DEV tables were rebuilt byte-identically
++    in the R1 rehearsal (PART_D_R2_REHEARSAL_RECEIPT.json). The held-out run is
++    never regenerated: `verify` checks it by hash only.
++  - The C2 binders and packet are not replayed (their key stays sealed).
++The labels run1/run2 below name the two independent replays, not the spike runs.
+ 
+-    python -m d4s2.rebuild_spike restore
+     python -m d4s2.rebuild_spike replay --label run1
+     python -m d4s2.rebuild_spike replay --label run2
++    python -m d4s2.rebuild_spike compare
++    python -m d4s2.rebuild_spike verify
++    python -m d4s2.rebuild_spike manifest        (last, after every other file is final)
+ """
+ 
+ from __future__ import annotations
+@@ -31,15 +42,19 @@ from d4s2.gen_keep import run_synthetic_binder_keep
+ from d4s2.pack_run import payload_text
+ from d4s2.pack_run import run as build_packs
+ from d4s2.part_a import _manifest_row
+-from d4s2.part_e_capacity import calculate as calculate_capacity
++from d4s2.part_e_capacity_r2 import calculate as calculate_capacity_r2
++from d4s2.part_e_capacity_r2 import classify_binder
+ from d4s2.part_e_trial import build as build_trial
++from d4s2.selection import manifest_binders
+ from d4s2.solver_displayed import main as solve_packs
+ 
+ STABLE_MANIFEST_FIELDS = ("seed", "industry", "run_id", "world_sha256", "pbc_file_map_sha256",
+                           "planning_inputs_sha256", "retained_tree_sha256", "artifact_count")
+ MANIFESTS = ("WORLD_MANIFEST_DEV.csv", "WORLD_MANIFEST_CONFIRM.csv", "WORLD_MANIFEST_EXAMPLES.csv")
++# Run 2: the held-out generation log of Part D run 2 replaces the run-1 held-out log;
++# CAPACITY_CR06 reads it for the generation success rate.
+ REPLAY_INPUTS = MANIFESTS + ("WORLD_MANIFEST_DEV_BUILDER_RERUN.csv", "GENERATION_LOG.csv",
+-                             "GENERATION_LOG_CHECKER_HELDOUT.csv")
++                             "part_d_heldout_r2/generation_log.csv")
+ 
+ 
+ def _rows(path: Path) -> list[dict[str, str]]:
+@@ -119,12 +134,21 @@ def restore_outputs(root: Path, source: Path) -> None:
+     # The run-1 human audit set (src/d4s2/human_audit.py) is void (C2_PLAN.md §1,
+     # D-32) and is never rebuilt; the C2 packet replaces it (C2_PLAN.md §8).
+     if root != source:
+-        capacity = calculate_capacity(root)
+-        expected_capacity = json.loads((source / "build/spike/PART_E_CAPACITY.json").read_text(encoding="utf-8"))
++        # Run 2: CR-06 capacity (part_e_capacity_r2) replaces the retired run-1 PART_E_CAPACITY.
++        rows = []
++        for industry, seed in sorted(manifest_binders(root, "WORLD_MANIFEST_DEV.csv")):
++            rows += classify_binder(root, industry, seed)
++        capacity = calculate_capacity_r2(root, rows)
++        expected_capacity = json.loads((source / "build/spike/CAPACITY_CR06.json").read_text(encoding="utf-8"))
+         if capacity != expected_capacity:
+-            raise AssertionError("replayed Part E capacity differs")
+-        write_text(root / "build/spike/PART_E_CAPACITY.json", json.dumps(capacity, indent=2, sort_keys=True) + "\n")
++            raise AssertionError("replayed CR-06 capacity differs")
++        write_text(root / "build/spike/CAPACITY_CR06.json", json.dumps(capacity, indent=2) + "\n")
++        print("CR-06 capacity matched", flush=True)
+         build_trial(root)
++        expected_trial = json.loads((source / "build/spike/trial/TRIAL_MANIFEST.json").read_text(encoding="utf-8"))
++        if json.loads((root / "build/spike/trial/TRIAL_MANIFEST.json").read_text(encoding="utf-8")) != expected_trial:
++            raise AssertionError("replayed trial manifest differs")
++        print("trial manifest matched", flush=True)
+ 
+ 
+ def replay_hashes(root: Path) -> dict[str, str]:
+@@ -133,7 +157,7 @@ def replay_hashes(root: Path) -> dict[str, str]:
+                 "spike_out/packs/**/*.json",
+                 "spike_out/packs/**/INDEX.txt", "spike_out/answers/*.jsonl",
+                 "spike_out/part_e/public_packs.jsonl",
+-                "build/spike/PART_E_CAPACITY.json", "build/spike/trial/TRIAL_MANIFEST.json")
++                "build/spike/CAPACITY_CR06.json", "build/spike/trial/TRIAL_MANIFEST.json")
+     paths = sorted({p for pattern in patterns for p in root.glob(pattern)})
+     if len(paths) < 900:
+         raise AssertionError(f"too few deterministic replay artifacts: {len(paths)}")
+@@ -157,7 +181,16 @@ def compare_replays(source: Path) -> None:
+     print(f"two isolated replays matched {len(first)} deterministic artifact hashes", flush=True)
+ 
+ 
++def _lf_sha(path: Path) -> str:
++    """SHA-256 over LF bytes for text files, so a CRLF checkout gives the same digest (P9)."""
++    data = path.read_bytes()
++    if b"\0" not in data:
++        data = data.replace(b"\r\n", b"\n")
++    return hashlib.sha256(data).hexdigest()
++
++
+ def verify_static(root: Path) -> None:
++    """Run 2: src/d4 snapshot, the R2 freeze and the held-out run-2 outputs, by hash only."""
+     def sha(path: Path) -> str:
+         return hashlib.sha256(path.read_bytes()).hexdigest()
+ 
+@@ -170,42 +203,57 @@ def verify_static(root: Path) -> None:
+     if actual != snapshot:
+         raise AssertionError("src/d4 differs from the start-of-spike byte snapshot")
+ 
+-    freeze = json.loads((root / "build/spike/CHECKER_FREEZE.json").read_text(encoding="utf-8"))
+-    for entry in freeze["files"].values():
+-        if sha(root / entry["path"]) != entry["sha256"]:
+-            raise AssertionError(f"frozen Part D code differs: {entry['path']}")
+-    if sha(root / "build/spike/CHECKER_DEV.json") != freeze["dev_report_sha256"]:
+-        raise AssertionError("Part D DEV report differs from freeze")
+-    heldout = json.loads((root / "build/spike/CHECKER_HELDOUT.json").read_text(encoding="utf-8"))
+-    for name, filename in (("local_cases_sha256", "cases.jsonl"),
+-                           ("local_decisions_sha256", "decisions.jsonl")):
+-        if sha(root / "spike_out/checker/heldout/scored" / filename) != heldout[name]:
+-            raise AssertionError(f"held-out {filename} differs from registered hash")
+-    receipt = {"status": "PASS", "src_d4_files": len(snapshot), "frozen_code_files": len(freeze["files"]),
+-               "heldout_cases": heldout["case_count"], "heldout_binders": heldout["binder_count"],
+-               "heldout_cases_sha256": heldout["local_cases_sha256"],
+-               "heldout_decisions_sha256": heldout["local_decisions_sha256"]}
++    freeze = json.loads((root / "build/spike/CHECKER_FREEZE_R2.json").read_text(encoding="utf-8"))
++    if _lf_sha(root / "build/spike/PART_D_LOCK.md") != freeze["lock_sha256"]:
++        raise AssertionError("PART_D_LOCK.md differs from the R2 freeze")
++    changed = [path for path, digest in freeze["files"].items() if _lf_sha(root / path) != digest]
++    if changed:
++        raise AssertionError(f"frozen run-2 files differ: {changed}")
++
++    run = json.loads((root / "build/spike/part_d_heldout_r2/RUN_RECEIPT.json").read_text(encoding="utf-8"))
++    differing = [name for name, digest in run["summary"]["files"].items()
++                 if _lf_sha(root / "build/spike/part_d_heldout_r2" / name) != digest]
++    if differing:
++        raise AssertionError(f"held-out run-2 outputs differ from RUN_RECEIPT.json: {differing}")
++    zip_line = (root / "build/spike/PART_D_HELDOUT_R2_ZIP.sha256").read_text(encoding="utf-8").split()
++    zip_path = root / "_handoff" / zip_line[1].lstrip("*")
++    zip_status = "not on this machine"
++    if zip_path.is_file():
++        if sha(zip_path) != zip_line[0]:
++            raise AssertionError("held-out run-2 zip differs from PART_D_HELDOUT_R2_ZIP.sha256")
++        zip_status = "matched"
++    receipt = {"status": "PASS", "src_d4_files": len(snapshot), "frozen_run2_files": len(freeze["files"]),
++               "freeze_code_commit": freeze["code_commit"],
++               "heldout_r2_seeds": run["seeds_used"], "heldout_r2_binders": len(run["binders"]),
++               "heldout_r2_cases": run["summary"]["cases"], "heldout_r2_output_files": len(run["summary"]["files"]),
++               "heldout_r2_case_ids_sha256": run["summary"]["case_ids_sha256"],
++               "heldout_r2_zip": zip_status}
+     write_text(root / "build/spike/W6_STATIC_VERIFY.json", json.dumps(receipt, indent=2, sort_keys=True) + "\n")
+-    print(f"static freeze verified: {len(snapshot)} src/d4 files and held-out receipts", flush=True)
++    print(f"static freeze verified: {len(snapshot)} src/d4 files, {len(freeze['files'])} frozen run-2 files, "
++          f"{len(run['summary']['files'])} held-out run-2 outputs; zip {zip_status}", flush=True)
+ 
+ 
+ def source_manifest(root: Path) -> list[str]:
+     """Hash the reviewable repository tree, excluding local-only generated data."""
+     excluded_dirs = {".git", ".agents", ".codex", ".pytest_cache", ".ruff_cache",
+-                     ".venv", "__pycache__", "_upstream", "spike_out", "private", "runs"}
++                     ".venv", "__pycache__", "_upstream", "spike_out", "private", "runs", "_handoff"}
+     paths = []
+     for current, dirs, files in os.walk(root):
+         dirs[:] = sorted(d for d in dirs if d not in excluded_dirs)
+         for name in sorted(files):
+             path = Path(current) / name
+             relative = path.relative_to(root).as_posix()
+-            if (relative == "build/spike/MANIFEST_SPIKE.sha256" or name.endswith((".pyc", ".tmp", ".zip", ".env"))
++            if (relative in ("build/spike/MANIFEST_SPIKE.sha256", ".git")  # .git is a pointer file in a worktree
++                    or name.endswith((".pyc", ".tmp", ".zip", ".env"))
+                     or name.startswith(".env") or name == "auth.json"):
+                 continue
+             if relative.startswith(("build/tooling/", "build/recalc_test_cache/")):
+                 continue
++            if relative.startswith("build/spike/c2_lock/") and name.endswith(".csv"):
++                continue  # git-ignored: answer-bearing C2 tables stay local (C2_PLAN.md key rule)
+             paths.append((relative, path))
+-    return [f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {relative}" for relative, path in sorted(paths)]
++    # LF bytes for text files (P9), so the manifest verifies on an LF checkout too.
++    return [f"{_lf_sha(path)}  {relative}" for relative, path in sorted(paths)]
+ 
+ 
+ def handle_manifest(root: Path, check: bool) -> None:

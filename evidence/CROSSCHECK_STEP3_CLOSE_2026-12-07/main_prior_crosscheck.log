@@ -1,0 +1,12 @@
+CWD D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
+COMMAND git show --pretty=oneline --name-only 40e2b74
+EXIT 0
+40e2b74befc6d25b4983b1a36dd338bcdbe3e81e Q8/Q10: commit the 16 Nov Codex cross-check (scripts, JSON, manifest only)
+evidence/SPIKE_CROSSCHECK_2026-11-16/DEV_CHECKS.json
+evidence/SPIKE_CROSSCHECK_2026-11-16/INPUT_SNAPSHOT.json
+evidence/SPIKE_CROSSCHECK_2026-11-16/MANIFEST.sha256
+evidence/SPIKE_CROSSCHECK_2026-11-16/MANIFEST_CHECK.json
+evidence/SPIKE_CROSSCHECK_2026-11-16/ROOT_VERIFICATION.json
+evidence/SPIKE_CROSSCHECK_2026-11-16/RUNNER_CONTRACT_CHECKS.json
+evidence/SPIKE_CROSSCHECK_2026-11-16/check_dev.py
+evidence/SPIKE_CROSSCHECK_2026-11-16/check_runner_contracts.py

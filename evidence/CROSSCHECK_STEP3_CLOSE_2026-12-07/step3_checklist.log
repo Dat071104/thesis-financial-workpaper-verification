@@ -1,0 +1,3 @@
+COMMAND Python Path.read_text D:\GRADUATION_THESIS\d4-spike\build\spike\STEP3_CHECKLIST.md, lines 40–102
+EXIT 0
+Read 63 lines starting at line 40.

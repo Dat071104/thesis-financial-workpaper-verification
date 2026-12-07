@@ -1,0 +1,9 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\d4-spike\_upstream\fab\.venv\Scripts\python.exe -m d4s2.c2_audit score --reconciled C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\c2_positive\build\spike\c2_lock\C2_RECONCILED.csv --receipt D:\GRADUATION_THESIS\d4-spike\build\spike\c2_lock\C2_LOCK_RECEIPT.json --key private/c2/C2_KEY.csv --report C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\C2_REPORT_GENERATED.md
+EXIT 0
+binders_attempted=0
+binders_succeeded=0
+binders_failed=0
+report_sha256=a592d12d7fbb68909764c9dddb4609b2aff16ffa531fe2766c93fcbeb7e27a8c
+item_count=150
+stratum_count=5

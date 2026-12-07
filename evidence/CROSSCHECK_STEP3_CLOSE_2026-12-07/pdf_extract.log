@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification
+COMMAND D:/miltex/miktex/bin/x64/pdftotext.exe -layout -enc UTF-8 D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification\THESIS_ROADMAP_2026-12-05.pdf -
+EXIT 0
+Extracted 14331 characters and 4 page breaks.

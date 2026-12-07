@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git --no-pager rev-parse HEAD
+EXIT 0
+3bb02aab8e15e457217fdc3a7d36103b6ad66029

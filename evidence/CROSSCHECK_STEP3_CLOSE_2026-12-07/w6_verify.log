@@ -1,0 +1,4 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND D:\GRADUATION_THESIS\d4-spike\_upstream\fab\.venv\Scripts\python.exe -m d4s2.rebuild_spike verify --repo-root C:\Users\ADMIN\AppData\Local\Temp\d4-crosscheck-f8aa05f0da30457cac9579b290783f9c\verify
+EXIT 0
+static freeze verified: 39 src/d4 files, 37 frozen run-2 files, 12 held-out run-2 outputs; zip matched

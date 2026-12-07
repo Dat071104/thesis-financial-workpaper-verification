@@ -1,0 +1,3 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git ls-files build/spike/solver_answers
+EXIT 0

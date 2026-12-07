@@ -1,0 +1,6 @@
+CWD D:\GRADUATION_THESIS\d4-spike
+COMMAND git ls-files build/spike/c2_lock
+EXIT 0
+build/spike/c2_lock/C2_LOCK_RECEIPT.json
+build/spike/c2_lock/C2_RECONCILE.html
+build/spike/c2_lock/c2_reconcile_helper.py
