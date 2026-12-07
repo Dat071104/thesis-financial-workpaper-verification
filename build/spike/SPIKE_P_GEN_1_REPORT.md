@@ -13,7 +13,7 @@ Date: 7 Dec 2026. Branch `spike/p-gen-1-r2`. This report replaces the run-1 repo
 
 ## Roadmap checkbox audit
 
-`PASS` means the action was done and its evidence exists. `PARTIAL` records a measured shortfall or an action that is still open. Paths under `private/` and `spike_out/` are local, ignored outputs, not publication files. "Run 1" rows are unchanged on this branch and were re-verified by the W6 replay.
+`PASS` means the action was done and its evidence exists. `PARTIAL` records a measured shortfall or an action that is still open. Paths under `private/` and `spike_out/` are local, ignored outputs, not publication files. "Run 1" rows rest on run-1 evidence that is unchanged on this branch. The W6 replay regenerates the registered DEV binders and the deterministic pipeline outputs, but it does not repeat every run-1 check (for example the stock-versus-wrapper comparison and the pack statistics); those rows rest on the run-1 records.
 
 | Roadmap item | Result | Evidence and actual result |
 |---|---|---|
@@ -28,18 +28,18 @@ Date: 7 Dec 2026. Branch `spike/p-gen-1-r2`. This report replaces the run-1 repo
 | C: 150-item human check of solvability | PASS | Rebuilt as the C2 audit on CR-06 ([plan](C2_PLAN.md), [build report](C2_BUILD_REPORT.md)); [result](C2_REPORT.md): 30/30 in all five strata. Order deviation D-42 |
 | C: pack character sizes | PASS | Run 1, unchanged: [pack statistics](PACK_STATS.md) |
 | D: protocol locked before any held-out data | PASS | [lock](PART_D_LOCK.md) (sha256 `33a189f1…`); gate R1 passed 25 Nov; this corrects D-33 |
-| D: DEV assay and byte-identical rehearsal, then freeze | PASS | [DEV report](part_d_dev_r2/DEV_REPORT.md); [rehearsal receipt](PART_D_R2_REHEARSAL_RECEIPT.json): 3 tables, 3,707 case IDs, 39 shard hashes identical; [freeze](CHECKER_FREEZE_R2.json) at `fc6286d` |
+| D: DEV assay and byte-identical rehearsal, then freeze | PASS | [DEV report](part_d_dev_r2/DEV_REPORT.md); [rehearsal receipt](PART_D_R2_REHEARSAL_RECEIPT.json): 3 tables, 3,707 case IDs, 39 shard hashes identical; freeze receipt [CHECKER_FREEZE_R2.json](CHECKER_FREEZE_R2.json) for code `fc6286d`, committed in `9b83d06` |
 | D: 10 held-out binders, at least 200 cases, run once | PASS | `part_d_heldout_r2/`: 10 binders, 1,780 cases; `--heldout` refuses a second run; zip hash in `PART_D_HELDOUT_R2_ZIP.sha256`, verified by W6 |
 | D: counts and rates by checker and case type | PASS | [Part D report, run 2](CHECKER_PART_D_REPORT_R2.md) §3–4; only headline false rejects are original × VALUE × `real_support` (30/30 for v1.5, v2, v2.1) |
 | E: seconds per binder and generation success | PASS | [capacity](CAPACITY_CR06.md): success 41/42 manufacturing, 41/44 staffing |
 | E: usable cells per binder and binder needs (CR-06) | PASS | [capacity](CAPACITY_CR06.md), Study 2 rule: 15.2 and 12.0 usable per binder; TEST 31 and 33 attempts for 30 binders; TRAIN 68 and 91 attempts for 1,000 cells (D-34) |
-| E: 100-pack two-model trial with cap, scorer and dry run | PASS | [trial README](trial/README.md), [estimate](PILOT_ESTIMATE.md); fake run 200/200 at $0; gate R2 passed 25 Nov |
+| E: 100-pack two-model trial with cap, scorer and dry run | PASS | [trial README](trial/README.md), [estimate](PILOT_ESTIMATE.md); fake run 200/200 at $0 and gate R2 passed 25 Nov (`GATES.md`, R2 request and reply and the R2 amendment of 25 Nov) |
 | E: paid pilot | PASS | [pilot result](trial/PILOT_RESULT.md): 200/200, $0.09422022, run `845bb1bc…`. Rechecked 7 Dec by Claude: rescoring the responses gives a byte-identical score JSON; the forecast table and ledger spend recompute exactly. Network path and preparer B change: D-41 |
 | W6: one rebuild command, two runs with equal deterministic hashes | PASS | `src/d4s2/rebuild_spike.py` (reworked for run 2); [comparison](W6_REPRO_COMPARISON.json): 1,183 hashes equal; [log](W6_REPLAY_LOG_2026-12-07.txt) |
 | W6: `pytest` passes | PASS | [full suite](PYTEST_FULL_2026-12-07.txt): 320 passed, 0 skipped, separate environment ([packages](ENV_W6_FULLSUITE_2026-12-07.txt)); [spike suite](PYTEST_SPIKE_2026-12-07.txt): 180 passed (FAB environment), 7 Dec |
 | W6: `src/d4` byte-identical; frozen files intact | PASS | [static verification](W6_STATIC_VERIFY.json): 39 `src/d4` files, 37 frozen run-2 files, 12 held-out outputs, zip matched |
-| W6: final report and repository manifest | PASS | This report and [source manifest](MANIFEST_SPIKE.sha256), generated last |
-| W6: push branch | PARTIAL | Not committed or pushed as of 7 Dec, by the owner's instruction |
+| W6: final report and repository manifest | PASS | This report and [source manifest](MANIFEST_SPIKE.sha256), generated last. Scope: SHA-256 over LF-normalised bytes for text files; it leaves out (among local-only paths) `_handoff/`, `private/`, `spike_out/`, `_upstream/`, `.agents/`, `build/tooling/`, the git-ignored `c2_lock/*.csv` and the worktree `.git` pointer. The `src/d4` snapshot and the zip checks in `verify` use raw bytes. `verify` reports, but does not fail on, a missing held-out zip; the zip was present and matched on 7 Dec |
+| W6: push branch | PARTIAL | Committed locally on 7 Dec (`1e893dd`, then `3bb02aa` and the cross-check fixes); not pushed yet, by the owner's instruction |
 
 Rebuild commands (Python 3.12 FAB environment, `PYTHONPATH=src`, `PYTHONUTF8=1`): `python -m d4s2.rebuild_spike replay --label run1`, then `--label run2`, then `python -m d4s2.rebuild_spike compare`; `python -m d4s2.rebuild_spike verify` checks the static receipts without held-out seeds. The full suite needs the extra packages in `ENV_W6_FULLSUITE_2026-12-07.txt` and LibreOffice 7.4.7.2 at `build/tooling/lo747` (git-ignored).
 
