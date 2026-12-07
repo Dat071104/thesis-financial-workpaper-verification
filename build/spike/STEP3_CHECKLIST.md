@@ -99,7 +99,8 @@ Q11/W6:
 
 Close:
 - [x] Request R4 in `GATES.md` (requested 7 Dec) → R4 passed 7 Dec: fresh Claude session review of `12a3429`, after the Codex cross-check (prompt 43). Evidence: `GATES.md`, "R4 reply, 7 Dec 2026", which also lists the conditions after the pass
-- [ ] **Dat:** push both repositories (normal push, no force) → **Step 3 closed**
+- [x] R4 condition 5: report status line updated (7 Dec, Claude)
+- [ ] **Dat:** push both repositories (normal push, no force) → **Step 3 closed**. Ready on 7 Dec (fast-forward; publish list checked, `GATES.md` "After R4"). From the main repository: `git push origin main spike/p-gen-1-r2`. Then add the pushed heads to `GATES.md`
 
 ## 5. Step 3 report — preparation
 

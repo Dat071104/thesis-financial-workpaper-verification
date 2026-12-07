@@ -1,6 +1,6 @@
 # P-GEN-1 spike, run 2: final report
 
-Date: 7 Dec 2026. Branch `spike/p-gen-1-r2`. This report replaces the run-1 report, which stays on tag `spike-p-gen-1-run1` (`1576a8c`). It collects results already recorded in the files it links; it adds no new analysis. Status: **written for gate R4; R4 has not passed.**
+Date: 7 Dec 2026. Branch `spike/p-gen-1-r2`. This report replaces the run-1 report, which stays on tag `spike-p-gen-1-run1` (`1576a8c`). It collects results already recorded in the files it links; it adds no new analysis. Status: **gate R4 PASSED, 7 Dec 2026** (fresh-session review of `12a3429`; `GATES.md`, "R4 reply, 7 Dec 2026"). Step 3 is closed once both repositories are pushed.
 
 ## Outcome
 
@@ -68,4 +68,11 @@ The full register is [DEVIATIONS.md](DEVIATIONS.md). D-01 to D-31 belong to run 
 | D-41 | Q5 pilot: network path, preparer B and an account setting |
 | D-42 | C2 hand-in order not followed |
 
-Open after this report: gate R4; commit and push (owner); Dat sends the Part D zip to Pai and keeps an off-machine copy; Dat saves the supervisor's 22 Nov message; the Step 3 report prose (Dat and Pai).
+Open after R4 (the conditions in `GATES.md`, "R4 reply, 7 Dec 2026"):
+- **Dat:** push both repositories; Step 3 is then closed.
+- **Dat, before R5:**
+  - make off-machine copies of the three `_handoff` zips and send the Part D zip to Pai;
+  - save the supervisor's 22 Nov message;
+  - re-read the key usage (A6).
+- **Dat and Pai:** the Step 3 report prose, citing D-42 next to any C2 agreement figure.
+- **Claude:** the PREREG-G draft, carrying D-42.

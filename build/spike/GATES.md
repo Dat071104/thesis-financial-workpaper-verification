@@ -619,3 +619,9 @@ Conditions after the pass (owner in brackets):
 5. **Report status line** (Dat, or Claude on Dat's instruction). Update the status line and the "Open after" line of `SPIKE_P_GEN_1_REPORT.md`, then regenerate the manifest. Do this in the push commit or the next one.
 6. **Step 3 report prose** (Dat and Pai). Write it as `PLAN_ROADMAP_OFFICIAL.md` §2.4 A7 sets out, citing D-42 next to any C2 agreement figure.
 7. **PREREG-G draft** (Claude). Carry the D-42 disclosure into the draft, and run R5 in the intended order: Claude review, then the Codex cross-check.
+
+### After R4, 7 Dec 2026
+
+- **Condition 5: done** (Claude, on Dat's instruction). The status line and the "Open after" list of `SPIKE_P_GEN_1_REPORT.md` were updated, and the manifest was regenerated, in the commit "After R4: report status line" that follows `28ba912`. It is a text change only.
+- **Push check before pushing** (Claude, read-only). After `git fetch`, both branches are fast-forward: `main` is 5 ahead and 0 behind, and `spike/p-gen-1-r2` is ahead and 0 behind. Of the 83 paths to publish, none is a `.env`, `private/`, `_sealed`, `c2_lock/*.csv` or key path, and none is larger than 5 MB. The C2 logs of the Codex cross-check hold only aggregate figures.
+- **Condition 1 (push): open** (Dat). Add one line here with the pushed heads.
