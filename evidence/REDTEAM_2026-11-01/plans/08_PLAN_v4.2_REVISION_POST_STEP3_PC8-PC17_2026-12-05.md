@@ -101,6 +101,7 @@ That is why PC-9 fixes the pool size before TEST.
   - 2604.01029, primary setting (weak drafter, strong reviewer): draft-content effects of +4.5, −3.0, +1.8 and −2.4 points on multiple choice (all not significant) and −3.1 and −7.9 points on code (both significant) (Tables 1–2);
   - Contextual Drag (2602.04288): drops of about 10–20% for most open-weight reasoning models on competition math (§2.1).
 - With 60 binders, an H of 5 points is detected half the time.
+- **Sensitivity (added 7 Dec evening, I).** The table above holds only under §8's assumptions: a reverse-flip rate of 0.05 and independent reviewers. With noisier or more alike reviewers, power at 117 binders for H = 5 points falls to about 0.25–0.65; the larger pool is still better than 60 in every scenario. See `evidence/POWER_SENSITIVITY_2026-12-07/`. PREREG-G r2 §8.6 reports power as a conditional range.
 
 **Change (proposal).**
 1. **Candidate pool:**

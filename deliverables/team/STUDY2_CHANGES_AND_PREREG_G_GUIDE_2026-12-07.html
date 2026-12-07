@@ -38,15 +38,16 @@ td.w1 { width: 15%; } td.w2 { width: 21%; } td.wu { width: 40%; }
 
 <h1>Study 2: what changed, why, and how we make PREREG-G strong</h1>
 <div class="sub">For Dat and Pai &middot; 7 Dec 2026 &middot; prepared by Claude at Dat's request.<br>
-Read it together with the roadmap PDF of 5 Dec (updated 7 Dec). This note explains the plan; it decides nothing. The decisions in &sect;6.2 are ours to make.</div>
+Read it together with the roadmap PDF of 5 Dec (updated 7 Dec). This note explains the plan; it decides nothing. The decisions in &sect;6.2 are ours to make.<br>
+<b>Updated 7 Dec evening</b> after an advisory review: three statements are corrected (marked &ldquo;corrected 7 Dec&rdquo;), and the changes now in PREREG-G r2 are listed in the box at the start of &sect;6.</div>
 
 <div class="box here">
 <b>In one minute</b>
 <ol style="margin-bottom:0">
-<li><b>Step 3 is closed.</b> Gate R4 passed on 7 Dec and both repositories were pushed. Nothing left in Step 3 blocks us.</li>
+<li><b>Step 3 is closed technically.</b> Gate R4 passed on 7 Dec and both repositories were pushed. One record item is still open: Pai's SHA-256 check of the Part D zip (&sect;2). It does not block PREREG-G.</li>
 <li><b>The current plan</b> is master plan v4.2 plus the 5 Dec revision (plan 08, items PC-8 to PC-17, corrected on 7 Dec). The 5 Dec roadmap replaces the 8 Nov and 13 Nov roadmaps.</li>
 <li><b>The old plan had the right design.</b> The revision uses what Step 3 measured to make Study 2 <b>large enough</b>, <b>fair</b>, <b>honest in its wording</b> and <b>harder to attack</b>. It also adds a first look at whole workpapers.</li>
-<li><b>Next comes PREREG-G</b>, the Study 2 registration. We make about seven choices (&sect;6.2) and write two short sections. Then a fresh Claude review and a Codex cross-check, then the freeze (gate R5), then the Study 2 gate on 15 Dec.</li>
+<li><b>Next comes PREREG-G</b>, the Study 2 registration. We make eight choices (&sect;6.2) and write two short sections. Then a fresh Claude review and a Codex cross-check, then the freeze (gate R5), then the Study 2 gate on 15 Dec.</li>
 <li><b>Our biggest risk is not the science.</b> It is our own hours and pages (gate condition G-d, &sect;6.5).</li>
 </ol>
 </div>
@@ -59,7 +60,7 @@ Read it together with the roadmap PDF of 5 Dec (updated 7 Dec). This note explai
 <tr><td>Thesis roadmap of 8 Nov, updated 13 Nov</td><td>8 and 13 Nov</td><td><b>Replaced</b> by the 5 Dec roadmap.</td></tr>
 <tr><td><b>Plan 08</b>: revision after Step 3, PC-8 to PC-17</td><td>5 Dec, corrected 7 Dec</td><td>A <b>proposal</b> until we each accept it in one dated line.</td></tr>
 <tr><td><b>Roadmap of 5 Dec</b> (5-page PDF)</td><td>5 Dec, updated 7 Dec</td><td><b>Current.</b> The plain-language version of plan 08.</td></tr>
-<tr><td><b>PREREG-G draft r1</b> (<code>docs/plan/40_&hellip;</code>)</td><td>7 Dec</td><td>The draft we edit now. It becomes binding only after the freeze (R5).</td></tr>
+<tr><td><b>PREREG-G draft r2</b> (<code>docs/plan/40_&hellip;</code>)</td><td>7 Dec (r1), r2 the same evening</td><td>The draft we edit now. r2 adds the changes accepted after an advisory review (box in &sect;6). It becomes binding only after the freeze (R5).</td></tr>
 <tr><td><code>PLAN_ROADMAP_OFFICIAL.md</code></td><td>live</td><td>Our checklist in Vietnamese: who does what next.</td></tr>
 </table>
 
@@ -96,9 +97,9 @@ Read it together with the roadmap PDF of 5 Dec (updated 7 Dec). This note explai
 <tr><td><b>H</b> (harm)</td><td>On wrong drafts: how much the reviewer's accuracy <b>drops</b> when it sees the draft, because it gets pulled toward the mistake. H is the <b>primary result</b>.</td></tr>
 <tr><td><b>B</b> (benefit)</td><td>On correct drafts: how much the reviewer's accuracy <b>rises</b> when it sees the draft.</td></tr>
 <tr><td><b>&pi;</b> and <b>&pi;*</b> (break-even)</td><td>&pi; is the share of drafts that are wrong. The net value of showing the draft is (1&minus;&pi;)&middot;B &minus; &pi;&middot;H. It is zero at &pi;* = B / (B + H). If drafts are wrong more often than &pi;*, hiding the draft is better.</td></tr>
-<tr><td><b>Headroom</b></td><td>Without the draft, a reviewer must be right neither almost always nor almost never (the band is 50&ndash;90%). Otherwise showing the draft cannot change anything, and H and B are zero by construction.</td></tr>
+<tr><td><b>Headroom</b></td><td>Without the draft, a reviewer should be right neither almost always nor almost never (the band is 50&ndash;90%). Near 100%, a correct draft has nothing left to improve, so B is about 0 and &pi;* cannot be estimated; a wrong draft can still pull the reviewer down, so H stays measurable. Near 0%, a wrong draft has nothing left to break, so H is about 0. The band keeps both measurable. (Corrected 7 Dec: the first version said H and B would both be zero at the ceiling.)</td></tr>
 <tr><td><b>Eligible binder</b></td><td>A binder with at least one wrong draft and at least one correct draft among its prepared cells.</td></tr>
-<tr><td><b>Power</b> and <b>MDE</b></td><td>Power is the chance of detecting an effect if it is real. The MDE (minimum detectable effect) is the smallest effect we would detect 80% of the time.</td></tr>
+<tr><td><b>Power</b> and <b>MDE</b></td><td>Power is the chance of detecting an effect if it is real. It depends on things we cannot measure before the data exist, mainly how noisy the reviewers are, so we report it as a range under stated assumptions. The MDE (minimum detectable effect) is the smallest effect we would detect 80% of the time under those assumptions.</td></tr>
 <tr><td><b>EIR</b>, <b>fix rate</b>, <b>break rate</b></td><td>EIR is our method: derive the answer first without the draft, then compare, judge any difference blind in both orders with a checker, and repair only with proof. The fix rate is wrong &rarr; right; the break rate is right &rarr; wrong. Study 2b compares EIR with standard review on both rates together.</td></tr>
 </table>
 
@@ -118,14 +119,14 @@ Read it together with the roadmap PDF of 5 Dec (updated 7 Dec). This note explai
 <table>
 <tr><th>Item</th><th>Before (v4.2, 8&ndash;13 Nov)</th><th>Now (5 Dec)</th><th>The gap</th><th>What we gain</th></tr>
 <tr><td class="w1">Gate count (PC-8)</td><td>"At least 40 usable targets". The pilot forecast was 87.5.</td><td>Count <b>binders</b>: about 117 (range 69&ndash;150) with 180 candidates.</td><td>The 87.5 counted wrong <i>cells</i>. Each binder gives only one wrong-draft target, so counting cells overstated our sample. With the old pool of 60 candidates, the binder count would fail the gate (39 &lt; 40).</td><td>The gate measures what it is meant to measure.</td></tr>
-<tr><td>Sample size (PC-9)</td><td>60 TEST binders.</td><td>180 candidates. Every eligible binder enters TEST, up to 150.</td><td>With 60 binders, a real 5-point harm is detected only <b>half the time</b>. Similar 2026 studies found effects of 3&ndash;8 points.</td><td>The chance of detecting a 5-point harm rises to about <b>82%</b>, for about $2&ndash;4 more.</td></tr>
+<tr><td>Sample size (PC-9)</td><td>60 TEST binders.</td><td>180 candidates. Every eligible binder enters TEST, up to 150.</td><td>With 60 binders, a real 5-point harm is detected at best about <b>half the time</b>. Similar 2026 studies found effects of 3&ndash;8 points.</td><td>A clearly better chance in every scenario we simulated. For a 5-point harm with about 117 binders: about <b>80%</b> if reviewers are steady and independent, about <b>25&ndash;65%</b> if they are noisy or answer alike; for an 8-point harm, about 50&ndash;98%. About $2&ndash;4 more. (Corrected 7 Dec: the first version gave 82% as if certain; it holds only under the most favourable assumptions.)</td></tr>
 <tr><td>Wording a "nothing found" result (PC-9)</td><td>No rule.</td><td>A three-case rule: the interval excludes 0 &rarr; an effect; the interval lies within &plusmn;5 points &rarr; "no meaningful effect"; otherwise &rarr; "inconclusive", never "no harm".</td><td>We could have written "no harm" when the data simply could not tell.</td><td>A null result is still reportable and hard to attack.</td></tr>
 </table>
 
 <h3>B. Is the comparison fair?</h3>
 <table>
 <tr><th>Item</th><th>Before</th><th>Now</th><th>The gap</th><th>What we gain</th></tr>
-<tr><td class="w1">Reviewer choice (PC-12)</td><td>Rule: 50&ndash;90% without the draft (PC-5). Candidates not yet chosen.</td><td>Candidates aimed <b>between</b> the two preparers. A harder setting (cells with 3 or more operands) is declared now and may be used once. A reviewer is never one of the preparers. An optional "frontier" reference row.</td><td>Preparer A alone scored 96%. A strong reviewer would sit near 100%, so H and B would be about 0, not because the draft does not matter but because the reviewer cannot move. Models also tend to favour their own answers.</td><td>Protects the strongest contribution. Reviewers are named before any reviewer call, so nobody can say we chose them by their results.</td></tr>
+<tr><td class="w1">Reviewer choice (PC-12)</td><td>Rule: 50&ndash;90% without the draft (PC-5). Candidates not yet chosen.</td><td>Candidates aimed <b>between</b> the two preparers. A harder setting (cells with 3 or more operands) is declared now and may be used once. A reviewer is never one of the preparers. An optional "frontier" reference row.</td><td>Preparer A alone scored 96%. A reviewer that strong has no room to improve on a correct draft, so B would be about 0 and the break-even point &pi;* could not be estimated. H could still be measured: a wrong draft can pull even a perfect reviewer down. (Corrected 7 Dec: the first version said H would also be about 0.) Models also tend to favour their own answers.</td><td>Keeps both H and B measurable. Reviewers are named before any reviewer call, so nobody can say we chose them by their results. The frontier row then answers &ldquo;does this still happen with a stronger model?&rdquo;</td></tr>
 <tr><td>Correct-draft target (PC-11)</td><td>Any cell type.</td><td>The <b>same family</b> as the wrong-draft target.</td><td>Every error was in sums or calculations; copy cells are easy. H would be measured on hard cells and B on easy cells, so &pi;* would compare apples with oranges.</td><td>&pi;* compares like with like.</td></tr>
 <tr><td>Same prompt and a null draft (PC-13)</td><td>Hidden versus visible only.</td><td>The prompts are identical except for the draft block, checked by a test. A third arm shows "No proposal is available for this cell."</td><td>If the visible prompt also says "please review this", part of H would come from the wording, not from the draft.</td><td>Separates the wording effect from the content effect, as a 2026 CMU paper does. Reviewers know this design.</td></tr>
 <tr><td>Failing C2 strata (PC-10)</td><td>Not stated.</td><td>A failing stratum leaves the pool. The rule was written on 5 Dec, but its first git trace is after the C2 lock, and this is disclosed.</td><td>Deciding after seeing C2.</td><td>An honest process. In practice it made no difference: all five strata passed.</td></tr>
@@ -143,7 +144,7 @@ Read it together with the roadmap PDF of 5 Dec (updated 7 Dec). This note explai
 <h3>D. Are we claiming the right thing?</h3>
 <table>
 <tr><th>Item</th><th>Before</th><th>Now</th><th>The gap</th><th>What we gain</th></tr>
-<tr><td class="w1">Related work and claim (PC-17)</td><td>Three close 2026 papers were not cited.</td><td>They are cited, and the claim is narrowed to what is new: <i>"to our knowledge, the first symmetric (harm and benefit), exact-answer, causal estimate of draft visibility on evidence-based financial cells with natural preparer errors."</i></td><td>"Someone already did this." It is already known that review can break work and that anchoring exists, so we do not claim either.</td><td>A clear, defensible research gap. On 7 Dec the papers were checked in full text, and one citation had been stated backwards (2602.02416 fixes more than it breaks); it is corrected.</td></tr>
+<tr><td class="w1">Related work and claim (PC-17)</td><td>Three close 2026 papers were not cited.</td><td>They are cited, and the claim is narrowed to what is new: <i>"to our knowledge, the first symmetric (harm and benefit), exact-answer, causal estimate of draft visibility on evidence-based financial cells with natural preparer errors."</i></td><td>"Someone already did this." It is already known that review can break work and that anchoring exists, so we do not claim either.</td><td>A clear, defensible research gap. On 7 Dec the papers were checked in full text, and one citation had been stated backwards (2602.02416 fixes more than it breaks); it is corrected. On 7 Dec evening a fourth close paper was read in full (Liu et al., arXiv 2612.04452, 2 Dec 2026). Its reviewers always see the draft and its errors are planted, so our causal claim stands; it is added to the related work.</td></tr>
 </table>
 
 <h3>Other changes since the 8 and 13 Nov roadmaps</h3>
@@ -156,9 +157,20 @@ Read it together with the roadmap PDF of 5 Dec (updated 7 Dec). This note explai
 </table>
 
 <div class="box green"><b>Unchanged:</b> Study 1 and 38b; CR-06; the C2 pass rule; Part D; preparers A and B and their prompt; H as the primary result; the Study 2b claim rule; the $40 cap; the Study 3 design; the Vietnamese study.</div>
-<div class="box warn"><b>What no revision can fix (material for &sect;16, Limitations):</b> the data are synthetic; six cells are not a full audit file; a reviewer ceiling is still possible (PC-12 lowers this risk but cannot remove it); and the results depend on the two or three cheap preparers that make the errors.</div>
+<div class="box warn"><b>What no revision can fix (material for &sect;16, Limitations):</b> the data are synthetic; six cells are not a full audit file; a reviewer ceiling is still possible (PC-12 lowers this risk but cannot remove it); the results depend on the two or three cheap preparers that make the errors; and a program that knows the generator's templates could compute these synthetic cells without an LLM (our claims are about how LLM reviewers behave, not LLMs versus programs).</div>
 
 <h2>6. PREREG-G: how to make it as strong as possible</h2>
+<div class="box here"><b>Update, 7 Dec evening: what PREREG-G r2 adds.</b> An advisory review (Codex) read this note. Claude checked each point against the files ($0); the record is <code>evidence/ADVISORY_REVIEW_2026-12-07/DISPOSITION.md</code>. In r2:
+<ul style="margin-bottom:0">
+<li><b>Power is a range, not one number</b> (&sect;8.6). It depends on reviewer noise, which we only meet on DEV. A 40-call repeat on DEV gives a lower bound on that noise.</li>
+<li><b>Did the reviewer copy the draft's wrong value?</b> (&sect;8.12, $0). This is measured with and without the draft, so coincidences are subtracted. It shows <i>how</i> the harm happens, not only how large it is.</li>
+<li><b>The frontier row moves up</b>: 2W is cut before it. It answers &ldquo;does this still happen with a stronger model?&rdquo;</li>
+<li><b>R+, a strong-review baseline for 2b</b>: decision 8 below.</li>
+<li><b>Exact wording rules</b>: equivalence uses the full 95% interval; invalid answers are split into infrastructure failures and model failures; a rule covers a model that disappears mid-run.</li>
+<li><b>Liu et al. 2026</b> is added to the related work, and the claim is unchanged.</li>
+<li><b>Not adopted</b>: a script baseline that knows the generator's templates. It would not be a fair comparison; it becomes one line in the limitations.</li>
+</ul>
+Nothing else changes: same studies, same $40 cap (estimate now $5&ndash;30), and no new review round. Prompts 45 and 46 check these changes.</div>
 <h3>6.1 What it is and why it matters</h3>
 <p>PREREG-G is a dated, hash-locked document. Before any Study 2 data exist, it says exactly what we will run, what we will measure and how we will word the results. It matters for three reasons:</p>
 <ol>
@@ -180,12 +192,13 @@ Read it together with the roadmap PDF of 5 Dec (updated 7 Dec). This note explai
 <li>The number of calls is the same.</li>
 </ul>
 Before the freeze, the forecast is recomputed at $0, and B is disclosed as pilot-informed, like PC-8, PC-9 and PC-11. A is also defensible: it is simpler to explain ("the same mix as the pilot").</td></tr>
-<tr><td>2</td><td>Repeat calls (&sect;8.11)</td><td>Keep v4.1's 40 repeat calls, or drop them.</td><td><span class="rec">Keep.</span> They cost under $0.10. They measure how often a reviewer changes its own answer when asked the same thing twice, which gives a <b>noise floor</b>. H means more when it is clearly above that floor.</td></tr>
+<tr><td>2</td><td>Repeat calls (&sect;8.11)</td><td>Keep v4.1's 40 repeat calls, or drop them.</td><td><span class="rec">Keep.</span> They cost under $0.10. They measure how often a reviewer changes its own answer when asked the same thing twice, which gives a <b>noise floor</b>. H means more when it is clearly above that floor. (r2 also repeats the hidden run once on DEV, before TEST, to see this noise early. It is a lower bound only.)</td></tr>
 <tr><td>3</td><td>Reviewer shortlist (&sect;6.1)</td><td>At most 3 models from at least 2 vendor families. Not DeepSeek or Mistral. One fixed provider each. Reasoning off.</td><td><span class="rec">Aim for mid-size models</span>, expected between B (35%) and A (96%). Claude or Codex drafts a shortlist from public information and a $0 price lookup; we choose and write one line of reasons for each. <b>Nobody looks at any reviewer output before the models are named.</b></td></tr>
 <tr><td>4</td><td>The smallest effect that matters (&sect;8.5)</td><td>&plusmn;5 points (proposed), or another value.</td><td><span class="rec">Keep &plusmn;5.</span> Similar studies found 3&ndash;8 points. A smaller value would need far more binders; a larger one would let us call a real harm "not meaningful". It cannot change after the freeze.</td></tr>
 <tr><td>5</td><td>EIR repair rule (&sect;9.2)</td><td>As drafted, or stricter or looser.</td><td><span class="rec">Accept as drafted.</span> EIR repairs only if both blind A/B orders prefer the fresh answer and the checker accepts it. Otherwise it keeps the draft and flags it when unsure. This is exactly "repair only with proof".</td></tr>
 <tr><td>6</td><td>Exposure lines (&sect;2)</td><td>&mdash;</td><td>Each of us writes one honest line: which pilot, Part D, T0 or C2 results we had seen before the freeze. <b>Only we can write these.</b></td></tr>
 <tr><td>7</td><td>Who writes what (&sect;1 and &sect;16)</td><td>&sect;1 background (1&ndash;2 pages); &sect;16 limitations (1 page).</td><td>Split them any way we like. The one fixed rule: <b>whoever writes the text commits it</b>, because the version history is what counts.</td></tr>
+<tr><td>8</td><td><b>A strong-review baseline, R+</b> (&sect;9.1, new in r2)</td><td>Add or not. R+ is the visible review plus one instruction: first work out the value from the evidence yourself, then compare it with the draft. One call per target: 468 calls at 117 binders.</td><td><span class="rec">Add, if the price check shows at most $2.</span> It answers the obvious question about EIR: &ldquo;does EIR win because of its design, or would telling the reviewer to re-derive do as well?&rdquo; Its real calls, tokens and cost are reported next to EIR's, and it is called &ldquo;compute-matched&rdquo; only if they really are close. (A second identical review would not work: at temperature 0 it mostly copies the first.)</td></tr>
 </table>
 
 <h3>6.3 Six upgrades Claude and Codex can build before the freeze ($0)</h3>
@@ -203,7 +216,7 @@ Before the freeze, the forecast is recomputed at $0, and B is disclosed as pilot
 <ul>
 <li><b>One model-family map for the whole thesis.</b> Decide now which families are preparers (DeepSeek, Mistral), Study 2 reviewers (two other families), preparer C, and Study 3's student (Qwen3) and teacher. Preparer C must come from a family that Study 3 never trains on, or its "unseen preparer" test means nothing.</li>
 <li><b>Make the frontier reference row the same model as Study 3's fixed frontier reviewer</b> (Study 3 open decision OD-S3-2). One choice then serves two studies, and Study 2 tells us early whether that model sits at the ceiling.</li>
-<li>The Study 2b EIR results are already a reference row in Study 3, on the same targets. No extra work is needed.</li>
+<li>The Study 2b EIR results can serve as a Study 3 reference row <b>only where Study 3 is scored on the same Study 2 TEST targets</b>. The Study 3 note allows that only if Study 3's protocol is frozen before it sees any TEST item. On Study 3's fresh test set and its harder tests (an unseen template family, an unseen preparer), EIR is run again. (Corrected 7 Dec: the first version said no extra work was needed.)</li>
 </ul>
 
 <h3>6.5 Turn PREREG-G into our own pages (gate condition G-d)</h3>
@@ -221,14 +234,14 @@ Before the freeze, the forecast is recomputed at $0, and B is disclosed as pilot
 <table>
 <tr><th style="width:14%">When</th><th>What</th><th style="width:16%">Who</th></tr>
 <tr><td>8 Dec</td><td>Read this note and the 5 Dec roadmap. Accept or amend plan 08: one dated line each (a chat message is fine; it is recorded with its date).</td><td>Both</td></tr>
-<tr><td>8&ndash;9 Dec</td><td>Joint session: decisions 1&ndash;7 of &sect;6.2. Then tell Claude.</td><td>Both</td></tr>
-<tr><td>9&ndash;12 Dec</td><td>Codex builds and tests the implementation on DEV and mock data only: prompts, the parity test, the target draw, the taxonomy, the 2b parser, the bootstrap, and U1&ndash;U6. Meanwhile we write &sect;1, &sect;16 and our methods pages. 38b Part C goes to Codex. The Vietnamese questions are frozen on 12 Dec.</td><td>Codex; both of us write; either sends Part C</td></tr>
+<tr><td>8&ndash;9 Dec</td><td>Joint session: decisions 1&ndash;8 of &sect;6.2 (the same eight are listed at the top of PREREG-G r2). Then tell Claude.</td><td>Both</td></tr>
+<tr><td>9&ndash;12 Dec</td><td>Codex builds and tests the implementation on DEV and mock data only: prompts, the parity test, the target draw, the taxonomy, the 2b parser, the bootstrap, the power table, the copy-the-draft measure, and U1&ndash;U6. Meanwhile we write &sect;1, &sect;16 and our methods pages. 38b Part C goes to Codex. The Vietnamese questions are frozen on 12 Dec.</td><td>Codex; both of us write; either sends Part C</td></tr>
 <tr><td>~12&ndash;13 Dec</td><td>Fill in the [FILL AT FREEZE] items. A fresh Claude session reviews the draft (prompt 45), then Codex cross-checks it (prompt 46). Freeze: <code>GATE R5 PASSED</code>.</td><td>Machines; both read the result</td></tr>
 <tr><td>15 Dec</td><td>Study 2 gate: G-a met, G-b met, G-c (the $8 tranche at reviewer prices), G-d (our hours and pages).</td><td>Both</td></tr>
 <tr><td>Every day</td><td>Log our own hours (each person fills in only their own rows) and commit our writing.</td><td>Each of us</td></tr>
 </table>
 
-<p class="small">Sources: master plan v4.2 PDF; roadmaps of 8, 13 Nov and 5 Dec; <code>evidence/REDTEAM_2026-11-01/plans/08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md</code>; <code>docs/plan/40_PREREG_G_STUDY2_2B_2W_DRAFT_2026-12-07.md</code>; <code>d4-spike/build/spike/</code> (GATES.md, trial/PILOT_RESULT.md, CAPACITY_CR06.md, PILOT_BINDER_FORECAST.txt). The B-option estimate in &sect;6.2 is a rough planning figure that assumes the cells are independent; the binding forecast is recomputed by script before the freeze.</p>
+<p class="small">Sources: master plan v4.2 PDF; roadmaps of 8, 13 Nov and 5 Dec; <code>evidence/REDTEAM_2026-11-01/plans/08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md</code>; <code>docs/plan/40_PREREG_G_STUDY2_2B_2W_DRAFT_2026-12-07.md</code>; <code>d4-spike/build/spike/</code> (GATES.md, trial/PILOT_RESULT.md, CAPACITY_CR06.md, PILOT_BINDER_FORECAST.txt). Power sensitivity: <code>evidence/POWER_SENSITIVITY_2026-12-07/</code>. Advisory review record: <code>evidence/ADVISORY_REVIEW_2026-12-07/DISPOSITION.md</code>. Liu et al., arXiv 2612.04452 (read 7 Dec). The B-option estimate in &sect;6.2 is a rough planning figure that assumes the cells are independent; the binding forecast is recomputed by script before the freeze.</p>
 
 </body>
 </html>
