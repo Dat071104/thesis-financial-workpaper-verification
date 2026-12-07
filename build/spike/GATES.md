@@ -396,3 +396,66 @@ Dat's GO for the Q5 pilot, 25 Nov 2026: run `build/spike/trial/TRIAL_CONFIG.json
 R2 amendment accepted, 25 Nov 2026 (Claude's review, Dat's decision).
 
 Dat's GO for the Q5 pilot (amended), 25 Nov 2026: run `build/spike/trial/TRIAL_CONFIG.json` SHA-256 `45ec766e…` (runner cap $3.00; expected $0.16, worst case $0.48) with the dedicated OpenRouter key limited to $5, through the Cloud Shell proxy, in out-dir `spike_out/part_e/pilot_q5b`, following `build/spike/trial/Q5_PILOT_RUN_PROMPT.md`. This replaces the GO line above. Written by Claude on Dat's instruction.
+
+## C2 hand-in and lock, 7 Dec 2026
+
+Run by Claude on Dat's instruction, with `python -m d4s2.c2_audit handin` and `lock`. Hashes only; no label is quoted here.
+
+C2 SV1 hand-in: label sha256 `aaefd34dffc112a362610dab26d0747ed4baf356575505647e35250ad31af831`, receipt sha256 `a82e28c07f798c73aba6c4010ecba7120b680c3d5b0cf22b91ced57336c1adbd`, 2026-12-07T07:29:34Z
+C2 SV2 hand-in: label sha256 `77fca9991252f7bc981956aafe1ccd50c170e47e29227bacbe1741f6829baab0`, receipt sha256 `1727768c76de40b359d98fbd729db9df8f838960b1a634fc24f3a8fbf813b030`, 2026-12-07T07:29:37Z
+
+- **The binding order was not followed (D-42).**
+  - No SV1 line was pushed before Pai sent her file.
+  - Both files reached Dat's machine together, in `Submit/` of the main checkout, before either was handed in. The file times there are 2026-12-06 11:25:10Z (SV1) and 11:25:56Z (SV2), 46 seconds apart. They show when the files were saved into that folder, not when labelling ended.
+  - The two hand-ins above are therefore 3 seconds apart and add no evidence of order. Independence rests on the two labelers' written statements (D-42).
+- **Lock.** `build/spike/c2_lock/C2_LOCK_RECEIPT.json` sha256 `8015bc901544f36274aad63c41be616c9131d5da6597bf1a93a3a126309f0325`, locked 2026-12-07T07:29:38Z. Worksheet `build/spike/c2_lock/C2_DISAGREEMENTS.csv` sha256 `7f8d6233d1a11aa38bb19e06ab223e34df5cbd150d310fd73d16e70ce02c36eb`; locked projection `cb26c05f…`. The lock receipt's SV1 sha256 equals the SV1 line above.
+- **Agreement before reconciliation.**
+  - Status: both labelers ANSWERED all 150 items. Status agreement is 150/150; AC1 and PABAK are 1.000. Cohen's κ is undefined, because neither labeler used UNSURE.
+  - Answers: identical strings on 116/150 (0.773).
+  - Of the 34 differing answers, 30 parse to the same number under the scorer's own normalisation, so they differ in format only (`_normalise_decimal`; computed from the two label columns, no key). Four differ in value: items 92, 102, 111 and 119.
+  - Records used: identical sets on 144/150.
+- **Checks by Claude.** Before the lock, Claude saw only the header line of the SV1 file and the format-check output. The C2 key was not opened. Copies of both label files are kept, git-ignored, in `_handoff/C2_LABELS_LOCKED/`.
+- **Next:** wave b (reconciliation, `C2_PLAN.md` §7.2) of the 34 rows by Dat and Pai together; then `reconcile` → `score` → `C2_REPORT.md`.
+
+## C2 reconciliation and scoring, 7 Dec 2026
+
+Wave b by Dat and Pai together; scripts run by Claude on Dat's instruction. Claude did not decide or edit any row.
+
+- **D-42 statements.** Both are written: Dat in `DEVIATIONS.md` D-42, Pai in `CONFIRMATIONS_PAI.md` (7 Dec 2026).
+- **Decisions.** The 34 `needs_discussion = yes` rows were decided in `c2_lock/C2_RECONCILE.html` (a display page that reads `c2_packet/ITEMS.html` and `c2_lock/C2_RECONCILE_34.csv`; no key).
+  - All 34 are `ANSWERED`: 30 format-only rows take one written form of the same number; the 4 value rows (items 92, 102, 111, 119) cite the deciding records.
+  - Download `c2_lock/C2_RECONCILE_34_FILLED.csv` sha256 `fa9351f113061e319045119f6de7e41acaaa43f304bc98a4274f32ad1108bd1e`.
+- **Merge.** `c2_reconcile_helper.py merge` checks that every column except `final_status`, `final_answer` and `reason` equals the locked helper (tested to refuse an edited answer). Output `c2_lock/C2_RECONCILE_INPUT.csv`.
+- **Reconcile.** `c2_audit reconcile` accepted the worksheet against the lock projection: 150 items, `c2_lock/C2_RECONCILED.csv` sha256 `f631d52fe0507e7412cbbe39f1deea2e5d6019d35ad9aa0f267bc3f086f33842`.
+- **Score.** `c2_audit score` opened the sealed key itself (no person or AI read it). `C2_REPORT.md` sha256 at generation `a592d12d7fbb68909764c9dddb4609b2aff16ffa531fe2766c93fcbeb7e27a8c`; the D-42 note was appended afterwards.
+- **Result.** Every stratum S1–S5: **30/30 confirmed, PASS** (exact 95% interval 0.884–1.000), with 0 wrong answers, 0 UNSURE and 0 UNRESOLVED. The pass rule is ≥ 27/30 per stratum.
+- **Agreement before reconciliation** (descriptive): status 1.000, AC1 1.000, PABAK 1.000, κ n/a, answers 0.773.
+
+## R4 request, 7 Dec 2026 (close of Step 3)
+
+- Date: 7 Dec 2026
+- Gate: R4 (close of Step 3)
+- Requester: Dat. Evidence prepared by Claude on Dat's instruction; the C2 and 38b decisions are Dat's and Pai's.
+- Commit hash: **none yet.** The evidence is uncommitted in the working tree of `spike/p-gen-1-r2` (head `d96316b`), by the owner's instruction. The owner commits before the review, and the reviewer checks `MANIFEST_SPIKE.sha256` against that commit.
+- Reviewer: because this Claude session produced much of the evidence, the R4 review should be done in a fresh Claude session, followed by the Codex cross-check (`DECISIONS_IN_FORCE.md` §6).
+- Evidence paths (all under `build/spike/` unless stated):
+  - Final report: `SPIKE_P_GEN_1_REPORT.md` (run 2; run 1 superseded, on tag `spike-p-gen-1-run1`).
+  - Part D: `CHECKER_PART_D_REPORT_R2.md`, `part_d_heldout_r2/`, `PART_D_LOCK.md`, `CHECKER_FREEZE_R2.json` (R1 passed 25 Nov).
+  - Pilot: `trial/PILOT_RESULT.md`, `trial/PILOT_SCORE.json` (R2 passed 25 Nov). Claude's recheck, 7 Dec: rescoring `spike_out/part_e/pilot_q5b/responses.jsonl` gives a byte-identical score JSON; the forecast table (36.00 / 139.05 / mean 87.525) and the ledger spend ($0.09422022, ledger sha256 `66621e53…`) recompute exactly.
+  - C2: `C2_REPORT.md`, `c2_lock/` (lock, reconciliation, merge input), the "C2 hand-in and lock" and "C2 reconciliation and scoring" blocks above; D-42 with both statements.
+  - W6: `W6_REPRO_COMPARISON.json` (1,183 hashes equal), `W6_REPLAY_LOG_2026-12-07.txt`, `W6_STATIC_VERIFY.json`, `PYTEST_FULL_2026-12-07.txt` (320 passed, 0 skipped), `PYTEST_SPIKE_2026-12-07.txt`, `ENV_W6_FULLSUITE_2026-12-07.txt`, `MANIFEST_SPIKE.sha256`.
+  - Records: `DEVIATIONS.md` D-32 to D-42, `CONFIRMATIONS_PAI.md`, `ACCESS_LOG.csv` (to 7 Dec), `STEP3_CHECKLIST.md`.
+- Code changed in this round: `src/d4s2/rebuild_spike.py` (run-2 replay, verify and manifest). No file in `CHECKER_FREEZE_R2.json` or `src/d4/` changed (`W6_STATIC_VERIFY.json`).
+- Items not closed by this request, listed for the reviewer:
+  - commit and push (owner);
+  - Dat sends the Part D zip to Pai and keeps an off-machine copy;
+  - Dat saves the supervisor's 22 Nov message (E-3 step 6);
+  - the Step 3 report prose, written by Dat and Pai.
+
+## Local-only records and zips, 7 Dec 2026
+
+- **C2 answer-bearing tables stay local.** `c2_lock/C2_DISAGREEMENTS.csv`, `C2_RECONCILE_34.csv`, `C2_RECONCILE_34_FILLED.csv`, `C2_RECONCILE_INPUT.csv` and `C2_RECONCILED.csv` hold both labelers' answers and the reconciled answers. All 150 reconciled answers equal the sealed key (30/30 in every stratum), so committing them would publish the key. `C2_PLAN.md` keeps the key out of git, and D-32 shows the cost of answers in history. These files are git-ignored (`build/spike/c2_lock/*.csv`) and left out of `MANIFEST_SPIKE.sha256`. Their sha256 values are in the C2 blocks above.
+  - Zip: `_handoff/C2_LOCK_LOCAL_2026-12-07.zip` (5 files) sha256 `d7fc8853bcdd6dfb4c7a772c11dd1ab3d37a43d445b13bb010ff351466235778`.
+  - Committed from `c2_lock/`: `C2_LOCK_RECEIPT.json` (hashes and agreement only), `C2_RECONCILE.html` (display page, no data) and `c2_reconcile_helper.py`.
+- **Pilot raw data** (`08` plan §7.1b): `_handoff/PILOT_Q5B_RAW_2026-12-07.zip` (21 files: `pilot_q5b/`, `pilot_q5/`, `ledger.jsonl`, `public_packs.jsonl`, `Q5_KEY_BEFORE.json`, `Q5B_*`, `SMOKE_Q5B.*`) sha256 `2317c402a7478e3899405f8c60222abb1bba9f08f273c7b116677e4e00c36183`. A scan found no full-length API key in these files.
+- **Owner:** keep a copy of both zips, and of `_handoff/PART_D_HELDOUT_R2_2026-11-25.zip`, off this machine.

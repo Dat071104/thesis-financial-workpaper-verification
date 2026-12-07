@@ -134,3 +134,25 @@ The rest of C1 is as briefed: K = 8 packs with deterministic distractors (fixed 
   - **Final config.** SHA-256 `45ec766e197324216de6b85d2f22c6c2f8cadfed587cd21ef036175972f7bdec`. The rerun estimate is $0.16 expected (with 20 %) and $0.48 worst case.
   - **Out-dir.** The pilot runs in a new out-dir, `spike_out/part_e/pilot_q5b`, with the shared ledger.
   - **Evidence.** `GATES.md` (R2 amendment), `trial/TRIAL_CONFIG.json`, `PILOT_ESTIMATE.md`.
+
+- **D-42 C2 hand-in order not followed (7 Dec 2026, recorded by Claude on Dat's instruction).**
+  - **What the procedure required** (`GATES.md`, R3 reply, "Hand-in procedure (binding)"):
+    1. Dat hands in SV1.
+    2. Dat pushes a hashes-only line.
+    3. Only then does Pai send SV2.
+    This gives a public timestamp showing that SV1 was fixed before Dat could see SV2.
+  - **What happened.**
+    - No SV1 line was pushed.
+    - Both label files were placed together in `Submit/` of the main checkout. Their file times are 2026-12-06 11:25:10Z and 11:25:56Z.
+    - On 7 Dec Claude ran both hand-ins and the lock in one sequence (07:29:34Z, 07:29:37Z, lock 07:29:38Z).
+    - Dat asked for no commit, so no hash line could be published before the lock.
+  - **Effect.**
+    - The hand-in receipts and the lock are valid, and the lock is never redone.
+    - The order evidence that R3-1 was meant to provide does not exist.
+    - That Dat did not see or change SV1 after seeing SV2, and that Pai did not see SV1, rests only on the labelers' own statements.
+  - **Required before `C2_REPORT.md` is cited.** Dat and Pai each add one dated line to `CONFIRMATIONS_PAI.md` (Pai) and to this entry (Dat), stating that:
+    - they labelled alone, without AI;
+    - they did not see the other's file or discuss any item before 7 Dec 07:29Z;
+    - they did not change their file after it was finished.
+  - **Reporting.** `C2_REPORT.md` and the Step 3 report state this deviation next to the agreement figures. Agreement is descriptive only (`C2_PLAN.md` §6), and the pass rule uses the reconciled answers against the sealed key, so no rule changes.
+  - **Dat's statement (7 Dec 2026):** I labelled all 150 C2 items (`LABELS_C2_SV1.csv`) alone and without AI assistance, did not view Pai's label file or discuss any item before the lock at 07:29 UTC on 7 Dec 2026, and did not modify my file after completing it.

@@ -1,0 +1,12 @@
+{
+  "freeze_code_commit": "fc6286d96bfc5adb8d16ecc96725217b4051eff9",
+  "frozen_run2_files": 37,
+  "heldout_r2_binders": 10,
+  "heldout_r2_case_ids_sha256": "65612ac8fd8cd18a8064a5f8bfdc3852b38e2a75c18c671f0c8325f18ab1958e",
+  "heldout_r2_cases": 1780,
+  "heldout_r2_output_files": 12,
+  "heldout_r2_seeds": "7100230-7100241",
+  "heldout_r2_zip": "matched",
+  "src_d4_files": 39,
+  "status": "PASS"
+}

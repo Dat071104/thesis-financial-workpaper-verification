@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C2 Reconciliation (wave b)</title>
+<style>
+:root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --mute:#5b6470; --line:#d7dce2; --blue:#1f4e79; --good:#1e7a45; --sel:#fff3c4; --sv1:#1f6fb2; --sv2:#a3460f; --val:#b3261e; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI",Calibri,Arial,sans-serif; font-size:15px; color:var(--ink); background:var(--bg); }
+header { position:sticky; top:0; z-index:5; background:var(--blue); color:#fff; padding:8px 16px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+header b { font-size:16px; } header .grow { flex:1; }
+header button { background:#fff; color:var(--blue); border:0; border-radius:4px; padding:7px 12px; font-weight:600; cursor:pointer; }
+.bar { height:6px; background:#ffffff40; border-radius:3px; width:180px; overflow:hidden; } .bar i { display:block; height:100%; background:#9fe0b4; width:0; }
+main { max-width:1240px; margin:0 auto; padding:16px; }
+.setup { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:20px; max-width:780px; margin:30px auto; }
+.setup h1 { margin:0 0 6px; color:var(--blue); font-size:22px; }
+.setup li { margin-bottom:10px; } .setup input[type=file] { display:block; margin-top:5px; }
+.warn { background:#fdf3ec; border:1px solid #efc9a9; border-radius:6px; padding:10px 12px; margin:12px 0; font-size:14px; }
+.layout { display:grid; grid-template-columns:200px 1fr; gap:16px; }
+nav { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px; height:calc(100vh - 90px); overflow:auto; position:sticky; top:62px; }
+nav a { display:flex; justify-content:space-between; gap:6px; padding:5px 8px; border-radius:4px; color:var(--ink); text-decoration:none; font-size:13px; cursor:pointer; }
+nav a.cur { background:var(--sel); font-weight:700; } nav .ok { color:var(--good); } nav .no { color:#c0c6cd; } nav .v { color:var(--val); font-weight:700; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+.id { font-size:21px; font-weight:700; color:var(--blue); }
+.tag { display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:10px; margin-left:8px; vertical-align:middle; }
+.tag.fmt { background:#e6f4ea; color:var(--good); } .tag.val { background:#fdecea; color:var(--val); }
+.first { margin:6px 0 10px; color:var(--mute); }
+.cmp { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 14px; }
+.cmp div { border:2px solid var(--line); border-radius:8px; padding:10px 12px; }
+.cmp .s1 { border-color:var(--sv1); } .cmp .s2 { border-color:var(--sv2); }
+.cmp h4 { margin:0 0 4px; } .cmp .s1 h4 { color:var(--sv1); } .cmp .s2 h4 { color:var(--sv2); }
+.cmp .ans { font-size:20px; font-weight:700; font-family:Consolas,monospace; }
+.cmp small { color:var(--mute); display:block; margin-top:4px; }
+.task { background:#eef4fb; border-left:4px solid var(--blue); padding:10px 12px; margin:8px 0 14px; line-height:1.45; }
+.record { border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:10px 0; }
+.record.u1 { border-left:5px solid var(--sv1); } .record.u2 { border-right:5px solid var(--sv2); }
+.record h3 { margin:0 0 6px; font-size:15px; }
+.badge { font-size:11px; font-weight:700; color:#fff; border-radius:8px; padding:1px 7px; margin-left:6px; }
+.badge.b1 { background:var(--sv1); } .badge.b2 { background:var(--sv2); }
+table { border-collapse:collapse; width:100%; font-size:13.5px; margin:4px 0; }
+th, td { border:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+th { background:#f1f3f5; width:30%; font-weight:normal; }
+details.recs > summary { cursor:pointer; color:var(--blue); font-weight:600; margin:8px 0; }
+.decide { border-top:2px solid var(--line); margin-top:16px; padding-top:12px; }
+.choose { display:flex; gap:8px; align-items:center; margin:10px 0; flex-wrap:wrap; }
+.choose button, .quick button { border:2px solid var(--line); background:#fff; border-radius:6px; padding:7px 14px; font-size:14px; font-weight:700; cursor:pointer; }
+.choose button.on { background:var(--blue); border-color:var(--blue); color:#fff; }
+.quick { display:flex; gap:8px; flex-wrap:wrap; margin:6px 0; } .quick button { font-weight:600; font-size:13px; padding:5px 10px; }
+.field { margin:8px 0; } .field label { font-weight:600; display:block; margin-bottom:4px; }
+.field input, .field select, .field textarea { width:100%; padding:8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+.field textarea { min-height:58px; resize:vertical; }
+.problem { color:var(--val); font-size:13px; margin-top:6px; }
+.foot { display:flex; gap:10px; align-items:center; margin-top:16px; }
+.foot button { padding:9px 18px; border-radius:6px; border:0; background:var(--blue); color:#fff; font-weight:600; cursor:pointer; }
+.foot button.sec { background:#e6eaef; color:var(--ink); }
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none">
+  <b>C2 reconciliation</b><span id="hCount"></span><div class="bar"><i id="hBar"></i></div><span class="grow"></span>
+  <button id="dl">Download CSV</button>
+</header>
+<main>
+<div class="setup" id="setup">
+  <h1>C2 Reconciliation (wave b)</h1>
+  <p>For Dat (SV1) and Pai (SV2) together, after the lock. This page only shows the two locked answers next to the item and records what you decide. It reads no key and sends nothing anywhere. Entries are kept in this browser as you work; download the CSV when you finish.</p>
+  <ol>
+    <li><b>Choose the packet's ITEMS.html</b> (<code>build/spike/c2_packet/ITEMS.html</code>)<input type="file" id="fItems" accept=".html,.htm"></li>
+    <li><b>Choose C2_RECONCILE_34.csv</b> (<code>build/spike/c2_lock/C2_RECONCILE_34.csv</code>)<input type="file" id="fRows" accept=".csv"></li>
+  </ol>
+  <div class="warn"><b>Rules (C2_PLAN.md §7.2):</b> both of you decide each row together; the person named "speaks first" explains first; decide from the records in ITEMS.html only; no AI. If you cannot point to a record that settles it, choose UNRESOLVED.</div>
+  <div id="err" style="color:#b3261e"></div>
+</div>
+<div class="layout" id="app" style="display:none">
+  <nav id="nav"></nav>
+  <div class="card" id="card"></div>
+</div>
+</main>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const FIELDS = ['row','item','speaks_first','difference','answer_SV1','answer_SV2','records_used_SV1','records_used_SV2','note_SV1','note_SV2','final_status','final_answer','reason'];
+  const CODES = ['NOT_SHOWN','AMBIGUOUS','CONFLICT','PACKET_PROBLEM','OTHER'];
+  const STORE = 'c2reconcile:v1';
+  let items = {}, rows = [], state = {}, cur = 0;
+
+  function readFile(f){ return new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsText(f,'utf-8'); }); }
+  function parseCsv(text){
+    text = text.replace(/^﻿/,'');
+    const out=[]; let row=[], cell='', q=false;
+    for(let i=0;i<text.length;i++){ const c=text[i];
+      if(q){ if(c==='"'&&text[i+1]==='"'){cell+='"';i++;} else if(c==='"'){q=false;} else cell+=c; }
+      else if(c==='"') q=true; else if(c===','){row.push(cell);cell='';}
+      else if(c==='\n'){row.push(cell);out.push(row);row=[];cell='';} else if(c!=='\r') cell+=c; }
+    if(cell.length||row.length){row.push(cell);out.push(row);}
+    return out.filter(r=>!(r.length===1&&r[0]===''));
+  }
+  function parseItems(text){
+    const doc=new DOMParser().parseFromString(text,'text/html');
+    doc.querySelectorAll('script,iframe,object,embed,link').forEach(n=>n.remove());
+    const map={};
+    doc.querySelectorAll('section.item').forEach(sec=>{
+      const id=(sec.id.match(/^item-(\d+)$/)||[])[1]; if(!id) return;
+      map[id]={ task:sec.querySelector('.task')?.textContent||'',
+        records:Array.from(sec.querySelectorAll('table')).map(t=>({
+          caption:t.querySelector('caption')?.textContent||'',
+          fields:Array.from(t.querySelectorAll('tr')).map(tr=>[tr.querySelector('th')?.textContent||'', tr.querySelector('td')?.textContent||''])})) };
+    });
+    return map;
+  }
+  const esc = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const save = () => { try{ localStorage.setItem(STORE, JSON.stringify(state)); }catch(e){} };
+  const isFmt = r => r.difference.startsWith('format');
+
+  function problem(r){
+    const s=state[r.item], st=s.final_status, ans=s.final_answer.trim(), why=s.reason.trim();
+    if(!st) return 'Choose a final status.';
+    if(st==='ANSWERED' && !ans) return 'ANSWERED needs a final answer.';
+    if(st!=='ANSWERED' && ans) return 'Only ANSWERED may have a final answer.';
+    if(st==='UNSURE' && !CODES.includes(why.split(':')[0].trim())) return 'An UNSURE reason must start with a code, e.g. "AMBIGUOUS: ...".';
+    if(!why) return 'Write the reason (for a value row: the record that decides it).';
+    return '';
+  }
+  const done = r => !problem(r);
+
+  function setStatus(st){
+    const s=state[rows[cur].item]; s.final_status=st;
+    if(st!=='ANSWERED') s.final_answer='';
+    if(st==='UNSURE' && !CODES.includes(s.reason.split(':')[0].trim())) s.reason=CODES[0]+': '+s.reason;
+    save(); render();
+  }
+  function acceptForm(which){
+    const r=rows[cur], s=state[r.item];
+    s.final_status='ANSWERED'; s.final_answer=r['answer_'+which];
+    if(isFmt(r) && !s.reason.trim()) s.reason='same number, format only';
+    save(); render();
+  }
+
+  function render(){
+    const r=rows[cur], s=state[r.item], it=items[r.item]||{task:'(item not found in ITEMS.html)',records:[]};
+    $('nav').innerHTML=rows.map((x,i)=>`<a data-i="${i}" class="${i===cur?'cur':''}"><span>${x.row}. item ${esc(x.item)} ${isFmt(x)?'':'<span class="v">VALUE</span>'}</span><span class="${done(x)?'ok':'no'}">${done(x)?'&#10003;':'&#9675;'}</span></a>`).join('');
+    $('nav').querySelectorAll('a').forEach(a=>a.onclick=()=>go(+a.dataset.i));
+    const n=rows.filter(done).length; $('hCount').textContent=`${n} / ${rows.length} rows decided`; $('hBar').style.width=(100*n/rows.length)+'%';
+    const u1=new Set(r.records_used_SV1.split(/\s+/).filter(Boolean)), u2=new Set(r.records_used_SV2.split(/\s+/).filter(Boolean));
+    let h=`<div class="id">Row ${esc(r.row)} of ${rows.length} &middot; Item ${esc(r.item)}<span class="tag ${isFmt(r)?'fmt':'val'}">${isFmt(r)?'format only (same number)':'VALUE difference'}</span></div>`;
+    h+=`<div class="first">Speaks first: <b>${esc(r.speaks_first)}</b>${r.speaks_first==='SV1'?' (Dat)':' (Pai)'}</div>`;
+    h+=`<div class="cmp"><div class="s1"><h4>SV1 (Dat)</h4><div class="ans">${esc(r.answer_SV1)}</div><small>records: ${esc(r.records_used_SV1)||'—'}</small>${r.note_SV1?`<small>note: ${esc(r.note_SV1)}</small>`:''}</div>`;
+    h+=`<div class="s2"><h4>SV2 (Pai)</h4><div class="ans">${esc(r.answer_SV2)}</div><small>records: ${esc(r.records_used_SV2)||'—'}</small>${r.note_SV2?`<small>note: ${esc(r.note_SV2)}</small>`:''}</div></div>`;
+    h+=`<div class="task">${esc(it.task)}</div>`;
+    let recs='';
+    it.records.forEach((rec,i)=>{ const id='r'+(i+1), a=u1.has(id), b=u2.has(id);
+      recs+=`<div class="record ${a?'u1':''} ${b?'u2':''}"><h3>${esc(rec.caption)}${a?'<span class="badge b1">SV1 used</span>':''}${b?'<span class="badge b2">SV2 used</span>':''}</h3><table><tbody>`;
+      rec.fields.forEach(([k,v])=>{ recs+=`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`; });
+      recs+='</tbody></table></div>'; });
+    h+= isFmt(r) ? `<details class="recs"><summary>Show the ${it.records.length} records</summary>${recs}</details>` : recs;
+    h+='<div class="decide"><div class="choose"><b>Final status:</b>';
+    for(const st of ['ANSWERED','UNSURE','UNRESOLVED']) h+=`<button data-st="${st}" class="${s.final_status===st?'on':''}">${st}</button>`;
+    h+='</div><div class="quick"><button data-acc="SV1">Use SV1\'s answer</button><button data-acc="SV2">Use SV2\'s answer</button></div>';
+    if(s.final_status==='ANSWERED') h+=`<div class="field"><label for="ans">Final answer</label><input id="ans" value="${esc(s.final_answer)}" autocomplete="off"></div>`;
+    if(s.final_status==='UNSURE') h+=`<div class="field"><label for="code">UNSURE code (goes at the start of the reason)</label><select id="code">${CODES.map(c=>`<option ${s.reason.split(':')[0].trim()===c?'selected':''}>${c}</option>`).join('')}</select></div>`;
+    h+=`<div class="field"><label for="why">Reason${isFmt(r)?'':' (name the record and field that decide it)'}</label><textarea id="why">${esc(s.reason)}</textarea></div>`;
+    if(isFmt(r)) h+='<div class="quick"><button id="fmtWhy">Reason: same number, format only</button></div>';
+    const p=problem(r); h+= p?`<div class="problem">${esc(p)}</div>`:'<div class="problem" style="color:var(--good)">This row is complete.</div>';
+    h+='</div><div class="foot"><button class="sec" id="prev">&larr; Previous</button><button id="next">Next &rarr;</button></div>';
+    $('card').innerHTML=h;
+    $('card').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>setStatus(b.dataset.st));
+    $('card').querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>acceptForm(b.dataset.acc));
+    if($('ans')) $('ans').oninput=e=>{ s.final_answer=e.target.value; save(); refresh(); };
+    if($('why')) $('why').oninput=e=>{ s.reason=e.target.value; save(); refresh(); };
+    if($('code')) $('code').onchange=e=>{ const rest=s.reason.includes(':')?s.reason.split(':').slice(1).join(':').trim():s.reason; s.reason=e.target.value+': '+rest; save(); render(); };
+    if($('fmtWhy')) $('fmtWhy').onclick=()=>{ s.reason='same number, format only'; save(); render(); };
+    $('prev').onclick=()=>go(cur-1); $('next').onclick=()=>go(cur+1);
+  }
+  function refresh(){ // update status line and nav without rebuilding the inputs being typed in
+    const r=rows[cur], p=problem(r), el=$('card').querySelector('.problem');
+    el.textContent=p||'This row is complete.'; el.style.color=p?'':'var(--good)';
+    const n=rows.filter(done).length; $('hCount').textContent=`${n} / ${rows.length} rows decided`; $('hBar').style.width=(100*n/rows.length)+'%';
+    const mark=$('nav').querySelectorAll('a')[cur].lastElementChild; mark.className=done(r)?'ok':'no'; mark.innerHTML=done(r)?'&#10003;':'&#9675;';
+  }
+  function go(i){ if(i<0||i>=rows.length) return; cur=i; try{localStorage.setItem(STORE+':cur',String(i));}catch(e){} render(); window.scrollTo(0,0); }
+  const cell = v => /[",\n]/.test(String(v)) ? '"'+String(v).replace(/"/g,'""')+'"' : String(v);
+  $('dl').onclick=()=>{
+    const open=rows.filter(r=>!done(r));
+    if(open.length && !confirm(`${open.length} row(s) are not complete (rows ${open.map(r=>r.row).join(', ')}). Download a partial file anyway?`)) return;
+    const lines=[FIELDS.join(',')];
+    rows.forEach(r=>{ const s=state[r.item]; lines.push(FIELDS.map(f=>cell(f==='final_status'?s.final_status:f==='final_answer'?s.final_answer.trim():f==='reason'?s.reason.trim():r[f])).join(',')); });
+    const blob=new Blob([lines.join('\n')+'\n'],{type:'text/csv;charset=utf-8'}), a=document.createElement('a');
+    a.href=URL.createObjectURL(blob); a.download='C2_RECONCILE_34_FILLED.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+  };
+  async function start(){
+    $('err').textContent=''; const fi=$('fItems').files[0], fr=$('fRows').files[0]; if(!fi||!fr) return;
+    try{
+      items=parseItems(await readFile(fi));
+      if(Object.keys(items).length!==150) throw new Error('ITEMS.html does not hold the 150 C2 items.');
+      const t=parseCsv(await readFile(fr));
+      if(!t.length || t[0].join(',')!==FIELDS.join(',')) throw new Error('This is not C2_RECONCILE_34.csv (columns differ).');
+      rows=t.slice(1).map(v=>Object.fromEntries(FIELDS.map((f,i)=>[f,v[i]??''])));
+      let saved={}; try{ saved=JSON.parse(localStorage.getItem(STORE)||'{}'); }catch(e){}
+      state={}; rows.forEach(r=>{ state[r.item]=saved[r.item]||{final_status:r.final_status,final_answer:r.final_answer,reason:r.reason}; });
+      cur=Math.min(+(localStorage.getItem(STORE+':cur')||0), rows.length-1);
+      $('setup').style.display='none'; $('app').style.display=''; $('hdr').style.display=''; render();
+    }catch(e){ $('err').textContent='Could not load: '+e.message; }
+  }
+  $('fItems').onchange=start; $('fRows').onchange=start;
+})();
+</script>
+</body>
+</html>

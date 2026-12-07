@@ -1,0 +1,37 @@
+{
+  "agreement": {
+    "answer_agreement_among_both_answered": 0.7733333333333333,
+    "both_answered_n": 150,
+    "cohen_kappa_status": null,
+    "gwet_ac1_status": 1.0,
+    "n": 150,
+    "pabak_status": 1.0,
+    "status_agreement": 1.0
+  },
+  "disagreement_count": 34,
+  "hand_in_receipts": {
+    "SV1": {
+      "handed_in_at_utc": "2026-12-07T07:29:34.361911+00:00",
+      "receipt_sha256": "a82e28c07f798c73aba6c4010ecba7120b680c3d5b0cf22b91ced57336c1adbd"
+    },
+    "SV2": {
+      "handed_in_at_utc": "2026-12-07T07:29:37.271619+00:00",
+      "receipt_sha256": "1727768c76de40b359d98fbd729db9df8f838960b1a634fc24f3a8fbf813b030"
+    }
+  },
+  "item_count": 150,
+  "label_files": {
+    "SV1": {
+      "modified_at_utc": "2026-12-06T11:25:10+00:00",
+      "sha256": "aaefd34dffc112a362610dab26d0747ed4baf356575505647e35250ad31af831",
+      "size_bytes": 5340
+    },
+    "SV2": {
+      "modified_at_utc": "2026-12-06T11:25:56+00:00",
+      "sha256": "77fca9991252f7bc981956aafe1ccd50c170e47e29227bacbe1741f6829baab0",
+      "size_bytes": 16410
+    }
+  },
+  "locked_at_utc": "2026-12-07T07:29:38+00:00",
+  "worksheet_locked_projection_sha256": "cb26c05f16defa428c475e66c4da00fae7116fe870d21bafffc769d9d3639625"
+}

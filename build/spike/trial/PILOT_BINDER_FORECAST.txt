@@ -1,0 +1,24 @@
+industry seed | n_cells famlist | A_wrong B_wrong | any_A any_B any_AB
+manuf 7100010 | 5 AAACC | 0 1 | 0 1 1
+manuf 7100011 | 2 AA | 0 0 | 0 0 0
+manuf 7100012 | 8 AAAAAACC | 0 2 | 0 1 1
+manuf 7100013 | 8 AAAAAACC | 0 2 | 0 1 1
+manuf 7100014 | 7 AAAACCC | 0 1 | 0 1 1
+manuf 7100015 | 6 AAAACC | 0 2 | 0 1 1
+manuf 7100016 | 4 AACC | 0 1 | 0 1 1
+manuf 7100017 | 4 AAAC | 0 1 | 0 1 1
+manuf 7100018 | 8 AAAAACCC | 0 2 | 0 1 1
+manuf 7100019 | 8 AAAAACCC | 0 1 | 0 1 1
+staff 7100010 | 6 AACCCC | 1 1 | 1 1 1
+staff 7100011 | 4 AAAC | 0 0 | 0 0 0
+staff 7100012 | 2 CC | 0 0 | 0 0 0
+staff 7100013 | 3 AAC | 0 2 | 0 1 1
+staff 7100014 | 4 AACC | 2 1 | 1 1 1
+staff 7100015 | 4 AAAC | 0 0 | 0 0 0
+staff 7100016 | 6 AAAACC | 0 0 | 0 0 0
+staff 7100017 | 4 ACCC | 0 0 | 0 0 0
+staff 7100018 | 6 AAACCC | 1 0 | 1 0 1
+staff 7100019 | 1 C | 0 0 | 0 0 0
+
+manufacturing: binders=10 mean_cells=6.0 anyA=0/10 anyB=9/10 anyAB=9/10
+staffing_services: binders=10 mean_cells=4.0 anyA=3/10 anyB=3/10 anyAB=4/10

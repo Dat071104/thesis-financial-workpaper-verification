@@ -1,0 +1,327 @@
+﻿start 2026-12-07T14:38:38.3769669+07:00
+generated manufacturing 7100010 in 23.1s
+generated manufacturing 7100011 in 17.8s
+generated manufacturing 7100012 in 20.2s
+generated manufacturing 7100013 in 16.3s
+generated manufacturing 7100014 in 16.9s
+generated manufacturing 7100015 in 19.4s
+generated manufacturing 7100016 in 14.1s
+generated manufacturing 7100017 in 23.1s
+generated manufacturing 7100018 in 20.1s
+generated manufacturing 7100019 in 30.8s
+generated staffing_services 7100010 in 23.8s
+generated staffing_services 7100011 in 28.1s
+generated staffing_services 7100012 in 28.8s
+generated staffing_services 7100013 in 21.3s
+generated staffing_services 7100014 in 17.3s
+generated staffing_services 7100015 in 18.2s
+generated staffing_services 7100016 in 21.5s
+generated staffing_services 7100017 in 23.7s
+generated staffing_services 7100018 in 23.0s
+generated staffing_services 7100019 in 17.7s
+verified 20 binders from WORLD_MANIFEST_DEV.csv
+generated manufacturing 7100020 in 30.0s
+generated manufacturing 7100021 in 34.3s
+generated manufacturing 7100022 in 29.7s
+generated manufacturing 7100023 in 29.8s
+generated manufacturing 7100025 in 28.2s
+generated manufacturing 7100026 in 24.8s
+generated manufacturing 7100027 in 37.5s
+generated manufacturing 7100028 in 37.2s
+generated manufacturing 7100029 in 35.1s
+generated manufacturing 7100030 in 26.9s
+generated staffing_services 7100020 in 17.0s
+generated staffing_services 7100021 in 17.7s
+generated staffing_services 7100022 in 16.2s
+generated staffing_services 7100023 in 14.4s
+generated staffing_services 7100024 in 18.1s
+generated staffing_services 7100025 in 20.3s
+generated staffing_services 7100026 in 25.4s
+generated staffing_services 7100027 in 23.0s
+generated staffing_services 7100028 in 17.2s
+generated staffing_services 7100029 in 18.1s
+verified 20 binders from WORLD_MANIFEST_CONFIRM.csv
+generated manufacturing 7100100 in 33.9s
+generated manufacturing 7100101 in 46.1s
+generated staffing_services 7100100 in 32.9s
+generated staffing_services 7100102 in 34.0s
+verified 4 binders from WORLD_MANIFEST_EXAMPLES.csv
+checked manufacturing 7100010: 18 exact mapped cells
+checked manufacturing 7100011: 18 exact mapped cells
+checked manufacturing 7100012: 17 exact mapped cells
+checked manufacturing 7100013: 18 exact mapped cells
+checked manufacturing 7100014: 18 exact mapped cells
+checked manufacturing 7100015: 18 exact mapped cells
+checked manufacturing 7100016: 18 exact mapped cells
+checked manufacturing 7100017: 16 exact mapped cells
+checked manufacturing 7100018: 18 exact mapped cells
+checked manufacturing 7100019: 18 exact mapped cells
+checked staffing_services 7100010: 18 exact mapped cells
+checked staffing_services 7100011: 18 exact mapped cells
+checked staffing_services 7100012: 18 exact mapped cells
+checked staffing_services 7100013: 18 exact mapped cells
+checked staffing_services 7100014: 18 exact mapped cells
+checked staffing_services 7100015: 18 exact mapped cells
+checked staffing_services 7100016: 18 exact mapped cells
+checked staffing_services 7100017: 18 exact mapped cells
+checked staffing_services 7100018: 18 exact mapped cells
+checked staffing_services 7100019: 18 exact mapped cells
+manufacturing 7100010: 12 built of 18
+manufacturing 7100011: 12 built of 18
+manufacturing 7100012: 11 built of 17
+manufacturing 7100013: 12 built of 18
+manufacturing 7100014: 12 built of 18
+manufacturing 7100015: 12 built of 18
+manufacturing 7100016: 12 built of 18
+manufacturing 7100017: 10 built of 16
+manufacturing 7100018: 12 built of 18
+manufacturing 7100019: 12 built of 18
+staffing_services 7100010: 12 built of 18
+staffing_services 7100011: 12 built of 18
+staffing_services 7100012: 12 built of 18
+staffing_services 7100013: 12 built of 18
+staffing_services 7100014: 12 built of 18
+staffing_services 7100015: 12 built of 18
+staffing_services 7100016: 12 built of 18
+staffing_services 7100017: 12 built of 18
+staffing_services 7100018: 12 built of 18
+staffing_services 7100019: 12 built of 18
+built dev: 237 packs
+manufacturing 7100010: 18 built of 18
+manufacturing 7100011: 18 built of 18
+manufacturing 7100012: 17 built of 17
+manufacturing 7100013: 18 built of 18
+manufacturing 7100014: 18 built of 18
+manufacturing 7100015: 18 built of 18
+manufacturing 7100016: 18 built of 18
+manufacturing 7100017: 16 built of 16
+manufacturing 7100018: 18 built of 18
+manufacturing 7100019: 18 built of 18
+staffing_services 7100010: 18 built of 18
+staffing_services 7100011: 18 built of 18
+staffing_services 7100012: 18 built of 18
+staffing_services 7100013: 18 built of 18
+staffing_services 7100014: 18 built of 18
+staffing_services 7100015: 18 built of 18
+staffing_services 7100016: 18 built of 18
+staffing_services 7100017: 18 built of 18
+staffing_services 7100018: 18 built of 18
+staffing_services 7100019: 18 built of 18
+built dev_cr06: 357 packs
+manufacturing 7100020: 18 built of 18
+manufacturing 7100021: 18 built of 18
+manufacturing 7100022: 18 built of 18
+manufacturing 7100023: 13 built of 13
+manufacturing 7100025: 18 built of 18
+manufacturing 7100026: 13 built of 13
+manufacturing 7100027: 18 built of 18
+manufacturing 7100028: 13 built of 13
+manufacturing 7100029: 16 built of 16
+manufacturing 7100030: 13 built of 13
+staffing_services 7100020: 18 built of 18
+staffing_services 7100021: 18 built of 18
+staffing_services 7100022: 18 built of 18
+staffing_services 7100023: 18 built of 18
+staffing_services 7100024: 18 built of 18
+staffing_services 7100025: 18 built of 18
+staffing_services 7100026: 18 built of 18
+staffing_services 7100027: 18 built of 18
+staffing_services 7100028: 18 built of 18
+staffing_services 7100029: 18 built of 18
+built confirm_cr06: 338 packs
+manufacturing 7100020: 12 built of 18
+manufacturing 7100021: 12 built of 18
+manufacturing 7100022: 12 built of 18
+manufacturing 7100023: 7 built of 13
+manufacturing 7100025: 12 built of 18
+manufacturing 7100026: 7 built of 13
+manufacturing 7100027: 12 built of 18
+manufacturing 7100028: 7 built of 13
+manufacturing 7100029: 10 built of 16
+manufacturing 7100030: 7 built of 13
+staffing_services 7100020: 12 built of 18
+staffing_services 7100021: 12 built of 18
+staffing_services 7100022: 12 built of 18
+staffing_services 7100023: 12 built of 18
+staffing_services 7100024: 12 built of 18
+staffing_services 7100025: 12 built of 18
+staffing_services 7100026: 12 built of 18
+staffing_services 7100027: 12 built of 18
+staffing_services 7100028: 12 built of 18
+staffing_services 7100029: 12 built of 18
+built confirm_original: 218 packs
+manufacturing 7100100: 3 built of 3
+manufacturing 7100101: 3 built of 3
+staffing_services 7100100: 3 built of 3
+staffing_services 7100102: 3 built of 3
+solvability matched PRIMARY
+solvability matched SECONDARY_CR06
+solvability matched SECONDARY_CONFIRM
+CR-06 capacity matched
+trial manifest matched
+run1: hashed 1183 deterministic artifacts
+run1 exit=0 2026-12-07T15:04:37.0183554+07:00
+generated manufacturing 7100010 in 39.5s
+generated manufacturing 7100011 in 24.3s
+generated manufacturing 7100012 in 26.2s
+generated manufacturing 7100013 in 20.4s
+generated manufacturing 7100014 in 21.1s
+generated manufacturing 7100015 in 26.4s
+generated manufacturing 7100016 in 17.8s
+generated manufacturing 7100017 in 24.8s
+generated manufacturing 7100018 in 22.5s
+generated manufacturing 7100019 in 21.3s
+generated staffing_services 7100010 in 15.3s
+generated staffing_services 7100011 in 17.9s
+generated staffing_services 7100012 in 17.4s
+generated staffing_services 7100013 in 13.7s
+generated staffing_services 7100014 in 13.9s
+generated staffing_services 7100015 in 11.4s
+generated staffing_services 7100016 in 13.8s
+generated staffing_services 7100017 in 15.8s
+generated staffing_services 7100018 in 15.4s
+generated staffing_services 7100019 in 11.8s
+verified 20 binders from WORLD_MANIFEST_DEV.csv
+generated manufacturing 7100020 in 28.5s
+generated manufacturing 7100021 in 31.1s
+generated manufacturing 7100022 in 27.0s
+generated manufacturing 7100023 in 24.9s
+generated manufacturing 7100025 in 19.5s
+generated manufacturing 7100026 in 18.8s
+generated manufacturing 7100027 in 25.8s
+generated manufacturing 7100028 in 29.7s
+generated manufacturing 7100029 in 41.0s
+generated manufacturing 7100030 in 39.9s
+generated staffing_services 7100020 in 22.7s
+generated staffing_services 7100021 in 24.0s
+generated staffing_services 7100022 in 25.9s
+generated staffing_services 7100023 in 24.4s
+generated staffing_services 7100024 in 29.7s
+generated staffing_services 7100025 in 23.9s
+generated staffing_services 7100026 in 27.3s
+generated staffing_services 7100027 in 25.5s
+generated staffing_services 7100028 in 22.2s
+generated staffing_services 7100029 in 25.8s
+verified 20 binders from WORLD_MANIFEST_CONFIRM.csv
+generated manufacturing 7100100 in 32.6s
+generated manufacturing 7100101 in 40.1s
+generated staffing_services 7100100 in 20.7s
+generated staffing_services 7100102 in 23.8s
+verified 4 binders from WORLD_MANIFEST_EXAMPLES.csv
+checked manufacturing 7100010: 18 exact mapped cells
+checked manufacturing 7100011: 18 exact mapped cells
+checked manufacturing 7100012: 17 exact mapped cells
+checked manufacturing 7100013: 18 exact mapped cells
+checked manufacturing 7100014: 18 exact mapped cells
+checked manufacturing 7100015: 18 exact mapped cells
+checked manufacturing 7100016: 18 exact mapped cells
+checked manufacturing 7100017: 16 exact mapped cells
+checked manufacturing 7100018: 18 exact mapped cells
+checked manufacturing 7100019: 18 exact mapped cells
+checked staffing_services 7100010: 18 exact mapped cells
+checked staffing_services 7100011: 18 exact mapped cells
+checked staffing_services 7100012: 18 exact mapped cells
+checked staffing_services 7100013: 18 exact mapped cells
+checked staffing_services 7100014: 18 exact mapped cells
+checked staffing_services 7100015: 18 exact mapped cells
+checked staffing_services 7100016: 18 exact mapped cells
+checked staffing_services 7100017: 18 exact mapped cells
+checked staffing_services 7100018: 18 exact mapped cells
+checked staffing_services 7100019: 18 exact mapped cells
+manufacturing 7100010: 12 built of 18
+manufacturing 7100011: 12 built of 18
+manufacturing 7100012: 11 built of 17
+manufacturing 7100013: 12 built of 18
+manufacturing 7100014: 12 built of 18
+manufacturing 7100015: 12 built of 18
+manufacturing 7100016: 12 built of 18
+manufacturing 7100017: 10 built of 16
+manufacturing 7100018: 12 built of 18
+manufacturing 7100019: 12 built of 18
+staffing_services 7100010: 12 built of 18
+staffing_services 7100011: 12 built of 18
+staffing_services 7100012: 12 built of 18
+staffing_services 7100013: 12 built of 18
+staffing_services 7100014: 12 built of 18
+staffing_services 7100015: 12 built of 18
+staffing_services 7100016: 12 built of 18
+staffing_services 7100017: 12 built of 18
+staffing_services 7100018: 12 built of 18
+staffing_services 7100019: 12 built of 18
+built dev: 237 packs
+manufacturing 7100010: 18 built of 18
+manufacturing 7100011: 18 built of 18
+manufacturing 7100012: 17 built of 17
+manufacturing 7100013: 18 built of 18
+manufacturing 7100014: 18 built of 18
+manufacturing 7100015: 18 built of 18
+manufacturing 7100016: 18 built of 18
+manufacturing 7100017: 16 built of 16
+manufacturing 7100018: 18 built of 18
+manufacturing 7100019: 18 built of 18
+staffing_services 7100010: 18 built of 18
+staffing_services 7100011: 18 built of 18
+staffing_services 7100012: 18 built of 18
+staffing_services 7100013: 18 built of 18
+staffing_services 7100014: 18 built of 18
+staffing_services 7100015: 18 built of 18
+staffing_services 7100016: 18 built of 18
+staffing_services 7100017: 18 built of 18
+staffing_services 7100018: 18 built of 18
+staffing_services 7100019: 18 built of 18
+built dev_cr06: 357 packs
+manufacturing 7100020: 18 built of 18
+manufacturing 7100021: 18 built of 18
+manufacturing 7100022: 18 built of 18
+manufacturing 7100023: 13 built of 13
+manufacturing 7100025: 18 built of 18
+manufacturing 7100026: 13 built of 13
+manufacturing 7100027: 18 built of 18
+manufacturing 7100028: 13 built of 13
+manufacturing 7100029: 16 built of 16
+manufacturing 7100030: 13 built of 13
+staffing_services 7100020: 18 built of 18
+staffing_services 7100021: 18 built of 18
+staffing_services 7100022: 18 built of 18
+staffing_services 7100023: 18 built of 18
+staffing_services 7100024: 18 built of 18
+staffing_services 7100025: 18 built of 18
+staffing_services 7100026: 18 built of 18
+staffing_services 7100027: 18 built of 18
+staffing_services 7100028: 18 built of 18
+staffing_services 7100029: 18 built of 18
+built confirm_cr06: 338 packs
+manufacturing 7100020: 12 built of 18
+manufacturing 7100021: 12 built of 18
+manufacturing 7100022: 12 built of 18
+manufacturing 7100023: 7 built of 13
+manufacturing 7100025: 12 built of 18
+manufacturing 7100026: 7 built of 13
+manufacturing 7100027: 12 built of 18
+manufacturing 7100028: 7 built of 13
+manufacturing 7100029: 10 built of 16
+manufacturing 7100030: 7 built of 13
+staffing_services 7100020: 12 built of 18
+staffing_services 7100021: 12 built of 18
+staffing_services 7100022: 12 built of 18
+staffing_services 7100023: 12 built of 18
+staffing_services 7100024: 12 built of 18
+staffing_services 7100025: 12 built of 18
+staffing_services 7100026: 12 built of 18
+staffing_services 7100027: 12 built of 18
+staffing_services 7100028: 12 built of 18
+staffing_services 7100029: 12 built of 18
+built confirm_original: 218 packs
+manufacturing 7100100: 3 built of 3
+manufacturing 7100101: 3 built of 3
+staffing_services 7100100: 3 built of 3
+staffing_services 7100102: 3 built of 3
+solvability matched PRIMARY
+solvability matched SECONDARY_CR06
+solvability matched SECONDARY_CONFIRM
+CR-06 capacity matched
+trial manifest matched
+run2: hashed 1183 deterministic artifacts
+run2 exit=0 2026-12-07T15:31:03.7071586+07:00
+two isolated replays matched 1183 deterministic artifact hashes
+compare exit=0 2026-12-07T15:31:05.2242445+07:00

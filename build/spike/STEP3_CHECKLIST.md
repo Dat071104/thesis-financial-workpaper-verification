@@ -1,6 +1,6 @@
 # Step 3 — process and checklist to close
 
-Updated 25 Nov 2026 (evening). Branch `spike/p-gen-1-r2`. This file is the single tracker: tick items here as they finish, with the evidence path.
+Updated 7 Dec 2026. Branch `spike/p-gen-1-r2`. This file is the single tracker: tick items here as they finish, with the evidence path.
 
 ## Start here (any person or executor without memory)
 
@@ -30,8 +30,8 @@ Updated 25 Nov 2026 (evening). Branch `spike/p-gen-1-r2`. This file is the singl
 | # | Stream | Status | Gate |
 |---|---|---|---|
 | 1 | Part D held-out run 2 (Q1) | **DONE 25 Nov** | R1 PASSED |
-| 2 | Paid pilot (Q5) | $0 prep done; R2 PASSED, amended and GO rewritten 25 Nov (D-41); model check passed; paid run next (Codex) | R2 |
-| 3 | C2 double labelling | packet released (R3 PASSED 24 Nov); labelling open | — |
+| 2 | Paid pilot (Q5) | Pilot complete (200/200, $0.0942 in `trial/PILOT_RESULT.md`); Claude double-check pending | R2 PASSED |
+| 3 | C2 double labelling | **DONE 7 Dec**: 30/30 in all five strata, PASS (D-42 recorded) | — |
 | 4 | Records and Step 3 close (Q7, Q8/Q10, Q11) | Q7 mostly done, Q8/Q10 done; Q11 open | R4 |
 | 5 | Step 3 report | open, after 1–4 | R4 |
 
@@ -59,17 +59,20 @@ Target dates (proposed, not yet agreed): pilot done by 30 Nov, R4 about 6 Dec, P
   - Preparer B changed to `mistralai/ministral-8b-2512`, because GLM-5.3-flash requires reasoning.
   - Preparer A pinned to `together`, because the account setting blocks DeepSeek's own endpoint.
   - Model check passed for both. Recorded in D-41, the R2 amendment and the amended GO (25 Nov).
-- [ ] **Dat:** start the tunnel if it is down (`. D:\GRADUATION_THESIS\or-egress\cloudshell.ps1; Start-CsProxy`), then give Codex `trial/Q5_PILOT_RUN_PROMPT.md`
-- [ ] Model check → smoke test (2 calls) → pilot run in `spike_out/part_e/pilot_q5b`. Key: the dedicated OpenRouter key limited to $5 (the prompt checks the limit via `/api/v1/key`)
-- [ ] `PILOT_RESULT.md`: counts, spend, errors, ledger hash, gate (b) forecast (≥ 40 usable targets) → Claude double-checks
+- [x] **Dat:** start the tunnel if it is down (`. D:\GRADUATION_THESIS\or-egress\cloudshell.ps1; Start-CsProxy`), then give Codex `trial/Q5_PILOT_RUN_PROMPT.md`
+- [x] Model check → smoke test (2 calls) → pilot run in `spike_out/part_e/pilot_q5b`. Key: the dedicated OpenRouter key limited to $5 (the prompt checks the limit via `/api/v1/key`)
+- [x] `PILOT_RESULT.md`: counts, spend, errors, ledger hash, gate (b) forecast (≥ 40 usable targets) → Claude double-checks
 
 ## 3. C2 double labelling (`C2_PLAN.md` §7)
 
-- [ ] Pai receives the C2 packet zip (`d00255f2…`, R3 PASSED 24 Nov)
-- [ ] SV1 (Dat) labels alone, no AI → `handin --labeler SV1` → push one line to `GATES.md`: `C2 SV1 hand-in: label sha256 <…>, receipt sha256 <…>, <UTC time>` (hashes only)
-- [ ] SV2 (Pai) labels alone, no AI → sends the file to Dat
-- [ ] Dat runs `handin --labeler SV2` and then `lock` without opening Pai's file. The lock receipt is checked: its SV1 sha256 must equal the public line.
-- [ ] Reconcile → score → C2 report. Pass condition: **≥ 27/30 per stratum**.
+- [x] Pai receives the C2 packet zip (`d00255f2…`, R3 PASSED 24 Nov)
+- [x] SV1 (Dat) labels alone, no AI → `handin --labeler SV1` (7 Dec). **The public hash line was not pushed before SV2 arrived: D-42.**
+- [x] SV2 (Pai) labels alone, no AI → file reached Dat (in `Submit/`, together with SV1)
+- [x] `handin --labeler SV2` and `lock` (7 Dec 07:29Z): `c2_lock/C2_LOCK_RECEIPT.json` `8015bc90…`. 150/150 both ANSWERED; 34 answer differences (30 format only, 4 in value: items 92, 102, 111, 119). Details in `GATES.md`, "C2 hand-in and lock".
+- [x] **Dat + Pai:** the D-42 statements (one dated line each, stating: (1) labelled alone without AI, (2) did not view the other's file or discuss any item before 7 Dec 07:29Z, and (3) did not modify the file after completing it). Evidence: `DEVIATIONS.md` D-42 (`Dat's statement`, 7 Dec 2026) and `CONFIRMATIONS_PAI.md` (7 Dec 2026 row).
+- [x] **Dat + Pai together:** decided the 34 `needs_discussion = yes` rows in `c2_lock/C2_RECONCILE.html` (7 Dec; all 34 ANSWERED). `C2_RECONCILE_34_FILLED.csv` → `merge` (locked columns checked) → `C2_RECONCILE_INPUT.csv`.
+- [x] **Dat + Pai together:** 38b, 4 rows, in `RECONCILE_38B.html` (main checkout), 7 Dec. Decisions copied into `WORKSHEET_B38.csv` (other columns checked) → `b38_reconcile.py finalize`: 24/24 items complete, 44 agreed + 4 resolved, 0 unresolved (`RECONCILE_RESULT.json`, receipt `B38_RECONCILED`). Next for 38b: Part C (prompt 42/42R) in the main repo.
+- [x] `reconcile` → `score` → `C2_REPORT.md`. Pass condition: **≥ 27/30 per stratum**. Result 7 Dec: **30/30 in all five strata, PASS**, 0 wrong, 0 UNSURE, 0 UNRESOLVED (`GATES.md`, "C2 reconciliation and scoring"; D-42 note appended to the report).
 
 ## 4. Records and close (Q7, Q8/Q10, Q11/W6)
 
@@ -79,20 +82,23 @@ Q7 records:
 - [x] `CONFIRMATIONS_PAI.md` (25 Nov)
 - [x] AI use declared in the files and covered by D-40; no separate line needed
 - [x] `ACCESS_LOG.csv` brought to 25 Nov (13–24 Nov as one summary row). Keep adding a row per session with network, generation or paid calls.
-- [ ] `MANIFEST_SPIKE.sha256`, hashed over LF bytes, generated by `rebuild_spike.py` at the Q11 close (last, so that it covers the final files)
+- [x] `MANIFEST_SPIKE.sha256`, hashed over LF bytes, generated by `rebuild_spike.py` at the Q11 close (7 Dec; regenerated just before the local commit). The answer-bearing `c2_lock/*.csv` are git-ignored and left out (`GATES.md`, "Local-only records").
+- [x] Pilot raw data zipped: `_handoff/PILOT_Q5B_RAW_2026-12-07.zip` `2317c402…` (08 plan §7.1b); C2 lock tables zipped: `_handoff/C2_LOCK_LOCAL_2026-12-07.zip` `d7fc8853…`. **Dat:** keep both, and the Part D zip, off this machine.
+- [x] Binder-level forecast and power simulation committed (`trial/pilot_binder_forecast.py`, `PILOT_BINDER_FORECAST.txt`, `trial/study2_power_sim.py`, `STUDY2_POWER_SIM.txt`; 08 plan §7.1e).
+- [ ] **Dat:** re-read the key usage (`/api/v1/key`, $0) to close the "NOT VERIFIED" line in `trial/PILOT_RESULT.md` (08 plan §7.1c).
 - [ ] **Dat:** save the supervisor's "students decide" message of 22 Nov (screenshot or copy, with date) next to the Step 1 supervisor records (E-3 step 6)
 
 Q8/Q10 (no merge into `main`):
 - [x] Cross-check committed on `main` (`40e2b74`): scripts, JSON and manifest only
 
 Q11/W6:
-- [ ] Rebuild twice → same hash
-- [ ] Spike suite and full suite pass. Spike suite: 180/180 on 25 Nov (`PYTEST_Q5.txt`); the full suite is still to run.
+- [x] Rebuild twice → same hash: two isolated replays matched 1,183 deterministic artifact hashes, 7 Dec (`W6_REPRO_COMPARISON.json`, log `W6_REPLAY_LOG_2026-12-07.txt`); `verify` PASS (`W6_STATIC_VERIFY.json`)
+- [x] Full suite passes: 320 passed, 0 skipped, 7 Dec, in a separate venv under CR-05 (`PYTEST_FULL_2026-12-07.txt`, environment `ENV_W6_FULLSUITE_2026-12-07.txt`). LibreOffice 7.4.7.2 from `d4-build/build/tooling/lo747` through a git-ignored junction (MSI hash checked against `build/TOOLING_PROVENANCE.json`; `ACCESS_LOG.csv`). A first run without that junction skipped the 14 LibreOffice tests. Spike suite: 180 passed on 7 Dec (`PYTEST_SPIKE_2026-12-07.txt`, FAB environment); 180/180 on 25 Nov (`PYTEST_Q5.txt`).
 - [x] `src/d4` identical to `199f7e6` (empty `git diff 199f7e6 HEAD -- src/d4`, 25 Nov)
-- [ ] `SPIKE_P_GEN_1_REPORT.md` for run 2 (now only on the run-1 tag)
+- [x] `SPIKE_P_GEN_1_REPORT.md` for run 2 (7 Dec; run 1 superseded, on the tag)
 
 Close:
-- [ ] Request R4 in `GATES.md` → `GATE R4 PASSED` → Step 3 closed
+- [ ] Request R4 in `GATES.md` (**requested 7 Dec**; review by a fresh Claude session, then Codex cross-check, after the owner commits) → `GATE R4 PASSED` → Step 3 closed
 
 ## 5. Step 3 report — preparation
 
@@ -102,11 +108,11 @@ The report collects results; it adds no new analysis. Inputs:
 |---|---|---|
 | Part D checkers (run 2) | `CHECKER_PART_D_REPORT_R2.md`, `part_d_heldout_r2/` | yes |
 | Part D DEV assay | `part_d_dev_r2/DEV_REPORT.md` | yes |
-| Pilot (Part E) | `trial/PILOT_RESULT.md` | no |
-| C2 labelling agreement | C2 report | no |
+| Pilot (Part E) | `trial/PILOT_RESULT.md` (rechecked 7 Dec) | yes |
+| C2 labelling agreement | `C2_REPORT.md`, `GATES.md` (7 Dec) | yes |
 | Phase C / pack funnel | `PHASE_C_REPORT.md`, `PACK_FUNNEL_DEV.md` | yes |
 | Deviations and decisions | `DEVIATIONS.md`, `DECISIONS_IN_FORCE.md` | after Q7 |
-| Reproducibility | rebuild hashes, test logs, `MANIFEST_SPIKE.sha256` | after Q11 |
+| Reproducibility | `W6_REPRO_COMPARISON.json`, `PYTEST_FULL_2026-12-07.txt`, `PYTEST_SPIKE_2026-12-07.txt`, `MANIFEST_SPIKE.sha256` | yes |
 
 - [ ] Agree the split of report sections between Dat and Pai (each writes their own part for page and hours credit)
 - [ ] Draft per section as each input becomes ready, starting with Part D now
@@ -114,12 +120,12 @@ The report collects results; it adds no new analysis. Inputs:
 - [ ] Limitations: synthetic decoys, mix-dependent aggregates, 10 held-out binders, NARROW Phase C label
 - [ ] After R4: feed into PREREG-G (CR-06 five strata, AGGREGATE-only view, EIR arm with checker v2.1 if supported, ARITHMETIC claims as COMPUTED)
 
-## Next actions (25 Nov evening)
+## Next actions (7 Dec afternoon)
 
-1. **Dat:** send Pai the two zips (`_handoff/PART_D_HELDOUT_R2_2026-11-25.zip` and `_handoff/C2_PACKET_2026-11-22.zip`), and keep a second copy of the Part D zip off this machine.
-2. **Dat:** check that the tunnel is up (section 2). Then start Codex with `trial/Q5_PILOT_RUN_PROMPT.md`. Claude double-checks `PILOT_RESULT.md`.
-3. **Dat and Pai:** C2 labelling (SV1 first, with the hand-in line; then SV2).
-4. **Anyone:** Q11 (rebuild twice, full suite, `SPIKE_P_GEN_1_REPORT.md` for run 2, `MANIFEST_SPIKE.sha256`), then the R4 request.
+1. ~~Double-check `trial/PILOT_RESULT.md`~~ **done 7 Dec** (Claude): rescoring byte-identical; forecast and ledger spend recompute exactly (`GATES.md`, R4 request). Commit the pilot outputs with the rest (owner).
+2. ~~C2 merge → reconcile → score; 38b finalize~~ **done 7 Dec** (C2 30/30 PASS in all strata; 38b 24/24 complete).
+3. **Dat:** Send/back up `_handoff/PART_D_HELDOUT_R2_2026-11-25.zip` off-machine (if not already done) and save the supervisor's 22 Nov "students decide" message.
+4. ~~Q11~~ **done 7 Dec**; R4 requested. Next: owner commits → fresh-session R4 review → Codex cross-check → push.
 
 ## Hours
 

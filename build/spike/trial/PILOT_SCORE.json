@@ -1,0 +1,96 @@
+{
+  "by_model_and_stratum": {
+    "preparer_a": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 96,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 4
+    },
+    "preparer_a|manufacturing|AGGREGATE": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 20,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_a|manufacturing|ARITHMETIC": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 20,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_a|manufacturing|COPY": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 20,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_a|staffing_services|AGGREGATE": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 16,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 4
+    },
+    "preparer_a|staffing_services|COPY": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 20,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_b": {
+      "ABSTAIN": 22,
+      "CORRECT_VALUE_AND_CITATION": 35,
+      "CORRECT_VALUE_WRONG_CITATION": 1,
+      "INVALID_OUTPUT": 25,
+      "WRONG_VALUE": 17
+    },
+    "preparer_b|manufacturing|AGGREGATE": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 11,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 2,
+      "WRONG_VALUE": 7
+    },
+    "preparer_b|manufacturing|ARITHMETIC": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 2,
+      "CORRECT_VALUE_WRONG_CITATION": 1,
+      "INVALID_OUTPUT": 11,
+      "WRONG_VALUE": 6
+    },
+    "preparer_b|manufacturing|COPY": {
+      "ABSTAIN": 14,
+      "CORRECT_VALUE_AND_CITATION": 6,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    },
+    "preparer_b|staffing_services|AGGREGATE": {
+      "ABSTAIN": 0,
+      "CORRECT_VALUE_AND_CITATION": 4,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 12,
+      "WRONG_VALUE": 4
+    },
+    "preparer_b|staffing_services|COPY": {
+      "ABSTAIN": 8,
+      "CORRECT_VALUE_AND_CITATION": 12,
+      "CORRECT_VALUE_WRONG_CITATION": 0,
+      "INVALID_OUTPUT": 0,
+      "WRONG_VALUE": 0
+    }
+  },
+  "completed_calls": 200,
+  "denominator_calls": 200,
+  "interpretation": "observed trial responses, conditional on selected CR-06 packs",
+  "mode": "live",
+  "pending_uncertain_calls": 0,
+  "planned_calls": 200,
+  "response_sha256": "a309fa6394ab6a24284fdad191c707ed418293273805d37e2b70cc184e44d3ad",
+  "usable_wrong_drafts": 21
+}

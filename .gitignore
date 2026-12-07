@@ -17,3 +17,7 @@ build/recalc_test_cache/
 /_upstream/
 /spike_out/
 /private/
+
+# C2 lock and reconciliation tables carry every reconciled answer (equal to the sealed key);
+# kept local and zipped in _handoff/, sha256 in GATES.md (C2_PLAN.md key rule, D-32 lesson)
+build/spike/c2_lock/*.csv
