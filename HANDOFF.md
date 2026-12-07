@@ -1,10 +1,54 @@
 # HANDOFF: entry point for the next session (Claude / advisor)
 
-**Updated:** 2026-11-25, Claude (plan owner). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
+**Updated:** 2026-12-07, Claude (R4 review session). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
-### CHECKPOINT, 7 Dec evening: C2 PASS, 38b reconciled, Q11 done, R4 requested (newest)
+### CHECKPOINT, 7 Dec night: gate R4 PASSED; Step 3 closes on push (newest)
+
+- **R4 passed, 7 Dec.**
+  - Reviewed by a fresh Claude session (prompt 44), after the Codex cross-check (prompt 43).
+  - Record: `d4-spike/build/spike/GATES.md`, "R4 reply, 7 Dec 2026". It is committed as `28ba912` ("R4 review: PASSED") on `spike/p-gen-1-r2`, on top of `12a3429`.
+  - Checks:
+    - `manifest-check`: 536 files;
+    - `verify` on a scratch copy: PASS, with a byte-identical receipt (`af48dcb3…`);
+    - `c2_lock` index: the three review files only;
+    - history: no `c2_lock/*.csv`, `private/` or `.env` path;
+    - `src/d4`: unchanged;
+    - eleven rows of the final report's audit table confirmed against their files.
+  - Codex Part A: every disposition is accepted. D-42 with both statements is enough for C2 and for G-a, because the C2 pass rule does not use agreement. Cite D-42 wherever C2 agreement is cited.
+  - Codex ran before the review. Only text changed after its head, so no second Codex pass is needed. For R5, keep the order Claude review, then Codex.
+- **Nothing is pushed.** Step 3 is closed once Dat pushes both repositories.
+  - Spike: `1e893dd`, `3bb02aa`, `12a3429` and `28ba912`.
+  - `main`: the earlier 7 Dec commits and this checkpoint.
+- **Next steps** (`PLAN_ROADMAP_OFFICIAL.md` §2.4):
+  - **A. Close Step 3 (before R5).**
+    - A1 (Dat): push both repositories, with a normal push.
+    - A2 (Dat): copy the three `_handoff` zips off this machine to private storage and check their sha256 there; send Pai the Part D zip.
+    - A3 (Dat): re-read the key usage ($0) and close the "NOT VERIFIED" line in `trial/PILOT_RESULT.md`.
+    - A4 (Dat or Pai): write the binder-timing protocol; take the measurements during TEST generation.
+    - A5 (Dat): save the supervisor's 22 Nov message.
+    - A6: done (R4).
+    - A7 (Dat and Pai): write the Step 3 report prose, one part each. Also update the status line of `SPIKE_P_GEN_1_REPORT.md` and regenerate the manifest.
+  - **B. Accept the 5 Dec revision.**
+    - Fix Codex Part B (B1–B7) first.
+    - B1: Dat and Pai each add one dated line to §6.
+    - B2: Claude drafts the PC-10 line for PREREG-G.
+    - B3: Dat agrees the defence date with the supervisor.
+  - **C. PREREG-G.**
+    1. Claude drafts it.
+    2. Dat and Pai edit it, and each writes a part.
+    3. Claude reviews it, then Codex cross-checks it.
+    4. Freeze: SHA-256 in `GATES.md`, then the R5 pass line.
+
+    No TEST seed is generated before R5.
+  - **D. In parallel:**
+    - 38b Part C: type `PART C` to Codex, together with T0-R40;
+    - RQ4-VN question freeze on 12 Dec;
+    - G-d hours and pages.
+  - **E. Gate on 15 Dec.** G-a is met (C2 PASS, R4 passed). G-b, G-c and G-d are still to be checked.
+
+### CHECKPOINT, 7 Dec evening: C2 PASS, 38b reconciled, Q11 done, R4 requested
 
 - **Committed locally, not pushed (owner's instruction, 7 Dec):**
   - `d4-spike` `spike/p-gen-1-r2`: `1e893dd` (Step 3 close evidence) and `3bb02aa` (R4 request names the evidence commit; manifest 536 files);
