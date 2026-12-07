@@ -99,9 +99,17 @@
    - claim contract và trích dẫn 2604.01029, 2602.04288, 2602.02416 (PC-17);
    - EIR arm dùng checker v2.1 nếu được hỗ trợ; claim ARITHMETIC tính là COMPUTED;
    - trần chi phí $40 (dừng chi mới ở $32), đợt đầu $8; thứ tự cắt đầy đủ ở mục 3.
-2. **Đạt và Pai** đọc và sửa; Đạt viết §1, Pai viết §16 (để được tính trang); quyết các mục **[OPEN]**, quan trọng nhất là §4.2 (chọn 6 ô nào để preparer làm cho mỗi binder: các file trước chưa từng định nghĩa).
+   - ✅ 07/12 tối: **bản r2**, sau advisory review và kiểm tra của Claude ($0). Bảng xử lý từng ý nằm ở `evidence/ADVISORY_REVIEW_2026-12-07/DISPOSITION.md`. Những thay đổi chính:
+     - power ghi dưới dạng dải theo giả định;
+     - đo tỷ lệ reviewer chép giá trị sai của nháp;
+     - thêm Liu et al. (2612.04452) vào related work: claim vẫn đứng;
+     - đề xuất R+;
+     - frontier row được ưu tiên hơn;
+     - đề xuất option B cho §4.2;
+     - thêm U1–U4.
+2. **Đạt và Pai** đọc và sửa; Đạt viết §1, Pai viết §16 (để được tính trang); quyết **8 lựa chọn** ở bảng đầu file (§0), quan trọng nhất là §4.2 (chọn 6 ô nào để preparer làm cho mỗi binder; r2 đề xuất option B) và lựa chọn 8 (có chạy R+ không).
    - Trước khi freeze còn phải xây và test phần cài đặt trên DEV/mock (prompt, test parity, code rút target, code phân loại lỗi, parser 2b, bootstrap) rồi điền các mục **[FILL AT FREEZE]**. Không gọi reviewer thật.
-3. Claude **phiên mới** review theo `docs/prompts/45_PROMPT_CLAUDE_R5_REVIEW_PREREG_G_2026-12-07.md`, sau đó Codex chạy `docs/prompts/46_PROMPT_CODEX_CROSSCHECK_PREREG_G_AND_PARTB_FIXES_2026-12-07.md` (kiểm luôn các bản sửa phần B ngày 07/12).
+3. Claude **phiên mới** review theo `docs/prompts/45_PROMPT_CLAUDE_R5_REVIEW_PREREG_G_2026-12-07.md`, sau đó Codex chạy `docs/prompts/46_PROMPT_CODEX_CROSSCHECK_PREREG_G_AND_PARTB_FIXES_2026-12-07.md` (kiểm luôn các bản sửa phần B ngày 07/12). Hai prompt đã có phụ lục r2 (07/12 tối). **Không mở thêm vòng review thiết kế nào khác**: chỉ mở lại thiết kế nếu 45/46 tìm ra lỗi ảnh hưởng trực tiếp tới tính đúng đắn khoa học.
 4. Freeze: commit, ghi SHA-256 vào `GATES.md`, rồi viết dòng `GATE R5 PASSED`. **Từ lúc này mới được sinh seed TEST.**
 
 **D. Song song (không chặn R5)**
@@ -134,7 +142,7 @@
 | # | Cải tiến | Bản cũ | Bản mới | Lấp khoảng trống nào | Giá trị |
 |---|---|---|---|---|---|
 | 1 | **Đếm đúng đơn vị** | Pilot đếm số ô lỗi (ra 87,5) | Đếm **binder** có lỗi (pilot: manufacturing 9/10, staffing 4/10) | Gate quyết theo con số đúng | Tránh qua gate bằng một con số sai đơn vị |
-| 2 | **Tăng cỡ mẫu** | 60 binder TEST (tối đa 120 ứng viên) | 180 ứng viên, lấy **mọi binder đủ điều kiện**, tối đa 150 (ước tính ~117, dải 69–150) | "Chỉ khoảng 60 đơn vị độc lập" | Phát hiện hiệu ứng 5 điểm %: từ 50% lên 82%. Tốn thêm khoảng $2–4 |
+| 2 | **Tăng cỡ mẫu** | 60 binder TEST (tối đa 120 ứng viên) | 180 ứng viên, lấy **mọi binder đủ điều kiện**, tối đa 150 (ước tính ~117, dải 69–150) | "Chỉ khoảng 60 đơn vị độc lập" | Phát hiện hiệu ứng 5 điểm %: cao hơn 60 binder ở mọi kịch bản; khoảng 80% nếu reviewer ổn định và độc lập, khoảng 25–65% nếu reviewer nhiễu hoặc trả lời giống nhau (sửa 07/12 tối: con số 82% cũ chỉ đúng với giả định thuận lợi nhất; `evidence/POWER_SENSITIVITY_2026-12-07/`). Tốn thêm khoảng $2–4 |
 | 3 | **Không kết luận vội** | Không có luật cho kết quả null | Ghi trước MDE. CI chứa 0 nhưng vượt ±5 điểm → "chưa kết luận"; chỉ khi CI nằm trọn trong ±5 điểm mới được viết "không có hại đáng kể" | Chống phát biểu quá mức | Hội đồng khó bắt lỗi thống kê |
 | 4 | **Chọn reviewer có headroom** | PC-5 chỉ có band 50–90% | Chọn ứng viên theo band từ trước, khai báo trước chế độ "khó hơn", reviewer ≠ preparer, thêm dòng tham chiếu model mạnh | Rủi ro Study 2 chạm trần (model flash đã đúng 96%) | Giữ được đóng góp mạnh nhất |
 | 5 | **Ghép target cùng family** | Target đúng lấy ngẫu nhiên mọi family | Target đúng cùng family với target sai (thiếu thì lấy family khác, ghi lại; π* chỉ tính trên binder ghép được) | Lỗi chỉ có ở AGGREGATE/ARITHMETIC, không có COPY | π* (tỷ lệ hòa vốn) diễn giải được |
@@ -154,7 +162,7 @@
 
 **Không đổi:** T0, Study 1, 38b, CR-06, luật C2, Part D, preparer A/B, chỉ số chính H, trần $40.
 
-**Chi phí cả gói:** khoảng $5–28 (mức trên là khi mọi hạng mục cùng chạm mức cao nhất, cộng 20% gọi lại; đây là ước tính, không phải giới hạn). Trần $40, dừng chi mới ở $32.
+**Chi phí cả gói:** khoảng $5–28 (mức trên là khi mọi hạng mục cùng chạm mức cao nhất, cộng 20% gọi lại; đây là ước tính, không phải giới hạn). Từ PREREG-G r2 (07/12 tối): khoảng $5–30, vì thêm R+ (nếu chọn, ≤ $2) và 40 lần gọi đo nhiễu trên DEV. Trần $40, dừng chi mới ở $32.
 
 **Thứ tự cắt** (cắt từ trên xuống, giống file 08 §4):
 1. Study 3 GRPO;

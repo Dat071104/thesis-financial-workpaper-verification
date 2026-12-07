@@ -40,11 +40,11 @@ File: `Thesis-financial-workpaper-verification/docs/plan/40_PREREG_G_STUDY2_2B_2
    - Confirm from git history (both repositories) that no file under `d4-spike/` or `spike_out/` contains Study 2 TEST seeds or reviewer outputs. Use a filename and seed-number scan of tracked files and of the local ignored outputs; listing names is enough.
    - Give the commit times of PREREG-G drafts r1 and r2 and of the freeze candidate.
 3. **Numbers.** Recompute:
-   - the call counts at N = 117 (2,280; 936; 468; ≤ 936; 1,080);
-   - the cost upper estimate ($23.10 × 1.2 ≈ $27.7);
+   - the call counts at N = 117 (2,280; 936; 468; ≤ 936; 1,080; r2: 40 for DEV calibration and 468 for R+);
+   - the cost upper estimate (r2: $25.20 × 1.2 ≈ $30.2; r1 was $23.10 × 1.2 ≈ $27.7);
    - the G-b forecast table (39/78/117, with marginal Wilson sums) from the committed `PILOT_BINDER_FORECAST.txt`.
 
-   Re-run `study2_power_sim.py` in scratch and compare its output with the committed `STUDY2_POWER_SIM.txt` byte for byte. If PREREG-G cites an MDE, check it against that output.
+   Re-run `study2_power_sim.py` in scratch and compare its output with the committed `STUDY2_POWER_SIM.txt` byte for byte. Also re-run `Thesis-financial-workpaper-verification/evidence/POWER_SENSITIVITY_2026-12-07/study2_power_sensitivity.py` and compare it with its `SENSITIVITY_OUTPUT.txt`. If the numpy version differs, values may move by Monte Carlo error; report the versions. Check that every power or MDE statement in PREREG-G is conditional on named assumptions (§8.6).
 4. **Rules.** For each item, state whether it is complete, unambiguous and executable:
    - the eligibility rule;
    - the target draws, including the fallback level;
@@ -56,7 +56,8 @@ File: `Thesis-financial-workpaper-verification/docs/plan/40_PREREG_G_STUDY2_2B_2
    - the 2W design;
    - the taxonomy codebook;
    - the timing protocol;
-   - the cut order.
+   - the cut order (r2: nine items);
+   - r2 additions: the DEV noise calibration (§6.7), the model-change rule (§7.7), the INVALID cause (§4.5), the Study 3 seal (§3.8), the adoption and transition diagnostic with the H decomposition (§8.12), R+ with its preflight limit, compute reporting and claim rule (§9), and the five-line wording rule (§8.5).
 5. **[FILL AT FREEZE] and [OPEN].** List every remaining one. For a freeze candidate, the list must be empty, and each filled hash must match its file (hash the prompt templates, config, code and tests).
 6. **Consistency.** PREREG-G must agree with plan 08 (revised 7 Dec), `PLAN_ROADMAP_OFFICIAL.md` §2.4 C and `THESIS_ROADMAP_2026-12-05.html`.
 
@@ -70,7 +71,8 @@ Inputs:
 2. **Literature.** Plan 08 §9 now cites the full texts. Verify against the arXiv HTML full texts:
    - 2604.01029, Tables 1–2: the content effects +4.5, −3.0, +1.8, −2.4, −3.1, −7.9 in the primary setting; the CMU affiliation;
    - 2602.04288 §2.1 and §3.1: 10–20% on math for most open-weight reasoning models; explicit labels; the symbolic verifier;
-   - 2602.02416 §6.1: "fixes more than it breaks", 10.8% versus 3.9%.
+   - 2602.02416 §6.1: "fixes more than it breaks", 10.8% versus 3.9%;
+   - (r2) 2612.04452 (Liu et al., 2 Dec 2026), as summarised in PREREG-G §15: the draft is shown in every condition (role wording × replay); the errors are planted; 68 of 72 packets are anchored to SEC XBRL; 2,071 of 2,074 clean values were preserved; 375 of 380 "correct stated amount, wrong released amount" cases kept the draft. State whether the §15 claim survives as worded.
 
 ## Output
 
@@ -82,3 +84,13 @@ Inputs:
 - the command logs with their exit codes and SHA-256.
 
 Then tell Dat in Vietnamese, in five lines or fewer: the verdicts, the blockers, and where the report is.
+
+## Addendum r2 (7 Dec evening)
+
+- The r2 changes and their reasons are in `Thesis-financial-workpaper-verification/evidence/ADVISORY_REVIEW_2026-12-07/DISPOSITION.md`. Differences from plan 08 that the r2 box lists as deliberate are checked against that box, not reported as mismatches.
+- Check that the team note `deliverables/team/STUDY2_CHANGES_AND_PREREG_G_GUIDE_2026-12-07.html`/`.pdf`, the 5 Dec roadmap and `PLAN_ROADMAP_OFFICIAL.md` no longer state power as one unconditional number, and that the note's three corrections (power, ceiling, EIR reuse in §6.4) are present.
+- **Scope guard.**
+  - Do not propose new studies, arms, metrics or design rounds.
+  - Report only issues that affect validity, consistency or executability, each with its severity.
+  - The design reopens only for an error that directly affects scientific validity.
+

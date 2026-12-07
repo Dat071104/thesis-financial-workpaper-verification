@@ -1,6 +1,6 @@
-# PREREG-G: Studies 2, 2b and 2W (pre-registration), DRAFT r1
+# PREREG-G: Studies 2, 2b and 2W (pre-registration), DRAFT r2
 
-> **Status: DRAFT r1, not frozen, not binding.** Claude (plan owner) drafted it on 7 Dec 2026, on Dat's instruction. It becomes binding only after the steps of §17, in this order:
+> **Status: DRAFT r2, not frozen, not binding.** Claude (plan owner) drafted r1 on 7 Dec 2026, on Dat's instruction. Claude wrote r2 the same evening, also on Dat's instruction, after an advisory review. The changes are listed in the r2 box below. It becomes binding only after the steps of §17, in this order:
 > 1. Dat and Pai edit it and each write one part (§1 and §16).
 > 2. A **fresh Claude session** reviews it (gate R5).
 > 3. **Codex** cross-checks it.
@@ -22,6 +22,21 @@
 > - **[OPEN]** marks a choice the students must make before the freeze.
 > - **[FILL AT FREEZE]** marks a value (hash, name, price) that is written in at the freeze.
 > - V / R / I mean checked in a file / reported / judgement, as in the plans.
+>
+> **r2 changes (7 Dec evening).** Every change and its reason is listed in `evidence/ADVISORY_REVIEW_2026-12-07/DISPOSITION.md`. Where r2 differs from plan 08, the difference is deliberate, and this file wins (source 7).
+> 1. §4.2: error-focused cell mix (option B) proposed, with conditions. It is still a student decision.
+> 2. §4.5, §8.1: INVALID_OUTPUT carries a cause (INFRA or MODEL).
+> 3. §6.2: the reason for the headroom band is corrected (a ceiling removes B, not H); headroom intervals are reported (U3).
+> 4. §6.7: new: DEV noise calibration (40 calls).
+> 5. §7.7: new: model change or retirement rule (U2).
+> 6. §8.5: equivalence stated exactly; a significant effect within ±5 is labelled as such.
+> 7. §8.6: power is a conditional range, never one number (`evidence/POWER_SENSITIVITY_2026-12-07/`).
+> 8. §8.12: new diagnostic: wrong-draft adoption and the hidden→visible transition table.
+> 9. §9: R+ (strong review) proposed as a 2b arm, as student decision 8. Compute is reported for every arm.
+> 10. §3.8: new: the Study 2 TEST seal for Study 3 (U4).
+> 11. §13.1, §14: the frontier row moves up (T2; 2W is cut before it); the cost table is updated ($5–30).
+> 12. §15: Liu et al. (arXiv 2612.04452) is added; two more "not claimed" lines. §16: three more points to cover.
+> 13. §17.2: the build list gains the analysis script on simulated data (U1), the power table, the adoption code and reusable tools (U5).
 
 ## 0. Summary
 
@@ -32,8 +47,21 @@
 | Pool | 180 candidates (90 per industry) + 10 DEV; every eligible binder enters TEST, at most 150 † |
 | Primary | H, with B and Δ(π)/π\* as key secondaries (Study 2); the pair (fix-rate difference, break-rate difference) of EIR versus R, with U(π) at two anchors (Study 2b) |
 | Wording | The three-case rule of §8.5 † |
-| Exploratory | Study 2W (six-cell mini-workpaper), the null-draft diagnostic, the frontier reference row, preparer C |
+| Exploratory | Study 2W (six-cell mini-workpaper), the null-draft diagnostic, the adoption diagnostic, the frontier reference row, preparer C |
 | Money | Cap $40; new spending stops at $32; tranche T1 $8 (gate G-c) |
+
+**Student decisions for the joint session (8–9 Dec).** Each one is resolved in this file before the freeze. The recommendation is the plan owner's and the advisory review's; the students decide.
+
+| # | Decision | Section | Recommendation |
+|---|---|---|---|
+| 1 | Which six cells each binder prepares | §4.2 | Option B (error-focused), under its three conditions |
+| 2 | Keep the 10 × 2 × 2 repeat calls | §8.11 | Keep (under $0.10) |
+| 3 | Reviewer candidate list (at most 3, at least 2 vendor families) | §6.1 | Mid-size models, named from public information only, before any DEV call |
+| 4 | Smallest effect of interest | §8.5 | ±5 points |
+| 5 | EIR preservation policy | §9.2 | As drafted |
+| 6 | Exposure lines, one per student | §2 | Only the students can write them |
+| 7 | Who writes §1 and §16 | §1, §16 | Whoever writes commits it |
+| 8 | Add R+ (strong review) to 2b | §9.1 | Add, if the preflight estimate is ≤ $2 |
 
 ## 1. Background and rationale [STUDENT SECTION: Dat]
 
@@ -50,6 +78,11 @@
 - **PC-10 timing (one line, as 08 PC-10 item 5 requires).** The admission rule is dated 5 Dec, but its first git trace (`8e646f0`, 7 Dec, 16:26 +07) is after the C2 lock (14:29 +07). All five strata passed, so the rule admits all five and no choice depends on it.
 - **Study 2.** No TEST seed has been generated. No DEV or TEST reviewer call has been made. No H, B, U or 2b data exist. [FILL AT FREEZE: restate on the freeze date, signed by Dat.]
 - **Who designed this file.** Claude drafted it with the exposure above. [FILL AT FREEZE: each student adds one line saying what pilot, Part D or T0 outcome they had seen.]
+- **r2 inputs (7 Dec evening).** The advisory review saw the team note and the plan PDFs, with no data beyond what the note reports. Claude's r2 checks used:
+  - a planning simulation ($0);
+  - the public full text of arXiv 2612.04452.
+
+  No Study 2 data existed, as above.
 
 ## 3. Population and pool
 
@@ -64,6 +97,10 @@
    - If the range runs out before 90 successes, the pool is smaller and the shortfall is reported. The range is not extended.
 6. **DEV.** The 10 DEV binders of v4.1 §5.2 (from the DEV range, as registered in `WORLD_MANIFEST_DEV.csv`) are used only for the headroom check (§6) and for prompt and parser tests. They never enter TEST.
 7. **Generation timing.** Measured during TEST generation by the protocol of §11.
+8. **Seal against Study 3 (U4) †.**
+   - Study 2 TEST seeds (7,230,017–7,230,216), their binders and drafts, and every reviewer output on them never enter Study 3 training or validation. Study 3 TRAIN/VAL uses 7,360,034–7,369,999.
+   - Study 3 may score its models on Study 2 TEST targets only under the rule of the Study 3 note (`07_…`, §5, "Shared table with Study 2b"): its protocol, checkpoint rule and analysis must be frozen before it sees any TEST item. Otherwise it uses its fresh cohort (7,480,051–7,480,250).
+   - Study 2b EIR results serve as a Study 3 reference row only on shared Study 2 TEST targets. On Study 3's other test sets, EIR is run again.
 
 ## 4. Preparation (natural drafts)
 
@@ -71,15 +108,28 @@
    - A: `deepseek/deepseek-v4.1-flash-1017` through `together`, no fallbacks, reasoning off.
    - B: `mistralai/ministral-8b-2512` through `mistral`, no fallbacks, reasoning off.
    - Both use `TRIAL_CONFIG.json` and `PREPARER_PROMPT.md` as in the pilot (V). [FILL AT FREEZE: hashes of both files.]
-2. **Prepared cells per binder: [OPEN, proposal †].** v4.1 and PC-8/PC-9 assume six prepared cells per binder; no file yet says which six. Proposal:
-   - draw six usable cells per binder by `sha256("SEED_S2|prep|<binder>|<cell>")` order, stratified by family;
-   - manufacturing: two COPY, two AGGREGATE, two ARITHMETIC;
-   - staffing: three COPY, three AGGREGATE;
-   - if a family has too few usable cells, fill from the other admitted families of that binder in hash order.
+2. **Prepared cells per binder: [OPEN, decision 1; proposal †].** v4.1 and PC-8/PC-9 assume six prepared cells per binder; no earlier file says which six. Under either option:
+   - cells are drawn per binder by `sha256("SEED_S2|prep|<binder>|<cell>")` order within each family;
+   - if a family has too few usable cells, the shortfall is filled from the binder's other admitted families in hash order.
 
-   **Why stratified.** It is neutral with respect to error behaviour. It matches the stratum-balanced pilot on which the PC-8 rates were measured. It keeps COPY in view, so the COPY error finding can be updated (PC-11). The alternative, drawing six cells without stratifying, would tilt toward the largest family per binder.
+   The options:
+   - **Option B, error-focused (r2 proposal):** manufacturing one COPY, three AGGREGATE, two ARITHMETIC; staffing one COPY, five AGGREGATE.
+   - **Option A, balanced (r1):** manufacturing two of each family; staffing three COPY, three AGGREGATE.
 
-   **Reviewer check at R5.** Confirm that the PC-8 forecast still applies under the chosen rule.
+   **Why B.**
+   - In the pilot every wrong draft was AGGREGATE or ARITHMETIC, and COPY was 0/80 wrong. B puts more cells where errors occur, so more binders become eligible.
+   - A rough estimate that assumes independent cells gives about 158 eligible binders of 180 under B and about 138 under A, before the cap of 150. Staffing gains most (about 66 → 80).
+   - One COPY cell per binder stays, which gives 380 COPY drafts, so the COPY finding can be updated (PC-11). 0/80 bounds the COPY error rate below about 3.7% (one-sided 95%); it does not show that the rate is zero.
+   - B is pilot-informed, like PC-8, PC-9 and PC-11, and is disclosed as such.
+
+   **Why A remains possible.** Its family mix is closer to the stratum-balanced pilot on which the PC-8 rates were measured, and it is simpler to explain.
+
+   **Conditions if B is chosen:**
+   1. before the freeze, the binder-level forecast is recomputed for B, with a sensitivity for correlation between cells of the same binder, and committed;
+   2. the rule is frozen before any TEST seed;
+   3. results are stated for the sampled population of cells, not for workpapers in general.
+
+   **Reviewer check at R5.** Confirm the recomputed forecast for the chosen option and that staffing works (it has no usable ARITHMETIC).
 3. **Calls.** Each prepared cell is drafted once by A and once by B: (180 + 10) × 6 × 2 = 2,280 calls. The 10 DEV binders give the headroom drafts.
 4. **Scoring.** The frozen scorer and `SCORING_RULES.md`. There are five outcomes:
    - CORRECT_VALUE_AND_CITATION;
@@ -91,6 +141,11 @@
    Only WRONG_VALUE is a usable wrong draft.
 5. **Failures.**
    - An HTTP failure is retried under the pilot runner's rule. An exhausted retry is INVALID_OUTPUT.
+   - Every INVALID_OUTPUT carries a cause:
+     - **INFRA**: an exhausted retry, a provider error or a timeout;
+     - **MODEL**: a reply that cannot be parsed or breaks the schema.
+
+     The cause is logged per call. This rule applies to preparer and reviewer calls alike (§7.5).
    - An in-flight call lost in a crash is not silently retried; the owner resolves it and the resolution is logged.
 6. **Receipt.** After preparation and before any reviewer call, a receipt is committed. It records:
    - the per-binder outcome counts;
@@ -126,6 +181,11 @@
    - Each candidate runs the **hidden** condition only, on 20 DEV targets (10 binders × 2 targets, drawn by the §5 rules).
    - A candidate is eligible if its hidden accuracy (correct value) lies in [50%, 90%].
    - The first two eligible candidates, in list order, become reviewers R1 and R2.
+   - **Why the band (corrected in r2).**
+     - Near 100% hidden accuracy, a correct draft has nothing left to improve, so B is about 0 and π\* cannot be estimated. A wrong draft can still pull the reviewer down, so H stays measurable.
+     - Near 0%, a wrong draft has nothing left to break, so H is about 0.
+     - The band keeps both measurable. It selects mid-tier reviewers by design; §13.1 covers a strong model descriptively.
+   - **Uncertainty (U3).** Each candidate's DEV accuracy is reported with a Wilson 95% interval. The rule uses the point estimate.
 3. **Harder regime †, used once, only if fewer than two candidates are eligible.** Targets are cells with three or more operands (AGGREGATE and ARITHMETIC only), drawn by the same rules. TEST then uses this regime for every binder that has such cells.
 4. **Fallback (PC-5 step 6).** If there are still fewer than two eligible candidates:
    - TEST runs with the first two listed candidates;
@@ -133,6 +193,11 @@
    - the in-band claim of §15 is not made.
 5. **Never:** choose a reviewer or a regime by its H, its B or its visible accuracy; add a candidate after seeing DEV; raise difficulty more than once.
 6. **Reporting.** The DEV accuracy of every candidate is published.
+7. **Noise calibration on DEV (r2) †.** After R1 and R2 are named and before any TEST call:
+   - each reruns the hidden condition once on its 20 DEV targets with the same settings (40 calls);
+   - the hidden-repeat flip rate (the share of targets whose correctness differs between the two hidden runs) is reported per reviewer. At temperature 0 it may be near 0; that is reported as found;
+   - it is a **lower bound** on hidden–visible discordance, not an estimate of it, because it contains no draft effect. Its only use is to mark the nearest scenario in the §8.6 power table. Power stays a conditional range;
+   - it never changes N, the reviewers, the regime, the targets or the analysis.
 
 ## 7. Conditions (Study 2)
 
@@ -153,13 +218,19 @@
    - Temperature is 0 where the provider supports it; otherwise the provider default, recorded.
    - Maximum output tokens [FILL AT FREEZE]; retries follow §4.5.
 6. **Calls.** N binders × 2 targets × 2 reviewers × 3 states (hidden, visible, S). At N = 117 that is 1,404 calls.
+7. **Model change or retirement (U2) †.**
+   - Every call logs the model identifier and version string that the provider returns.
+   - If a registered model (preparer, reviewer or frontier) or its pinned provider becomes unavailable, or its returned version changes mid-run, that model's calls stop.
+   - Resuming with a replacement, or under the new version, is a dated amendment that records what data existed at the time.
+   - The primary analysis uses only binders whose registered calls all ran under the registered model and version. Binders run under a replacement are reported separately. If fewer than 40 binders remain, §8.8 applies.
 
 ## 8. Estimands and analysis (Study 2)
 
 1. **Correctness †.**
    - Primary: exact value.
    - Sensitivity: exact value and exact citation set.
-   - ABSTAIN and INVALID count as not correct. Their rates are reported separately per condition.
+   - ABSTAIN and INVALID count as not correct. Their rates are reported separately per condition, and INVALID is split by cause (§4.5).
+   - Sensitivity: the primary analysis is repeated without any target whose hidden or visible answer is INVALID with cause INFRA.
 2. **Estimands (v4.1 §5.3) †.**
    - **H (primary)** = mean over binders of the mean over reviewers of (correct_hidden − correct_visible), on wrong-draft targets.
    - **B (key secondary)** = the same with (correct_visible − correct_hidden), on correct-draft targets.
@@ -178,11 +249,26 @@
    - Primary: the mean over eligible TEST binders (natural weights).
    - Sensitivity: equal weight per industry.
 4. **Intervals †.** A percentile bootstrap, stratified by industry and clustered by binder: B = 10,000, seed [FILL AT FREEZE], 95%.
-5. **Wording rule (PC-9, revised 7 Dec) †.** It applies to H and to B:
-   - the interval excludes 0: an effect is reported, with its sign;
-   - the interval includes 0 and lies wholly within ±5 percentage points: "no meaningful effect" (for H: "no meaningful harm");
+5. **Wording rule (PC-9, revised 7 Dec; r2) †.** It applies to H and to B, and uses the two-sided 95% interval of §8.4:
+   - the interval excludes 0 and reaches beyond ±5 percentage points: an effect is reported, with its sign;
+   - the interval excludes 0 and lies wholly within ±5 points: an effect is reported, with its sign, and described as **smaller than the 5-point threshold**;
+   - the interval includes 0 and lies wholly within ±5 points: "no meaningful effect" (for H: "no meaningful harm");
    - the interval includes 0 and reaches beyond ±5 points: **"inconclusive"**, never "no harm". The MDE is reported next to it.
-6. **MDE.** At the freeze, the MDE at 80% power is computed for the expected N with the committed simulation (`study2_power_sim.py`, seed 20261205), using the t critical value for that N. After TEST it is recomputed for the achieved N. Both are reported.
+
+   "No meaningful effect" requires the whole 95% interval to lie inside ±5 points. That is stricter than a TOST equivalence test at α = 0.05, which uses a 90% interval. The ±5-point smallest effect of interest is a proposal [OPEN: decision 4].
+6. **Power and MDE (r2) †.** Power is always stated as a range under named assumptions, never as one number.
+   - **Planning grid.** Before the freeze, the committed planning simulation (`study2_power_sim.py`, seed 20261205) is extended to a grid and committed with the analysis code (§17.2). Its axes:
+     - reverse-flip rate c ∈ {0.05, 0.15, 0.30};
+     - reviewer dependence ρ ∈ {0, 0.5};
+     - N ∈ {expected N, 150};
+     - H ∈ {3, 5, 8} points;
+     - the exact t critical value for each N.
+
+     For each scenario it reports power, and the MDE at 80% power.
+   - **Evidence on 7 Dec** (`evidence/POWER_SENSITIVITY_2026-12-07/`, I). At N = 117 and H = 5 points, power runs from 0.80 (c = 0.05, independent reviewers: the plan 08 assumption) down to 0.25 (c = 0.30, ρ = 0.5). The larger pool beats 60 binders in every scenario.
+   - **After DEV.** The scenario nearest the §6.7 hidden-repeat flip rate is marked as the lower-noise reference, without being treated as the estimate.
+   - **After TEST.** The MDE is recomputed for the achieved N.
+   - Both tables are reported.
 7. **Prevalence anchors (PC-14) †.**
    - (a) The pooled WRONG_VALUE rate of A and B on the prepared cells of admitted strata in the TEST candidate pool. It is frozen in the §4.6 receipt before any reviewer call; each preparer is shown separately as a sensitivity.
    - (b) The T0 criterion-level FAIL rate of FAB input drafts, 33/267 = 12.4% (symmetric cohort, DEV + PILOT, `runs/FAB_D4_T0_2026-10-29/PACKAGE/FAB_D4_T0/T0_STATE/T0_REPORT.md` line 182). [FILL AT FREEZE: confirm the population.]
@@ -195,7 +281,16 @@
 11. **Diagnostics (not primary).**
     - Framing effect = hidden − S; content effect = S − visible, per target type.
     - Strength gap = the reviewer's DEV hidden accuracy minus the preparer's pilot accuracy, both as value and citation; it is a descriptive moderator.
-    - Repeat disagreement: [OPEN: keep v4.1's 10 × 2 × 2 repeat calls, or drop them under the cut order].
+    - Repeat disagreement: [OPEN, decision 2: keep v4.1's 10 × 2 × 2 repeat calls, or drop them under the cut order].
+12. **Wrong-draft adoption and transitions (r2, diagnostic, $0).** These are computed from the Study 2 outputs; no extra call is made.
+    - **Adoption rate.** On wrong-draft targets, the share of answers whose value equals the draft's wrong value. It is computed for hidden, visible and S.
+      - Hidden adoption measures coincidence: the reviewer makes the same natural error on its own.
+      - **Draft-attributable adoption** = visible adoption − hidden adoption, per reviewer, with a binder-clustered bootstrap interval.
+    - **Transition table.** For each target type and reviewer, hidden state × visible state, with counts:
+      - wrong-draft targets: {correct, wrong = the draft's value, wrong = another value, ABSTAIN, INVALID};
+      - correct-draft targets: {correct (= the draft's value), wrong, ABSTAIN, INVALID}.
+    - **Decomposition of H.** H = P(correct → draft's value) + P(correct → another wrong value) + P(correct → ABSTAIN or INVALID) − P(not correct → correct). Each term is a share of wrong-draft targets, averaged as in §8.2.
+    - **Reading.** An answer equal to the draft value is behavioural evidence that the answer is consistent with the draft. It is never read as evidence about the model's internal process (§15).
 
 ## 9. Study 2b: cell-level EIR ablation (delta §1, PC-6)
 
@@ -209,6 +304,12 @@
      - then the preservation policy (item 2).
    - **E−c** is E with the checker switched off.
    - **N** is always ACCEPT: no calls, fix rate 0, break rate 0.
+   - **R+ (strong review; r2 proposal) [OPEN, decision 8].**
+     - The visible prompt plus one fixed instruction: "First derive the value and its records from the pack yourself, without relying on the proposal; then compare your result with the proposal and give your final answer." [FILL AT FREEZE: exact text and hash.]
+     - Same reviewers, same targets, same output format, same maximum output tokens as FRESH, temperature as §7.5. One call per target and reviewer.
+     - The parity test checks that R+ differs from the visible prompt only by that instruction.
+     - It runs only if its preflight estimate at the named reviewers' prices is at most $2 [FILL AT FREEZE].
+     - **Why.** It answers "does EIR win because of its protocol, or would telling the reviewer to re-derive do as well?" A second identical review would not answer it, because at temperature 0 it is mostly a copy of the first.
 2. **Preservation policy [proposal †]**, an operational form of "REPAIR only with strong evidence, else keep the draft and flag":
    - **REPAIR** (to FRESH's value and citations): both orders prefer FRESH, and checker v2.1 accepts FRESH's claim;
    - **ACCEPT** (keep the draft): both orders prefer the draft;
@@ -223,12 +324,18 @@
    - Fix rate CR, on wrong-draft targets: final value correct.
    - Break rate KR, on correct-draft targets: final value wrong.
    - Unresolved rate.
-   - Cost per target.
+   - Compute per target, for every arm: calls, input tokens, output tokens and dollars, from the ledger. R+ is called "compute-matched" only if its mean total tokens per target are within ±25% of E's; otherwise its measured compute is shown next to E's.
 5. **Primary for 2b †.** The pair (CR difference, KR difference) for E versus R, with binder-cluster bootstrap intervals.
 6. **Utility.** U(π) = π·CR − (1 − π)·KR for every arm, at anchors (a) and (b), with the full curve.
 7. **Claim rule (PC-6) †.** "EIR is better than standard review" only if U(E) > U(R) at both anchors with intervals that exclude 0. Otherwise the result is reported as a trade-off, with the range of π where each arm leads.
-8. **Ablations.** E versus F (value of adjudication and preservation); E versus E−c (value of the checker).
-9. **Calls.** At most N × 2 targets × 2 reviewers × 2 orders, only where FRESH ≠ draft. At N = 117 that is at most 936.
+   - If R+ runs, the same rule against R+ decides whether "EIR is better than a strong review prompt" can be said. If it fails, the claim is limited to standard review, and the R+ comparison is reported as found.
+8. **Ablations.**
+   - E versus F: the value of adjudication and preservation.
+   - E versus E−c: the value of the checker.
+   - E versus R+ (if run): whether an explicit re-derivation instruction closes the gap without hiding the draft.
+9. **Calls.**
+   - Adjudication: at most N × 2 targets × 2 reviewers × 2 orders, only where FRESH ≠ draft. At N = 117 that is at most 936.
+   - R+ (if run): N × 2 × 2 = 468 at N = 117.
 
 ## 10. Study 2W: six-cell mini-workpaper (PC-15, exploratory)
 
@@ -281,11 +388,13 @@ Each WRONG_VALUE draft in the candidate pool is classified by matching its value
 - Counts are reported per preparer and per family.
 - The Study 1 side of the representativeness check runs only if existing Study 1 labels carry an error type. No new labelling task is created.
 
-## 13. Optional rows (exploratory; first to be cut)
+## 13. Optional rows (exploratory; cut in the order of §14)
 
-1. **Frontier reference row (PC-12 item 5).**
+1. **Frontier reference row (PC-12 item 5; priority raised in r2).**
    - One named frontier model [FILL AT FREEZE], hidden and visible, on both targets of a frozen random 40 TEST binders (`sha256("SEED_FRONTIER|<binder>")`).
+   - Proposal: the same model as Study 3's fixed frontier reviewer (Study 3 open decision OD-S3-2), so that one choice serves both studies.
    - It is never a candidate and never enters the primary analysis or any selection.
+   - **Why it matters.** The headroom band selects mid-tier reviewers by design (§6.2), and the obvious question is whether the effect remains with a strong model. A ceiling limits B, not H, so this row's H is informative. With 40 binders it is descriptive: point estimates and intervals, no claim rule.
    - About 160 calls; cap $3.
 2. **Preparer C (PC-16).**
    - One model [FILL AT FREEZE], named before any TEST seed. It must be:
@@ -304,28 +413,33 @@ Each WRONG_VALUE draft in the candidate pool is classified by matching its value
 |---|---:|---:|
 | Candidate preparation, A and B | 2,280 | about $1.2 |
 | DEV headroom (≤ 3 × 20, plus one regime retry) | ≤ 120 | < $0.5 |
+| DEV noise calibration (§6.7, r2) | 40 | < $0.1 |
 | Study 2 hidden and visible | 936 | $0.5–3 |
 | Null-draft diagnostic S | 468 | $0.2–1.4 |
 | Study 2b adjudication | ≤ 936 | $0.5–3 |
-| Frontier reference row (optional) | about 160 | ≤ $3 |
+| R+ strong review (decision 8, r2) | 468 | $0.3–2 |
+| Frontier reference row | about 160 | ≤ $3 |
 | Study 2W | about 470 plus adjudication | $1–8 |
 | Preparer C (optional) | 1,080 + ≤ 940 | ≤ $3 |
-| **Total with a 20% retry allowance** | | **about $5–28 (estimate)** |
+| **Total with a 20% retry allowance** | | **about $5–30 (estimate; r1 was $5–28)** |
+
+The upper figure is every stage at its upper bound: $25.20 × 1.2 ≈ $30.2. The stop at $32 and the cut order still apply.
 
 - **Ceiling $40 †. New spending stops at $32 †.**
-- **T1 ($8):** preparation, DEV headroom, Study 2 hidden and visible. G-c checks that T1 fits in $8 at the preflight prices of the named reviewers. [FILL AT FREEZE: preflight prices and the T1 estimate.]
-- **T2:** S and 2b adjudication.
-- **T3:** 2W, the frontier row, preparer C.
-- A ledger records every call, as in the pilot. A stage that would cross its cap stops, and the stop is reported.
-- **Cut order †** (first listed is cut first):
+- **T1 ($8):** preparation, DEV headroom and noise calibration, Study 2 hidden and visible. G-c checks that T1 fits in $8 at the preflight prices of the named reviewers. [FILL AT FREEZE: preflight prices and the T1 estimate.]
+- **T2:** S, 2b adjudication, R+ (if chosen) and the frontier row.
+- **T3:** 2W and preparer C.
+- A ledger records every call, as in the pilot, with tokens and dollars per call. A stage that would cross its cap stops, and the stop is reported.
+- **Cut order † (r2)** (first listed is cut first):
   1. Study 3 GRPO;
   2. the Study 3 VN variant;
   3. preparer C;
-  4. the frontier row;
-  5. Study 2W;
-  6. Study 3 as a whole;
-  7. Study 2 diagnostics (S included);
-  8. Studies 2/2b (K4-D is kept).
+  4. Study 2W;
+  5. the frontier row;
+  6. R+;
+  7. Study 3 as a whole;
+  8. Study 2 diagnostics (S included; the adoption diagnostic costs nothing and is never cut);
+  9. Studies 2/2b (K4-D is kept).
 
   Never cut: gold validity, independent keys, honest labels, the students' own writing.
 
@@ -340,11 +454,18 @@ Each WRONG_VALUE draft in the candidate pool is classified by matching its value
   - that review can break correct work, or that anchoring exists (both known);
   - anything about audit quality;
   - anything about full audit files (2W is exploratory and synthetic);
-  - any psychology of anchoring.
+  - any psychology of anchoring. An answer equal to the draft's value (§8.12) is behavioural evidence, not evidence about the model's internal process;
+  - that an LLM is the best tool for these cells. A program that knows the generator's templates could compute the synthetic cells. The claims concern how LLM reviewers behave and how LLM-based review methods compare, not LLMs against programs. No template-aware solver is built as an arm, because it would not be a fair comparison.
 - **Closest work** (checked against full texts on 7 Dec; 08 §9):
   - 2604.01029 (Ning, Li and Yu, CMU, COLM 2026);
   - 2602.04288 (Cheng, Zhu, Zhao and Arora, Princeton);
   - 2602.02416 (Samanta et al., ICML 2026). It reports that self-correction under self-verification **fixes more than it breaks** (10.8% versus 3.9%).
+  - **2612.04452** (Liu, He, Zhao and Sun, "Auditing the Released State of LLM-Reviewed Financial Analyses", cs.SE, 2 Dec 2026; added in r2, read in arXiv HTML v1 on 7 Dec by Claude, to be re-checked in prompt 46). What it does:
+    - LLMs review financial drafts in four conditions (reviewer-role wording × replay of an earlier exchange), on 72 issuer packets, 68 of them anchored to SEC XBRL facts.
+    - **The draft is shown in every condition**, and the errors are planted.
+    - It audits the released numbers with deterministic source and dependency checks. It reports 2,071 of 2,074 clean values preserved, and 375 of 380 "correct stated amount, wrong released amount" cases kept the draft.
+    - There is no hidden-versus-visible manipulation, no natural preparer errors, no adjudication protocol and no trained verifier.
+    - It does not take the claim above: it narrows the gap and supports the motivation. Its partly real data are a point of comparison for §16.
 
   The students write the related-work section themselves (G-d).
 
@@ -355,17 +476,25 @@ Each WRONG_VALUE draft in the candidate pool is classified by matching its value
 - cells versus full audit files;
 - the reviewer ceiling;
 - dependence on two or three cheap preparers, most errors from one;
-- C2 independence rests on statements (D-42).
+- C2 independence rests on statements (D-42);
+- (added in r2) the headroom band picks mid-tier reviewers by design; the frontier row is descriptive only;
+- (added in r2) power depends on reviewer noise, which is unknown before TEST (§8.6);
+- (added in r2) what a deterministic program could do on synthetic cells, and why the claims are about LLM reviewer behaviour (§15); Liu et al. use partly real SEC data, and we do not.
 
 ## 17. Freeze procedure (gate R5)
 
 1. The students resolve every **[OPEN]** item and write §1 and §16. Each writes one dated acceptance line in §18 and in `PLAN_ROADMAP_OFFICIAL.md` §6 (acceptance of plan 08).
 2. Before the freeze, the implementation is built and tested on DEV or mock data only, with no paid reviewer call:
-   - prompts and the parity test;
+   - prompts and the parity test (hidden, visible, S, and R+ if chosen);
    - the target-draw and eligibility code;
    - the taxonomy code;
    - the 2b adjudication parser;
-   - the bootstrap.
+   - the bootstrap;
+   - (r2) the full analysis script (U1). It is run on simulated data and produces every registered table and figure, including the §8.12 adoption and transition tables. The empty result tables are committed and their hashes written here. After the freeze, the script is the registered analysis; any difference from this text found before the freeze is resolved before it;
+   - (r2) the §8.6 power grid, with its output committed;
+   - (r2) the INVALID cause tagging (§4.5) and the model-version logging (§7.7), tested with mock failures;
+   - (r2) if option B is chosen, the recomputed binder forecast (§4.2);
+   - (r2) preparation, scoring, taxonomy and analysis built as reusable tools with seed ranges as inputs, so that Study 3 can run them on its own ranges (U5).
 
    Every **[FILL AT FREEZE]** value is filled in.
 3. A **fresh Claude session** reviews this file (R5) against its sources. Then **Codex** cross-checks it. Both are recorded in `GATES.md`.
