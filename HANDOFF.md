@@ -18,8 +18,13 @@
     - eleven rows of the final report's audit table confirmed against their files.
   - Codex Part A: every disposition is accepted. D-42 with both statements is enough for C2 and for G-a, because the C2 pass rule does not use agreement. Cite D-42 wherever C2 agreement is cited.
   - Codex ran before the review. Only text changed after its head, so no second Codex pass is needed. For R5, keep the order Claude review, then Codex.
+- **After R4** (plan-owner session, 7 Dec): R4 condition 5 is done in `b325a23`, which updates the report status line and regenerates the manifest (536 files).
+  - The push is ready:
+    - both branches are fast-forward against origin;
+    - the 83 paths to publish contain no `.env`, `private/`, `_sealed`, `c2_lock/*.csv` or key path.
+  - Command, from this repository: `git push origin main spike/p-gen-1-r2`.
 - **Nothing is pushed.** Step 3 is closed once Dat pushes both repositories.
-  - Spike: `1e893dd`, `3bb02aa`, `12a3429` and `28ba912`.
+  - Spike: `1e893dd`, `3bb02aa`, `12a3429`, `28ba912` and `b325a23`.
   - `main`: the earlier 7 Dec commits and this checkpoint.
 - **Next steps** (`PLAN_ROADMAP_OFFICIAL.md` §2.4):
   - **A. Close Step 3 (before R5).**
