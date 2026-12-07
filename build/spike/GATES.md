@@ -436,7 +436,7 @@ Wave b by Dat and Pai together; scripts run by Claude on Dat's instruction. Clau
 - Date: 7 Dec 2026
 - Gate: R4 (close of Step 3)
 - Requester: Dat. Evidence prepared by Claude on Dat's instruction; the C2 and 38b decisions are Dat's and Pai's.
-- Commit hash: **none yet.** The evidence is uncommitted in the working tree of `spike/p-gen-1-r2` (head `d96316b`), by the owner's instruction. The owner commits before the review, and the reviewer checks `MANIFEST_SPIKE.sha256` against that commit.
+- Commit hash: evidence commit `1e893dd` on `spike/p-gen-1-r2` (local commit on the owner's instruction, 7 Dec; not pushed yet). This line was added by the next commit, which also regenerates `MANIFEST_SPIKE.sha256`. The reviewer runs `python -m d4s2.rebuild_spike manifest-check` on the branch head.
 - Reviewer: because this Claude session produced much of the evidence, the R4 review should be done in a fresh Claude session, followed by the Codex cross-check (`DECISIONS_IN_FORCE.md` §6).
 - Evidence paths (all under `build/spike/` unless stated):
   - Final report: `SPIKE_P_GEN_1_REPORT.md` (run 2; run 1 superseded, on tag `spike-p-gen-1-run1`).
