@@ -24,7 +24,7 @@
 ## 1. State to start from
 
 - Spike worktree `D:\GRADUATION_THESIS\d4-spike`, branch `spike/p-gen-1-r2`. Expected head: `12a3429`. Earlier close commits: `1e893dd`, `3bb02aa`.
-- Main repository, branch `main`. Expected head: `db19d9f`.
+- Main repository, branch `main`. Expected head: `db19d9f` or later; the commits that add this prompt follow it.
 - Python for spike commands: `D:\GRADUATION_THESIS\d4-spike\_upstream\fab\.venv\Scripts\python.exe`, with `PYTHONUTF8=1` and `PYTHONPATH=src`, run from the worktree root.
 - Nothing is pushed yet.
 
