@@ -1,6 +1,6 @@
 # KẾ HOẠCH & LỘ TRÌNH CHÍNH THỨC — Luận văn "Fix or Break?"
 
-**Phiên bản:** Plan v4.2, bản sửa ngày 05/12/2026 (sau Step 3)
+**Phiên bản:** Plan v4.2, bản sửa ngày 05/12/2026 (sau Step 3). Sửa lại 07/12 theo kết quả Codex kiểm tra chéo (prompt 43, phần B); danh sách thay đổi ở file 08 §10
 **Vị trí file:** `Thesis-financial-workpaper-verification\PLAN_ROADMAP_OFFICIAL.md`, ngay thư mục gốc repo. Muốn biết đang ở đâu thì mở file này trước.
 **Trạng thái:** Bản đề xuất do AI soạn. File chỉ thành chính thức khi Đạt và Pai mỗi người ghi một dòng chấp nhận (mục 6).
 **Chi tiết kỹ thuật** (dành cho executor và PREREG-G): `evidence\REDTEAM_2026-11-01\plans\08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md`
@@ -21,8 +21,8 @@
 |---|---|---|---|
 | **1** | Hồ sơ D1, công bố vai trò AI, họp giảng viên | Giảng viên chấp nhận phạm vi tối thiểu | ✅ Xong (vẫn còn lưu tin nhắn giảng viên ngày 22/11) |
 | **2** | T0 trên FAB: chấm tay G1/G2, báo cáo T0 | G1 PASS, G2 GO | ✅ Xong. 38b đã lock và đối soát xong 07/12 (24/24 item); còn Part C (chấm điểm, ruling T0-R40) |
-| **3** | Spike: generator giữ đáp án, checker, pilot preparer, C2 kiểm tra người giải được | Gate R4 | 🟡 **Kỹ thuật xong 07/12, chờ gate R4** (xem 2.1) |
-| **3.5** | Viết **PREREG-G** theo bản sửa 05/12, freeze trước khi có dữ liệu | Gate R5 (mới) | ⏳ **TIẾP THEO**, bắt đầu sau R4 (xem 2.4) |
+| **3** | Spike: generator giữ đáp án, checker, pilot preparer, C2 kiểm tra người giải được | Gate R4 | ✅ **ĐÃ ĐÓNG 07/12**: R4 PASSED, đã push cả 2 repo (xem 2.1) |
+| **3.5** | Viết **PREREG-G** theo bản sửa 05/12, freeze trước khi có dữ liệu | Gate R5 (mới) | 🟡 **ĐANG LÀM**: Claude đã soạn bản nháp 07/12 (xem 2.4) |
 | **G** | **Gate Study 2, ngày 15/12** | Đủ 4 điều kiện (mục 2.2) | ⏳ |
 | **4** | RQ4-VN: freeze bộ câu hỏi, rồi chạy | Khóa đáp án đã kiểm tra | ⏳ Freeze câu hỏi 12/12 |
 | **5** | Chạy Study 2 + 2b (+ 2W thăm dò), auditor panel | Phân tích xong khoảng 20/01 | ⏳ Nếu gate GO |
@@ -34,17 +34,17 @@
 | Việc | Trạng thái |
 |---|---|
 | Part D: test checker trên held-out | ✅ Xong (R1 PASS) |
-| Pilot preparer (200 lượt gọi, $0,09) | ✅ Đã chạy, đã commit local 07/12, Claude kiểm tra lại khớp. Dữ liệu thô đã zip trong `_handoff/` (còn chép ra ngoài máy) |
+| Pilot preparer (200 lượt gọi, $0,09) | ✅ Đã chạy, đã commit và push 07/12, Claude kiểm tra lại khớp. Zip dữ liệu thô đã chép lên Google Drive riêng 07/12 |
 | C2: Đạt và Pai chấm 150 mục | ✅ **PASS 07/12**: 30/30 cả 5 nhóm (D-42 đã ghi, đủ 2 lời xác nhận) |
 | Q11: rebuild 2 lần, full test suite, manifest | ✅ Xong 07/12: 1.183 hash khớp; 320 + 180 test pass; manifest 536 file |
 | Báo cáo Step 3 run 2 | ✅ `SPIKE_P_GEN_1_REPORT.md` (phần số liệu). Phần chữ báo cáo Step 3: Đạt và Pai tự viết |
-| Gửi Pai zip C2 + Part D, backup Part D | ⏳ Chưa tick trong checklist |
-| **Gate R4** → đóng Step 3 | 🟡 Đã gửi yêu cầu 07/12. Cần: Claude phiên mới review + Codex kiểm tra chéo (prompt 43) |
+| Backup 3 zip ra ngoài máy; gửi Pai zip Part D | 🟡 Backup ✅ 07/12 (thư mục Drive riêng tư `THESIS_STEP3_HANDOFF_BACKUP_2026-12-07`; zip Part D chia 2 phần, cách ghép ở `GATES.md`). **Gửi Pai: Đạt** |
+| **Gate R4** → đóng Step 3 | ✅ **PASSED 07/12** (Codex prompt 43, rồi Claude phiên mới review). Đã push 07/12 → **Step 3 đóng** |
 
 ### 2.1b Commit (07/12)
 
-- `d4-spike`, nhánh `spike/p-gen-1-r2`: `1e893dd` (bằng chứng đóng Step 3) và `3bb02aa` (ghi hash vào yêu cầu R4). **Chưa push.**
-- Repo này (`main`): ruling T0-R40, prompt 43, file roadmap, bản sửa 08. **Chưa push.**
+- `d4-spike`, nhánh `spike/p-gen-1-r2`: `1e893dd` (bằng chứng), `3bb02aa`, `12a3429` (sửa theo Codex), `28ba912` (R4 PASSED), `b325a23`. **Đã push 07/12.**
+- Repo này (`main`): ruling T0-R40, prompt 43–44, roadmap, bản sửa 08, report Codex, HANDOFF. **Đã push 07/12** (`0f0ce37`).
 - Cố ý **không** commit:
   - các CSV trong `c2_lock/`, vì đáp án đã đối soát trùng hết với key niêm phong (giữ local, có zip và hash);
   - `Submit/`;
@@ -54,10 +54,10 @@
 
 | # | Điều kiện | Tình hình |
 |---|---|---|
-| G-a | Spike hợp lệ, C2 đạt | C2 ✅ PASS; chờ R4 |
-| G-b | Dự báo ≥ 40 **binder** có target dùng được | Khoảng 117 nếu dùng 180 binder ứng viên (bản sửa) |
-| G-c | Chi phí nằm trong đợt $8 đầu | ✅ Pilot rất rẻ |
-| G-d | Mỗi người ≥ 11 giờ/tuần, **≥ 25 trang tự viết** có lịch sử phiên bản, RQ4 đúng hạn | ❗ **Rủi ro cao nhất.** HOURS_LOG gần như trống. Bản midterm do AI soạn nên không tính |
+| G-a | Spike hợp lệ, audit C2 đã xong và chấm điểm | ✅ C2 30/30 cả 5 nhóm; R4 PASSED 07/12. (Nếu một nhóm trượt, nhóm đó chỉ bị loại khỏi pool theo PC-10, không chặn cả Study 2) |
+| G-b | Dự báo ≥ 40 **binder** đủ điều kiện: có ≥ 1 nháp sai **và** ≥ 1 nháp đúng, trong các nhóm C2 đã nhận | Khoảng 117 (dải 69–150) với 180 ứng viên; TEST lấy tối đa 150 |
+| G-c | Đợt T1 (chuẩn bị nháp, kiểm headroom DEV, Study 2 ẩn/hiện) nằm trong $8 | ⏳ **Kiểm tại gate** theo giá preflight của reviewer đã chọn. Pilot mới cho thấy phần preparer rẻ ($0,09), chưa đủ để kết luận |
+| G-d | Mỗi người ≥ 11 giờ/tuần, **≥ 25 trang tự viết** có lịch sử phiên bản, **RQ4 và Study 1 đúng hạn** | ❗ **Rủi ro cao nhất.** HOURS_LOG gần như trống. Bản midterm do AI soạn nên không tính |
 
 > Nếu bảo vệ **tháng 3** thì gate là 01/12, tức đã qua. Cần chốt ngày bảo vệ với giảng viên ngay.
 
@@ -69,13 +69,13 @@
 
 | # | Việc | Ai | Ghi chú |
 |---|---|---|---|
-| A1 | Push 2 commit `d4-spike` và commit `main` khi muốn | Đạt | Hiện mới commit local |
-| A2 | Chép 3 zip trong `d4-spike\_handoff\` ra ngoài máy: Part D, pilot raw, C2 lock. Gửi Pai zip Part D | Đạt | Hash nằm trong `GATES.md` |
-| A3 | Đọc lại key usage OpenRouter (`/api/v1/key`, $0) để đóng dòng "NOT VERIFIED" trong `PILOT_RESULT.md` | Đạt | 08 §7.1c |
-| A4 | Ghi giao thức đo thời gian sinh binder (v4.1 A6, D-09). Đo trong lúc sinh TEST | Đạt hoặc Pai | 08 §7.1d |
-| A5 | Lưu tin nhắn ngày 22/11 của giảng viên | Đạt | E-3 bước 6 |
-| A6 | Review R4 trong một **phiên Claude mới**, rồi Codex chạy **prompt 43**, rồi viết dòng `GATE R4 PASSED` | Claude (phiên mới), Codex | Không tự review trong phiên đã tạo bằng chứng |
-| A7 | Viết phần chữ báo cáo Step 3, chia phần cho mỗi người | Đạt, Pai | Tính trang và giờ làm (G-d) |
+| A1 | Push cả 2 repo | Claude (Đạt nhờ) | ✅ 07/12: `b325a23`, `0f0ce37` |
+| A2 | Chép 3 zip trong `d4-spike\_handoff\` ra ngoài máy: Part D, pilot raw, C2 lock. Gửi Pai zip Part D | Claude / Đạt | Chép: ✅ 07/12 lên Drive riêng tư. **Còn: Đạt gửi Pai zip Part D**, và tải về một lần để kiểm sha256 |
+| A3 | Đọc lại key usage OpenRouter (`/api/v1/key`, $0) để đóng dòng "NOT VERIFIED" trong `PILOT_RESULT.md` | Đạt | 08 §7.1c. Claude không được đọc key, nên việc này Đạt phải tự làm (hoặc xem trang Activity của OpenRouter) |
+| A4 | Ghi giao thức đo thời gian sinh binder (v4.1 A6, D-09). Đo trong lúc sinh TEST | Claude soạn, Đạt/Pai duyệt | 08 §7.1d. Bản nháp: PREREG-G §11 |
+| A5 | Lưu tin nhắn ngày 22/11 của giảng viên | Đạt | E-3 bước 6. Gmail không có tin này (Claude đã tìm 07/12), chắc ở Zalo/Messenger: chụp màn hình, lưu vào hồ sơ giảng viên Step 1 |
+| A6 | Review R4 trong một **phiên Claude mới**, rồi Codex chạy **prompt 43**, rồi viết dòng `GATE R4 PASSED` | Claude (phiên mới), Codex | ✅ PASSED 07/12 |
+| A7 | Viết phần chữ báo cáo Step 3, chia phần cho mỗi người | Đạt, Pai | Tính trang và giờ làm (G-d). Dàn ý và số liệu: `deliverables/team/STEP3_REPORT_OUTLINE_FOR_DAT_PAI_2026-12-07.md` |
 
 **B. Chấp nhận bản sửa 05/12**
 
@@ -87,20 +87,21 @@
 
 **C. Viết PREREG-G (Study 2, 2b, 2W)**
 
-1. Claude soạn bản nháp từ v4.2, PC-1 đến PC-17 (file 08), CR-06 và E-3. Bản nháp gồm:
-   - pool TEST 180 binder ứng viên (90 mỗi industry), lấy mọi binder đủ điều kiện;
+1. ✅ 07/12: Claude đã soạn **bản nháp r1**: `docs/plan/40_PREREG_G_STUDY2_2B_2W_DRAFT_2026-12-07.md`, từ v4.2, PC-1 đến PC-17 (file 08), CR-06 và E-3. Bản nháp gồm:
+   - pool TEST 180 binder ứng viên (90 mỗi industry), lấy mọi binder đủ điều kiện, **tối đa 150** (theo thứ tự hash);
    - G-b tính trên **binder** (PC-8), chỉ trên các nhóm C2 đã nhận (PC-10, cả 5 nhóm);
-   - chỉ số chính H, B, π*; luật "chưa kết luận" khi CI chứa 0; MDE tính lại theo N thực tế (PC-9);
-   - target đúng ghép cùng family với target sai; phân loại lỗi tự nhiên (PC-11);
+   - chỉ số chính H, B, π*; MDE tính lại theo N thực tế (PC-9); luật diễn đạt đủ 3 trường hợp: CI không chứa 0 → có hiệu ứng; CI chứa 0 và nằm trọn trong ±5 điểm → "không có hiệu ứng đáng kể"; CI chứa 0 nhưng vượt ±5 điểm → "chưa kết luận", không bao giờ viết "không hại";
+   - target đúng ghép cùng family với target sai (nếu không có thì lấy family khác và ghi lại; π* chỉ tính trên binder ghép được); phân loại lỗi tự nhiên (PC-11);
    - danh sách tối đa 3 reviewer ứng viên, chọn theo headroom, reviewer khác preparer, khai báo trước chế độ "khó hơn" (PC-12);
    - prompt parity giữa bản ẩn và bản hiện nháp, có hash; điều kiện nháp rỗng (PC-13);
    - hai mốc prevalence: (a) tỷ lệ lỗi preparer trên pool TEST, (b) 12,4% từ T0 (PC-14);
    - Study 2W, thăm dò, ≤ $8 (PC-15); preparer C, tùy chọn, ≤ $3 (PC-16);
    - claim contract và trích dẫn 2604.01029, 2602.04288, 2602.02416 (PC-17);
    - EIR arm dùng checker v2.1 nếu được hỗ trợ; claim ARITHMETIC tính là COMPUTED;
-   - trần chi phí $40, đợt đầu $8; thứ tự cắt: preparer C → dòng model mạnh → 2W → Study 3 → diagnostics.
-2. Đạt và Pai đọc, sửa, và mỗi người viết một phần (để được tính trang).
-3. Claude review, sau đó Codex kiểm tra chéo.
+   - trần chi phí $40 (dừng chi mới ở $32), đợt đầu $8; thứ tự cắt đầy đủ ở mục 3.
+2. **Đạt và Pai** đọc và sửa; Đạt viết §1, Pai viết §16 (để được tính trang); quyết các mục **[OPEN]**, quan trọng nhất là §4.2 (chọn 6 ô nào để preparer làm cho mỗi binder: các file trước chưa từng định nghĩa).
+   - Trước khi freeze còn phải xây và test phần cài đặt trên DEV/mock (prompt, test parity, code rút target, code phân loại lỗi, parser 2b, bootstrap) rồi điền các mục **[FILL AT FREEZE]**. Không gọi reviewer thật.
+3. Claude **phiên mới** review theo `docs/prompts/45_PROMPT_CLAUDE_R5_REVIEW_PREREG_G_2026-12-07.md`, sau đó Codex chạy `docs/prompts/46_PROMPT_CODEX_CROSSCHECK_PREREG_G_AND_PARTB_FIXES_2026-12-07.md` (kiểm luôn các bản sửa phần B ngày 07/12).
 4. Freeze: commit, ghi SHA-256 vào `GATES.md`, rồi viết dòng `GATE R5 PASSED`. **Từ lúc này mới được sinh seed TEST.**
 
 **D. Song song (không chặn R5)**
@@ -110,7 +111,7 @@
 | D1 | 38b Part C: gõ `PART C` cho Codex, kèm `docs/rulings/T0_R40_…md`. Claude review `REPORT_38B`. Sau đó chạy Part D (phiên Codex mới). Hai bạn viết 2 lời xác nhận ở T0-R40 §6 | Sớm, trước khi trích dẫn 38b |
 | D2 | RQ4-VN: freeze bộ câu hỏi | 12/12 |
 | D3 | G-d: mỗi người ≥ 11 giờ/tuần trong `HOURS_LOG.md`, ≥ 25 trang tự viết có lịch sử phiên bản | Liên tục, kiểm tại gate 15/12 |
-| D4 | Codex kiểm tra chéo bản sửa roadmap (prompt 43, phần B) | Cùng lúc với A6 |
+| D4 | Codex kiểm tra chéo bản sửa roadmap (prompt 43, phần B) | ✅ 07/12: PASS WITH ISSUES; Claude đã sửa 07/12 (file 08 §10). Codex kiểm lại cùng PREREG-G |
 
 **E. Gate 15/12:** G-a (spike hợp lệ, C2 PASS, R4 PASSED), G-b (≥ 40 binder đủ điều kiện), G-c (đợt $8), G-d. Đủ 4 điều kiện thì GO và bắt đầu sinh pool TEST.
 
@@ -118,9 +119,9 @@
 
 | Ngày | Việc |
 |---|---|
-| Đến ~08/12 | Xong C2 (nộp, lock, đối soát, chấm điểm). Commit pilot. Q11 |
-| ~09–10/12 | R4 đóng Step 3. 38b nộp nhãn (hạn 10/12) |
-| ~10–13/12 | Viết và freeze PREREG-G (R5). Freeze câu hỏi RQ4 (12/12) |
+| ✅ 07/12 | C2 xong, pilot commit, Q11, R4 PASSED, push → Step 3 đóng. 38b lock và đối soát xong |
+| 08–10/12 | Hai bạn ghi dòng chấp nhận (mục 6), đọc và sửa bản nháp PREREG-G, mỗi người viết một phần. 38b Part C |
+| ~10–13/12 | Claude phiên mới review PREREG-G, rồi Codex kiểm tra chéo, rồi freeze (R5). Freeze câu hỏi RQ4 (12/12) |
 | **15/12** | **Gate Study 2: GO hoặc NO-GO** |
 | 16/12–20/01 | Chạy và phân tích Study 2 + 2b (+ 2W). Chạy RQ4 |
 | 15/02 | Chốt phạm vi |
@@ -133,10 +134,10 @@
 | # | Cải tiến | Bản cũ | Bản mới | Lấp khoảng trống nào | Giá trị |
 |---|---|---|---|---|---|
 | 1 | **Đếm đúng đơn vị** | Pilot đếm số ô lỗi (ra 87,5) | Đếm **binder** có lỗi (pilot: manufacturing 9/10, staffing 4/10) | Gate quyết theo con số đúng | Tránh qua gate bằng một con số sai đơn vị |
-| 2 | **Tăng cỡ mẫu** | 60 binder TEST (tối đa 120 ứng viên) | 180 ứng viên, lấy **mọi binder đủ điều kiện** (ước tính ~117) | "Chỉ khoảng 60 đơn vị độc lập" | Phát hiện hiệu ứng 5 điểm %: từ 50% lên 82%. Tốn thêm khoảng $2–4 |
-| 3 | **Không kết luận vội** | Không có luật cho kết quả null | Ghi trước MDE. CI chứa 0 thì viết "chưa kết luận", không viết "không hại" | Chống phát biểu quá mức | Hội đồng khó bắt lỗi thống kê |
+| 2 | **Tăng cỡ mẫu** | 60 binder TEST (tối đa 120 ứng viên) | 180 ứng viên, lấy **mọi binder đủ điều kiện**, tối đa 150 (ước tính ~117, dải 69–150) | "Chỉ khoảng 60 đơn vị độc lập" | Phát hiện hiệu ứng 5 điểm %: từ 50% lên 82%. Tốn thêm khoảng $2–4 |
+| 3 | **Không kết luận vội** | Không có luật cho kết quả null | Ghi trước MDE. CI chứa 0 nhưng vượt ±5 điểm → "chưa kết luận"; chỉ khi CI nằm trọn trong ±5 điểm mới được viết "không có hại đáng kể" | Chống phát biểu quá mức | Hội đồng khó bắt lỗi thống kê |
 | 4 | **Chọn reviewer có headroom** | PC-5 chỉ có band 50–90% | Chọn ứng viên theo band từ trước, khai báo trước chế độ "khó hơn", reviewer ≠ preparer, thêm dòng tham chiếu model mạnh | Rủi ro Study 2 chạm trần (model flash đã đúng 96%) | Giữ được đóng góp mạnh nhất |
-| 5 | **Ghép target cùng family** | Target đúng lấy ngẫu nhiên mọi family | Target đúng cùng family với target sai | Lỗi chỉ có ở AGGREGATE/ARITHMETIC, không có COPY | π* (tỷ lệ hòa vốn) diễn giải được |
+| 5 | **Ghép target cùng family** | Target đúng lấy ngẫu nhiên mọi family | Target đúng cùng family với target sai (thiếu thì lấy family khác, ghi lại; π* chỉ tính trên binder ghép được) | Lỗi chỉ có ở AGGREGATE/ARITHMETIC, không có COPY | π* (tỷ lệ hòa vốn) diễn giải được |
 | 6 | **Phân loại lỗi tự nhiên** | Chỉ ghi chung chung | Tự động phân loại cơ chế lỗi (sai record, sai kỳ, cộng thiếu, tính sai) | "Dữ liệu tổng hợp" (khoanh vùng được, không xóa được) | Có thêm một kết quả mô tả, $0 |
 | 7 | **Đối chứng nháp rỗng** | Không có | Thêm điều kiện "không có nháp" để tách framing khỏi nội dung | So sánh trực tiếp với bài CMU 2026 | Trả lời được câu "hiệu ứng do nội dung hay do cách hỏi?" |
 | 8 | **C2 quyết nhóm nào vào Study 2** | Để dành tới R4 mới quyết | Chốt luật **trước** khi lock C2 | Tránh quyết định sau khi đã thấy kết quả | Tính trung thực của quy trình |
@@ -148,11 +149,24 @@
 **Những gì không thể lấp, chỉ khoanh vùng được:**
 - dữ liệu vẫn là tổng hợp;
 - 2W mới ở mức 6 ô, chưa phải cả hồ sơ kiểm toán;
-- nếu không reviewer nào có headroom thì báo cáo "chạm trần" như một kết quả.
+- nếu không reviewer nào có headroom thì báo cáo "chạm trần" như một kết quả;
+- lỗi tự nhiên chỉ đến từ 2 (hoặc 3) model preparer rẻ, phần lớn từ một model (B: 17/21 lỗi), nên kết luận phụ thuộc vào các preparer này.
 
 **Không đổi:** T0, Study 1, 38b, CR-06, luật C2, Part D, preparer A/B, chỉ số chính H, trần $40.
 
-**Chi phí cả gói:** khoảng $5–25, trần $40. Nếu thiếu thời gian hoặc tiền thì cắt theo thứ tự: preparer C → dòng model mạnh → 2W → Study 3 → diagnostics.
+**Chi phí cả gói:** khoảng $5–28 (mức trên là khi mọi hạng mục cùng chạm mức cao nhất, cộng 20% gọi lại; đây là ước tính, không phải giới hạn). Trần $40, dừng chi mới ở $32.
+
+**Thứ tự cắt** (cắt từ trên xuống, giống file 08 §4):
+1. Study 3 GRPO;
+2. biến thể VN của Study 3 (đã gác lại);
+3. preparer C;
+4. dòng tham chiếu model mạnh;
+5. Study 2W;
+6. Study 3 toàn bộ;
+7. diagnostics của Study 2 (gồm điều kiện nháp rỗng);
+8. Study 2/2b (vẫn giữ K4-D).
+
+Không bao giờ cắt: tính đúng của đáp án, key độc lập, nhãn trung thực, phần tự viết của sinh viên.
 
 ---
 
@@ -172,7 +186,9 @@
 
 ## 5. Nộp file chấm ở đâu (Đạt và Pai)
 
-### 5.1 C2 (150 mục, thuộc Step 3)
+### 5.1 C2 (150 mục, thuộc Step 3): ✅ ĐÃ XONG 07/12
+
+> Bảng dưới là quy trình dự kiến, giữ lại làm lịch sử. Thực tế ngày 07/12, thứ tự nộp không đúng như bảng (D-42, đã có 2 lời xác nhận). Đối soát làm **luân phiên, bắt đầu từ Pai** (`C2_PLAN.md` §7.2).
 
 | | **Đạt (SV1)** | **Pai (SV2)** |
 |---|---|---|
@@ -181,13 +197,13 @@
 | Nộp | Trong `D:\GRADUATION_THESIS\d4-spike`, chạy:<br>`python -m d4s2.c2_audit handin --labeler SV1 <đường-dẫn>\LABELS_C2_SV1.csv` | **Không tự nộp.** Chờ thấy dòng `C2 SV1 hand-in: …` trên GitHub (file `build/spike/GATES.md`), rồi mới **gửi file cho Đạt** |
 | Sau đó | Thêm một dòng **chỉ có hash** vào `build/spike/GATES.md`: `C2 SV1 hand-in: label sha256 <…>, receipt sha256 <…>, <giờ UTC>`. Commit và push | — |
 | Bước Đạt làm tiếp | Nhận file của Pai, **không mở**, chạy `handin --labeler SV2 <file>`, rồi `lock --label-sv1 <file SV1> --label-sv2 <file SV2> --out-dir <thư mục>`. Gửi lock receipt cho Claude kiểm tra | — |
-| Rồi | Hai người đối soát những mục bất đồng (Pai nói trước), sau đó chạy `score` để ra `C2_REPORT.md` | Như bên trái |
+| Rồi | Hai người đối soát những mục bất đồng (luân phiên, bắt đầu từ Pai), sau đó chạy `score` để ra `C2_REPORT.md` | Như bên trái |
 
 Môi trường chạy lệnh: `_upstream\fab\.venv\Scripts\python.exe`, đặt `PYTHONUTF8=1` và `PYTHONPATH=src`.
 
 Quy tắc: mỗi người chấm một mình, không dùng AI, không bàn trước khi lock, không nộp file chấm dở.
 
-### 5.2 38b (xác nhận break, thuộc Study 1, hạn 10/12)
+### 5.2 38b (xác nhận break, thuộc Study 1): ✅ lock và đối soát xong 07/12 (24/24). Còn Part C (mục 2.4 D1)
 
 | | **Đạt (SV1)** | **Pai (SV2)** |
 |---|---|---|

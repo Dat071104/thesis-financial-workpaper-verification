@@ -8,6 +8,8 @@
 >
 > **Labels:** V = checked by me in a file on 5 Dec; R = reported in a source I read; I = my judgement.
 >
+> **Revised 7 Dec 2026** (Claude, after Codex prompt 43 Part B, `evidence/CROSSCHECK_STEP3_CLOSE_2026-12-07/REPORT.md`). Not yet accepted, so it is amended in place. The changes are listed in §10, and §1a gives the status on 7 Dec. No number marked *proposal* changed except the PC-9 wording rule (one case was unspecified), the PC-16 call denominator and the §4 upper estimate.
+>
 > **Inputs:**
 > - Step 3 artifacts on `spike/p-gen-1-r2` @ `d96316b`, plus the pilot result that is not yet committed (`build/spike/trial/PILOT_RESULT.md`, run `845bb1bc…`);
 > - v4.1 §5 and §10; the v4.2 delta §2 and §6; PC-5 and PC-6; plan 39 §3;
@@ -43,6 +45,13 @@ What this revision cannot fix is listed in §6.
 - **V C2.** Packet released (R3 PASSED on 24 Nov). No hand-in line in `GATES.md` yet. Key sealed.
 - **Open:** Q11, the Step 3 report, R4.
 
+### 1a. Status on 7 Dec (supersedes the 5 Dec snapshot above where they differ)
+
+- **C2:** locked and reconciled 7 Dec. **30/30 in all five strata, PASS.** The hand-in order was not followed (D-42); independence rests on both labelers' dated statements. Agreement figures are cited only next to D-42.
+- **Q11/W6:** two replays matched 1,183 hashes; full suite 320 passed, spike suite 180 passed; 536-file manifest.
+- **Step 3:** technical report committed; **R4 PASSED 7 Dec**; both repositories pushed 7 Dec (`b325a23`, `0f0ce37`). **Step 3 is closed.** The student-written Step 3 prose is still open.
+- **Pilot:** results, forecast and power-simulation files committed (`1e893dd`); raw-data zip `2317c402…` copied off-machine 7 Dec. Key-usage re-read (§7.1c) still open.
+
 ## 2. Changes
 
 ### PC-8. Gate G-b counts binders, not cells
@@ -61,6 +70,8 @@ What this revision cannot fix is listed in §6.
    | 30 | 39 | 23 | 50 |
    | 60 (v4.1 limit of 120 in total) | 78 | 46 | 100 |
    | 90 (PC-9) | 117 | 69 | 150 |
+
+   Low and High are the **sums of the two industries' marginal Wilson 95% bounds**. They show the range; they are not a joint 95% interval.
 
 3. The R4 record shows both numbers: the run-prompt formula as executed (87.5) and the binder count. **G-b is decided on the binder count. The threshold stays 40.**
 
@@ -86,9 +97,9 @@ That is why PC-9 fixes the pool size before TEST.
   | 90 | 0.69 | 0.94 | 0.98 | 1.00 |
   | 117 | 0.82 | 0.98 | 1.00 | 1.00 |
 
-- R, effect sizes in similar work:
-  - 2604.01029 reports draft-content effects from −3.0 points (not significant) to −7.9 points;
-  - Contextual Drag (2602.04288) reports 10–20% drops for most open-weight models.
+- V (full text, 7 Dec), effect sizes in similar work:
+  - 2604.01029, primary setting (weak drafter, strong reviewer): draft-content effects of +4.5, −3.0, +1.8 and −2.4 points on multiple choice (all not significant) and −3.1 and −7.9 points on code (both significant) (Tables 1–2);
+  - Contextual Drag (2602.04288): drops of about 10–20% for most open-weight reasoning models on competition math (§2.1).
 - With 60 binders, an H of 5 points is detected half the time.
 
 **Change (proposal).**
@@ -104,15 +115,18 @@ That is why PC-9 fixes the pool size before TEST.
    - Primary: the mean over eligible binders (natural weights; manufacturing is about two thirds of the pool).
    - Sensitivity: equal weight per industry.
    - Intervals: bootstrap stratified by industry and clustered by binder, B = 10,000, fixed seed.
-5. **MDE and wording:**
-   - At the freeze, PREREG-G records the minimum detectable effect at 80% power for the achieved N, using the committed simulation (§8).
-   - If the 95% interval for H includes 0 **and** its upper end exceeds the MDE, the result is reported as **"inconclusive", never "no harm".**
-   - "No meaningful harm" may be stated only if the whole interval lies within ±5 points. This smallest effect of interest is a proposal.
+5. **MDE and wording** (revised 7 Dec: the 5 Dec text left one case unspecified):
+   - At the freeze, PREREG-G records the minimum detectable effect at 80% power for the achieved N, using the committed simulation (§8) with the t critical value for that N.
+   - **Wording rule.** It applies to H and to B, and every case is covered:
+     - the 95% interval excludes 0: an effect is reported, with its sign;
+     - the interval includes 0 and lies wholly within ±5 points: **"no meaningful effect"** (for H, "no meaningful harm");
+     - the interval includes 0 and reaches beyond ±5 points: **"inconclusive"**, never "no harm". The MDE is reported next to it.
+   - The ±5-point smallest effect of interest is a proposal.
 
 **Cost.**
-- Candidate preparation: (180 + 10) × 6 cells × 2 preparers = 2,280 calls (v4.1 had 1,560). That is about $1.2 at the pilot's cost per call (V: A about $0.0007, B about $0.00035).
+- Candidate preparation: (180 + 10) × 6 cells × 2 preparers = 2,280 calls (v4.1 had (120 + 10) × 6 × 2 = 1,560). That is about $1.2 at the pilot's cost per call (V: A about $0.0007, B about $0.00035).
 - Reviewer calls scale with N (§4).
-- Generation takes about 12–37 s per binder (V: D-09), so a few machine hours.
+- Generation takes about 12–37 s per binder on average (R: D-09 gives rounded means by condition; single binders varied more), so a few machine hours. The timing protocol is §7.1d.
 - No human hours.
 
 **Why.** This is the largest gain in what Study 2 can conclude, for a few dollars.
@@ -125,6 +139,8 @@ That is why PC-9 fixes the pool size before TEST.
 4. **Why now:**
    - No C2 label is locked yet (V: no hand-in line in `GATES.md` on 5 Dec).
    - The labelers already know the pass rule, so this adds no new incentive (I).
+5. **Timing disclosure** (added 7 Dec, Codex B7). This text is dated 5 Dec, but its first trace in git is `8e646f0` (7 Dec, 16:26 +07). That is after the C2 lock (7 Dec, 14:29 +07). No independent record shows the rule was fixed before the lock. It had no effect on this outcome: all five strata scored 30/30, so the rule admits all five and no choice depends on it. PREREG-G states this in one line.
+6. **G-a reads with this rule.** "C2 passed" in G-a means the C2 audit was completed and scored under `C2_PLAN.md` §6, with admission per stratum as above. It does not require every stratum to pass.
 
 ### PC-11. Target draw, reporting by preparer and family, natural error taxonomy
 
@@ -139,8 +155,8 @@ That is why PC-9 fixes the pool size before TEST.
    - a correct-draft target is a CORRECT_VALUE_AND_CITATION cell only.
 2. **Wrong-draft target:** one per binder, drawn by `sha256("SEED_S2|wrong|<binder>|<cell>|<preparer>")` from the eligible wrong cells of both preparers.
 3. **Correct-draft target:** drawn from correct cells of the **same family** as the binder's wrong-draft target.
-   - Preference order: same preparer, then the other preparer, then any family.
-   - The match level is recorded per binder.
+   - Preference order: same family and same preparer, then same family and the other preparer, then (fallback) a correct cell of any family.
+   - The match level is recorded per binder. A binder with no correct cell at all is not eligible (PC-8).
    - π\* uses family-matched binders; unmatched binders are shown as a sensitivity row.
 4. **Reporting:** every table per reviewer, per preparer and per family, then pooled. The v4.2 delta §2 already requires per reviewer and per preparer; this adds per family.
 5. **COPY:**
@@ -159,8 +175,7 @@ That is why PC-9 fixes the pool size before TEST.
 **Problem.**
 - PC-5 admits a reviewer whose hidden accuracy on 20 DEV targets lies between 50% and 90%, and allows at most three candidates.
 - V: the preparer task *is* the hidden condition (evidence and task, no draft).
-  - Preparer A scored 96% correct value and citation on the pilot packs, above the band.
-  - Preparer B scored 36% correct value, below it.
+  - On one definition (correct value; correct value and citation in brackets): preparer A 96% (96%), above the band; preparer B 36% (35%), below it.
 - A list of three frontier-class reviewers would probably all sit above 90% and use up PC-5 (I).
 
 **Change (proposal).**
@@ -169,7 +184,8 @@ That is why PC-9 fixes the pool size before TEST.
    - The list covers at least two vendor families (panel r3-10: a single family is fatal).
 2. **No self-review.** No reviewer is the same model as a preparer (A, B or C), because of self-preference (panel r2-13).
 3. **Harder regime, declared now.** The one harder regime allowed by PC-5 step 5 is: target cells with three or more operands (AGGREGATE and ARITHMETIC only), drawn by the same rule. It is used once, and only if fewer than two candidates are eligible.
-4. **Strength gap.** The reviewer–preparer strength gap is reported as a descriptive moderator: the reviewer's DEV hidden accuracy minus the preparer's pilot accuracy. R: 2604.01029 finds that strong drafts help weaker reviewers.
+   - If PC-5's fallback then keeps two candidates outside the band, the study runs and is reported as **outside the headroom band**. The in-band claim of PC-17 is then not made.
+4. **Strength gap.** The reviewer–preparer strength gap is reported as a descriptive moderator: the reviewer's DEV hidden accuracy minus the preparer's pilot accuracy, both as correct value and citation. V (full text): in 2604.01029, strong drafts help weaker reviewers significantly (supplementary setting, Tables 1–2).
 5. **Optional frontier reference row** (descriptive only):
    - one named frontier model, hidden and visible, on a frozen random 40 of the TEST binders, both targets;
    - never a candidate, never in the primary analysis or the selection;
@@ -200,7 +216,7 @@ That is why PC-9 fixes the pool size before TEST.
    - Pooled over A and B; each preparer separately as a sensitivity.
    - Computed after candidate preparation and before any reviewer call, then frozen in a receipt.
    - For orientation only, the pilot gave 4% for A and 17% for B (V).
-2. **Anchor (b):** the criterion-level FAIL rate of FAB input drafts from T0, 33/267 = 12.4% (V: E_all = 33 and R_all = 234 in `T0_REPORT.md` §4, symmetric cohort, DEV + PILOT). The exact population is confirmed at the freeze.
+2. **Anchor (b):** the criterion-level FAIL rate of FAB input drafts from T0, 33/267 = 12.4% (V: E_all = 33 and R_all = 234, symmetric cohort, DEV + PILOT, `runs/FAB_D4_T0_2026-10-29/PACKAGE/FAB_D4_T0/T0_STATE/T0_REPORT.md` line 182). The exact population is confirmed at the freeze.
 3. The U(π) and Δ(π) curves are plotted over π from 0 to 0.5. The anchors mark scenarios, not a deployment rule (PC-6).
 
 ### PC-15. Study 2W: mini-workpaper review (exploratory)
@@ -245,7 +261,9 @@ That is why PC-9 fixes the pool size before TEST.
    - From a vendor family other than DeepSeek, Mistral and both reviewers.
    - Non-reasoning, with the first-party provider pinned.
    - Chosen on price and availability only, **never on error behaviour seen on DEV.**
-2. It drafts the same six cells per TEST binder (about 1,140 calls).
+2. It drafts the same six cells for each of the 180 TEST candidates: **1,080 calls** (revised 7 Dec; the 5 Dec figure of 1,140 also counted the 10 DEV binders, which C does not need).
+   - Its exploratory reviewer calls are at most N_C × 2 targets × 2 reviewers × 2 states, where N_C is the number of binders eligible on C's drafts (about 940 if N_C ≈ 117).
+   - The $3 cap covers both the drafting and these reviewer calls; calls stop at the cap.
 3. **Uses:**
    - (a) its natural error profile, descriptive: does a third family also make no COPY errors?
    - (b) exploratory H and B on its own wrong and correct targets, with the same reviewers. These never enter the primary pool.
@@ -258,11 +276,11 @@ That is why PC-9 fixes the pool size before TEST.
 1. **Related work to add.** The students read these papers and write the section themselves (G-d2):
    - 2604.01029, "Revision or Re-Solving?" (COLM 2026);
    - 2602.04288, "Contextual Drag";
-   - 2602.02416, self-correction breaks more correct answers than it fixes.
+   - 2602.02416, Samanta et al., "Structure Enables Effective Self-Localization of Errors in LLMs" (Thought-ICS, ICML 2026). **Corrected 7 Dec:** under self-verification it fixes more than it breaks (10.8% of incorrect responses corrected, 3.9% of correct ones broken, §6.1). Its use here is the narrower point that breakage is measured and rises over iterations, not that self-correction breaks more than it fixes.
 
-   2604.18245, 2605.24613 (GuardedRepair) and 2608.25869 are already in the record. V: the first three appear in no file of either repository on 5 Dec.
-2. **Claim for Study 2, if it runs:** "to our knowledge, the first symmetric (harm and benefit), exact-gold, causal estimate of draft visibility on evidence-grounded financial cells with natural preparer errors". It holds only under these conditions:
-   - reviewers inside the headroom band;
+   2604.18245, 2605.24613 (GuardedRepair) and 2608.25869 are already in the record. V: the first three appear in no file of either repository on 5 Dec (a file search, not an exhaustive literature-history search).
+2. **Claim for Study 2, if it runs:** "to our knowledge, the first symmetric (harm and benefit), exact-gold, causal estimate of draft visibility on evidence-grounded financial cells with natural preparer errors". "To our knowledge" rests on a quick search (§9), not a systematic review. It holds only under these conditions:
+   - reviewers inside the headroom band (if PC-5's fallback keeps reviewers outside the band, this condition fails and the claim is restated without it);
    - the named preparers;
    - natural AGGREGATE and ARITHMETIC errors;
    - CR-06 strata admitted by C2.
@@ -295,11 +313,13 @@ Reviewer prices are unknown until the preflight. The table assumes $0.0005–0.0
 | Study 2b adjudication, both orders, where FRESH ≠ draft | ≤ 940 | $0.5–3 |
 | Frontier reference row (PC-12, optional) | about 160 | ≤ $3 |
 | Study 2W (PC-15) | about 470 plus adjudication | $1–8 |
-| Preparer C (PC-16, optional) | about 1,140 + 940 | ≤ $3 |
-| **Total, including a 20% retry allowance** | | **about $5–25; ceiling $40** |
+| Preparer C (PC-16, optional) | 1,080 + up to about 940 | ≤ $3 |
+| **Total, including a 20% retry allowance** | | **about $5–28; ceiling $40, new spending stops at $32** |
+
+The upper figure (revised 7 Dec) is the sum of the upper line items, $23.10, plus 20%, about $27.7: every stage at its maximum at once. It is a planning estimate, not a bound; the bound is the $40 ceiling.
 
 **Tranches:**
-- **T1 ($8):** candidate preparation, DEV headroom, Study 2 hidden and visible. This is what gate G-c checks.
+- **T1 ($8):** candidate preparation, DEV headroom, Study 2 hidden and visible. This is what gate G-c checks: that T1 fits in $8 at the **preflight prices of the named reviewers**. The pilot spend shows preparation is cheap; it does not by itself settle G-c, because the reviewers are not yet chosen.
 - **T2:** the null-draft diagnostic and Study 2b adjudication.
 - **T3:** Study 2W, the frontier reference row and preparer C.
 - New spending stops at $32.
@@ -330,7 +350,7 @@ On 5 Dec 2026:
 - **Synthetic data.** It is bounded (taxonomy, representativeness check, Study 1 as a bridge, the auditor panel if it runs), not removed.
 - **Full audit files.** 2W covers six cells and is exploratory. The full-workbook EIR on FAB FINAL stays optional.
 - **Ceiling.** If no reviewer has headroom, Study 2 reports a ceiling (PC-5 step 6). PC-12 lowers this risk but cannot remove it.
-- **Preparers.** Natural errors come from two (or three) cheap models, and the conclusions are conditional on them.
+- **Preparers.** Natural errors come from two (or three) cheap models, and the conclusions are conditional on them. In the pilot most wrong drafts came from one of them (B: 17 of 21).
 
 ## 7. Order of work
 
@@ -349,7 +369,7 @@ On 5 Dec 2026:
    - **G-a:** the spike is valid, C2 included.
    - **G-b:** the PC-8 binder count on admitted strata is ≥ 40.
    - **G-c:** the $8 tranche.
-   - **G-d1 to G-d3:** hours, 25 pages, RQ4 and Study 1 on schedule.
+   - **G-d1 to G-d3:** hours (≥ 11 h/week each), ≥ 25 self-written pages each with version history, and **RQ4 and Study 1 on schedule**.
    - If the defence is in March, the gate date was 1 Dec (v4.2 delta §6), so confirm the defence date with the supervisor first.
 5. **If GO:**
    1. Generate the TEST pool.
@@ -375,16 +395,44 @@ On 5 Dec 2026:
     - two-sided 95% t-interval;
     - 3,000 simulations per cell.
   - These are planning assumptions (I). PREREG-G recomputes the MDE at the achieved N.
-- All four files were uncommitted on 5 Dec.
+- All four files were uncommitted on 5 Dec; they were committed on 7 Dec in `1e893dd`.
+- **Firewall note (Codex B7):** `pilot_binder_forecast.py` reads the private pilot gold through the scorer, so the cross-check did not re-run it; the binder counts rest on its committed output, with the arithmetic checked against the reproduced score.
+- **Approximation:** the simulation uses one t multiplier (1.984) for every N. PREREG-G's MDE uses the t critical value for the achieved N.
 
 ## 9. Literature (checked 5 Dec; a quick search, not a systematic review)
 
-- **Ning, Li and Yu,** "Revision or Re-Solving? Decomposing Second-Pass Gains in Multi-LLM Pipelines", arXiv 2604.01029 (COLM 2026).
-  - Data: GPQA Diamond, HLE, LiveCodeBench.
-  - Four conditions, including a placeholder draft. Results are not split by draft correctness.
-  - Content effect near zero on multiple choice; −7.9 points on code (pair 2); strong drafts help weaker reviewers.
-- **Cheng, Zhu, Zhao and Arora,** "Contextual Drag: How Errors in the Context Affect LLM Reasoning", arXiv 2602.04288.
-  - Wrong drafts in context cause 10–20% drops for most open-weight models on math.
-  - Explicit error labels do not remove the effect.
-  - Gold is checked by rule-based symbolic verification.
-- **arXiv 2602.02416** (Thought-ICS): self-correction driven by the model's own verification breaks more correct answers than it fixes.
+Rechecked 7 Dec against the full texts (arXiv HTML) after Codex found that the abstracts did not support some details. Labels: V = in the full text.
+
+- **Ning, Li and Yu** (Carnegie Mellon University), "Revision or Re-Solving? Decomposing Second-Pass Gains in Multi-LLM Pipelines", arXiv 2604.01029 (COLM 2026).
+  - V Data: GPQA Diamond (198), HLE (451), LiveCodeBench (1,054).
+  - V Four conditions; the fourth is a semantically null placeholder draft (§3.1).
+  - V No fix and break rates and no accuracy conditioned on draft correctness. Outcome patterns per question are tabulated (App. B.6).
+  - V Content effect, primary setting (weak drafter, strong reviewer): near zero and not significant on multiple choice (+4.5, −3.0, +1.8, −2.4); −3.1 and −7.9 on code (significant).
+  - V Supplementary setting (strong drafter, weak reviewer): strong drafts help significantly (up to +26.8).
+- **Cheng, Zhu, Zhao and Arora** (Princeton), "Contextual Drag: How Errors in the Context Affect LLM Reasoning", arXiv 2602.04288.
+  - V 11 models, 8 tasks; drops of about 10–20% for most open-weight reasoning models on competition math (§2.1); worse for smaller models.
+  - V An explicit "incorrect" label does not remove the effect (§3.1).
+  - V Math answers are checked with a symbolic verifier (§2.1, note 3).
+- **Samanta et al.** (Meta AI, Columbia, Tel Aviv), "Structure Enables Effective Self-Localization of Errors in LLMs", arXiv 2602.02416 (Thought-ICS, ICML 2026).
+  - V With oracle verification: 15–31% self-correction lift.
+  - V Under self-verification it **fixes more than it breaks**: 10.8% of incorrect responses corrected, 3.9% of correct responses broken (§6.1). Specificity falls over iterations, so correct answers stay in the loop and risk being broken.
+  - **Correction:** the 5 Dec line said the opposite ("breaks more than it fixes"). That was wrong.
+
+## 10. Changes on 7 Dec (Codex prompt 43, Part B)
+
+| Codex item | Change in this file |
+|---|---|
+| B1a | §7.4 G-d names RQ4 and Study 1 explicitly (unchanged meaning). The short roadmaps are corrected separately |
+| B1b | §4 T1: G-c is checked at preflight prices; the pilot does not settle it |
+| B2 | No change here (this file holds the full cut order); the short roadmaps now copy it |
+| B3a | PC-9 wording rule covers every case; PC-11 states the family fallback |
+| B3b | PC-10 item 6: how G-a reads with a failing stratum |
+| B3c | PC-12: one accuracy definition; the fallback case removes the in-band claim (PC-12 item 3, PC-17) |
+| B4a | PC-16: 1,080 calls on the 180 TEST candidates; reviewer calls and the $3 cap stated |
+| B4b | §4: upper estimate $28, stated as an estimate; $32 stop shown in the total row |
+| B5c | PC-8: the bounds are sums of marginal Wilson bounds; §8: the t-multiplier approximation |
+| B5d | PC-14: T0 reference is line 182 |
+| B5e, PC-17 | §9 and PC-9/12/17 rechecked against full texts; the 2602.02416 finding is corrected |
+| B6 | §1a: status on 7 Dec |
+| B7 | PC-10 item 5 (timing disclosure); §8 firewall note |
+

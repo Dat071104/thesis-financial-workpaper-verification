@@ -1,0 +1,84 @@
+# Prompt 46: Codex cross-check of PREREG-G (gate R5) and of the 7 Dec Part B fixes
+
+> **For:** Codex, in `D:\GRADUATION_THESIS`.
+> **Written by:** Claude (plan owner), 7 Dec 2026.
+> **Run only after:** the fresh-session Claude review (prompt 45) is recorded in `d4-spike/build/spike/GATES.md` with "R5 Claude review: READY FOR CODEX". If it is not, stop.
+> **Output folder:** `Thesis-financial-workpaper-verification/evidence/CROSSCHECK_PREREG_G_<date>/` (`REPORT.md` plus command logs). Write in English.
+
+## 0. Rules
+
+1. **Never** read or print `.env` files or API keys. Make no model, provider or paid API call. Public web reads are allowed only for the arXiv pages in Part B.
+2. **Never open:**
+   - `d4-spike/private/`;
+   - `_sealed/`, `ORDER_KEY.json`, `FRAME.json`, `PARITY_FLAGS.csv` rows;
+   - `d4-spike/build/spike/c2_lock/*.csv`.
+
+   You may hash files.
+3. **Never run:**
+   - a Study 2 TEST seed (7,230,017–7,230,216);
+   - a held-out seed;
+   - `--heldout`, `handin`, `lock`, `finalize`;
+   - any pilot, preparer or reviewer runner.
+
+   Any local computation runs in a scratch directory outside both worktrees.
+4. **Never edit** repository files except your output folder. Do not commit, and do not push.
+5. `AGENTS.md` (Groq key rotation) does not apply.
+6. Label every finding V (checked), R (recorded, not repeated) or NOT VERIFIED (with the reason). Give each issue a severity: BLOCKER, MAJOR or MINOR.
+
+## Part A: PREREG-G
+
+File: `Thesis-financial-workpaper-verification/docs/plan/40_PREREG_G_STUDY2_2B_2W_DRAFT_2026-12-07.md` (r2 or later), with the "R5 Claude review" block in `GATES.md`.
+
+1. **Sources.** Trace every † parameter to its source:
+   - v4.1 §5;
+   - the v4.2 delta §1–2;
+   - PC-1 to PC-17;
+   - E-3/CR-06.
+
+   Flag any parameter with no source, and any that contradicts a source.
+2. **Prospectivity.**
+   - Confirm from git history (both repositories) that no file under `d4-spike/` or `spike_out/` contains Study 2 TEST seeds or reviewer outputs. Use a filename and seed-number scan of tracked files and of the local ignored outputs; listing names is enough.
+   - Give the commit times of PREREG-G drafts r1 and r2 and of the freeze candidate.
+3. **Numbers.** Recompute:
+   - the call counts at N = 117 (2,280; 936; 468; ≤ 936; 1,080);
+   - the cost upper estimate ($23.10 × 1.2 ≈ $27.7);
+   - the G-b forecast table (39/78/117, with marginal Wilson sums) from the committed `PILOT_BINDER_FORECAST.txt`.
+
+   Re-run `study2_power_sim.py` in scratch and compare its output with the committed `STUDY2_POWER_SIM.txt` byte for byte. If PREREG-G cites an MDE, check it against that output.
+4. **Rules.** For each item, state whether it is complete, unambiguous and executable:
+   - the eligibility rule;
+   - the target draws, including the fallback level;
+   - the six-prepared-cells rule;
+   - the headroom rule and the harder regime;
+   - the wording rule;
+   - the π\* sign table;
+   - the 2b preservation policy and the checker scope;
+   - the 2W design;
+   - the taxonomy codebook;
+   - the timing protocol;
+   - the cut order.
+5. **[FILL AT FREEZE] and [OPEN].** List every remaining one. For a freeze candidate, the list must be empty, and each filled hash must match its file (hash the prompt templates, config, code and tests).
+6. **Consistency.** PREREG-G must agree with plan 08 (revised 7 Dec), `PLAN_ROADMAP_OFFICIAL.md` §2.4 C and `THESIS_ROADMAP_2026-12-05.html`.
+
+## Part B: the 7 Dec fixes to Part B of prompt 43
+
+Inputs:
+- your earlier `evidence/CROSSCHECK_STEP3_CLOSE_2026-12-07/REPORT.md`;
+- plan 08 §10, which maps each B item to its change.
+
+1. For each of B1–B7, record FIXED, PARTLY FIXED or NOT FIXED, with the evidence. Check plan 08, `PLAN_ROADMAP_OFFICIAL.md`, the HTML and the re-exported PDF (extract the PDF text).
+2. **Literature.** Plan 08 §9 now cites the full texts. Verify against the arXiv HTML full texts:
+   - 2604.01029, Tables 1–2: the content effects +4.5, −3.0, +1.8, −2.4, −3.1, −7.9 in the primary setting; the CMU affiliation;
+   - 2602.04288 §2.1 and §3.1: 10–20% on math for most open-weight reasoning models; explicit labels; the symbolic verifier;
+   - 2602.02416 §6.1: "fixes more than it breaks", 10.8% versus 3.9%.
+
+## Output
+
+`REPORT.md` with:
+- a verdict for Part A (PASS, PASS WITH ISSUES or FAIL) and a list of the issues that block the freeze;
+- a verdict for Part B;
+- the evidence tables;
+- a firewall statement;
+- the command logs with their exit codes and SHA-256.
+
+Then tell Dat in Vietnamese, in five lines or fewer: the verdicts, the blockers, and where the report is.

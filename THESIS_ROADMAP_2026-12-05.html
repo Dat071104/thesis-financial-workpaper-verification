@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Thesis Roadmap, 5 Dec 2026</title>
+<title>Thesis Roadmap, 5 Dec 2026 (updated 7 Dec)</title>
 <style>
 @page { size: A4; margin: 15mm 15mm 16mm; }
 body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1b1f24; margin: 0; background: #fff; }
@@ -36,20 +36,19 @@ code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f1f3f5; 
 
 <h1>Thesis Roadmap</h1>
 <div class="sub">Fix or Break? Measuring when LLM review repairs or corrupts financial workpapers, and which verification controls decide it.<br>
-Plain-language roadmap, <b>updated 5 Dec 2026</b> for Dat and Pai. It replaces the roadmaps of 8 and 13 Nov. The plan is still <b>v4.2</b>. The 5 Dec revision adds ten safeguards after Step 3 (§2); full technical text in <code>evidence/REDTEAM_2026-11-01/plans/08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md</code>. <b>Status: proposal until both students accept it (§7).</b></div>
+Plain-language roadmap for Dat and Pai, <b>5 Dec 2026, updated 7 Dec</b> after the Codex cross-check (changes listed in plan 08 &sect;10). It replaces the roadmaps of 8 and 13 Nov. The plan is still <b>v4.2</b>. The 5 Dec revision adds ten safeguards after Step 3 (&sect;2); full technical text in <code>evidence/REDTEAM_2026-11-01/plans/08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md</code>. <b>Status: proposal until both students accept it (&sect;7).</b></div>
 
 <div class="box here">
-<b>WHERE WE ARE NOW (5 Dec 2026): end of Step 3.</b> Machine work is done: the checker test on held-out data passed (gate R1), and the paid pilot ran (200 calls, $0.09).<br>
-<b>Still open for Step 3:</b> C2 labelling (both of us), commit and back up the pilot results, rebuild check (Q11), Step 3 report, then gate R4.<br>
-<b>Next:</b> write the Study 2 registration (PREREG-G) with the 5 Dec changes, then the <b>Study 2 gate on 15 Dec</b>.<br>
-<b>Your job now:</b> finish C2 labelling and hand it in (§6); 38b labels by 10 Dec; log your hours; write your own draft pages.
+<b>WHERE WE ARE NOW (7 Dec 2026): Step 3 is closed; Step 3.5 has started.</b> C2 passed (30/30 in all five strata), the rebuild check passed, the final report passed gate R4, and both repositories were pushed on 7 Dec.<br>
+<b>Next:</b> Claude has drafted the Study 2 registration (PREREG-G). It is reviewed, cross-checked and frozen (gate R5), then the <b>Study 2 gate on 15 Dec</b>.<br>
+<b>Your job now:</b> accept or amend this revision (&sect;7); read and edit the PREREG-G draft and each write one part; write the Step 3 report prose; Dat: send Pai the Part D zip, re-read the key usage, file the 22 Nov supervisor message; log your hours; write your own draft pages.
 </div>
 
 <div class="flow">
   <div class="ok"><b>Step 1 &#10003;</b>Plan adopted</div>
-  <div class="ok"><b>Step 2 &#10003;</b>Study 1 (T0) done; 38b by 10 Dec</div>
-  <div class="cur"><b>Step 3 &#9664; NOW</b>Generator test: C2, report, gate R4</div>
-  <div><b>Step 3.5</b>PREREG-G frozen; gate 15 Dec</div>
+  <div class="ok"><b>Step 2 &#10003;</b>Study 1 (T0) done; 38b reconciled</div>
+  <div class="ok"><b>Step 3 &#10003;</b>Generator test closed 7 Dec (R4)</div>
+  <div class="cur"><b>Step 3.5 &#9664; NOW</b>PREREG-G frozen; gate 15 Dec</div>
   <div><b>Step 4</b>Vietnamese regulation study</div>
   <div><b>Step 5</b>Studies 2, 2b (+2W)</div>
   <div><b>Step 6</b>Own verifier (gated)</div>
@@ -60,10 +59,10 @@ Plain-language roadmap, <b>updated 5 Dec 2026</b> for Dat and Pai. It replaces t
 <table>
 <tr><th>Step</th><th>What</th><th>Passes when</th><th>Status</th></tr>
 <tr><td>1</td><td>Adoption record, AI-use disclosure, supervisor meeting</td><td>Supervisor accepts minimum scope</td><td><span class="tag done">DONE</span> file the 22 Nov supervisor message</td></tr>
-<tr><td>2</td><td>Study 1 on FAB: human grading for G1/G2, T0 report; 38b break check</td><td>G1 PASS, G2 GO</td><td><span class="tag done">DONE</span> 38b labels <span class="tag now">by 10 Dec</span></td></tr>
-<tr><td>3</td><td>Generator test: exact answers, checker test, paid pilot, C2 human audit</td><td>Gate R4</td><td><span class="tag now">NOW</span> see §1.1</td></tr>
-<tr><td>3.5</td><td>Study 2 registration (PREREG-G), frozen before any test data</td><td>Gate R5 (new)</td><td><span class="tag next">NEXT</span></td></tr>
-<tr><td>Gate</td><td>Study 2 GO or STOP</td><td>All four conditions (§3)</td><td><span class="tag next">15 Dec</span></td></tr>
+<tr><td>2</td><td>Study 1 on FAB: human grading for G1/G2, T0 report; 38b break check</td><td>G1 PASS, G2 GO</td><td><span class="tag done">DONE</span> 38b reconciled 7 Dec (24/24); Part C open</td></tr>
+<tr><td>3</td><td>Generator test: exact answers, checker test, paid pilot, C2 human audit</td><td>Gate R4</td><td><span class="tag done">CLOSED 7 Dec</span> see &sect;1.1</td></tr>
+<tr><td>3.5</td><td>Study 2 registration (PREREG-G), frozen before any test data</td><td>Gate R5 (new)</td><td><span class="tag now">NOW</span> draft written 7 Dec</td></tr>
+<tr><td>Gate</td><td>Study 2 GO or STOP</td><td>All four conditions (&sect;3)</td><td><span class="tag next">15 Dec</span></td></tr>
 <tr><td>4</td><td>Vietnamese regulation study (RQ4-VN)</td><td>Keys checked, frozen</td><td><span class="tag next">questions frozen 12 Dec</span></td></tr>
 <tr><td>5</td><td>Studies 2 + 2b (+ exploratory 2W); auditor panel</td><td>Analysis done</td><td><span class="tag later">16 Dec &ndash; 20 Jan</span></td></tr>
 <tr><td>6</td><td>Study 3: train our own small verifier</td><td>Study 3 gate</td><td><span class="tag later">supervisor decides</span></td></tr>
@@ -74,19 +73,19 @@ Plain-language roadmap, <b>updated 5 Dec 2026</b> for Dat and Pai. It replaces t
 <table>
 <tr><th>Item</th><th>Status</th></tr>
 <tr><td>Part D: checker test on held-out binders</td><td><span class="tag done">DONE</span> R1 passed; held-out results match DEV</td></tr>
-<tr><td>Paid pilot of the two draft writers</td><td><span class="tag done">RAN</span> <span class="tag check">results not committed, raw data not backed up</span></td></tr>
-<tr><td>C2: 150 items labelled by both of us</td><td><span class="tag now">LABELLING</span></td></tr>
-<tr><td>Rebuild twice, full test suite, final manifest (Q11)</td><td><span class="tag next">TO DO</span></td></tr>
-<tr><td>Step 3 report (run 2)</td><td><span class="tag next">TO DO</span></td></tr>
-<tr><td>Send Pai the C2 and Part D zips; off-machine backup</td><td><span class="tag next">TO DO</span></td></tr>
-<tr><td>Gate R4: Step 3 closed</td><td><span class="tag next">TO DO</span></td></tr>
+<tr><td>Paid pilot of the two draft writers</td><td><span class="tag done">DONE</span> committed and pushed; raw data zipped and backed up off-machine 7 Dec</td></tr>
+<tr><td>C2: 150 items labelled by both of us</td><td><span class="tag done">PASS</span> 30/30 in all five strata; hand-in order not followed (D-42, both statements recorded)</td></tr>
+<tr><td>Rebuild twice, full test suite, final manifest (Q11)</td><td><span class="tag done">DONE</span> 1,183 hashes equal; 320 + 180 tests passed; 536-file manifest</td></tr>
+<tr><td>Step 3 report (run 2)</td><td><span class="tag done">DONE</span> technical report; <span class="tag now">our own prose still to write</span></td></tr>
+<tr><td>Off-machine backup of three zips; send Pai the Part D zip</td><td><span class="tag done">BACKED UP</span> 7 Dec; <span class="tag now">Dat sends Pai the Part D zip</span></td></tr>
+<tr><td>Gate R4: Step 3 closed</td><td><span class="tag done">PASSED 7 Dec</span> pushed the same day</td></tr>
 </table>
 
 <h3>1.2 Pilot results in plain words</h3>
 <table>
-<tr><th>Draft writer</th><th>Right</th><th>Wrong value (usable)</th><th>Abstain</th><th>Invalid</th></tr>
-<tr><td>A: DeepSeek v4.1 flash</td><td>96/100</td><td>4</td><td>0</td><td>0</td></tr>
-<tr><td>B: Ministral 8B</td><td>35/100</td><td>17</td><td>22</td><td>25</td></tr>
+<tr><th>Draft writer</th><th>Right value and citation</th><th>Right value, wrong citation</th><th>Wrong value (usable)</th><th>Abstain</th><th>Invalid</th></tr>
+<tr><td>A: DeepSeek v4.1 flash</td><td>96/100</td><td>0</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><td>B: Ministral 8B</td><td>35/100</td><td>1</td><td>17</td><td>22</td><td>25</td></tr>
 </table>
 <p>No copy-type cell was ever wrong (0/80); all errors were in sums or arithmetic. Counted per binder: <b>9 of 10 manufacturing binders and 4 of 10 staffing binders</b> had at least one wrong draft. Model A is right 96% of the time without help, so strong reviewers may have no room to move in Study 2. Both facts shaped the 5 Dec changes.</p>
 
@@ -95,21 +94,22 @@ Plain-language roadmap, <b>updated 5 Dec 2026</b> for Dat and Pai. It replaces t
 <table>
 <tr><th>#</th><th>Before (v4.2, 13 Nov)</th><th>Now (5 Dec)</th><th>Gap it fills</th><th>Value</th></tr>
 <tr><td>1</td><td>Pilot forecast counted wrong <i>cells</i> (87.5)</td><td>Count <b>binders</b> with a usable target</td><td>Gate decided on the wrong unit</td><td>The 40-target gate means what it says</td></tr>
-<tr><td>2</td><td>60 test binders (max 120 candidates)</td><td><b>180 candidates, keep every eligible binder</b> (about 117)</td><td>Only about 60 independent units</td><td>Chance to detect a 5-point effect: 50% &rarr; 82%, for about $2&ndash;4</td></tr>
-<tr><td>3</td><td>No rule for a null result</td><td>Minimum detectable effect fixed in advance; unclear results are called "inconclusive", never "no harm"</td><td>Over-claiming</td><td>Statistics a committee cannot easily attack</td></tr>
+<tr><td>2</td><td>60 test binders (max 120 candidates)</td><td><b>180 candidates, keep every eligible binder</b>, at most 150 (about 117; range 69&ndash;150)</td><td>Only about 60 independent units</td><td>Chance to detect a 5-point effect: 50% &rarr; 82%, for about $2&ndash;4</td></tr>
+<tr><td>3</td><td>No rule for a null result</td><td>Minimum detectable effect fixed in advance. An interval that includes 0 but reaches beyond &plusmn;5 points is "inconclusive", never "no harm"; "no meaningful harm" only if the whole interval is within &plusmn;5 points</td><td>Over-claiming</td><td>Statistics a committee cannot easily attack</td></tr>
 <tr><td>4</td><td>Reviewer must score 50&ndash;90% (PC-5), chosen later</td><td>Candidates chosen <b>for headroom</b>; harder setting declared now; a reviewer is never a draft writer; optional strong-model reference row</td><td>Study 2 could hit the ceiling</td><td>Protects the strongest contribution</td></tr>
-<tr><td>5</td><td>Correct-draft target from any cell type</td><td>Same cell type as the wrong-draft target</td><td>Errors only in sums and arithmetic</td><td>The break-even point &pi;* compares like with like</td></tr>
+<tr><td>5</td><td>Correct-draft target from any cell type</td><td>Same cell type as the wrong-draft target (if none, another type, recorded; &pi;* uses matched binders only)</td><td>Errors only in sums and arithmetic</td><td>The break-even point &pi;* compares like with like</td></tr>
 <tr><td>6</td><td>Error types not described</td><td>Automatic error taxonomy (wrong record, wrong period, partial sum, arithmetic slip)</td><td>"Synthetic data" (bounded, not removed)</td><td>A new descriptive result at $0</td></tr>
 <tr><td>7</td><td>Hidden vs visible draft only</td><td>Adds a <b>null-draft</b> control</td><td>Is the effect the draft's content or the review wording?</td><td>Direct link to a 2026 CMU study</td></tr>
-<tr><td>8</td><td>C2's effect on Study 2 decided at R4</td><td>Rule fixed <b>before</b> C2 is unlocked</td><td>Deciding after seeing results</td><td>Honest process</td></tr>
+<tr><td>8</td><td>C2's effect on Study 2 decided at R4</td><td>Rule written 5 Dec, before the C2 lock (first committed after it, disclosed); all five strata passed, so no choice depended on it</td><td>Deciding after seeing results</td><td>Honest process</td></tr>
 <tr><td>9</td><td>Prevalence anchors only named</td><td>Fixed: draft writers' error rate on the test pool; 12.4% from FAB</td><td>Results without a real-world reading</td><td>EIR utility computable</td></tr>
 <tr><td>10</td><td>Cell level only</td><td><b>Study 2W (exploratory):</b> review all six cells of a binder as one workpaper</td><td>"Cell level, not workpaper level"</td><td>Shows whether cell results hold on a workpaper; &le; $8</td></tr>
 <tr><td>11</td><td>Two draft writers, errors mostly from one 8B model</td><td>Optional third writer from another model family</td><td>"Errors from one model"</td><td>Wider error population; reused as Study 3's unseen writer</td></tr>
 <tr><td>12</td><td>Two close 2026 papers not cited</td><td>Cited; claim narrowed and made exact</td><td>"Someone already did this"</td><td>A clear, defensible research gap</td></tr>
 </table>
-<p><b>Cannot be fully filled, only bounded:</b> the data are synthetic; 2W is six cells, not a full audit file; if no reviewer has headroom, "ceiling" is reported as the finding.<br>
+<p><b>Cannot be fully filled, only bounded:</b> the data are synthetic; 2W is six cells, not a full audit file; if no reviewer has headroom, "ceiling" is reported as the finding; natural errors come from two (or three) cheap draft writers, most from one (B: 17 of 21), so the results are conditional on them.<br>
 <b>Unchanged:</b> Study 1, 38b, the CR-06 rule, the C2 pass rule, Part D, draft writers A and B, the primary measure H, the $40 cap.<br>
-<b>Cost of the package:</b> about $5&ndash;25, cap $40. If time or money runs short, cut in this order: third writer &rarr; strong-model row &rarr; 2W &rarr; Study 3 &rarr; diagnostics.</p>
+<b>Cost of the package:</b> about $5&ndash;28 (the upper figure is every item at its maximum plus 20% retries: an estimate, not a bound). Cap $40; new spending stops at $32.<br>
+<b>Cut order</b> (first listed is cut first): Study 3 GRPO &rarr; Study 3 Vietnamese variant &rarr; third writer &rarr; strong-model row &rarr; 2W &rarr; Study 3 as a whole &rarr; Study 2 diagnostics (null draft included) &rarr; Studies 2/2b (K4-D kept). Never cut: valid answers, independent keys, honest labels, our own writing.</p>
 
 <h3>Research gap after the 5 Dec literature check</h3>
 <p>Already known (we cite, we do not claim): AI review can break correct answers; a wrong draft in view pulls models toward it. <b>Still ours:</b> a symmetric, exact-answer, causal measure of both harm and benefit of showing the draft, on evidence-backed financial cells with natural errors; a judge-free test of EIR; and the FAB fix/break study with human checks.</p>
@@ -117,19 +117,19 @@ Plain-language roadmap, <b>updated 5 Dec 2026</b> for Dat and Pai. It replaces t
 <h2>3. The Study 2 gate on 15 Dec (all four needed)</h2>
 <table>
 <tr><th>#</th><th>Condition</th><th>Status</th></tr>
-<tr><td>1</td><td>Generator test valid, C2 passed</td><td><span class="tag now">after C2 and R4</span></td></tr>
-<tr><td>2</td><td>&ge; 40 binders with a usable target projected</td><td><span class="tag done">about 117</span> with 180 candidates</td></tr>
-<tr><td>3</td><td>Cost fits the first $8</td><td><span class="tag done">OK</span> pilot was very cheap</td></tr>
-<tr><td>4</td><td>&ge; 11 h/week each, measured; &ge; 25 pages of our own draft in version history; Vietnamese study on time</td><td><span class="tag check">BIGGEST RISK</span> hours log nearly empty; midterm text does not count</td></tr>
+<tr><td>1</td><td>Generator test valid; C2 audit completed and scored (a failing stratum would only leave the pool, PC-10)</td><td><span class="tag done">MET</span> C2 30/30 in all strata; R4 passed 7 Dec</td></tr>
+<tr><td>2</td><td>&ge; 40 eligible binders projected: at least one wrong and one correct draft, in strata C2 admitted</td><td><span class="tag done">about 117</span> (69&ndash;150) with 180 candidates</td></tr>
+<tr><td>3</td><td>First tranche (draft preparation, DEV headroom check, Study 2 hidden and visible) fits $8</td><td><span class="tag now">CHECK AT GATE</span> at the chosen reviewers' preflight prices; the cheap pilot alone does not settle it</td></tr>
+<tr><td>4</td><td>&ge; 11 h/week each, measured; &ge; 25 pages of our own draft in version history; Vietnamese study and Study 1 on schedule</td><td><span class="tag check">BIGGEST RISK</span> hours log nearly empty; midterm text does not count</td></tr>
 </table>
 <div class="box warn">If the defence is in <b>March</b>, the gate date was 1 Dec. Confirm the defence date with the supervisor now.</div>
 
 <h2>4. Dates</h2>
 <table>
 <tr><th>When</th><th>What</th><th>Who</th></tr>
-<tr><td>by ~8 Dec</td><td>C2 handed in, locked, reconciled, scored; pilot committed; Q11</td><td>Both; Dat runs commands</td></tr>
-<tr><td>~9&ndash;10 Dec</td><td>Gate R4 (Step 3 closed); 38b labels in</td><td>Claude reviews; both label</td></tr>
-<tr><td>~10&ndash;13 Dec</td><td>PREREG-G written and frozen (R5); Vietnamese questions frozen (12 Dec)</td><td>Claude drafts; both approve; Pai leads keys</td></tr>
+<tr><td>7 Dec &#10003;</td><td>C2 reconciled and scored; pilot committed; Q11; gate R4; pushed; 38b reconciled; PREREG-G drafted</td><td>Done</td></tr>
+<tr><td>8&ndash;10 Dec</td><td>Accept this revision; edit the PREREG-G draft, one part each; 38b Part C</td><td>Both</td></tr>
+<tr><td>~10&ndash;13 Dec</td><td>PREREG-G reviewed (fresh Claude session, then Codex) and frozen (R5); Vietnamese questions frozen (12 Dec)</td><td>Claude, Codex; both approve; Pai leads keys</td></tr>
 <tr><td><b>15 Dec</b></td><td><b>Study 2 GO or STOP</b></td><td>Dat, from the four conditions</td></tr>
 <tr><td>16 Dec &ndash; 20 Jan</td><td>Run and analyse Studies 2, 2b, 2W; run RQ4</td><td>Machines + both review</td></tr>
 <tr><td>15 Feb / May</td><td>Scope freeze / defence</td><td>Both</td></tr>
@@ -148,15 +148,16 @@ Plain-language roadmap, <b>updated 5 Dec 2026</b> for Dat and Pai. It replaces t
 </table>
 
 <h2>6. Where to hand in your labels</h2>
-<h3>C2 (150 items, Step 3)</h3>
+<h3>C2 (150 items, Step 3): done 7 Dec</h3>
+<p class="small">Kept as a record of the intended procedure. On 7 Dec the hand-in order was not followed (D-42). Reconciliation alternated, starting with Pai (<code>C2_PLAN.md</code> &sect;7.2).</p>
 <table>
 <tr><th></th><th>Dat (SV1)</th><th>Pai (SV2)</th></tr>
 <tr><td>Label with</td><td><code>GRADER.html</code> from <code>C2_PACKET_2026-11-22.zip</code>, code <b>SV1</b></td><td>Same zip, code <b>SV2</b></td></tr>
 <tr><td>File</td><td><code>LABELS_C2_SV1.csv</code></td><td><code>LABELS_C2_SV2.csv</code></td></tr>
 <tr><td>Hand in</td><td>In <code>D:\GRADUATION_THESIS\d4-spike</code>: <code>python -m d4s2.c2_audit handin --labeler SV1 &lt;path&gt;</code>, then push one hashes-only line <code>C2 SV1 hand-in: &hellip;</code> to <code>build/spike/GATES.md</code></td><td><b>Wait</b> until that line is on GitHub, then <b>send your file to Dat</b>. Do not hand in yourself</td></tr>
-<tr><td>Then</td><td colspan="2">Dat runs <code>handin --labeler SV2</code> and <code>lock</code> without opening Pai's file &rarr; reconcile disagreements together (Pai speaks first) &rarr; <code>score</code> &rarr; <code>C2_REPORT.md</code></td></tr>
+<tr><td>Then</td><td colspan="2">Dat runs <code>handin --labeler SV2</code> and <code>lock</code> without opening Pai's file &rarr; reconcile disagreements together (alternating, Pai first) &rarr; <code>score</code> &rarr; <code>C2_REPORT.md</code></td></tr>
 </table>
-<h3>38b (break check, Study 1, by 10 Dec)</h3>
+<h3>38b (break check, Study 1): locked and reconciled 7 Dec; Part C next</h3>
 <table>
 <tr><th></th><th>Dat (SV1)</th><th>Pai (SV2)</th></tr>
 <tr><td>Label with</td><td><code>GRADER.html</code> in <code>SV1_38B.zip</code></td><td><code>GRADER.html</code> in <code>PAI_38B.zip</code></td></tr>

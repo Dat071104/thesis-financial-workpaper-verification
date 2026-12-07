@@ -1,10 +1,42 @@
 # HANDOFF: entry point for the next session (Claude / advisor)
 
-**Updated:** 2026-12-07, Claude (R4 review session). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
+**Updated:** 2026-12-07 late, Claude (plan-owner session). This file replaces `docs/handoffs/11_ADVISOR_HANDOFF_CLAUDE_2026-10-10.md` and is always the current version: each session edits it in place instead of creating a new numbered file.
 
 ## 0b. Current state, 2026-11-13 (read this first; it supersedes §0a where they differ)
 
-### CHECKPOINT, 7 Dec night: gate R4 PASSED; Step 3 closes on push (newest)
+### CHECKPOINT, 7 Dec late: Step 3 CLOSED (pushed); Part B fixed; PREREG-G draft r1 (newest)
+
+- **Step 3 closed.** Both repositories were pushed on 7 Dec (normal push, fast-forward): spike `b325a23`, `main` `0f0ce37`. The closure is recorded in spike `cd0edba` (`GATES.md` "After R4", the checklist, and the report status).
+- **R4 conditions, done by Claude on Dat's instruction:**
+  - Condition 1: push.
+  - Condition 5: report status line.
+  - Condition 2: off-machine copies. The three zips are in a private Google Drive folder, `THESIS_STEP3_HANDOFF_BACKUP_2026-12-07`, owner-only. The Part D zip is split into two parts; the restore command is in `GATES.md`.
+- **R4 conditions still open (Dat):**
+  - send Pai the Part D zip;
+  - download the backup once and check the sha256;
+  - save the 22 Nov supervisor message (it is not in Gmail; probably in Zalo or Messenger);
+  - re-read the key usage (A3). Claude may not read keys.
+- **Codex prompt 43 Part B: fixed 7 Dec** in plan 08 (a new §1a, the corrections, and the change log in §10), `PLAN_ROADMAP_OFFICIAL.md`, and `THESIS_ROADMAP_2026-12-05.html`, with the PDF re-exported (5 pages).
+  - The literature was rechecked against the arXiv full texts.
+  - **2602.02416 was mis-cited.** It reports that self-correction "fixes more than it breaks" (10.8% vs 3.9%). The citation is corrected everywhere.
+  - Changed numbers:
+    - PC-16 is now 1,080 calls;
+    - the upper cost estimate is now $28, with the $32 stop shown;
+    - the PC-9 wording rule now covers all three cases.
+- **PREREG-G draft r1:** `docs/plan/40_PREREG_G_STUDY2_2B_2W_DRAFT_2026-12-07.md`.
+  - Student sections: §1 (Dat) and §16 (Pai).
+  - **[OPEN] §4.2:** which six cells per binder are prepared. No earlier file defined this. The proposal is stratified by family.
+  - **[FILL AT FREEZE] items:** these need the implementation built and tested on DEV or mock data first, with no reviewer call.
+  - Then prompt 45 (a fresh Claude R5 review), then prompt 46 (Codex), then the freeze.
+- **Step 3 prose:** a fact-sheet outline only, `deliverables/team/STEP3_REPORT_OUTLINE_FOR_DAT_PAI_2026-12-07.md`. The prose is the students' own (G-d).
+- **Still open, other:**
+  - plan-08 acceptance lines (Dat, Pai);
+  - the defence date with the supervisor;
+  - 38b Part C (Dat types `PART C` to Codex with T0-R40);
+  - RQ4 freeze on 12 Dec;
+  - `HOURS_LOG.md` (uncommitted, Dat's).
+
+### CHECKPOINT, 7 Dec night: gate R4 PASSED; Step 3 closes on push
 
 - **R4 passed, 7 Dec.**
   - Reviewed by a fresh Claude session (prompt 44), after the Codex cross-check (prompt 43).
