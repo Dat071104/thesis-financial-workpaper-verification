@@ -625,3 +625,17 @@ Conditions after the pass (owner in brackets):
 - **Condition 5: done** (Claude, on Dat's instruction). The status line and the "Open after" list of `SPIKE_P_GEN_1_REPORT.md` were updated, and the manifest was regenerated, in the commit "After R4: report status line" that follows `28ba912`. It is a text change only.
 - **Push check before pushing** (Claude, read-only). After `git fetch`, both branches are fast-forward: `main` is 5 ahead and 0 behind, and `spike/p-gen-1-r2` is ahead and 0 behind. Of the 83 paths to publish, none is a `.env`, `private/`, `_sealed`, `c2_lock/*.csv` or key path, and none is larger than 5 MB. The C2 logs of the Codex cross-check hold only aggregate figures.
 - **Condition 1 (push): done, 7 Dec 2026** (Claude, on Dat's instruction; normal push, fast-forward). Pushed heads: `spike/p-gen-1-r2` at `b325a23`, `main` at `0f0ce37`. **Step 3 is closed.**
+- **Condition 2 (zips): copies done; sending to Pai is open** (Claude, on Dat's instruction, 7 Dec).
+  - Before upload, the sha256 of each zip in `_handoff/` matched its recorded hash:
+    - Part D `fcede254…`;
+    - pilot raw `2317c402…`;
+    - C2 lock `d7fc8853…`.
+  - Destination: one private Google Drive folder of the connected account, `THESIS_STEP3_HANDOFF_BACKUP_2026-12-07`. Its only permission is the owner; it is not shared.
+  - The Part D zip is over the 10 MB upload limit, so it was stored as two byte-split parts:
+    - `.part0`, 7,000,000 bytes, sha256 `21ecb926…`;
+    - `.part1`, 6,145,431 bytes, sha256 `b32c0591…`.
+
+    Their concatenation re-hashed to `fcede254…`. To restore on Windows: `copy /b PART_D_HELDOUT_R2_2026-11-25.zip.part0 + PART_D_HELDOUT_R2_2026-11-25.zip.part1 PART_D_HELDOUT_R2_2026-11-25.zip`, then check the sha256.
+  - Drive reports the uploaded sizes equal to the local ones (56,420 and 17,172 bytes, and the two parts). Drive returns no content hash, so the sha256 was not re-read from Drive. Dat re-checks it once after downloading.
+  - **Open (Dat):** send Pai the Part D zip.
+- **Condition 3 (supervisor's 22 Nov message): open (Dat).** The connected Gmail has no such message between 15 and 30 Nov. It was probably sent through another channel.
