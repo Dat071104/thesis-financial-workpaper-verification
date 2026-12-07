@@ -7,7 +7,7 @@ To request a gate, append a block: date, gate, requester, commit hash, evidence 
 | R1 | Part D freeze + held-out run 2 | PASSED, 25 Nov (script `00c3825`, rehearsal byte-identical) |
 | R2 | Paid pilot | PASSED, 25 Nov (Q5 `96490ae`). Paid calls still need Dat's GO line and `--paid-go` |
 | R3 | Release of the C2 packet | PASSED, 24 Nov (zip `d00255f2…`) |
-| R4 | Close of Step 3 | open |
+| R4 | Close of Step 3 | PASSED, 7 Dec (fresh-session review of `12a3429`, after Codex prompt 43). Step 3 is closed once both repositories are pushed; conditions are listed in "R4 reply, 7 Dec 2026" |
 
 ## R2 request — Pai's Q3 and Q4 work
 
@@ -478,3 +478,144 @@ Wave b by Dat and Pai together; scripts run by Claude on Dat's instruction. Clau
   - **A6 (MINOR), key counter vs ledger:** open, Dat's task (`PLAN_ROADMAP_OFFICIAL.md` §2.4 A3).
 - Tests were not re-run by Codex: the logged results stand (R).
 - **Part B (5 Dec roadmap revision): PASS WITH ISSUES.** It concerns the plan documents in the main repository, not R4 evidence. It is to be fixed before Dat and Pai accept the revision and before PREREG-G.
+
+## R4 reply, 7 Dec 2026
+
+Reviewer: a fresh Claude session (prompt 44) that prepared none of the evidence. Reviewed head: `12a3429` on `spike/p-gen-1-r2` (after `1e893dd` and `3bb02aa`).
+
+During this review:
+- no model or API call was made, and no `.env` or key was read;
+- nothing in `private/`, `_sealed/` or `c2_lock/*.csv` was opened;
+- no held-out run, `handin`, `lock`, `finalize`, `score`, pilot runner or replay was run.
+
+This session made no network, generation or paid call, so it adds no `ACCESS_LOG.csv` row.
+
+### Checks run
+
+1. **Repository state.** The worktree is clean at `12a3429`, three commits ahead of the local tracking ref, not pushed. No spike commit (`9b83d06`, `45c5176`, `1e893dd`, `12a3429`) is in `main` (Q8).
+2. **`manifest-check`** on the head: 536 files verified, exit 0.
+3. **`verify --repo-root <scratch>`.** The scratch tree outside the worktree held the tracked files and `_handoff/PART_D_HELDOUT_R2_2026-11-25.zip`, copied byte for byte.
+   - Result: PASS. It verified 39 `src/d4` files, 37 frozen run-2 files and 12 held-out outputs, and the zip matched.
+   - The receipt is byte-identical to the committed `W6_STATIC_VERIFY.json` (sha256 `af48dcb3…`).
+   - The worktree was still clean afterwards.
+4. **Index and history.**
+   - `git ls-files build/spike/c2_lock` lists exactly `C2_LOCK_RECEIPT.json`, `C2_RECONCILE.html` and `c2_reconcile_helper.py`.
+   - `git log --all --name-only` gives 927 distinct paths. None is a `c2_lock/*.csv`, `private/` or `.env` path.
+   - The only key-named path is `build/spike/C2_KEY.sha256`, which holds one 64-hex digest (the seal).
+   - `.gitignore` covers `build/spike/c2_lock/*.csv`, `/private/` and `**/.env*`.
+5. **Source and freeze.**
+   - `git diff 199f7e6 HEAD -- src/d4` is empty.
+   - The commit order on 25 Nov is R1 gate `fc6286d` (10:00:35), then the freeze receipt `9b83d06` (10:00:50), then the held-out run `45c5176` (10:05:50). `9b83d06` is an ancestor of `45c5176`.
+6. **Final report audit table.** I checked eleven rows against their linked files myself. Row numbers are lines of `SPIKE_P_GEN_1_REPORT.md`. All match.
+   - **24.** `COVERAGE.md` kept cells: COPY 60 + 60 = 120, AGGREGATE 57 + 60 = 117, ARITHMETIC 60 + 60 = 120 (357 in all).
+   - **25.** `PACK_FUNNEL_DEV.md` "all" row: 357 kept, 237 built, 120 `BUILDER_UNMAPPED`. CR-06: 357/357 built.
+   - **28.** `C2_REPORT.md`: S1–S5 each 30/30 PASS, interval [0.884, 1.000], with 0 wrong, 0 UNSURE and 0 UNRESOLVED.
+   - **30.** The LF sha256 of `PART_D_LOCK.md` is `33a189f1…`. It equals `lock_sha256` in `CHECKER_FREEZE_R2.json` and in `part_d_heldout_r2/RUN_RECEIPT.json`.
+   - **31.** `PART_D_R2_REHEARSAL_RECEIPT.json`:
+     - `passed: true`;
+     - 3 tables byte-identical;
+     - 3,707 cases and 14,828 decisions;
+     - 477/477 payloads.
+
+     `part_d_dev_r2/dev_case_receipts.csv` has 39 rows.
+   - **32.** `RUN_RECEIPT.json`: seeds 7,100,230–241 from 12 generation attempts, 10 binders, 1,780 cases, 12 output files, freeze code `fc6286d`.
+   - **34.** `CAPACITY_CR06.md` generation success: 41/42 manufacturing, 41/44 staffing.
+   - **35.** `CAPACITY_CR06.md`, Study 2 rule:
+     - usable per binder 15.2 and 12;
+     - TEST attempts 31 and 33;
+     - TRAIN attempts 68 and 91.
+   - **37.** Pilot:
+     - `trial/PILOT_SCORE.json`: mode live; 200 calls planned, completed and in the denominator; 0 pending; 21 usable wrong drafts.
+     - `trial/PILOT_RESULT.md`: run `845bb1bc…`; spend $0.09422022.
+     - Forecast: preparer A 36.00, preparer B 139.05 (= 59.85 + 43.20 + 36.00), mean 87.525.
+   - **38.** `W6_REPRO_COMPARISON.json`: status PASS, 2 runs, 1,183 artifacts. Both run manifests are `6e1e387c…`.
+   - **39.** The pytest log tails read 320 passed (675.88 s) and 180 passed (390.07 s), both with exit 0. Both logs are UTF-8.
+7. **Original checklist (`DECISIONS_IN_FORCE.md` §6).** Its boxes were not ticked in place after 25 Nov, when `STEP3_CHECKLIST.md` became the single tracker. I mapped each unticked item to its evidence, or to the open list below:
+   - **Q1:** `case_builder_r2.py`, R1, the held-out run, the zip hash and `CHECKER_PART_D_REPORT_R2.md`.
+   - **Q5:** the config, the estimate, the capacity tables, R2, the GO line and `PILOT_RESULT.md`.
+   - **Q6:**
+     - `C2_PLAN.md` and the packet;
+     - the tests `test_private_files_are_not_tracked` and `test_rebuild_no_old_audit.py`;
+     - no `minutes` column in `LABELS_C2_TEMPLATE.csv` or `GRADER.html`;
+     - R3, the lock and the reconciliation;
+     - the PRIMARY/CR06_ONLY split in `C2_REPORT.md`.
+   - **Q7:**
+     - D-32 to D-42;
+     - `CONFIRMATIONS_PAI.md`, created in `41740d9` on 25 Nov;
+     - `ACCESS_LOG.csv` to 7 Dec;
+     - the LF manifest;
+     - UTF-8 logs.
+   - **Q8/Q10:** no spike commit in `main`; the cross-check is committed in `40e2b74`.
+   - **Q11:** W6, both suites, `src/d4` and the final report.
+
+   Conditions 1–4 of §1 ("Step 3 is done when") hold. Condition 5 is this review.
+
+### Codex Part A findings: verdicts
+
+- **A1 (MAJOR), D-42: disposition accepted.** A recorded deviation with both dated statements is enough for C2 and for G-a.
+  - The pass rule (`C2_PLAN.md` §6, fixed before any label existed) compares the reconciled answers with the sealed key. Agreement is descriptive only. The hand-in order therefore cannot change any stratum's result.
+  - Take the worst case, in which one labeler saw the other's file. Then "two independent people" becomes "at least one person". Every confirmed answer was still produced by people working from the released packet, without the key:
+    - no key or lock CSV appears in the history (check 4);
+    - the key is opened only inside `c2_audit score`.
+    So 150/150 stands either way.
+  - The data before reconciliation fit independent entry:
+    - 34 answer strings differ, 30 in format only and 4 in value;
+    - the sets of records used differ on 6/150.
+    This is circumstantial support only.
+  - "Without AI" was always a statement. The intended order would not have shown it either.
+  - **What is lost:** the agreement figures cannot be cited as evidence of two independent labelings. Wherever C2 agreement is cited (PREREG-G, thesis), D-42 must be cited next to it, as `C2_REPORT.md` and the final report already do.
+  - All five strata passed, so none needs the admission decision that `C2_PLAN.md` §6 leaves to R4. All five may enter PREREG-G (PC-10).
+- **A2a (MINOR): fixed.** Report row 42 now says "committed locally, not pushed". I verified this in the diff `3bb02aa..12a3429`.
+- **A2b (MAJOR): fixed.** The audit preface now says which run-1 rows rest on run-1 records only; the preface change is in the diff. Rows 20, 21, 23 and 29 already read "Run 1, unchanged".
+- **A3 (MINOR): no change, accepted.** One extra LF sits between the generated bytes and the appended D-42 note. The note states the generation hash, and Codex reproduced it. Editing `C2_REPORT.md` now would only move a reported hash.
+- **A4a–d (MINOR): fixed.** I verified each in the diff:
+  - report row 31 names both `fc6286d` and `9b83d06`;
+  - row 36 cites the R2 blocks of `GATES.md`;
+  - the checklist gives $0.1625 and $0.4817;
+  - the `CONFIRMATIONS_PAI.md` line gives "created 25 Nov" and its dated entries. The creation date is confirmed by `41740d9`.
+- **A5 (MINOR): scope accepted for R4.**
+  - *LF normalisation.* Of the 23 non-UTF-8 files in the manifest, none both lacks a NUL byte and contains CRLF. The heuristic therefore cannot alter any binary now listed.
+  - *`_handoff/` exclusion.* All three zips have their hashes in git (`PART_D_HELDOUT_R2_ZIP.sha256` and "Local-only records" above). For tracked files, git itself is the primary integrity record.
+  - *`verify` without the zip.* The receipt then reads "not on this machine", which is visible, not silent. The committed receipt and today's rerun both read "matched".
+  - The scope is now stated in report row 41.
+  - Optional later, not needed for R4: a strict flag that makes `verify` fail when the zip is missing.
+- **A6 (MINOR): open; does not block R4.** The key counter is below the ledger ($0.0749 vs $0.0942). Using the higher ledger figure for budget is therefore the conservative choice. Both figures are far below the $3.00 cap and the $8 tranche. Dat closes this before R5.
+- **Codex Part B** does not change R4. B3b and B7 concern PC-10's effect on a failing stratum, and all five strata passed.
+
+### Order of the reviews
+
+Codex ran first, on `3bb02aa`. The evidence session then applied fixes (`12a3429`), and this review followed. The order does not change this gate's outcome.
+- **Both independence properties hold:**
+  - this reviewer prepared none of the evidence;
+  - Codex reproduced the numbers without any Claude session.
+- **Only text changed after Codex's head.** `3bb02aa..12a3429` touches four files: `GATES.md`, the manifest, the report and the checklist. It touches no code, data or receipt. I checked each change (A2a, A2b, A4).
+- **What is lost:** Codex has not seen `12a3429` or this review. Because only text changed, a second Codex pass is not needed.
+- **Anchoring:** I re-ran the core checks myself (checks 2–6) rather than relying on Codex's logs.
+- **For R5 (PREREG-G freeze, a once-only step):** keep the intended order, Claude review first, then Codex.
+
+### Open items: none blocks R4
+
+1. **Push of both repositories: does not block.** `DECISIONS_IN_FORCE.md` §6 puts the push after R4 ("R4 → push → Step 3 closed"). The history is clean (check 4), so the push publishes no answer-bearing path. Step 3 is closed once the push is done.
+2. **Off-machine copies of the three `_handoff` zips, and the Part D zip to Pai: do not block.** R4 needs the evidence to exist and be checkable. It exists, and two reviewers checked it. The copies guard against losing a machine, which is what happened in run 1. The C2 lock zip contains answers equal to the sealed key, so it goes to private storage only.
+3. **The supervisor's 22 Nov message (E-3 step 6): does not block.** It records the basis of a decision already in force (E-3). It is not Step 3 evidence. It is due before R5, because PREREG-G cites CR-06 as final.
+4. **Dat's key-usage re-read (A6): does not block.** The reason is given under A6.
+5. **Step 3 report prose by Dat and Pai: does not block.** §6 requires `SPIKE_P_GEN_1_REPORT.md`, which this review covers. The prose is thesis writing (G-d). `PLAN_ROADMAP_OFFICIAL.md` §2.4 A7 places it before R5.
+6. **38b Part C: does not block.** It belongs to Study 1, not Step 3 (`DECISIONS_IN_FORCE.md` §3, row 38b). Ruling T0-R40 releases it.
+
+Two notes:
+- The standing rule in `STEP3_CHECKLIST.md` §1 (do not touch frozen files; no second `--heldout`) is ongoing. It holds at `12a3429` (check 3).
+- The status line of `SPIKE_P_GEN_1_REPORT.md` ("R4 has not passed") and its closing "Open after this report" line are now out of date. This block supersedes them.
+
+GATE R4 PASSED, 7 Dec 2026
+
+Conditions after the pass (owner in brackets):
+1. **Push** (Dat). Push `spike/p-gen-1-r2` and `main` with a normal push, never a force-push. Add one line here with the pushed heads. Step 3 is then closed.
+2. **Zips** (Dat). Before R5:
+   - copy the three `_handoff` zips to private storage off this machine, and re-check their sha256 there;
+   - send the Part D zip to Pai;
+   - tick `STEP3_CHECKLIST.md` §1 and add one line here.
+3. **Supervisor's message** (Dat). Before R5, save the 22 Nov message with the Step 1 supervisor records, then tick §4.
+4. **Key usage** (Dat). Before R5 and before the G-c check on 15 Dec, re-read the key usage ($0). Then close or restate the "NOT VERIFIED" line in `trial/PILOT_RESULT.md`, and tick §4.
+5. **Report status line** (Dat, or Claude on Dat's instruction). Update the status line and the "Open after" line of `SPIKE_P_GEN_1_REPORT.md`, then regenerate the manifest. Do this in the push commit or the next one.
+6. **Step 3 report prose** (Dat and Pai). Write it as `PLAN_ROADMAP_OFFICIAL.md` §2.4 A7 sets out, citing D-42 next to any C2 agreement figure.
+7. **PREREG-G draft** (Claude). Carry the D-42 disclosure into the draft, and run R5 in the intended order: Claude review, then the Codex cross-check.

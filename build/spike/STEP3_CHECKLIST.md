@@ -30,10 +30,10 @@ Updated 7 Dec 2026. Branch `spike/p-gen-1-r2`. This file is the single tracker: 
 | # | Stream | Status | Gate |
 |---|---|---|---|
 | 1 | Part D held-out run 2 (Q1) | **DONE 25 Nov** | R1 PASSED |
-| 2 | Paid pilot (Q5) | Pilot complete (200/200, $0.0942 in `trial/PILOT_RESULT.md`); Claude double-check pending | R2 PASSED |
+| 2 | Paid pilot (Q5) | Pilot complete (200/200, $0.0942 in `trial/PILOT_RESULT.md`); Claude double-check done 7 Dec | R2 PASSED |
 | 3 | C2 double labelling | **DONE 7 Dec**: 30/30 in all five strata, PASS (D-42 recorded) | — |
-| 4 | Records and Step 3 close (Q7, Q8/Q10, Q11) | Q7 mostly done, Q8/Q10 done; Q11 open | R4 |
-| 5 | Step 3 report | open, after 1–4 | R4 |
+| 4 | Records and Step 3 close (Q7, Q8/Q10, Q11) | Q8/Q10 and Q11 done. Q7 done except two Dat items (key re-read, supervisor's message), due before R5. Push open (Dat) | R4 PASSED 7 Dec |
+| 5 | Step 3 report | Technical report `SPIKE_P_GEN_1_REPORT.md` passed R4 (7 Dec). Prose by Dat and Pai still open, due before R5 | R4 PASSED 7 Dec |
 
 Target dates (proposed, not yet agreed): pilot done by 30 Nov, R4 about 6 Dec, PREREG-G before 10 Dec.
 
@@ -98,7 +98,8 @@ Q11/W6:
 - [x] `SPIKE_P_GEN_1_REPORT.md` for run 2 (7 Dec; run 1 superseded, on the tag)
 
 Close:
-- [ ] Request R4 in `GATES.md` (**requested 7 Dec**; review by a fresh Claude session, then Codex cross-check, after the owner commits) → `GATE R4 PASSED` → Step 3 closed
+- [x] Request R4 in `GATES.md` (requested 7 Dec) → R4 passed 7 Dec: fresh Claude session review of `12a3429`, after the Codex cross-check (prompt 43). Evidence: `GATES.md`, "R4 reply, 7 Dec 2026", which also lists the conditions after the pass
+- [ ] **Dat:** push both repositories (normal push, no force) → **Step 3 closed**
 
 ## 5. Step 3 report — preparation
 
@@ -125,7 +126,7 @@ The report collects results; it adds no new analysis. Inputs:
 1. ~~Double-check `trial/PILOT_RESULT.md`~~ **done 7 Dec** (Claude): rescoring byte-identical; forecast and ledger spend recompute exactly (`GATES.md`, R4 request). Commit the pilot outputs with the rest (owner).
 2. ~~C2 merge → reconcile → score; 38b finalize~~ **done 7 Dec** (C2 30/30 PASS in all strata; 38b 24/24 complete).
 3. **Dat:** Send/back up `_handoff/PART_D_HELDOUT_R2_2026-11-25.zip` off-machine (if not already done) and save the supervisor's 22 Nov "students decide" message.
-4. ~~Q11~~ **done 7 Dec**; R4 requested. Next: owner commits → fresh-session R4 review → Codex cross-check → push.
+4. ~~Q11~~ **done 7 Dec**; ~~R4~~ **passed 7 Dec** (Codex cross-check first, then the fresh-session review). Next: **Dat** pushes both repositories → Step 3 closed. The conditions after the pass are in `GATES.md`, "R4 reply, 7 Dec 2026".
 
 ## Hours
 
