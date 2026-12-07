@@ -640,4 +640,5 @@ Conditions after the pass (owner in brackets):
   - **Open (Dat):** send Pai the Part D zip.
 - **Condition 3 (supervisor's 22 Nov message): open (Dat).** The connected Gmail has no such message between 15 and 30 Nov. It was probably sent through another channel.
 - **Condition 3: done, 7 Dec 2026** (Dat). The supervisor answered orally: a team member asked in person, and the supervisor confirmed that the students decide. No written message or screenshot exists. The record is a dated note of the conversation in `DECISIONS_IN_FORCE.md` E-3 step 6, which that step allows. `STEP3_CHECKLIST.md` §4 is ticked.
+- **Condition 4 (key usage): done, 7 Dec 2026** (Dat, OpenRouter Activity page, $0). The pilot key `d4 spike` shows $0.094 in total, all on 25 Nov, equal to the ledger spend $0.09422022 at display precision. The "NOT VERIFIED" line in `trial/PILOT_RESULT.md` is restated as counter lag; `STEP3_CHECKLIST.md` §4 is ticked.
 - **Condition 2, Part D to Pai (Dat):** Dat uploads the Part D zip to Drive and shares it with Pai. Pai checks the sha256 after download (`PART_D_HELDOUT_R2_ZIP.sha256`).
