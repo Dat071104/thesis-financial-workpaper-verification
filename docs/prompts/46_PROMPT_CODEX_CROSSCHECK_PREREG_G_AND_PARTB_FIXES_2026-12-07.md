@@ -94,3 +94,17 @@ Then tell Dat in Vietnamese, in five lines or fewer: the verdicts, the blockers,
   - Report only issues that affect validity, consistency or executability, each with its severity.
   - The design reopens only for an error that directly affects scientific validity.
 
+## Addendum r2.1 (8 Dec): Pack 3
+
+- PREREG-G r2.1 records Dat's choice of Pack 3 (§0) and adds student decisions 9 (preparer C name) and 10 (frontier model), a §13.2 fallback line and the Pack 3 build items in §17.2.
+- Check that r2.1 changes no † parameter, cap, stop, tranche or cut order; that the §0 package cost figures (≈ $11, ≈ $13.4, ≈ $30.2) follow from the §14 table; and that preparer C, if named, meets the §13.2 rules and was named before any TEST seed.
+- The scope guard above applies.
+
+
+## Addendum r2.2 (8 Dec): your review of r2.1 and the T3 lock
+
+- PREREG-G r2.2 applies your review of r2.1, after Claude checked each point against the files. Check the r2.2 box item by item and say whether each fix matches what you asked for.
+- Recompute the §14 N = 150 sensitivity (about $32.7 without R+ and about $33.4 with R+, which also scales with N) and the §8.5 examples (Clopper–Pearson 97.5% upper limits: 0/117 = 3.1%, 0/40 = 8.8%, 2/117 = 6.0%).
+- Check that the T3 lock (§13.2, §14 items 3 and 7) is executable and consistent with note 07 §4–5 and with §3.8.
+- The same files now exist as new dated copies: `deliverables/team/STUDY2_CHANGES_AND_PREREG_G_GUIDE_2026-12-08.html`/`.pdf` and `THESIS_ROADMAP_2026-12-08.html`/`.pdf`. Check those, not the 7 Dec and 5 Dec copies.
+- The scope guard above applies.

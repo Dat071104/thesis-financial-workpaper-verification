@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thesis Roadmap, 8 Dec 2026</title>
+<style>
+@page { size: A4; margin: 15mm 15mm 16mm; }
+body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1b1f24; margin: 0; background: #fff; }
+h1 { font-size: 21pt; color: #1f4e79; margin: 0 0 2pt; }
+h2 { font-size: 13.5pt; color: #1f4e79; margin: 16pt 0 6pt; padding-bottom: 2pt; border-bottom: 1.4pt solid #1f4e79; break-after: avoid; }
+h3 { font-size: 11pt; color: #24323f; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; } li { margin-bottom: 2pt; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0 9pt; font-size: 9.2pt; line-height: 1.35; }
+tr { break-inside: avoid; }
+th, td { border: 0.6pt solid #cfd6de; padding: 3.5pt 5pt; vertical-align: top; text-align: left; }
+th { background: #eef2f6; font-weight: 600; }
+.sub { color: #5b6470; font-size: 10.5pt; margin-bottom: 10pt; }
+.box { border: 0.8pt solid #cfd6de; background: #f4f6f9; padding: 7pt 10pt; margin: 6pt 0 10pt; break-inside: avoid; }
+.green { background: #eef6f1; border-color: #9fd0b4; }
+.warn { background: #fdf3ec; border-color: #efc9a9; }
+.here { background: #fff8d6; border: 1.6pt solid #d4a600; }
+.tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 0 5pt; border-radius: 3pt; border: 0.7pt solid; white-space: nowrap; }
+.done { color: #1e7a45; } .now { color: #9a6b00; background: #fff3c4; } .next { color: #1f4e79; } .later { color: #6b7380; } .check { color: #a33c1a; }
+.small { font-size: 8.6pt; color: #5b6470; }
+code { font-family: Consolas, monospace; font-size: 8.8pt; background: #f1f3f5; padding: 0 2pt; }
+.flow { display: flex; gap: 4pt; margin: 6pt 0 10pt; }
+.flow div { flex: 1; border: 0.8pt solid #cfd6de; border-radius: 4pt; padding: 5pt; font-size: 8.4pt; text-align: center; background: #f7f9fb; }
+.flow div b { display: block; font-size: 9pt; color: #1f4e79; }
+.flow .cur { background: #fff3c4; border: 1.6pt solid #d4a600; }
+.flow .ok { background: #e7f4ec; border-color: #9fd0b4; }
+.pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>Thesis Roadmap</h1>
+<div class="sub">Fix or Break? Measuring when LLM review repairs or corrupts financial workpapers, and which verification controls decide it.<br>
+Plain-language roadmap for Dat and Pai, <b>8 Dec 2026</b>. It replaces the roadmap of 5 Dec (the copy sent on 7 Dec) and the roadmaps of 8 and 13 Nov. New since that copy: Dat chose <b>Pack 3</b> for PREREG-G (&sect;2b), and PREREG-G <b>r2.2</b> locks Study 3's T3 test and applies Codex's review (&sect;2c, &sect;2d). The plan is still <b>v4.2</b>. The 5 Dec revision adds ten safeguards after Step 3 (&sect;2); full technical text in <code>evidence/REDTEAM_2026-11-01/plans/08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md</code>. <b>Status: proposal until both students accept it (&sect;7).</b></div>
+
+<div class="box here">
+<b>WHERE WE ARE NOW (8 Dec 2026): Step 3 is closed; Step 3.5 has started.</b> C2 passed (30/30 in all five strata), the rebuild check passed, the final report passed gate R4, and both repositories were pushed on 7 Dec. One record item remains: Pai's SHA-256 check of the Part D zip (it does not block Step 3.5).<br>
+<b>Next:</b> Claude has drafted the Study 2 registration (PREREG-G, now r2.2). <b>On 8 Dec Dat chose Pack 3</b>, the full package, and the T3 lock for Study 3 (&sect;2b); Pai confirms or amends both at the joint session. Then PREREG-G is reviewed, cross-checked and frozen (gate R5), then the <b>Study 2 gate on 15 Dec</b>.<br>
+<b>Your job now:</b> joint session: confirm the package and settle the ten PREREG-G decisions, including the reviewer candidates, then preparer C, then the frontier model, plus two new [OPEN] items; accept or amend this revision (&sect;7); each write one PREREG-G part; write the Step 3 report prose; Pai: check the SHA-256 of the Part D zip; log your hours; <b>write your own draft pages (the main gate risk now)</b>. The full list is in &sect;2e.
+</div>
+
+<div class="flow">
+  <div class="ok"><b>Step 1 &#10003;</b>Plan adopted</div>
+  <div class="ok"><b>Step 2 &#10003;</b>Study 1 (T0) done; 38b reconciled</div>
+  <div class="ok"><b>Step 3 &#10003;</b>Generator test closed 7 Dec (R4)</div>
+  <div class="cur"><b>Step 3.5 &#9664; NOW</b>PREREG-G frozen; gate 15 Dec</div>
+  <div><b>Step 4</b>Vietnamese regulation study</div>
+  <div><b>Step 5</b>Studies 2, 2b (+2W)</div>
+  <div><b>Step 6</b>Own verifier (gated)</div>
+  <div><b>Step 7</b>Write and defend</div>
+</div>
+
+<h2>1. The steps, one line each</h2>
+<table>
+<tr><th>Step</th><th>What</th><th>Passes when</th><th>Status</th></tr>
+<tr><td>1</td><td>Adoption record, AI-use disclosure, supervisor meeting</td><td>Supervisor accepts minimum scope</td><td><span class="tag done">DONE</span> file the 22 Nov supervisor message</td></tr>
+<tr><td>2</td><td>Study 1 on FAB: human grading for G1/G2, T0 report; 38b break check</td><td>G1 PASS, G2 GO</td><td><span class="tag done">DONE</span> 38b reconciled 7 Dec (24/24); Part C open</td></tr>
+<tr><td>3</td><td>Generator test: exact answers, checker test, paid pilot, C2 human audit</td><td>Gate R4</td><td><span class="tag done">CLOSED 7 Dec</span> see &sect;1.1</td></tr>
+<tr><td>3.5</td><td>Study 2 registration (PREREG-G), frozen before any test data</td><td>Gate R5 (new)</td><td><span class="tag now">NOW</span> draft 7 Dec; r2.1 and r2.2 8 Dec: Pack 3 chosen by Dat, T3 locked; Pai to confirm</td></tr>
+<tr><td>Gate</td><td>Study 2 GO or STOP</td><td>All four conditions (&sect;3)</td><td><span class="tag next">15 Dec</span></td></tr>
+<tr><td>4</td><td>Vietnamese regulation study (RQ4-VN)</td><td>Keys checked, frozen</td><td><span class="tag next">questions frozen 12 Dec</span></td></tr>
+<tr><td>5</td><td>Studies 2 + 2b (+ exploratory 2W); auditor panel</td><td>Analysis done</td><td><span class="tag later">16 Dec &ndash; 20 Jan</span></td></tr>
+<tr><td>6</td><td>Study 3: train our own small verifier</td><td>Study 3 gate</td><td><span class="tag later">supervisor decides</span></td></tr>
+<tr><td>7</td><td>Write in English (90&ndash;110 pages), witnessed rerun, defence</td><td>Scope freeze 15 Feb</td><td><span class="tag later">May (confirm)</span></td></tr>
+</table>
+
+<h3>1.1 What is left in Step 3</h3>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Part D: checker test on held-out binders</td><td><span class="tag done">DONE</span> R1 passed; held-out results match DEV</td></tr>
+<tr><td>Paid pilot of the two draft writers</td><td><span class="tag done">DONE</span> committed and pushed; raw data zipped and backed up off-machine 7 Dec</td></tr>
+<tr><td>C2: 150 items labelled by both of us</td><td><span class="tag done">PASS</span> 30/30 in all five strata; hand-in order not followed (D-42, both statements recorded)</td></tr>
+<tr><td>Rebuild twice, full test suite, final manifest (Q11)</td><td><span class="tag done">DONE</span> 1,183 hashes equal; 320 + 180 tests passed; 536-file manifest</td></tr>
+<tr><td>Step 3 report (run 2)</td><td><span class="tag done">DONE</span> technical report; <span class="tag now">our own prose still to write</span></td></tr>
+<tr><td>Off-machine backup of three zips; send Pai the Part D zip</td><td><span class="tag done">BACKED UP</span> 7 Dec; <span class="tag now">Dat sends Pai the Part D zip</span></td></tr>
+<tr><td>Gate R4: Step 3 closed</td><td><span class="tag done">PASSED 7 Dec</span> pushed the same day</td></tr>
+</table>
+
+<h3>1.2 Pilot results in plain words</h3>
+<table>
+<tr><th>Draft writer</th><th>Right value and citation</th><th>Right value, wrong citation</th><th>Wrong value (usable)</th><th>Abstain</th><th>Invalid</th></tr>
+<tr><td>A: DeepSeek v4.1 flash</td><td>96/100</td><td>0</td><td>4</td><td>0</td><td>0</td></tr>
+<tr><td>B: Ministral 8B</td><td>35/100</td><td>1</td><td>17</td><td>22</td><td>25</td></tr>
+</table>
+<p>No copy-type cell was ever wrong (0/80); all errors were in sums or arithmetic. Counted per binder: <b>9 of 10 manufacturing binders and 4 of 10 staffing binders</b> had at least one wrong draft. Model A is right 96% of the time without help, so strong reviewers may have no room to move in Study 2. Both facts shaped the 5 Dec changes.</p>
+
+<h2>2. What the 5 Dec revision improves</h2>
+<div class="box green"><b>In one sentence:</b> the old plan had the right design; the revision uses what Step 3 measured to make Study 2 large enough, fair, and harder to attack, and adds a first look at whole workpapers.</div>
+<table>
+<tr><th>#</th><th>Before (v4.2, 13 Nov)</th><th>Now (5 Dec)</th><th>Gap it fills</th><th>Value</th></tr>
+<tr><td>1</td><td>Pilot forecast counted wrong <i>cells</i> (87.5)</td><td>Count <b>binders</b> with a usable target</td><td>Gate decided on the wrong unit</td><td>The 40-target gate means what it says</td></tr>
+<tr><td>2</td><td>60 test binders (max 120 candidates)</td><td><b>180 candidates, keep every eligible binder</b>, at most 150 (about 117; range 69&ndash;150)</td><td>Only about 60 independent units</td><td>Chance to detect a 5-point effect: higher than with 60 binders in every scenario; about 80% if reviewers are steady and independent, about 25&ndash;65% if they are noisy or answer alike (corrected 7 Dec evening: 82% held only under the most favourable assumptions). About $2&ndash;4 more</td></tr>
+<tr><td>3</td><td>No rule for a null result</td><td>Minimum detectable effect fixed in advance. An interval that includes 0 but reaches beyond &plusmn;5 points is "inconclusive", never "no harm"; "no meaningful harm" only if the whole interval is within &plusmn;5 points</td><td>Over-claiming</td><td>Statistics a committee cannot easily attack</td></tr>
+<tr><td>4</td><td>Reviewer must score 50&ndash;90% (PC-5), chosen later</td><td>Candidates chosen <b>for headroom</b>; harder setting declared now; a reviewer is never a draft writer; optional strong-model reference row</td><td>Study 2 could hit the ceiling</td><td>Protects the strongest contribution</td></tr>
+<tr><td>5</td><td>Correct-draft target from any cell type</td><td>Same cell type as the wrong-draft target (if none, another type, recorded; &pi;* uses matched binders only)</td><td>Errors only in sums and arithmetic</td><td>The break-even point &pi;* compares like with like</td></tr>
+<tr><td>6</td><td>Error types not described</td><td>Automatic error taxonomy (wrong record, wrong period, partial sum, arithmetic slip)</td><td>"Synthetic data" (bounded, not removed)</td><td>A new descriptive result at $0</td></tr>
+<tr><td>7</td><td>Hidden vs visible draft only</td><td>Adds a <b>null-draft</b> control</td><td>Is the effect the draft's content or the review wording?</td><td>Direct link to a 2026 CMU study</td></tr>
+<tr><td>8</td><td>C2's effect on Study 2 decided at R4</td><td>Rule written 5 Dec, before the C2 lock (first committed after it, disclosed); all five strata passed, so no choice depended on it</td><td>Deciding after seeing results</td><td>Honest process</td></tr>
+<tr><td>9</td><td>Prevalence anchors only named</td><td>Fixed: draft writers' error rate on the test pool; 12.4% from FAB</td><td>Results without a real-world reading</td><td>EIR utility computable</td></tr>
+<tr><td>10</td><td>Cell level only</td><td><b>Study 2W (exploratory):</b> review all six cells of a binder as one workpaper</td><td>"Cell level, not workpaper level"</td><td>Shows whether cell results hold on a workpaper; &le; $8</td></tr>
+<tr><td>11</td><td>Two draft writers, errors mostly from one 8B model</td><td>Optional third writer from another model family</td><td>"Errors from one model"</td><td>Wider error population; reused as Study 3's unseen writer</td></tr>
+<tr><td>12</td><td>Two close 2026 papers not cited</td><td>Cited; claim narrowed and made exact</td><td>"Someone already did this"</td><td>A clear, defensible research gap</td></tr>
+</table>
+<p><b>Cannot be fully filled, only bounded:</b> the data are synthetic; 2W is six cells, not a full audit file; if no reviewer has headroom, "ceiling" is reported as the finding; natural errors come from two (or three) cheap draft writers, most from one (B: 17 of 21), so the results are conditional on them.<br>
+<b>Unchanged:</b> Study 1, 38b, the CR-06 rule, the C2 pass rule, Part D, draft writers A and B, the primary measure H, the $40 cap.<br>
+<b>Cost of the package:</b> about $5&ndash;28 (the upper figure is every item at its maximum plus 20% retries: an estimate, not a bound); about $5&ndash;30 since PREREG-G r2, which adds R+ and 40 noise-check calls. Pack 3 (&sect;2b) fits inside this: about $30.2 at 117 binders and about $33.4 at 150 (then the cut order trims the extras). These are estimates until the reviewers' prices are known. Cap $40; new spending stops at $32.<br>
+<b>Cut order</b> (PREREG-G r2 &sect;14; first listed is cut first): Study 3 GRPO &rarr; Study 3 Vietnamese variant &rarr; third writer's Study 2 run (its name and its Study 3 T3 role are <b>not</b> cut here) &rarr; 2W &rarr; strong-model row &rarr; R+ &rarr; Study 3 as a whole, with C's T3 role &rarr; Study 2 diagnostics (null draft included; the $0 adoption check is never cut) &rarr; Studies 2/2b (K4-D kept). Never cut: valid answers, independent keys, honest labels, our own writing.</p>
+
+<h3>Research gap after the 5 Dec literature check</h3>
+<p>Already known (we cite, we do not claim): AI review can break correct answers; a wrong draft in view pulls models toward it. <b>Still ours:</b> a symmetric, exact-answer, causal measure of both harm and benefit of showing the draft, on evidence-backed financial cells with natural errors; a judge-free test of EIR; and the FAB fix/break study with human checks.</p>
+
+<h2>2b. PREREG-G: why Dat chose Pack 3 (8 Dec, r2.2)</h2>
+<div class="box green"><b>In one sentence:</b> Pack 3 runs everything already registered as optional (strong-model row, third draft writer C, 2W) on top of the core and R+, and <b>locks Study 3's T3 test</b>: C is named before any test data, measured in Study 2, and its T3 role can only be cut together with Study 3. The extras have their own caps and are cut before the core. <b>Dat chose it on 8 Dec; Pai confirms or amends at the joint session.</b></div>
+<table>
+<tr><th></th><th>Pack 1: minimal</th><th>Pack 2: core + R+</th><th>Pack 3: full (Dat's choice)</th></tr>
+<tr><td>What runs</td><td>Studies 2 and 2b, no R+, all extras cut</td><td>Pack 1 + R+ (strong review prompt)</td><td>Pack 2 + strong-model row + third draft writer (C) + 2W</td></tr>
+<tr><td>Estimated upper cost at 117 binders (every step high, +20% retries; reviewer prices not yet known)</td><td>about $11</td><td>about $13.4</td><td><b>about $30.2</b>; about $33.4 at 150 binders, above the $32 stop, so the cut order would trim the extras</td></tr>
+<tr><td>Committee questions it answers</td><td>Does showing the draft harm or help? Does EIR beat normal review?</td><td>Also: would telling the reviewer to work it out first do as well?</td><td>Also: what about a strong model? another draft writer? a whole six-cell workpaper?</td></tr>
+<tr><td>Study 3's T3 test ("close to the frontier model")</td><td>Only if C is named ($0). C and the comparison model are not measured before Study 3</td><td>Same as Pack 1</td><td><b>Locked</b>: C named, its errors measured in Study 2, the comparison model measured on this task; C's T3 role is cut only with Study 3</td></tr>
+<tr><td>Schedule risk</td><td>Low</td><td>Low</td><td>Medium, mostly 2W; 2W is built after the 15 Dec gate</td></tr>
+</table>
+
+<h3>The main reason: Pack 3 locks Study 3's T3 test</h3>
+<ol>
+<li>Step 3 ended with the label <b>NARROW</b>, so Study 3's "unseen template" test (T2) is dropped.</li>
+<li>Study 3's "close to the frontier model" test must use the hardest test left: T2, otherwise T3. The easy test T1 is not allowed.</li>
+<li>T3 needs a draft writer the model has never seen: that is C. Without T3, Study 3 can only say "better than the untrained model".</li>
+<li><b>The minimum</b> is to name C before any test data ($0); any package can do that. <b>Pack 3 makes T3 solid in three ways:</b>
+<ul>
+<li>C's Study 2 run measures how often and how C gets things wrong, on 180 binders, before Study 3 spends GPU time. Study 3 then knows how many binders T3 needs;</li>
+<li>the strong-model row measures Study 3's comparison model on this task early, so we know whether it sits at the ceiling;</li>
+<li><b>the T3 lock (r2.2)</b>: C's T3 work (its drafts on Study 3's test binders, with the comparison model run on them) moves with Study 3 in the cut order. It is paid from Study 3's budget; C's drafts cost about $0.5&ndash;1.</li>
+</ul></li>
+<li>Second reason: it answers three likely committee objections (strong model, another draft writer, whole workpaper).</li>
+</ol>
+
+<h3>What each extra adds</h3>
+<table>
+<tr><th>Extra</th><th>Calls</th><th>Cap</th><th>Question it answers</th><th>Build work</th></tr>
+<tr><td>Strong-model row</td><td>about 160</td><td>$3</td><td>Does the effect hold for a strong model? Measures Study 3's comparison model early</td><td>Almost none (reuses hidden/visible)</td></tr>
+<tr><td>Draft writer C, Study 2 run</td><td>1,080 + up to 940</td><td>$3</td><td>Are natural errors just one 8B model's habit? Does a third family also never get copy cells wrong? Measures C's errors before T3</td><td>Almost none (reuses draft pipeline)</td></tr>
+<tr><td>Study 2W</td><td>about 470 + adjudication</td><td>$8</td><td>Do cell results hold when the reviewer sees the whole six-cell workpaper? (Paired only where the draft and reviewer are the same: about half the targets)</td><td>Most: prompt, parser, scorer, mock tests, own gate. Built after the 15 Dec gate</td></tr>
+</table>
+
+<h3>Risks and how they are controlled</h3>
+<table>
+<tr><th>Risk</th><th>Control</th></tr>
+<tr><td>Running out of money</td><td>Each extra has its own cap; new spending stops at $32; extras run after the core and are cut first. The gate checks the first tranche at 150 binders and at the most expensive reviewer pair that could be chosen</td></tr>
+<tr><td>2W delays the schedule</td><td>2W is built after the 15 Dec gate and runs last, after its own gate; if time runs short, 2W is cut</td></tr>
+<tr><td>"Fishing for results"</td><td>Every extra is registered in advance, labelled exploratory, has no claim rule and never chooses anything</td></tr>
+<tr><td>Losing T3</td><td>Name C at the joint session, before any test seed; the T3 lock ties C's T3 role to Study 3 in the cut order</td></tr>
+<tr><td>C too strong, so T3 has too few wrong drafts</td><td>New rule: C is in the same tier as A and B (small or cheap, non-reasoning), judged from public information before any C output is seen</td></tr>
+</table>
+<p><b>What Pack 3 does not do:</b> it does not raise the chance of detecting harm H. Of our choices, only option B (more eligible binders) has evidence behind it; the rest depends on how noisy and how alike the reviewers are. Aiming reviewers at 65&ndash;75% keeps B measurable; temperature 0 is a run setting. Neither is shown to raise power.</p>
+
+<h3>The ten decisions under Pack 3 (PREREG-G &sect;0)</h3>
+<table>
+<tr><th>#</th><th>Decision</th><th>Pack 3 recommendation</th></tr>
+<tr><td>1</td><td>Which six cells per binder</td><td>Option B (more sum and arithmetic cells), with its three conditions</td></tr>
+<tr><td>2</td><td>Repeat calls 10 &times; 2 &times; 2</td><td>Keep (under $0.10)</td></tr>
+<tr><td>3</td><td>Reviewer list</td><td>Up to 3 mid-size models, at least 2 vendors, aimed at about 65&ndash;75% (keeps B measurable), named before any DEV call</td></tr>
+<tr><td>4</td><td>Smallest effect that matters</td><td>&plusmn;5 points</td></tr>
+<tr><td>5</td><td>EIR repair policy</td><td>As drafted (repair only when both orders and the checker agree)</td></tr>
+<tr><td>6</td><td>Exposure lines</td><td>Each of us writes one</td></tr>
+<tr><td>7</td><td>&sect;1 and &sect;16</td><td>Dat &sect;1, Pai &sect;16</td></tr>
+<tr><td>8</td><td>R+ (strong review prompt)</td><td>Yes, if the price check says &le; $2</td></tr>
+<tr><td>9</td><td>Name draft writer C; lock T3</td><td>At the joint session, after decision 3. Not DeepSeek, not Mistral, not the vendor of <b>any</b> reviewer candidate; not Qwen (Study 3's student), not a Study 3 training writer or teacher; same tier as A and B, non-reasoning; then price and availability only. Accept the T3 lock</td></tr>
+<tr><td>10</td><td>Strong (frontier) model</td><td>The same model as Study 3's comparison model</td></tr>
+</table>
+<p>Two new [OPEN] items from r2.2, decided at the same session: a rule for sparse data (&sect;8.5: if fewer than 10 binders change, use exact bounds, so we never write "no harm" on almost no evidence) and the exact wording of EIR's claim rule (&sect;9.7: the interval of the paired difference U(E) &minus; U(R)).</p>
+
+<h2>2c. What changed since the roadmap sent on 7 Dec</h2>
+<table>
+<tr><th>Item</th><th>Copy sent 7 Dec</th><th>Now (8 Dec, r2.2)</th><th>Why</th></tr>
+<tr><td>Package</td><td>Not yet chosen</td><td><b>Pack 3</b> (Dat), Pai confirms</td><td>Best evidence for the committee within the budget</td></tr>
+<tr><td>Draft writer C</td><td>Optional; "name C even if it never runs"</td><td>Named at the joint session, same tier as A and B, and its T3 role is cut only with Study 3</td><td>T3 is Study 3's main test after NARROW; it must not be lost to an early cut</td></tr>
+<tr><td>Who C must differ from</td><td>Not stated in detail</td><td>Every reviewer candidate's vendor, Qwen, Study 3's training writers and teacher</td><td>R1 and R2 are known only after DEV; T3 must be truly unseen</td></tr>
+<tr><td>Money</td><td>about $5&ndash;30</td><td>Pack 3: about $30.2 at 117 binders, about $33.4 at 150; estimates, not maximums</td><td>Reviewer prices are unknown until the preflight</td></tr>
+<tr><td>DEV noise check</td><td>"A lower bound on that noise"</td><td>Only a measure of how stable the hidden answer is</td><td>A draft can make a reviewer <i>more</i> consistent (it copies), so it is not a lower bound</td></tr>
+<tr><td>"No harm" with sparse data</td><td>No special rule</td><td>[OPEN] exact bounds when fewer than 10 binders change</td><td>With 2 changes in 117 binders the usual interval looks safe (&le; 5) but the exact bound is 6.0%</td></tr>
+<tr><td>EIR claim rule</td><td>"Intervals exclude 0"</td><td>[OPEN] the interval of the paired difference</td><td>No double reading</td></tr>
+<tr><td>2W</td><td>Mocks built early</td><td>Built after the gate; pairs only where draft and reviewer match</td><td>Protects our writing time; correct pairing</td></tr>
+<tr><td>Hours log</td><td>"Nearly empty"</td><td>Dat 17.4 h/week, Pai 17.1 h/week (5 weeks)</td><td>The old line was out of date</td></tr>
+</table>
+
+<h2>2d. Effect on the next steps</h2>
+<table>
+<tr><th>Step</th><th>Effect</th></tr>
+<tr><td>Joint session (8&ndash;9 Dec)</td><td>Ten decisions plus two [OPEN] items. Order: reviewer candidates (3) &rarr; C (9) &rarr; strong model (10)</td></tr>
+<tr><td>Build before the freeze (10&ndash;12 Dec)</td><td>Less work: only the strong-model binder draw and C's setup. Two extra mock tests: the sparse-data rule and the paired bootstrap</td></tr>
+<tr><td>R5 review (12&ndash;13 Dec)</td><td>Prompts 45 and 46 check each r2.2 change</td></tr>
+<tr><td>Gate 15 Dec</td><td>First tranche checked at 150 binders and the most expensive possible reviewer pair. Hours: met so far. <b>Pages: the main risk</b></td></tr>
+<tr><td>Studies 2/2b (16 Dec &ndash; 20 Jan)</td><td>Same order: core &rarr; null draft, 2b, R+, strong model &rarr; C, then 2W. 2W is built while the core runs</td></tr>
+<tr><td>Study 3 registration</td><td>Must state: T3 uses C; T3's budget; the T3 rule written as code (paired intervals for both margins, "inconclusive" when an interval crosses a margin); how the checkpoint is chosen on VAL; how "supported success" is counted</td></tr>
+<tr><td>Study 3 run and the thesis</td><td>T3 sized from C's measured error rate; comparison model numbers already known. The Study 3 chapter can test its main criterion; the discussion gains three data points</td></tr>
+</table>
+
+<h2>2e. What is left after Step 3 (8 Dec)</h2>
+<table>
+<tr><th>#</th><th>Task</th><th>Who</th><th>By</th><th>Blocks</th></tr>
+<tr><td>1</td><td>Download the Part D zip (<code>PART_D_HELDOUT_R2_2026-11-25.zip</code>), check its SHA-256: <code>fcede2548611f7c200a94831d3d264f7235bcaf7d93e30617f77d9539e22e860</code>; report the result</td><td>Pai</td><td>Soon</td><td>R4 record (not R5)</td></tr>
+<tr><td>2</td><td>Joint session: confirm Pack 3 and the T3 lock; settle the ten decisions and two [OPEN] items; name the reviewer candidates, then C, then the strong model</td><td>Dat, Pai</td><td>8&ndash;9 Dec</td><td>Everything below</td></tr>
+<tr><td>3</td><td>One exposure line each; Dat writes &sect;1, Pai writes &sect;16; acceptance lines (&sect;7)</td><td>Dat, Pai</td><td>10 Dec</td><td>R5</td></tr>
+<tr><td>4</td><td>Claude fills in the decisions and writes the Codex build prompt; Codex builds and tests on DEV/mock only (power table, analysis on fake data, option B forecast, mocks for the strong-model row and C, sparse-data and paired-bootstrap tests); 2W after the gate</td><td>Claude, Codex</td><td>10&ndash;12 Dec</td><td>R5</td></tr>
+<tr><td>5</td><td>Review R5: fresh Claude session (prompt 45), then Codex (prompt 46), then freeze</td><td>Claude, Codex; both approve</td><td>12&ndash;13 Dec</td><td>Test seeds</td></tr>
+<tr><td>6</td><td>Step 3 report in our own words</td><td>Dat, Pai</td><td>Before 15 Dec</td><td>G-d</td></tr>
+<tr><td>7</td><td>38b Part C</td><td>Codex; Claude reviews; both confirm</td><td>Soon</td><td>Citing 38b</td></tr>
+<tr><td>8</td><td>Freeze the Vietnamese questions</td><td>Pai leads</td><td>12 Dec</td><td>Step 4</td></tr>
+<tr><td>9</td><td>Hours log &ge; 11 h/week each (met so far); &ge; 25 pages of our own draft <b>each</b> (safe reading, to confirm with the supervisor)</td><td>Dat, Pai</td><td>Checked 15 Dec</td><td><b>G-d, biggest risk</b></td></tr>
+<tr><td>10</td><td>Confirm the defence date; ask the supervisor about Study 3 and whether the 25 pages are per person or in total</td><td>Dat</td><td>Soon</td><td>Schedule, Step 6</td></tr>
+<tr><td>11</td><td>Gate: check the first tranche fits $8 at 150 binders and at the most expensive reviewer pair that could be chosen</td><td>Dat</td><td>15 Dec</td><td>Running Study 2</td></tr>
+</table>
+
+<h2>3. The Study 2 gate on 15 Dec (all four needed)</h2>
+<table>
+<tr><th>#</th><th>Condition</th><th>Status</th></tr>
+<tr><td>1</td><td>Generator test valid; C2 audit completed and scored (a failing stratum would only leave the pool, PC-10)</td><td><span class="tag done">MET</span> C2 30/30 in all strata; R4 passed 7 Dec</td></tr>
+<tr><td>2</td><td>&ge; 40 eligible binders projected: at least one wrong and one correct draft, in strata C2 admitted</td><td><span class="tag done">about 117</span> (69&ndash;150) with 180 candidates</td></tr>
+<tr><td>3</td><td>First tranche (draft preparation, DEV headroom check, Study 2 hidden and visible) fits $8</td><td><span class="tag now">CHECK AT GATE</span> at 150 binders and the preflight prices of the most expensive reviewer pair that could be chosen; the cheap pilot alone does not settle it</td></tr>
+<tr><td>4</td><td>&ge; 11 h/week each, measured; &ge; 25 pages of our own draft in version history; Vietnamese study and Study 1 on schedule</td><td><span class="tag check">BIGGEST RISK: PAGES</span> hours met so far (Dat 17.4, Pai 17.1 h/week); pages planned at 25 each until the supervisor confirms; midterm text does not count</td></tr>
+</table>
+<div class="box warn">If the defence is in <b>March</b>, the gate date was 1 Dec. Confirm the defence date with the supervisor now.</div>
+<div class="box"><b>Why we write it ourselves, not "AI writes, we approve":</b> (1) it is the gate rule: only our own text in version history counts, which is why the midterm did not; (2) the thesis is graded as our work, and our Step 1 AI-use disclosure says so; (3) the committee can ask about any paragraph, and writing it is how we learn to explain it; (4) approving does not catch everything: on 8 Dec an AI-written line ("only Pack 3 keeps Study 3") sounded right and was wrong, and it took a second review to find it. AI still helps with outlines, numbers, sources and feedback on what we wrote.</div>
+
+<h2>4. Dates</h2>
+<table>
+<tr><th>When</th><th>What</th><th>Who</th></tr>
+<tr><td>7 Dec &#10003;</td><td>C2 reconciled and scored; pilot committed; Q11; gate R4; pushed; 38b reconciled; PREREG-G drafted</td><td>Done</td></tr>
+<tr><td>8&ndash;10 Dec</td><td>Joint session: confirm Pack 3, the T3 lock, the ten PREREG-G decisions and two [OPEN] items; accept this revision; edit the PREREG-G draft, one part each; 38b Part C</td><td>Both</td></tr>
+<tr><td>~10&ndash;13 Dec</td><td>PREREG-G reviewed (fresh Claude session, then Codex) and frozen (R5); Vietnamese questions frozen (12 Dec); our pages are the first priority</td><td>Claude, Codex; both approve; Pai leads keys</td></tr>
+<tr><td><b>15 Dec</b></td><td><b>Study 2 GO or STOP</b></td><td>Dat, from the four conditions</td></tr>
+<tr><td>16 Dec &ndash; 20 Jan</td><td>Run and analyse Studies 2, 2b, 2W; run RQ4</td><td>Machines + both review</td></tr>
+<tr><td>15 Feb / May</td><td>Scope freeze / defence</td><td>Both</td></tr>
+</table>
+
+<h2>5. What the thesis will show if everything runs</h2>
+<table>
+<tr><th>Contribution</th><th>From</th><th>Strength</th></tr>
+<tr><td>Fix/break measurement on FAB with human checks</td><td>Study 1</td><td>Foundation (results in)</td></tr>
+<tr><td>Exact-answer environment, no judge needed</td><td>Step 3</td><td>Strong</td></tr>
+<tr><td>Harm (H), benefit (B) and break-even (&pi;*) of showing the draft</td><td>Study 2</td><td><b>Strongest</b></td></tr>
+<tr><td>Judge-free test of EIR</td><td>Study 2b</td><td>Strong</td></tr>
+<tr><td>Do cell results hold on a workpaper?</td><td>Study 2W</td><td>Exploratory</td></tr>
+<tr><td>Does the effect hold for a strong model and a third draft writer? (Pack 3; also prepares Study 3's T3)</td><td>Strong-model row, draft writer C</td><td>Descriptive / exploratory</td></tr>
+<tr><td>Typed citation checker</td><td>Part D (K4-D)</td><td>Supporting</td></tr>
+<tr><td>Vietnamese 2026 regulation dataset</td><td>RQ4-VN</td><td>Supporting</td></tr>
+</table>
+
+<h2>6. Where to hand in your labels</h2>
+<h3>C2 (150 items, Step 3): done 7 Dec</h3>
+<p class="small">Kept as a record of the intended procedure. On 7 Dec the hand-in order was not followed (D-42). Reconciliation alternated, starting with Pai (<code>C2_PLAN.md</code> &sect;7.2).</p>
+<table>
+<tr><th></th><th>Dat (SV1)</th><th>Pai (SV2)</th></tr>
+<tr><td>Label with</td><td><code>GRADER.html</code> from <code>C2_PACKET_2026-11-22.zip</code>, code <b>SV1</b></td><td>Same zip, code <b>SV2</b></td></tr>
+<tr><td>File</td><td><code>LABELS_C2_SV1.csv</code></td><td><code>LABELS_C2_SV2.csv</code></td></tr>
+<tr><td>Hand in</td><td>In <code>D:\GRADUATION_THESIS\d4-spike</code>: <code>python -m d4s2.c2_audit handin --labeler SV1 &lt;path&gt;</code>, then push one hashes-only line <code>C2 SV1 hand-in: &hellip;</code> to <code>build/spike/GATES.md</code></td><td><b>Wait</b> until that line is on GitHub, then <b>send your file to Dat</b>. Do not hand in yourself</td></tr>
+<tr><td>Then</td><td colspan="2">Dat runs <code>handin --labeler SV2</code> and <code>lock</code> without opening Pai's file &rarr; reconcile disagreements together (alternating, Pai first) &rarr; <code>score</code> &rarr; <code>C2_REPORT.md</code></td></tr>
+</table>
+<h3>38b (break check, Study 1): locked and reconciled 7 Dec; Part C next</h3>
+<table>
+<tr><th></th><th>Dat (SV1)</th><th>Pai (SV2)</th></tr>
+<tr><td>Label with</td><td><code>GRADER.html</code> in <code>SV1_38B.zip</code></td><td><code>GRADER.html</code> in <code>PAI_38B.zip</code></td></tr>
+<tr><td>File</td><td><code>LABELS_B38_SV1.csv</code></td><td><code>LABELS_B38_SV2.csv</code> &rarr; send to Dat</td></tr>
+<tr><td>Hand in</td><td colspan="2">File in <b>Downloads</b>, run <code>deliverables\team\grading_tool\SUBMIT_LABELS.bat</code>; it checks the file and copies it to <code>runs\FAB_D4_T0_2026-10-29\HUMAN\IN\</code>. If it says <b>WAIT</b>, keep the file and do not hand in yet</td></tr>
+</table>
+<p class="small">Rules for both rounds: label alone, no AI, no discussion before the lock, no partial files. Grading time goes in the hours log only.</p>
+
+<h2>7. Acceptance</h2>
+<table>
+<tr><th>Who</th><th>Accept / change</th><th>Date</th></tr>
+<tr><td>Dat</td><td></td><td></td></tr>
+<tr><td>Pai</td><td></td><td></td></tr>
+</table>
+
+</body>
+</html>

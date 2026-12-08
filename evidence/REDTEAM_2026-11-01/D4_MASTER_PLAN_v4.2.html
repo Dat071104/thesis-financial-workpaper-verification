@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>D4 Master Plan v4.2</title>
+<title>D4 Master Plan v4.2 (status update 8 Dec 2026)</title>
 <style>
   @page { size: A4; margin: 16mm;
     @bottom-center { content: "D4 master plan v4.2 · " counter(page) " / " counter(pages); font: 8pt "Segoe UI", sans-serif; color: #777; } }
@@ -35,6 +35,15 @@
 <h1>D4 Master Plan v4.2</h1>
 <div class="sub"><b>Fix or Break?</b> Measuring when LLM review repairs or corrupts financial workpapers, and which verification controls decide it.<br>
 One plan merging the original EIR plan (19 Oct), the levers L1–L5, v1–v4.1, the GPT cross-review and the independent audit. Time constraints are set aside, per the owner. Includes the full training track, the Vietnamese datasets and the VM. AI-prepared proposal; it becomes the plan after the students' D1 record and the supervisor's response. T0 (PREREG 23) is unchanged.</div>
+
+<div class="box warn"><b>Status update, 8 Dec 2026.</b> Sections 1&ndash;9 are the master planning baseline as of 10 Nov and are kept as written. What changed since then is in <b>&sect;10</b>:
+<ul>
+  <li>Step 3 closed on 7 Dec (gate R4).</li>
+  <li>The 5 Dec revision (PC-8 to PC-17) changed Study 2 from 60 to up to 150 binders and added 2W and preparer C.</li>
+  <li>PREREG-G is drafted (r2.1).</li>
+  <li><b>Dat chose Pack 3 for PREREG-G on 8 Dec</b>, pending Pai's confirmation.</li>
+</ul>
+Where &sect;10 and &sect;1&ndash;9 differ, &sect;10 and the files it cites win.</div>
 
 <div class="box green"><b>The thesis in three sentences.</b>
 <ol>
@@ -255,5 +264,70 @@ Study 3 is refined by the design note <code>plans/07_STUDY3_DESIGN_NOTE_2026-11-
 <div class="box warn"><b>What AI cannot speed up:</b> human labels, the auditors' time, the students' English writing and their ability to explain every decision. These remain the deciding factors for the grade.</div>
 
 <p class="small">Details: <code>plans/04_ADVANCED_PLAN_v4.1_FINAL.md</code> and <code>plans/05_PLAN_v4.2_DELTA.md</code>; 10 Nov additions in <code>plans/06</code> and <code>plans/07</code>; 19-page consolidated PDF (v4.1); cross-reviews in <code>cross_review_sol/</code> and <code>cross_review_audit/</code>.</p>
-</body>
+
+<h2 style="break-before: page;">10. Status update, 8 Dec 2026: after Step 3, and the Pack 3 choice</h2>
+<p class="small">Plain-language versions: <code>THESIS_ROADMAP_2026-12-08.pdf</code> (&sect;2b&ndash;&sect;2e) and <code>PLAN_ROADMAP_OFFICIAL.md</code> (&sect;2.5&ndash;&sect;2.6). Pack 3 becomes the registered choice only when both students have resolved the decisions in PREREG-G &sect;0.</p>
+
+<h3>10.1 What happened since 10 Nov</h3>
+<table>
+  <tr><th style="width:22%">Item</th><th>Result</th><th style="width:26%">Record</th></tr>
+  <tr><td>Step 2 (T0, Study 1)</td><td>Done; 38b break check reconciled 7 Dec (24/24); Part C open</td><td><code>runs/FAB_D4_T0_2026-10-29/</code></td></tr>
+  <tr><td>Step 3 (generator spike)</td><td>Closed 7 Dec, gate R4. Label <b>NARROW</b> under the original rule; the CR-06 cell rule (E-3) admits five strata. Part D checker test passed; paid preparer pilot $0.094; C2 human audit 30/30 in all five strata (D-42 recorded); rebuild check 1,183 hashes equal</td><td><code>d4-spike</code> <code>GATES.md</code>, <code>SPIKE_P_GEN_1_REPORT.md</code></td></tr>
+  <tr><td>5 Dec revision (PC-8 to PC-17)</td><td>
+    <ul>
+      <li>Study 2 counts eligible binders: 180 candidates, cap 150 (about 117 expected).</li>
+      <li>Also added: a wording rule for null results; reviewers chosen for headroom; family-matched targets and an error taxonomy; a null-draft control; prevalence anchors; Study 2W (exploratory); preparer C (optional); a claim contract.</li>
+    </ul></td><td><code>plans/08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md</code></td></tr>
+  <tr><td>Advisory review, 7 Dec</td><td>Power stated as a range (0.25&ndash;0.80 at about 117 binders for a 5-point H); the ceiling removes B, not H; an adoption diagnostic, R+ and Liu et al. (2612.04452) added; the claim stands.</td><td><code>evidence/ADVISORY_REVIEW_2026-12-07/DISPOSITION.md</code>; <code>evidence/POWER_SENSITIVITY_2026-12-07/</code></td></tr>
+  <tr><td>PREREG-G (Studies 2, 2b, 2W)</td><td>Draft r2.2 (8 Dec: Pack 3, T3 lock, Codex review applied), not frozen. No Study 2 test seed and no reviewer call exist</td><td><code>docs/plan/40_PREREG_G_STUDY2_2B_2W_DRAFT_2026-12-07.md</code></td></tr>
+</table>
+
+<h3>10.2 Study 2 now versus &sect;4 above</h3>
+<table>
+  <tr><th style="width:22%">Element</th><th>&sect;4 (10 Nov)</th><th>Now (PREREG-G r2.2)</th></tr>
+  <tr><td>Test units</td><td>60 binders</td><td>Every eligible binder of 180 candidates, at most 150 (about 117 expected)</td></tr>
+  <tr><td>Arms of 2b</td><td>R, F, E, E&minus;c, N</td><td>R, F, E, E&minus;c, N, plus R+ (strong review prompt), if its price check is &le; $2</td></tr>
+  <tr><td>Extras</td><td>Full-workbook EIR optional</td><td>2W (six-cell workpaper), strong-model reference row, preparer C</td></tr>
+  <tr><td>Money</td><td>$40 cap, stop at $32, expected $4&ndash;15</td><td>Same cap and stop; estimate $5&ndash;30.2 at 117 binders with every stage at its upper bound (about $33.4 at 150, when the cut order trims the extras); first tranche $8, checked at the most expensive admissible reviewer pair</td></tr>
+  <tr><td>Cut order</td><td>GRPO &rarr; VN variant &rarr; Study 3 &rarr; Study 2 diagnostics &rarr; 2/2b</td><td>GRPO &rarr; VN variant &rarr; preparer C's Study 2 run &rarr; 2W &rarr; strong-model row &rarr; R+ &rarr; Study 3, with C's T3 role (r2.2) &rarr; Study 2 diagnostics &rarr; 2/2b</td></tr>
+</table>
+
+<h3>10.3 The PREREG-G package: Pack 3 with the T3 lock (Dat's choice, 8 Dec; Pai to confirm)</h3>
+<table>
+  <tr><th></th><th>Pack 1: minimal</th><th>Pack 2: core + R+</th><th>Pack 3: full</th></tr>
+  <tr><td>Content</td><td>Studies 2 and 2b without R+; extras cut</td><td>Pack 1 + R+</td><td>Pack 2 + strong-model row + preparer C + 2W</td></tr>
+  <tr><td>Upper cost estimate at 117 binders (+20% retries)</td><td class="n">&asymp; $11</td><td class="n">&asymp; $13.4</td><td class="n"><b>&asymp; $30.2</b> (&asymp; $33.4 at 150)</td></tr>
+  <tr><td>Answers in advance</td><td>Harm and benefit of showing the draft; EIR versus review</td><td>Also: does a re-derive prompt match EIR?</td><td>Also: a strong model; a third preparer family; a six-cell workpaper</td></tr>
+  <tr><td>Study 3 "close to frontier" criterion on T3</td><td>Only if C is named ($0); C unmeasured</td><td>Same as Pack 1</td><td><b>Locked</b>: C named and measured, comparator measured, T3 role cut only with Study 3</td></tr>
+</table>
+<div class="box green"><b>Why Pack 3.</b>
+<ol>
+  <li><b>It locks Study 3's T3 test (main reason).</b>
+    <ul>
+      <li>The spike is NARROW, so T2 (unseen template family) is dropped. The criterion of &sect;5 is judged on T2, otherwise T3, never on T1. T3 needs an unseen preparer: preparer C.</li>
+      <li>Naming C before any test seed ($0) is the minimum. Pack 3 also measures C's errors and the comparator in Study 2, and r2.2 ties C's T3 role to Study 3 in the cut order.</li>
+      <li>C rules (r2.2): same tier as A and B, non-reasoning; not DeepSeek, Mistral, any reviewer candidate's vendor, Qwen, or a Study 3 training preparer or teacher.</li>
+    </ul></li>
+  <li><b>It answers the three objections a committee is most likely to raise</b>, all registered in advance: mid-tier reviewers (strong-model row), errors from one cheap model (preparer C), cell level only (2W, cf. PC-2).</li>
+  <li><b>Low build cost.</b> The strong-model row and C reuse existing pipelines; only 2W needs new code, with its own mock tests and gate.</li>
+  <li><b>The core is protected.</b> About $17 over Pack 2 at 117 binders (an estimate; reviewer prices are not yet known). Each extra has its own cap ($3, $3, $8), runs after the core and is cut first.</li>
+</ol>
+<b>Limit:</b> Pack 3 does not raise power for H; of the choices, only option B (more binders) has evidence behind it. All extras are exploratory or descriptive, with no claim rule.</div>
+
+<h3>10.4 Order of work from here</h3>
+<table>
+  <tr><th style="width:5%">#</th><th>Step</th><th style="width:28%">Gate to the next step</th></tr>
+  <tr><td>3.5</td><td>
+    <ul>
+      <li>Joint session: confirm Pack 3, the T3 lock, the ten PREREG-G decisions and two [OPEN] items (r2.2); name the reviewer candidates, then preparer C, then the strong model.</li>
+      <li>Students write PREREG-G &sect;1 and &sect;16, and their exposure lines.</li>
+      <li>Codex builds and tests on DEV/mock only; the 2W build follows the gate.</li>
+      <li>Fresh Claude review (prompt 45), then Codex cross-check (prompt 46).</li>
+    </ul></td><td>R5: PREREG-G frozen (~13 Dec)</td></tr>
+  <tr><td>Gate</td><td>Study 2 GO or STOP: G-a met; G-b about 117 binders; G-c first tranche &le; $8 at the most expensive admissible reviewer pair; G-d hours (on track) and own pages (main risk)</td><td>15 Dec</td></tr>
+  <tr><td>4</td><td>RQ4-VN: questions frozen 12 Dec, then run</td><td>Keys checked</td></tr>
+  <tr><td>5</td><td>Run, in tranches: T1 preparation, DEV headroom, Study 2 hidden and visible; T2 null draft, 2b adjudication, R+, strong-model row; T3 preparer C, 2W.</td><td>Analysis done (~20 Jan)</td></tr>
+  <tr><td>6</td><td>Study 3 (gated; supervisor decides); T3 uses preparer C, locked to Study 3 in the cut order</td><td>&sect;5 gate</td></tr>
+  <tr><td>7</td><td>Write and defend</td><td>Scope freeze 15 Feb</td></tr>
+</table></body>
 </html>

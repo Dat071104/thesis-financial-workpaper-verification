@@ -1,6 +1,6 @@
-# PREREG-G: Studies 2, 2b and 2W (pre-registration), DRAFT r2
+# PREREG-G: Studies 2, 2b and 2W (pre-registration), DRAFT r2.2
 
-> **Status: DRAFT r2, not frozen, not binding.** Claude (plan owner) drafted r1 on 7 Dec 2026, on Dat's instruction. Claude wrote r2 the same evening, also on Dat's instruction, after an advisory review. The changes are listed in the r2 box below. It becomes binding only after the steps of §17, in this order:
+> **Status: DRAFT r2.2, not frozen, not binding.** Claude (plan owner) drafted r1 on 7 Dec 2026, on Dat's instruction. Claude wrote r2 the same evening, also on Dat's instruction, after an advisory review; r2.1 on 8 Dec after Dat chose Pack 3 (§0); and r2.2 on 8 Dec after Codex reviewed r2.1 and Dat chose how to lock Study 3's T3 test. The changes are listed in the r2, r2.1 and r2.2 boxes below. It becomes binding only after the steps of §17, in this order:
 > 1. Dat and Pai edit it and each write one part (§1 and §16).
 > 2. A **fresh Claude session** reviews it (gate R5).
 > 3. **Codex** cross-checks it.
@@ -37,6 +37,22 @@
 > 11. §13.1, §14: the frontier row moves up (T2; 2W is cut before it); the cost table is updated ($5–30).
 > 12. §15: Liu et al. (arXiv 2612.04452) is added; two more "not claimed" lines. §16: three more points to cover.
 > 13. §17.2: the build list gains the analysis script on simulated data (U1), the power table, the adoption code and reusable tools (U5).
+>
+> **r2.1 changes (8 Dec).** Recommendations only. No registered parameter (†), cap, stop or cut order changes.
+> 1. §0: a comparison of three packages. Dat chose Pack 3; Pai confirms or amends at the joint session.
+> 2. §0: two new student decisions: 9 (name preparer C) and 10 (the frontier reference model). The recommendation for decision 3 is made more specific.
+> 3. §13.2: a fallback line, so that preparer C stays Study 3's unseen preparer even if its Study 2 drafting is cut.
+> 4. §17.2: the Pack 3 build items (frontier draw, preparer C configuration, 2W mocks), on mock data only.
+>
+> **r2.2 changes (8 Dec).** Codex reviewed r2.1; Claude checked every point against the files. Pack 3 keeps the same parts, caps, stop and ceiling. Items that touch a † rule are marked [OPEN] and are decided by the students.
+> 1. §0: the reasons for Pack 3 are restated exactly. Naming preparer C keeps T3 possible in any package; Pack 3 also measures C and the comparator before Study 3 and locks C's Study 3 role (item 6). Cost figures are estimates, not bounds.
+> 2. §6.7, §8.6: the DEV hidden-repeat flip rate is a stability measure only. It is not a bound on hidden–visible discordance, and it marks no power scenario.
+> 3. §8.5: [OPEN] a sparse-data rule. With fewer than 10 binders whose difference is not 0, exact bounds replace the bootstrap interval.
+> 4. §9.7: [OPEN, wording] the claim rule names its interval: the paired difference U(E) − U(R), from the same resampled binders.
+> 5. §10.5: the context effect pairs only cells with the same draft and the same reviewer; the number of pairs is reported.
+> 6. §13.2, §14: [OPEN, decision 9; Dat's choice] T3 lock. C's eligibility can now be applied at the joint session (it excludes every reviewer candidate's family, Study 3's student family, its training preparers and its teacher, and requires the A/B tier). C's Study 3 role is cut only with Study 3 as a whole; only C's Study 2 run stays at cut position 3.
+> 7. §14: an N = 150 sensitivity (about $33.4, above the $32 stop); G-c is checked at the most expensive admissible reviewer pair.
+> 8. §17.2: the 2W build moves after the 15 Dec gate, to protect the students' writing time.
 
 ## 0. Summary
 
@@ -50,18 +66,51 @@
 | Exploratory | Study 2W (six-cell mini-workpaper), the null-draft diagnostic, the adoption diagnostic, the frontier reference row, preparer C |
 | Money | Cap $40; new spending stops at $32; tranche T1 $8 (gate G-c) |
 
-**Student decisions for the joint session (8–9 Dec).** Each one is resolved in this file before the freeze. The recommendation is the plan owner's and the advisory review's; the students decide.
+**Package (r2.1, 8 Dec).** The decisions below form three packages. **Dat chose Pack 3 on 8 Dec.** Pai confirms or amends it at the joint session. Each decision stays [OPEN] until both students have resolved it in this file.
 
-| # | Decision | Section | Recommendation |
+| | Pack 1: minimal | Pack 2: core + R+ | **Pack 3: full (Dat's choice)** |
+|---|---|---|---|
+| Content | Core (§4–§9) without R+; optional rows cut | Pack 1 + R+ (decision 8) | Pack 2 + frontier row (§13.1) + preparer C (§13.2) + Study 2W (§10). Each runs unless its own cap or the §14 cut order stops it |
+| Upper cost estimate at N = 117 (every stage at its upper bound, ×1.2 for retries; reviewer prices not yet known) | ≈ $11 | ≈ $13.4 | ≈ $30.2 (§14). At N = 150 ≈ $33.4, above the $32 stop, so the cut order would trim the extras |
+| Questions answered before the defence | Does showing the draft harm or help; does EIR beat review | Also: would an explicit re-derive prompt do as well? | Also: does the effect hold for a strong model, for a third preparer family, and on a six-cell workpaper? |
+| Study 3 "close to frontier" test on T3 (note 07 §7) | Possible only if C is named (decision 9, $0); C and the comparator unmeasured until Study 3 | Same as Pack 1 | **Locked** (r2.2): C named, its errors measured in Study 2, the comparator measured on this task; C's T3 role is cut only with Study 3 as a whole (§13.2, §14) |
+
+**Why Pack 3 (I, plan owner; chosen by Dat; restated in r2.2).**
+1. **It locks Study 3's T3 test. This is the main reason.**
+   - The spike label is NARROW, so Study 3's unseen-template test T2 is dropped (note 07 §5; prompt 37).
+   - The "close to frontier" criterion is judged on the hardest registered test, T2 or otherwise T3, never on T1 (note 07 §7).
+   - T3 needs an unseen preparer, which is preparer C (08 PC-16 (c)). Without T3, Study 3 can only claim a gain over BASE.
+   - Naming C (decision 9) costs $0 and is the minimum in any package. Pack 3 goes further:
+     - C's Study 2 run measures C's natural error rate and error types (§12) on 180 candidates before Study 3 spends GPU time, so Study 3 can size its T3 cohort from preparer outputs alone;
+     - the frontier row measures the comparator (decision 10) on this task, so Study 3 learns early whether the comparator sits at the ceiling;
+     - the r2.2 lock: C's Study 3 role is cut only with Study 3 as a whole (§13.2, §14).
+2. **It answers the three objections a committee is most likely to raise:** a mid-tier reviewer (§6.2), errors from one cheap model (§16), and a cell-level-only result (PC-2).
+3. **Low build cost.**
+   - The frontier row reuses the Study 2 hidden and visible pipeline.
+   - Preparer C reuses the preparer pipeline (`TRIAL_CONFIG.json`, `PREPARER_PROMPT.md`).
+   - Only 2W needs new code, with its own mock tests and gate (§10.7). It is built after the 15 Dec gate (§17.2).
+4. **The core is protected.**
+   - Each addition has its own cap ($3, $3 and $8) and stops there. The additions run after the core, and the §14 cut order trims them first.
+   - The cost figures are estimates. At N = 117, every stage at its upper bound gives about $30.2, about $17 over Pack 2. At N = 150 the same calculation gives about $33.4, above the $32 stop, so the cut order would trim C's Study 2 run or 2W.
+   - Reviewer prices are unknown until the preflight. G-c checks T1 at the most expensive pair the §6 rule could select (§14).
+5. **What it does not do.**
+   - It does not raise power for H. Among the choices here, only option B (decision 1) raises N, on a forecast. Reviewer noise and dependence decide the rest (§8.6). Aiming at 65–75% keeps B measurable, and temperature 0 is a run setting; neither is shown to raise power.
+   - All three additions are exploratory or descriptive and carry no claim rule (§10.6, §13).
+
+**Student decisions for the joint session (8–9 Dec).** Each one is resolved in this file before the freeze. The recommendation is the plan owner's and the advisory review's, set for Pack 3; the students decide.
+
+| # | Decision | Section | Recommendation (Pack 3) |
 |---|---|---|---|
 | 1 | Which six cells each binder prepares | §4.2 | Option B (error-focused), under its three conditions |
 | 2 | Keep the 10 × 2 × 2 repeat calls | §8.11 | Keep (under $0.10) |
-| 3 | Reviewer candidate list (at most 3, at least 2 vendor families) | §6.1 | Mid-size models, named from public information only, before any DEV call |
+| 3 | Reviewer candidate list (at most 3, at least 2 vendor families) | §6.1 | At most three mid-size models named before any DEV call. Aim at the middle of the band (about 65–75% hidden accuracy), judged only from public information and the pilot preparer accuracies; this keeps B measurable and is not a power lever. Resolve before decision 9 |
 | 4 | Smallest effect of interest | §8.5 | ±5 points |
 | 5 | EIR preservation policy | §9.2 | As drafted |
 | 6 | Exposure lines, one per student | §2 | Only the students can write them |
-| 7 | Who writes §1 and §16 | §1, §16 | Whoever writes commits it |
+| 7 | Who writes §1 and §16 | §1, §16 | Dat writes §1 and Pai writes §16; whoever writes commits it |
 | 8 | Add R+ (strong review) to 2b | §9.1 | Add, if the preflight estimate is ≤ $2 |
+| 9 | Name preparer C and lock T3 (r2.1; r2.2) | §13.2, §14 | Name it at the joint session, after decision 3 and before any TEST seed. Eligibility (§13.2): a vendor family other than DeepSeek, Mistral and **every** reviewer candidate; not Qwen (Study 3's student) and not a Study 3 training preparer or teacher; the A/B tier (small or low-price, non-reasoning); first-party provider. Among eligible models, price and availability only. Accept the T3 lock: C's Study 3 role is cut only with Study 3 as a whole |
+| 10 | Frontier reference model (r2.1) | §13.1 | The same model as Study 3's fixed frontier reviewer (OD-S3-2), so that one choice serves both studies. Note 07 offers the settled backbone or the Study 2 reviewers. The Study 2 reviewers are mid-tier by design (§6.2), so the proposal is the backbone. Never a candidate reviewer. Its price is confirmed at the preflight |
 
 ## 1. Background and rationale [STUDENT SECTION: Dat]
 
@@ -196,7 +245,7 @@
 7. **Noise calibration on DEV (r2) †.** After R1 and R2 are named and before any TEST call:
    - each reruns the hidden condition once on its 20 DEV targets with the same settings (40 calls);
    - the hidden-repeat flip rate (the share of targets whose correctness differs between the two hidden runs) is reported per reviewer. At temperature 0 it may be near 0; that is reported as found;
-   - it is a **lower bound** on hidden–visible discordance, not an estimate of it, because it contains no draft effect. Its only use is to mark the nearest scenario in the §8.6 power table. Power stays a conditional range;
+   - it measures the stability of the hidden condition only. It is **not** a bound on hidden–visible discordance (corrected in r2.2): a draft can make a reviewer more consistent, for example when the reviewer copies it, so discordance can be lower than the repeat flip rate. It marks no power scenario, and power stays a conditional range (§8.6);
    - it never changes N, the reviewers, the regime, the targets or the analysis.
 
 ## 7. Conditions (Study 2)
@@ -256,6 +305,12 @@
    - the interval includes 0 and reaches beyond ±5 points: **"inconclusive"**, never "no harm". The MDE is reported next to it.
 
    "No meaningful effect" requires the whole 95% interval to lie inside ±5 points. That is stricter than a TOST equivalence test at α = 0.05, which uses a 90% interval. The ±5-point smallest effect of interest is a proposal [OPEN: decision 4].
+
+   **Sparse data [OPEN, r2.2 proposal] †.** If fewer than 10 binders have a non-zero difference for an estimand, exact bounds replace its percentile interval in the rule above:
+   - upper bound: the Clopper–Pearson 97.5% upper limit on the share of binders whose difference is in the positive direction;
+   - lower bound: minus the same limit for the negative direction.
+
+   A binder's difference lies between −1 and 1, so these bounds contain the estimand. The number of binders that change in each direction is always reported. **Why:** with few changes, the percentile bootstrap gives an interval that is too narrow and could produce "no meaningful harm" on almost no evidence. Examples: 0 of 117 binders gives 3.1%, so "no meaningful effect" stays possible; 0 of 40 gives 8.8% and 2 of 117 give 6.0%, both "inconclusive".
 6. **Power and MDE (r2) †.** Power is always stated as a range under named assumptions, never as one number.
    - **Planning grid.** Before the freeze, the committed planning simulation (`study2_power_sim.py`, seed 20261205) is extended to a grid and committed with the analysis code (§17.2). Its axes:
      - reverse-flip rate c ∈ {0.05, 0.15, 0.30};
@@ -266,7 +321,7 @@
 
      For each scenario it reports power, and the MDE at 80% power.
    - **Evidence on 7 Dec** (`evidence/POWER_SENSITIVITY_2026-12-07/`, I). At N = 117 and H = 5 points, power runs from 0.80 (c = 0.05, independent reviewers: the plan 08 assumption) down to 0.25 (c = 0.30, ρ = 0.5). The larger pool beats 60 binders in every scenario.
-   - **After DEV.** The scenario nearest the §6.7 hidden-repeat flip rate is marked as the lower-noise reference, without being treated as the estimate.
+   - **After DEV.** The §6.7 hidden-repeat flip rate is reported next to the table as a stability measure. It marks no scenario (corrected in r2.2).
    - **After TEST.** The MDE is recomputed for the achieved N.
    - Both tables are reported.
 7. **Prevalence anchors (PC-14) †.**
@@ -327,8 +382,8 @@
    - Compute per target, for every arm: calls, input tokens, output tokens and dollars, from the ledger. R+ is called "compute-matched" only if its mean total tokens per target are within ±25% of E's; otherwise its measured compute is shown next to E's.
 5. **Primary for 2b †.** The pair (CR difference, KR difference) for E versus R, with binder-cluster bootstrap intervals.
 6. **Utility.** U(π) = π·CR − (1 − π)·KR for every arm, at anchors (a) and (b), with the full curve.
-7. **Claim rule (PC-6) †.** "EIR is better than standard review" only if U(E) > U(R) at both anchors with intervals that exclude 0. Otherwise the result is reported as a trade-off, with the range of π where each arm leads.
-   - If R+ runs, the same rule against R+ decides whether "EIR is better than a strong review prompt" can be said. If it fails, the claim is limited to standard review, and the R+ comparison is reported as found.
+7. **Claim rule (PC-6) †.** "EIR is better than standard review" only if, at both anchors, the binder-cluster bootstrap interval of the **paired difference U(E) − U(R)** lies wholly above 0. In each bootstrap draw both arms are computed on the same resampled binders (r2.2 wording [OPEN: confirm]). The fixes, breaks and cost per target of §9.4 are reported next to it. Otherwise the result is reported as a trade-off, with the range of π where each arm leads.
+   - If R+ runs, the same rule on U(E) − U(R+) decides whether "EIR is better than a strong review prompt" can be said. If it fails, the claim is limited to standard review, and the R+ comparison is reported as found.
 8. **Ablations.**
    - E versus F: the value of adjudication and preservation.
    - E versus E−c: the value of the checker.
@@ -352,7 +407,7 @@
    - Blank cells filled correctly, reported separately.
    - Clean after review versus clean before.
    - U at the workpaper's own π.
-5. **Context effect.** For Study 2 target cells, the outcome inside the workpaper versus alone: same reviewer, same draft, paired.
+5. **Context effect.** The outcome inside the workpaper versus alone, paired, for the same reviewer and the same draft. A Study 2 target pairs only if its Study 2 draft came from the binder's 2W preparer; other targets are not paired, since their draft differs (r2.2). The number of pairs is reported per target type and reviewer; about half the targets are expected to pair.
 6. **Analysis.** Descriptive, with binder-cluster bootstrap intervals. **Exploratory:** no claim rule, and never used to choose anything.
 7. **Order and gate.**
    - It runs only after every Study 2/2b TEST call is complete.
@@ -396,16 +451,22 @@ Each WRONG_VALUE draft in the candidate pool is classified by matching its value
    - It is never a candidate and never enters the primary analysis or any selection.
    - **Why it matters.** The headroom band selects mid-tier reviewers by design (§6.2), and the obvious question is whether the effect remains with a strong model. A ceiling limits B, not H, so this row's H is informative. With 40 binders it is descriptive: point estimates and intervals, no claim rule.
    - About 160 calls; cap $3.
-2. **Preparer C (PC-16).**
-   - One model [FILL AT FREEZE], named before any TEST seed. It must be:
-     - from a vendor family other than DeepSeek, Mistral and both reviewers' families;
-     - non-reasoning;
-     - pinned to its first-party provider;
-     - chosen on price and availability only.
-   - It drafts the six prepared cells of each of the 180 TEST candidates: 1,080 calls.
-   - Uses: its natural error profile; exploratory H and B on its own targets, with at most N_C × 2 × 2 × 2 reviewer calls; and its role as Study 3's unseen preparer (its drafts never enter Study 3 training).
-   - Cap $3 for drafting and reviewer calls together; calls stop at the cap.
-   - It runs only if T1 fits and the core is on schedule.
+2. **Preparer C (PC-16; T3 lock in r2.2).**
+   - One model [FILL AT FREEZE], named at the joint session, after decision 3 and before any TEST seed. **Eligibility †** (decision 9):
+     - a vendor family other than DeepSeek, Mistral and the family of **every** §6.1 candidate. R1 and R2 are fixed only after DEV, so all candidates are excluded;
+     - not Qwen, the family of Study 3's student, and not a Study 3 training preparer or teacher (note 07 §4–5);
+     - **the A/B tier** (r2.2): a small or low-price, non-reasoning model, judged from public information only, so that it makes natural errors that T3 can test;
+     - pinned to its first-party provider, with fallbacks off;
+     - among eligible models, chosen on price and availability only, before any output of it is seen.
+   - **Study 2 run (exploratory; cut position 3 in §14).**
+     - It drafts the six prepared cells of each of the 180 TEST candidates: 1,080 calls.
+     - Uses: its natural error profile (§12); exploratory H and B on its own targets, with at most N_C × 2 × 2 × 2 reviewer calls; and a measured error rate that Study 3 may use to size its T3 cohort. Sizing uses preparer outputs only, and C is never replaced because of them.
+     - Cap $3 for drafting and reviewer calls together; calls stop at the cap. It runs only if T1 fits and the core is on schedule.
+   - **Study 3 role (T3 lock, r2.2 [OPEN: decision 9]; cut only with Study 3 as a whole, §14 item 7).**
+     - C is Study 3's unseen preparer in every scenario, whether or not its Study 2 run happens.
+     - Study 3 draws its T3 drafts from C on Study 3's own test binders, or on Study 2 TEST targets under the shared-table rule of note 07 §5. Its comparator (decision 10) runs on the same T3 targets.
+     - These calls are paid from the Study 3 budget, which the Study 3 registration fixes. C's drafting is expected to cost about $0.5–1 at A/B-tier prices (the pilot paid $0.094 for 200 calls).
+     - C's drafts never enter Study 3 training or validation, and C is never Study 3's teacher.
 
 ## 14. Money, tranches, stops and cut order (08 §4)
 
@@ -421,23 +482,25 @@ Each WRONG_VALUE draft in the candidate pool is classified by matching its value
 | Frontier reference row | about 160 | ≤ $3 |
 | Study 2W | about 470 plus adjudication | $1–8 |
 | Preparer C (optional) | 1,080 + ≤ 940 | ≤ $3 |
-| **Total with a 20% retry allowance** | | **about $5–30 (estimate; r1 was $5–28)** |
+| **Total with a 20% retry allowance** | | **about $5–30 at N = 117 (estimate; r1 was $5–28)** |
 
 The upper figure is every stage at its upper bound: $25.20 × 1.2 ≈ $30.2. The stop at $32 and the cut order still apply.
 
+**Sensitivity (r2.2).** At N = 150, the rows that scale with N (hidden and visible, S, 2b adjudication, R+) give about $33.4 at their upper bounds, above the $32 stop; the cut order then trims the extras. All figures are estimates until the preflight prices of the named models are known.
+
 - **Ceiling $40 †. New spending stops at $32 †.**
-- **T1 ($8):** preparation, DEV headroom and noise calibration, Study 2 hidden and visible. G-c checks that T1 fits in $8 at the preflight prices of the named reviewers. [FILL AT FREEZE: preflight prices and the T1 estimate.]
+- **T1 ($8):** preparation, DEV headroom and noise calibration, Study 2 hidden and visible. G-c checks that T1 fits in $8 at N = 150 and at the preflight prices of the most expensive pair the §6 rule could select from the candidate list (r2.2), since R1 and R2 are fixed only after DEV. [FILL AT FREEZE: preflight prices and the T1 estimate.]
 - **T2:** S, 2b adjudication, R+ (if chosen) and the frontier row.
 - **T3:** 2W and preparer C.
 - A ledger records every call, as in the pilot, with tokens and dollars per call. A stage that would cross its cap stops, and the stop is reported.
 - **Cut order † (r2)** (first listed is cut first):
   1. Study 3 GRPO;
   2. the Study 3 VN variant;
-  3. preparer C;
+  3. preparer C's Study 2 run (§13.2). Its name and its Study 3 role are not cut here; they go with item 7 (r2.2 [OPEN: decision 9]);
   4. Study 2W;
   5. the frontier row;
   6. R+;
-  7. Study 3 as a whole;
+  7. Study 3 as a whole, with preparer C's Study 3 role (T3 drafts and the comparator on T3);
   8. Study 2 diagnostics (S included; the adoption diagnostic costs nothing and is never cut);
   9. Studies 2/2b (K4-D is kept).
 
@@ -494,7 +557,8 @@ The upper figure is every stage at its upper bound: $25.20 × 1.2 ≈ $30.2. The
    - (r2) the §8.6 power grid, with its output committed;
    - (r2) the INVALID cause tagging (§4.5) and the model-version logging (§7.7), tested with mock failures;
    - (r2) if option B is chosen, the recomputed binder forecast (§4.2);
-   - (r2) preparation, scoring, taxonomy and analysis built as reusable tools with seed ranges as inputs, so that Study 3 can run them on its own ranges (U5).
+   - (r2) preparation, scoring, taxonomy and analysis built as reusable tools with seed ranges as inputs, so that Study 3 can run them on its own ranges (U5);
+   - (r2.1, Pack 3) the frontier-row binder draw (§13.1) and the preparer C configuration (§13.2), tested on mock data. (r2.2) The 2W prompt, parser, scorer and mock tests (§10.7) are built after the 15 Dec gate, to protect the students' writing time. 2W runs last and has its own gate, so it loses nothing.
 
    Every **[FILL AT FREEZE]** value is filled in.
 3. A **fresh Claude session** reviews this file (R5) against its sources. Then **Codex** cross-checks it. Both are recorded in `GATES.md`.

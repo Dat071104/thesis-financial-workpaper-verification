@@ -2,8 +2,10 @@
 
 > **For:** a fresh Claude Code session on Dat's machine, opened in `D:\GRADUATION_THESIS\Thesis-financial-workpaper-verification`.
 > **Written by:** Claude (plan owner), 7 Dec 2026, on Dat's instruction.
-> **Run only when:** Dat and Pai have edited `docs/plan/40_PREREG_G_STUDY2_2B_2W_DRAFT_2026-12-07.md` (r2 or later), have resolved its **[OPEN]** items (the eight student decisions of §0), and have written §1 and §16. If any of these is missing, stop and say so.
+> **Run only when:** Dat and Pai have edited `docs/plan/40_PREREG_G_STUDY2_2B_2W_DRAFT_2026-12-07.md` (r2 or later), have resolved its **[OPEN]** items (the ten student decisions of §0; r2.1 added decisions 9 and 10), and have written §1 and §16. If any of these is missing, stop and say so.
 > **Addendum r2 (7 Dec evening):** §4 below adds the checks for the r2 changes. Read it before you start.
+> **Addendum r2.1 (8 Dec):** §5 below adds the checks for Pack 3 (decisions 9 and 10, the §13.2 fallback line).
+> **Addendum r2.2 (8 Dec):** §6 below adds the checks for r2.2 (Codex's review of r2.1, the T3 lock). Where §4–5 and §6 differ, §6 wins.
 > **Why a fresh session:** the session that drafted PREREG-G must not review it. Order for R5: this review first, then Codex (prompt 46), then the freeze.
 > **Reply to Dat in Vietnamese. Write repository files in English.**
 
@@ -108,7 +110,7 @@ PREREG-G r2 adds the changes listed in its r2 box, after an advisory review (`ev
 
 1. **Power (§8.6, §6.7).**
    - Power is stated only as a conditional range, with its assumptions named. Find any sentence in PREREG-G, plan 08 or the team note that still gives one unconditional number.
-   - The DEV hidden-repeat flip rate is used only as a lower bound and to mark a scenario. It can change no choice.
+   - The DEV hidden-repeat flip rate is reported only as a stability measure of the hidden condition (corrected in r2.2: it is not a bound on hidden–visible discordance and marks no scenario). It can change no choice.
    - Re-run `evidence/POWER_SENSITIVITY_2026-12-07/study2_power_sensitivity.py` in scratch and compare it with `SENSITIVITY_OUTPUT.txt`. A different numpy version may move the values by Monte Carlo error.
 2. **Headroom reasoning (§6.2).** Check that the corrected reason (a ceiling removes B and π\*, not H) is consistent with the definitions in §8.2 and with §13.1.
 3. **Adoption diagnostic (§8.12).** Check that:
@@ -136,3 +138,23 @@ PREREG-G r2 adds the changes listed in its r2 box, after an advisory review (`ev
    - Report only errors that affect validity, consistency or executability, and give each a severity.
    - The design reopens only for an error that directly affects scientific validity.
 
+## 5. Addendum r2.1 (8 Dec): Pack 3
+
+The r2.1 box of the PREREG lists the changes. They are recommendations and Dat's package choice; Pai's confirmation is part of the [OPEN] check of the run condition.
+1. **Decision 9 (preparer C).** Check that the named model meets every §13.2 rule as amended in r2.2 (vendor family other than DeepSeek, Mistral and every §6.1 candidate; not Qwen, not a Study 3 training preparer or teacher; A/B tier, non-reasoning; first-party provider, fallbacks off), that the reason given is price and availability only, and that it was named before any TEST seed (git date of the naming commit versus the first TEST generation log).
+2. **Decision 10 (frontier model).** Check that it is not on the §6.1 candidate list, that it matches the Study 3 OD-S3-2 choice if that has been made, and that the 40-binder draw of §13.1 is frozen.
+3. **§13.2 fallback line.** Check that it is consistent with note 07 §5 (T3 drafts from a preparer that is neither a training preparer nor the teacher) and with the Study 3 seal of §3.8.
+4. **Unchanged.** Confirm that r2.1 changes no † parameter, cap, stop, tranche or cut order, and that the §14 total ($5–30.2 at N = 117) still covers Pack 3. (r2.2 amends the cut order wording for preparer C; §6 checks it.)
+5. The §4 scope guard applies.
+
+## 6. Addendum r2.2 (8 Dec): Codex's review of r2.1 and the T3 lock
+
+The r2.2 box of the PREREG lists the changes. Check each one as part of §2. These checks are part of this review, not a new review cycle.
+1. **§0.** The reasons for Pack 3 agree with §13.2: naming C keeps T3 possible in any package; the Pack 3 table says what Pack 3 adds (C and the comparator measured early; the T3 lock). No sentence calls a cost figure a maximum or says the core is never at risk.
+2. **§6.7, §8.6.** No sentence calls the hidden-repeat flip rate a lower bound or uses it to mark a power scenario. The same holds in `evidence/POWER_SENSITIVITY_2026-12-07/README.md`.
+3. **§8.5 sparse-data rule** (if the students keep it). The exact bounds contain the estimand; the threshold (10 binders) is fixed; the rule depends on no outcome other than the counts it names; a mock test covers 0 of 117, 0 of 40 and 2 of 117 (expected bounds 3.1%, 8.8% and 6.0%).
+4. **§9.7.** The interval is that of the paired difference, computed on the same resampled binders for both arms, and the analysis script does that.
+5. **§10.5.** Pairs require the same draft and the same reviewer, and the script reports the number of pairs.
+6. **§13.2, §14 (T3 lock).** The C eligibility rule can be applied at the joint session, with no fact known only after DEV. C's Study 3 role moves with Study 3 as a whole in the cut order, and no line elsewhere still lets cutting C's Study 2 run remove T3. The rule is consistent with note 07 §4–5 and with the seal of §3.8.
+7. **§14 sensitivity and G-c.** The N = 150 figure follows from the §14 rows that scale with N, and G-c is defined at the most expensive admissible reviewer pair.
+8. The §4 scope guard applies.

@@ -1,6 +1,6 @@
 # KẾ HOẠCH & LỘ TRÌNH CHÍNH THỨC — Luận văn "Fix or Break?"
 
-**Phiên bản:** Plan v4.2, bản sửa ngày 05/12/2026 (sau Step 3). Sửa lại 07/12 theo kết quả Codex kiểm tra chéo (prompt 43, phần B); danh sách thay đổi ở file 08 §10
+**Phiên bản:** Plan v4.2, bản sửa ngày 05/12/2026 (sau Step 3). Sửa lại 07/12 theo kết quả Codex kiểm tra chéo (prompt 43, phần B); danh sách thay đổi ở file 08 §10. **Cập nhật 08/12: Đạt chọn Gói 3 cho PREREG-G (bản r2.1); lý do ở mục 2.5, việc còn lại sau Step 3 ở mục 2.6. Cập nhật 08/12 tối: bản r2.2 (Codex review r2.1, khóa T3 cho Study 3); thay đổi so với bản gửi Pai tối 07/12 ở mục 2.5b, tác động tới các bước sau ở mục 2.5c**
 **Vị trí file:** `Thesis-financial-workpaper-verification\PLAN_ROADMAP_OFFICIAL.md`, ngay thư mục gốc repo. Muốn biết đang ở đâu thì mở file này trước.
 **Trạng thái:** Bản đề xuất do AI soạn. File chỉ thành chính thức khi Đạt và Pai mỗi người ghi một dòng chấp nhận (mục 6).
 **Chi tiết kỹ thuật** (dành cho executor và PREREG-G): `evidence\REDTEAM_2026-11-01\plans\08_PLAN_v4.2_REVISION_POST_STEP3_PC8-PC17_2026-12-05.md`
@@ -22,7 +22,7 @@
 | **1** | Hồ sơ D1, công bố vai trò AI, họp giảng viên | Giảng viên chấp nhận phạm vi tối thiểu | ✅ Xong (vẫn còn lưu tin nhắn giảng viên ngày 22/11) |
 | **2** | T0 trên FAB: chấm tay G1/G2, báo cáo T0 | G1 PASS, G2 GO | ✅ Xong. 38b đã lock và đối soát xong 07/12 (24/24 item); còn Part C (chấm điểm, ruling T0-R40) |
 | **3** | Spike: generator giữ đáp án, checker, pilot preparer, C2 kiểm tra người giải được | Gate R4 | ✅ **ĐÃ ĐÓNG 07/12**: R4 PASSED, đã push cả 2 repo (xem 2.1) |
-| **3.5** | Viết **PREREG-G** theo bản sửa 05/12, freeze trước khi có dữ liệu | Gate R5 (mới) | 🟡 **ĐANG LÀM**: Claude đã soạn bản nháp 07/12 (xem 2.4) |
+| **3.5** | Viết **PREREG-G** theo bản sửa 05/12, freeze trước khi có dữ liệu | Gate R5 (mới) | 🟡 **ĐANG LÀM**: bản nháp 07/12; r2.1 ngày 08/12, Đạt chọn **Gói 3**; r2.2 ngày 08/12, khóa T3 và sửa theo Codex. Chờ Pai xác nhận (xem 2.4, 2.5) |
 | **G** | **Gate Study 2, ngày 15/12** | Đủ 4 điều kiện (mục 2.2) | ⏳ |
 | **4** | RQ4-VN: freeze bộ câu hỏi, rồi chạy | Khóa đáp án đã kiểm tra | ⏳ Freeze câu hỏi 12/12 |
 | **5** | Chạy Study 2 + 2b (+ 2W thăm dò), auditor panel | Phân tích xong khoảng 20/01 | ⏳ Nếu gate GO |
@@ -57,9 +57,16 @@
 | G-a | Spike hợp lệ, audit C2 đã xong và chấm điểm | ✅ C2 30/30 cả 5 nhóm; R4 PASSED 07/12. (Nếu một nhóm trượt, nhóm đó chỉ bị loại khỏi pool theo PC-10, không chặn cả Study 2) |
 | G-b | Dự báo ≥ 40 **binder** đủ điều kiện: có ≥ 1 nháp sai **và** ≥ 1 nháp đúng, trong các nhóm C2 đã nhận | Khoảng 117 (dải 69–150) với 180 ứng viên; TEST lấy tối đa 150 |
 | G-c | Đợt T1 (chuẩn bị nháp, kiểm headroom DEV, Study 2 ẩn/hiện) nằm trong $8 | ⏳ **Kiểm tại gate** theo giá preflight của reviewer đã chọn. Pilot mới cho thấy phần preparer rẻ ($0,09), chưa đủ để kết luận |
-| G-d | Mỗi người ≥ 11 giờ/tuần, **≥ 25 trang tự viết** có lịch sử phiên bản, **RQ4 và Study 1 đúng hạn** | ❗ **Rủi ro cao nhất.** HOURS_LOG gần như trống. Bản midterm do AI soạn nên không tính |
+| G-d | Mỗi người ≥ 11 giờ/tuần, **≥ 25 trang tự viết** có lịch sử phiên bản, **RQ4 và Study 1 đúng hạn** | Giờ: ✅ đang đạt (5 tuần đã xong: Đạt trung bình 17,4 giờ/tuần, Pai 17,1). ❗ **Rủi ro cao nhất bây giờ là 25 trang.** Lập kế hoạch theo cách hiểu an toàn **mỗi người 25 trang**, chờ giảng viên xác nhận (v4.1 gốc không ghi "mỗi người"). Bản midterm do AI soạn nên không tính |
 
 > Nếu bảo vệ **tháng 3** thì gate là 01/12, tức đã qua. Cần chốt ngày bảo vệ với giảng viên ngay.
+
+**Vì sao phải tự viết, không để AI viết rồi duyệt?**
+1. **Luật của gate.** G-d tính chữ do sinh viên tự viết, có lịch sử phiên bản. Chữ AI soạn không tính, nên bản midterm đã không được tính. Hụt thì Study 2 không chạy.
+2. **Trung thực học thuật.** Luận văn được chấm là bài của hai bạn, và hồ sơ Step 1 đã công bố vai trò của AI. Nộp chữ AI như chữ của mình trái với bản công bố đó. Lịch sử commit cũng cho thấy ai viết.
+3. **Bảo vệ.** Hội đồng hỏi bất kỳ đoạn nào. Điểm phụ thuộc vào việc hai bạn giải thích được mọi quyết định, và tự viết là cách học để giải thích được.
+4. **Duyệt không bắt được hết lỗi.** Ví dụ ngay hôm nay: AI viết "chỉ Gói 3 mới giữ được Study 3", một câu nghe hợp lý nhưng sai, và phải nhờ Codex soát mới thấy. Người tự viết từ nguồn sẽ tự gặp chỗ đó.
+5. **AI vẫn giúp được:** dàn ý, số liệu, nguồn, giải thích khái niệm, góp ý và soát lỗi trên bản hai bạn đã viết. Câu chữ là của hai bạn.
 
 ### 2.4 Step 3.5: các bước còn lại (cập nhật 07/12)
 
@@ -107,7 +114,13 @@
      - frontier row được ưu tiên hơn;
      - đề xuất option B cho §4.2;
      - thêm U1–U4.
-2. **Đạt và Pai** đọc và sửa; Đạt viết §1, Pai viết §16 (để được tính trang); quyết **8 lựa chọn** ở bảng đầu file (§0), quan trọng nhất là §4.2 (chọn 6 ô nào để preparer làm cho mỗi binder; r2 đề xuất option B) và lựa chọn 8 (có chạy R+ không).
+   - ✅ 08/12: **bản r2.1**. Đạt chọn **Gói 3** (đủ: lõi + R+ + frontier row + preparer C + Study 2W). Thêm lựa chọn 9 (đặt tên preparer C) và lựa chọn 10 (frontier model). Thêm một dòng dự phòng ở §13.2: dù phần chạy preparer C trong Study 2 bị cắt, Study 3 vẫn dùng đúng model đó cho T3. Không đổi tham số †, trần tiền, mức dừng hay thứ tự cắt. Lý do ở mục 2.5.
+   - ✅ 08/12 tối: **bản r2.2**. Codex review r2.1; Claude kiểm từng ý với file. Vẫn Gói 3, cùng trần và mức dừng. **Khóa T3**: C phải cùng hạng với A/B và khác hãng mọi ứng viên reviewer; vai trò T3 của C chỉ bị cắt khi cắt cả Study 3. Sửa câu chữ về chi phí và power. Hai mục [OPEN] mới (luật dữ liệu thưa §8.5, câu chữ §9.7). Chi tiết ở mục 2.5b.
+2. **Đạt và Pai** đọc và sửa; Đạt viết §1, Pai viết §16 (để được tính trang); quyết **10 lựa chọn** ở bảng đầu file (§0). Quan trọng nhất:
+   - §4.2: chọn 6 ô nào để preparer làm cho mỗi binder (đề xuất option B);
+   - lựa chọn 8: có chạy R+ không;
+   - lựa chọn 9: tên preparer C và khóa T3. **Phải chốt trước khi sinh seed TEST**, sau khi đã có danh sách ứng viên reviewer (lựa chọn 3). C phải khác hãng với **mọi** ứng viên, vì R1/R2 chỉ biết sau DEV;
+   - hai mục [OPEN] mới của r2.2: luật dữ liệu thưa (§8.5) và câu chữ luật claim EIR (§9.7).
    - Trước khi freeze còn phải xây và test phần cài đặt trên DEV/mock (prompt, test parity, code rút target, code phân loại lỗi, parser 2b, bootstrap) rồi điền các mục **[FILL AT FREEZE]**. Không gọi reviewer thật.
 3. Claude **phiên mới** review theo `docs/prompts/45_PROMPT_CLAUDE_R5_REVIEW_PREREG_G_2026-12-07.md`, sau đó Codex chạy `docs/prompts/46_PROMPT_CODEX_CROSSCHECK_PREREG_G_AND_PARTB_FIXES_2026-12-07.md` (kiểm luôn các bản sửa phần B ngày 07/12). Hai prompt đã có phụ lục r2 (07/12 tối). **Không mở thêm vòng review thiết kế nào khác**: chỉ mở lại thiết kế nếu 45/46 tìm ra lỗi ảnh hưởng trực tiếp tới tính đúng đắn khoa học.
 4. Freeze: commit, ghi SHA-256 vào `GATES.md`, rồi viết dòng `GATE R5 PASSED`. **Từ lúc này mới được sinh seed TEST.**
@@ -123,13 +136,123 @@
 
 **E. Gate 15/12:** G-a (spike hợp lệ, C2 PASS, R4 PASSED), G-b (≥ 40 binder đủ điều kiện), G-c (đợt $8), G-d. Đủ 4 điều kiện thì GO và bắt đầu sinh pool TEST.
 
+### 2.5 PREREG-G: vì sao Đạt chọn Gói 3 (08/12, cập nhật r2.2)
+
+Các lựa chọn ở PREREG-G §0 gom lại thành 3 gói. Đạt chọn **Gói 3**; Pai xác nhận hoặc sửa trong buổi họp chung. Lựa chọn chỉ chính thức khi cả hai ghi vào file.
+
+**So sánh 3 gói**
+
+| | Gói 1: tối giản | Gói 2: lõi + R+ | **Gói 3: đầy đủ (Đạt chọn)** |
+|---|---|---|---|
+| Gồm | Lõi Study 2 + 2b, không R+, cắt mọi phần thêm | Gói 1 + R+ | Gói 2 + frontier row + preparer C + Study 2W |
+| Ước tính mức trên ở N = 117 (mọi khâu chạm mức cao, +20% gọi lại; chưa biết giá reviewer) | ≈ $11 | ≈ $13,4 | ≈ $30,2. Ở N = 150 ≈ $33,4, vượt mức dừng $32, nên thứ tự cắt sẽ tỉa phần thêm |
+| Trả lời được câu hỏi nào của hội đồng | Xem nháp có hại hay có lợi; EIR có hơn review thường không | Thêm: dặn reviewer tự tính lại trước thì có bằng EIR không? | Thêm: model mạnh thì sao? Preparer hãng khác thì sao? Cả workpaper 6 ô thì sao? |
+| T3 của Study 3 (tiêu chí "gần bằng frontier") | Chỉ còn nếu đặt tên C (lựa chọn 9, $0). C và comparator chưa đo gì trước Study 3 | Như Gói 1 | **Khóa chắc**: C có tên, lỗi của C đã đo trong Study 2, comparator đã đo trên đúng bài này; vai trò T3 của C chỉ bị cắt khi cắt cả Study 3 |
+| Rủi ro tiến độ | Thấp | Thấp | Trung bình, chủ yếu do 2W. 2W build sau gate 15/12 |
+
+**Lý do chính: Gói 3 khóa chắc T3 cho Study 3**
+1. Spike chốt nhãn **NARROW**, nên test T2 của Study 3 (template chưa thấy) bị bỏ (note 07 §5).
+2. Tiêu chí "gần bằng frontier" phải đo trên test khó nhất còn lại: T2, không có thì T3. Không dùng T1 (note 07 §7).
+3. T3 cần một preparer chưa thấy, chính là preparer C (file 08 PC-16 mục c). Không có T3 thì Study 3 chỉ còn nói được "tốt hơn model gốc".
+4. **Mức tối thiểu** là đặt tên C trước khi sinh seed TEST ($0). Gói nào cũng làm được bước này. **Gói 3 làm chắc hơn ở 3 điểm:**
+   - lượt chạy C trong Study 2 đo trước tỷ lệ và kiểu lỗi tự nhiên của C trên 180 binder. Study 3 biết C có đủ nháp sai không, và cần bao nhiêu binder cho T3, trước khi tốn GPU;
+   - frontier row đo trước comparator (lựa chọn 10) trên đúng bài này, nên Study 3 biết sớm comparator có chạm trần không;
+   - **khóa T3 (r2.2)**: vai trò T3 của C (nháp T3, cùng comparator chạy trên T3) chỉ bị cắt khi cắt cả Study 3. Ngân sách nằm trong Study 3; nháp của C rẻ, khoảng $0,5–1.
+5. Lý do phụ: trả lời trước 3 câu phản biện (model mạnh, preparer khác hãng, cả workpaper).
+
+**Mỗi phần thêm đem lại gì**
+
+| Phần thêm | Số lần gọi | Trần | Trả lời câu hỏi | Công build |
+|---|---:|---:|---|---|
+| Frontier row (§13.1) | ≈ 160 | $3 | Hiệu ứng còn không khi reviewer là model mạnh? Đo trước comparator của Study 3 | Gần 0: dùng lại pipeline ẩn/hiện |
+| Preparer C, lượt chạy trong Study 2 (§13.2) | 1.080 + ≤ 940 | $3 | Lỗi tự nhiên có phải chỉ của một model 8B? Hãng thứ ba có cũng không sai ô COPY? Đo trước lỗi của C cho T3 | Gần 0: dùng lại pipeline preparer |
+| Study 2W (§10) | ≈ 470 + adjudication | $8 | Kết quả cấp ô có còn đúng khi review cả workpaper 6 ô? Hiệu ứng bối cảnh (chỉ ghép cặp ô có cùng nháp và cùng reviewer, khoảng một nửa số target) | Nhiều nhất: prompt, parser, scorer, mock test, gate riêng. **Build sau gate 15/12** |
+
+**Rủi ro và cách chặn**
+
+| Rủi ro | Cách chặn |
+|---|---|
+| Hết tiền | Mỗi phần có trần riêng; dừng chi mới ở $32; phần thêm chạy sau lõi và bị cắt trước. G-c tính T1 ở 150 binder theo **cặp reviewer đắt nhất có thể** được chọn |
+| 2W làm trễ | Build 2W sau gate 15/12; 2W chạy sau cùng, có gate riêng. Không kịp thì 2W bị cắt |
+| Bị chê "câu cá" | Mọi phần thêm đã đăng ký trước, gắn nhãn thăm dò, không có luật claim, không dùng để chọn gì |
+| Mất T3 | Đặt tên C trong buổi họp, trước seed TEST; khóa T3 theo Study 3 trong thứ tự cắt |
+| C quá mạnh, gần như không sai, nên T3 quá ít nháp sai | Luật mới: C phải cùng hạng với A/B (model nhỏ hoặc rẻ, không reasoning), xét từ thông tin công khai, trước khi thấy output nào của C |
+
+**Gói 3 không làm được gì:** không tăng power cho H. Trong các lựa chọn, chỉ option B (thêm binder, N lớn hơn) có căn cứ để tăng power. Phần còn lại do độ nhiễu và độ giống nhau của reviewer quyết định. Nhắm 65–75% là để B đo được; temperature 0 là cấu hình chạy. Chưa có bằng chứng hai việc này tăng power.
+
+**10 lựa chọn theo Gói 3** (chi tiết ở PREREG-G §0)
+
+| # | Lựa chọn | Đề xuất |
+|---|---|---|
+| 1 | 6 ô mỗi binder | Option B, kèm 3 điều kiện |
+| 2 | Repeat 10 × 2 × 2 | Giữ |
+| 3 | Reviewer | ≤ 3 model cỡ trung, ≥ 2 hãng, nhắm khoảng 65–75% (để B đo được), chốt tên trước mọi lần gọi DEV |
+| 4 | Ngưỡng hiệu ứng | ±5 điểm |
+| 5 | Chính sách EIR | Giữ như bản nháp |
+| 6 | Dòng exposure | Mỗi bạn tự viết |
+| 7 | §1 và §16 | Đạt §1, Pai §16 |
+| 8 | R+ | Có, nếu preflight ≤ $2 |
+| 9 | Tên preparer C, khóa T3 | Chốt trong buổi họp, sau lựa chọn 3. Khác hãng DeepSeek, Mistral và **mọi** ứng viên reviewer; không phải Qwen (học sinh của Study 3), không phải preparer train hay teacher của Study 3; cùng hạng A/B, không reasoning; provider chính hãng; trong số model hợp lệ thì chọn theo giá và độ sẵn có. Chấp nhận khóa T3 |
+| 10 | Frontier model | Trùng comparator của Study 3 (OD-S3-2) |
+
+Thêm 2 mục [OPEN] ở r2.2 (hai bạn chốt cùng buổi họp): luật dữ liệu thưa ở §8.5 (dưới 10 binder có thay đổi thì dùng cận chính xác Clopper–Pearson) và câu chữ luật claim EIR ở §9.7 (khoảng của chênh lệch ghép cặp).
+
+### 2.5b Thay đổi r2.2 so với bản gửi Pai tối 07/12
+
+| Mục | Bản gửi Pai tối 07/12 | r2.2 (08/12) | Vì sao |
+|---|---|---|---|
+| Gói | Gói 3 | **Vẫn Gói 3**, cùng phần thêm, trần, mức dừng | — |
+| Lý do chính | Preparer C giữ T3 | **Vẫn T3**, nói chính xác hơn: đặt tên C là mức tối thiểu; Gói 3 đo trước C và comparator, và khóa T3 | Bản cũ ngụ ý chỉ Gói 3 mới giữ được T3, mâu thuẫn với dòng dự phòng §13.2 |
+| Vị trí của C trong thứ tự cắt | Cả C ở vị trí 3 (tên C giữ cho Study 3) | Chỉ lượt chạy C trong Study 2 ở vị trí 3. **Vai trò T3 của C đi cùng Study 3 (vị trí 7)** | T3 không thể mất vì một lần cắt sớm |
+| Luật chọn C | Khác hãng DeepSeek, Mistral và "cả hai reviewer" | Khác hãng **mọi** ứng viên reviewer; không Qwen; không phải preparer train hay teacher của Study 3; **cùng hạng A/B** | Lúc họp chưa biết R1/R2; C phải đủ "yếu" để T3 có nháp sai |
+| Chi phí | "Tối đa ≈ $30,2", "lõi không bao giờ rủi ro" | Ước tính ≈ $30,2 ở 117 binder, ≈ $33,4 ở 150; lõi được bảo vệ nhờ trần và thứ tự cắt | Giá reviewer chưa biết nên không gọi là "tối đa" |
+| Power | Tăng nhờ option B, 65–75%, temperature 0 | Chỉ option B có căn cứ | Reviewer mạnh hơn mới có nhiều chỗ để bị hại; dải 65–75% là để B đo được |
+| Đo nhiễu trên DEV (§6.7) | "Cận dưới" của độ nhiễu ẩn/hiện | Chỉ là độ ổn định của điều kiện ẩn | Nháp có thể làm reviewer ổn định hơn (chép theo), nên đó không phải cận dưới |
+| Kết luận "không hại" khi dữ liệu thưa (§8.5) | Không có luật riêng | [OPEN] Dưới 10 binder có thay đổi thì dùng cận chính xác | Tránh viết "không hại" khi gần như không có bằng chứng |
+| Luật claim EIR (§9.7) | "Khoảng tin cậy không chứa 0" | [OPEN] Khoảng của **U(E) − U(R)** ghép cặp | Tránh đọc nhầm thành hai khoảng riêng |
+| Ghép cặp 2W (§10.5) | Mọi target | Chỉ ô cùng nháp, cùng reviewer; báo số cặp | 2W chọn một preparer cho cả binder |
+| Build 2W | Ngay, song song | **Sau gate 15/12** | Dành thời gian viết 25 trang |
+| HOURS_LOG | "Gần như trống" | Đạt 17,4, Pai 17,1 giờ/tuần | Số cũ đã lỗi thời |
+| SHA Part D | Viết tắt | Đủ 64 ký tự (mục 2.6) | Để Pai kiểm đúng |
+
+### 2.5c Tác động tới các bước sau
+
+| Bước | Tác động của Gói 3 + r2.2 |
+|---|---|
+| Buổi họp 08–09/12 | 10 lựa chọn + 2 mục [OPEN]. Thứ tự: lựa chọn 3 (danh sách reviewer) → 9 (C) → 10 (frontier) |
+| Codex build trước freeze (10–12/12) | Bớt việc: chỉ build bước rút 40 binder cho frontier và cấu hình C. Thêm 2 mock test: luật dữ liệu thưa (0/117, 0/40, 2/117) và bootstrap ghép cặp cho §9.7 |
+| R5 (12–13/12) | Prompt 45 §6 và prompt 46 (phụ lục r2.2) kiểm từng sửa đổi của r2.2 |
+| Gate 15/12 | G-c tính T1 ở 150 binder theo cặp reviewer đắt nhất có thể. G-d: giờ đang đạt; **25 trang là rủi ro chính** |
+| Study 2/2b (16/12–20/01) | Thứ tự chạy giữ nguyên: T1 lõi → T2 (S, 2b, R+, frontier) → T3 (C, rồi 2W). Build 2W trong lúc lõi chạy |
+| Study 3: đăng ký | Phải ghi: T3 dùng C; ngân sách T3 (nháp C, comparator trên T3); luật T3 chạy được bằng code (bootstrap ghép cặp cho cả hai biên, khoảng cắt biên thì "chưa kết luận"); cách chọn checkpoint trên VAL; mẫu số của *supported success* (OD-S3-3) |
+| Study 3: chạy | Dùng tỷ lệ lỗi C đo được ở Study 2 để chọn cỡ T3. Có số liệu comparator sớm từ frontier row |
+| Viết luận văn | Chương Study 3 có tiêu chí chính đo được trên T3; Discussion có thêm 3 điểm dữ liệu (model mạnh, preparer thứ ba, workpaper) |
+
+### 2.6 Việc còn lại sau Step 3 (checklist, 08/12)
+
+| # | Việc | Ai | Hạn | Chặn gì |
+|---|---|---|---|---|
+| 1 | Pai tải zip Part D (`PART_D_HELDOUT_R2_2026-11-25.zip`), kiểm SHA-256 `fcede2548611f7c200a94831d3d264f7235bcaf7d93e30617f77d9539e22e860`, báo kết quả. Đạt kiểm trước là Pai tải được đúng file | Pai | Sớm | Đóng hồ sơ R4 (không chặn R5) |
+| 2 | Buổi họp chung: xác nhận Gói 3, chốt 10 lựa chọn và 2 mục [OPEN] của r2.2; tên ứng viên reviewer, rồi tên C (khóa T3), rồi tên frontier | Đạt, Pai | 08–09/12 | Mọi bước sau |
+| 3 | Mỗi người một dòng exposure (PREREG §2); Đạt viết §1, Pai viết §16 | Đạt, Pai | 10/12 | R5 |
+| 4 | Dòng chấp nhận bản sửa 05/12 (mục 6 file này) | Đạt, Pai | 10/12 | R5 |
+| 5 | Claude điền các lựa chọn vào PREREG; viết prompt cho Codex build §17.2 trên DEV/mock (gồm power grid, script phân tích trên dữ liệu giả, dự báo option B, mock cho frontier và C, mock luật dữ liệu thưa và bootstrap ghép cặp). **2W build sau gate** | Claude, rồi Codex | 10–11/12 | R5 |
+| 6 | Điền các mục [FILL AT FREEZE] (hash, giá preflight, seed bootstrap) | Codex, Claude kiểm | 11–12/12 | R5 |
+| 7 | Review R5: Claude phiên mới (prompt 45), rồi Codex (prompt 46), rồi freeze | Claude, Codex, hai bạn duyệt | 12–13/12 | Seed TEST |
+| 8 | Phần chữ báo cáo Step 3 | Đạt, Pai | Trước 15/12 | G-d |
+| 9 | 38b Part C | Codex, Claude review, hai bạn xác nhận | Sớm | Trích dẫn 38b |
+| 10 | Freeze bộ câu hỏi RQ4-VN | Pai dẫn | 12/12 | Step 4 |
+| 11 | HOURS_LOG ≥ 11 giờ/tuần mỗi người (✅ đang đạt); **≥ 25 trang tự viết mỗi người** có lịch sử phiên bản (cách hiểu an toàn, chờ giảng viên xác nhận) | Đạt, Pai | Kiểm tại 15/12 | **G-d, rủi ro cao nhất** |
+| 12 | Chốt ngày bảo vệ với giảng viên; hỏi giảng viên về Study 3 và cách hiểu "25 trang" (tổng hay mỗi người) | Đạt | Sớm | Lịch, Step 6, G-d |
+| 13 | Gate 15/12: G-c tính T1 ở 150 binder theo giá preflight của cặp reviewer đắt nhất có thể được chọn | Đạt | 15/12 | Chạy Study 2 |
+
 ### 2.3 Lịch đề xuất
 
 | Ngày | Việc |
 |---|---|
 | ✅ 07/12 | C2 xong, pilot commit, Q11, R4 PASSED, push → Step 3 đóng. 38b lock và đối soát xong |
-| 08–10/12 | Hai bạn ghi dòng chấp nhận (mục 6), đọc và sửa bản nháp PREREG-G, mỗi người viết một phần. 38b Part C |
-| ~10–13/12 | Claude phiên mới review PREREG-G, rồi Codex kiểm tra chéo, rồi freeze (R5). Freeze câu hỏi RQ4 (12/12) |
+| 08–10/12 | Buổi họp chung: Pai xác nhận Gói 3, chốt 10 lựa chọn ở PREREG-G §0 và 2 mục [OPEN] của r2.2. Hai bạn ghi dòng chấp nhận (mục 6), sửa bản nháp PREREG-G, mỗi người viết một phần. 38b Part C |
+| ~10–13/12 | Claude phiên mới review PREREG-G, rồi Codex kiểm tra chéo, rồi freeze (R5). Freeze câu hỏi RQ4 (12/12). Ưu tiên số 1 song song: viết 25 trang |
 | **15/12** | **Gate Study 2: GO hoặc NO-GO** |
 | 16/12–20/01 | Chạy và phân tích Study 2 + 2b (+ 2W). Chạy RQ4 |
 | 15/02 | Chốt phạm vi |
@@ -162,17 +285,18 @@
 
 **Không đổi:** T0, Study 1, 38b, CR-06, luật C2, Part D, preparer A/B, chỉ số chính H, trần $40.
 
-**Chi phí cả gói:** khoảng $5–28 (mức trên là khi mọi hạng mục cùng chạm mức cao nhất, cộng 20% gọi lại; đây là ước tính, không phải giới hạn). Từ PREREG-G r2 (07/12 tối): khoảng $5–30, vì thêm R+ (nếu chọn, ≤ $2) và 40 lần gọi đo nhiễu trên DEV. Trần $40, dừng chi mới ở $32.
+**Chi phí cả gói:** khoảng $5–28 (mức trên là khi mọi hạng mục cùng chạm mức cao nhất, cộng 20% gọi lại; đây là ước tính, không phải giới hạn). Từ PREREG-G r2 (07/12 tối): khoảng $5–30, vì thêm R+ (nếu chọn, ≤ $2) và 40 lần gọi đo nhiễu trên DEV. Gói 3 (08/12) nằm trong con số này: ước tính mức trên ≈ $30,2 ở 117 binder, ≈ $33,4 ở 150 binder (khi đó thứ tự cắt tỉa phần thêm). Đây là ước tính: giá reviewer chưa biết. Trần $40, dừng chi mới ở $32.
 
-**Thứ tự cắt** (cắt từ trên xuống, giống file 08 §4):
+**Thứ tự cắt** (cắt từ trên xuống; theo PREREG-G r2 §14, đổi so với file 08 §4: 2W bị cắt trước frontier row, thêm R+):
 1. Study 3 GRPO;
 2. biến thể VN của Study 3 (đã gác lại);
-3. preparer C;
-4. dòng tham chiếu model mạnh;
-5. Study 2W;
-6. Study 3 toàn bộ;
-7. diagnostics của Study 2 (gồm điều kiện nháp rỗng);
-8. Study 2/2b (vẫn giữ K4-D).
+3. lượt chạy preparer C trong Study 2 (tên C và vai trò T3 của C **không** bị cắt ở đây mà đi cùng mục 7; r2.2, PREREG §13.2);
+4. Study 2W;
+5. dòng tham chiếu model mạnh (frontier row);
+6. R+;
+7. Study 3 toàn bộ (gồm vai trò T3 của preparer C);
+8. diagnostics của Study 2 (gồm điều kiện nháp rỗng; phần đo tỷ lệ chép nháp sai tốn $0 nên không bao giờ cắt);
+9. Study 2/2b (vẫn giữ K4-D).
 
 Không bao giờ cắt: tính đúng của đáp án, key độc lập, nhãn trung thực, phần tự viết của sinh viên.
 
@@ -187,6 +311,7 @@ Không bao giờ cắt: tính đúng của đáp án, key độc lập, nhãn tr
 | Thí nghiệm nhân quả đối xứng: xem nháp hại bao nhiêu (H), lợi bao nhiêu (B), hòa vốn ở đâu (π*) | Study 2 | **Mạnh nhất** |
 | Kiểm tra EIR không cần judge | Study 2b | Mạnh |
 | Kết quả có còn đúng ở cấp workpaper không | Study 2W | Thăm dò |
+| Hiệu ứng có còn với model mạnh, với preparer hãng thứ ba không (Gói 3) | Frontier row, preparer C | Mô tả / thăm dò |
 | Checker trích dẫn có kiểu | K4-D (Part D) | Hỗ trợ |
 | Bộ dữ liệu quy định kế toán VN 2026 | RQ4-VN | Hỗ trợ |
 

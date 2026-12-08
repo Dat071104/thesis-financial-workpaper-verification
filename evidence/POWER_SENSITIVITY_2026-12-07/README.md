@@ -34,7 +34,8 @@ Power for H (probability that the two-sided 95% interval excludes 0), `conc = 4`
 1. The 82% of plan 08 PC-9 is the most favourable corner of this grid. Under noisier or more alike reviewers, power for a 5-point H at about 117 binders is about 0.25–0.65.
 2. The larger pool (PC-9) is better than 60 binders in every scenario. The case for it stands; the single number does not.
 3. Binder heterogeneity (`conc`) barely matters, as expected for a paired design. Reviewer noise and reviewer dependence decide power, and neither has been measured: the pilot made preparer calls only.
-4. A repeat of the hidden condition measures run-to-run noise only. That is a lower bound on hidden–visible discordance, not an estimate of it, so power stays a conditional range even after DEV (PREREG-G r2 §6.7 and §8.6).
+4. A repeat of the hidden condition measures run-to-run noise only, so power stays a conditional range even after DEV (PREREG-G §6.7 and §8.6).
+   - **Corrected 8 Dec (PREREG-G r2.2).** The first version called that noise a lower bound on hidden–visible discordance. It is not one. A draft can make a reviewer more consistent, for example when the reviewer copies it, so discordance can be lower than the repeat flip rate. Example: a reviewer that is right 30% of the time without the draft disagrees with itself on 42% of repeats; if it always copies a wrong draft, hidden and visible disagree on only 30%.
 
 ## Use
 
